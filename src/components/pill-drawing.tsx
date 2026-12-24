@@ -9,7 +9,6 @@ import {
   shade,
 } from "@/lib/pill";
 import { cn } from "@/lib/utils";
-import type { CSSProperties } from "react";
 
 export type PillHighlight = "imprint" | "color" | "shape";
 
@@ -84,7 +83,7 @@ export function PillDrawing({
   const textWidth = front.length * fontSize * 0.62;
 
   return (
-    <figure className={cn("pill-stage inline-flex flex-col items-center", className)} style={{"--pill-color": faceFill} as CSSProperties}>
+    <figure className={cn("pill-stage inline-flex flex-col items-center", className)}>
       <svg
         role="img"
         aria-label={label}

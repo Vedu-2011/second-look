@@ -152,14 +152,15 @@ main > div:not(.home-page) { padding-top: 48px; }
 main > div:not(.home-page) > h1 { letter-spacing: -.03em; }
 main a:not([data-slot="button"]):not(.action-link) { text-decoration-line: none; }
 main p a:not([data-slot="button"]), main li > a:not([data-slot="button"]) { color: var(--blue); }
+/* Links inside a sentence keep their underline, so color is not the only sign. */
+main .home-page :is(.home-lead, .home-facts dd, .home-note) a { text-decoration-line: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 main a:not([data-slot="button"]):hover { text-decoration-line: underline; text-underline-offset: 4px; }
-.pill-stage { position: relative; isolation: isolate; }
-.pill-stage::before { content: ""; position: absolute; inset: -14% -8%; z-index: -1; background: radial-gradient(ellipse, color-mix(in srgb, var(--pill-color) 16%, transparent) 0, transparent 68%); }
+.pill-stage { position: relative; }
 .result-comparison > figure { min-width: 0; }
 .result-well { background: white; min-height: 230px; }
 .source-chip { box-shadow: none; font-size: 14px; }
-main a.source-chip { color:var(--ink); }
-.home-band .home-text-link, .bg-foil a:not([data-slot="button"]) { color:#0066cc; }
+main a.source-chip.source-chip { color:var(--ink); }
+.home-band .home-text-link, .home-band .home-lead a, main li > a.bg-foil:not(.source-chip), .bg-foil a:not([data-slot="button"]) { color:#0066cc; }
 [tabindex="-1"] { scroll-margin-top:100px; }
 @media (min-width:1024px) {
  .sample-grid > li > h2 { min-height:58px; }
@@ -175,11 +176,9 @@ main a.source-chip { color:var(--ink); }
 .verdict-title { color:var(--v-title); }
 .verdict-icon { background:color-mix(in srgb,var(--v-icon) 14%,transparent); color:var(--v-title); }
 .verdict-instruction { color:var(--ink); font-weight:500; line-height:1.5; }
-@keyframes verdict-reveal { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
-@keyframes icon-draw { from { stroke-dashoffset:60; } to { stroke-dashoffset:0; } }
+@keyframes verdict-reveal { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
- .verdict-field { animation: verdict-reveal 420ms cubic-bezier(.2,.8,.2,1) both; }
- .verdict-icon svg :is(path,polyline,line) { stroke-dasharray:60; animation:icon-draw 500ms ease-out both; }
+ .verdict-field { animation: verdict-reveal 180ms ease-out; }
 }
 
 @media (prefers-reduced-motion: reduce) {

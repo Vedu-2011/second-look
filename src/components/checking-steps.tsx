@@ -40,7 +40,7 @@ export function CheckingSteps({
                 <span className="size-7 rounded-full border-[3px] border-foil-deep border-t-amber motion-safe:animate-spin" />
               )}
               {state === "done" && (
-                <span className="grid size-8 place-items-center rounded-full bg-ink text-label motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:fade-in">
+                <span className="grid size-8 place-items-center rounded-full bg-ink text-label motion-safe:animate-in motion-safe:fade-in">
                   <Check className="size-[18px]" strokeWidth={3} />
                 </span>
               )}

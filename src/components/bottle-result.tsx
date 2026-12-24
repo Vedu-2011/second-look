@@ -133,7 +133,7 @@ export function BottleResultView({ result, photo, shareId, onRetake, onNext, onM
           if (!shape) return null;
           return <button key={`ring-${pill.number}`} type="button" data-pill-ring={pill.number} data-marker={m} onClick={() => selectPill(pill.number)} aria-label={`Pill ${pill.number}: ${word(pill)}${asks.has(pill.number) ? (red ? ", flip it to identify it" : ", flip this one") : ""}. See reading`}
             style={capsule(shape, RING_PAD + (wrong ? 3 : 1.5))}
-            className={cn("absolute cursor-pointer rounded-full", wrong ? "border-[5px] shadow-[0_0_0_2px_white,0_0_18px_6px_rgb(214_40_40/0.45)]" : "border-[3px] shadow-[0_0_0_1.5px_#fff9]", RING[m], red && !wrong && "opacity-70", selected === pill.number && "outline-2 outline-offset-2 outline-ink")} />;
+            className={cn("absolute cursor-pointer rounded-full", wrong ? "border-[5px] shadow-[0_0_0_2px_white]" : "border-[3px] shadow-[0_0_0_1.5px_#fff9]", RING[m], red && !wrong && "opacity-70", selected === pill.number && "outline-2 outline-offset-2 outline-ink")} />;
         })}
         {result.pills.map((pill, i) => {
           const { chip, dot } = marks[i], m = markerState(pill, red), at = chip ?? dot;
