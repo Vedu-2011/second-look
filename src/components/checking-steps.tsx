@@ -30,7 +30,7 @@ export function CheckingSteps({
             key={label}
             data-state={state}
             className={cn(
-              "flex min-h-14 items-center gap-4 rounded-[var(--radius-row)] px-4 py-2.5 transition-colors duration-300",
+              "flex min-h-14 items-center gap-4 rounded-[var(--radius-row)] px-4 py-2.5 transition-colors duration-150",
               state === "working" && "bg-white shadow-[var(--shadow-soft)]",
             )}
           >

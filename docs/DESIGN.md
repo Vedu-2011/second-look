@@ -4,6 +4,9 @@ Vedhanth's verdict on v1: "looks like it was made in the 1950s." v2 must feel li
 product page: bright, airy, confident, premium, calm. Think apple.com/health, Apple Health app summary cards,
 Apple Watch feature pages. Judges should think "this looks like a real product".
 
+> Dec 24, 2026: the "winners' pattern" pass (`_coord/design/DESIGN-GUIDE.md` section 0) wins over anything below about
+> floating pills, glow, blur and motion on the home page.
+
 ## What stays (good bones)
 - The drawn FDA pill (SVG from real FDA data) — it becomes the HERO object, bigger and more 3D.
 - Verdict semantics: MATCH / SAME_MEDICINE / MISMATCH / UNSURE always = color + icon + word.

@@ -28,6 +28,11 @@ await Promise.all([[1440, 900], [375, 812]].map(async ([w, h]) => {
   await result.getByText("Doesn't match").waitFor();
   const took = Date.now() - start;
   say(await result.locator("img").count() === 0, `${w} wrong pill in ${took} ms, no photo beside it`);
+  const spoken = await page.locator(".home-hero > p[role=status]").innerText();
+  say(spoken.startsWith("Doesn't match") && !(await result.locator("[role=status]").count()), `${w} screen readers hear it once: ${spoken}`);
+  say(await result.locator('a[href*="dailymed"]').count() === 2, `${w} both pills link to their FDA label`);
+  const note = await result.locator(".home-note").boundingBox();
+  say(note.y + note.height < h, `${w} the "not a photo" note is on screen`);
   const top = await result.locator(".verdict-title").boundingBox();
   say(top.y + top.height < h, `${w} the answer is on screen without scrolling`);
   await runAxe("home after tap");

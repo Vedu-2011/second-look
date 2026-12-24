@@ -18,7 +18,7 @@ export function StepIndicator({
           <span
             key={i}
             className={cn(
-              "size-2 rounded-full transition-colors duration-300",
+              "size-2 rounded-full transition-colors duration-150",
               i + 1 < step && "bg-ink",
               i + 1 === step && "bg-amber",
               i + 1 > step && "bg-foil-deep",

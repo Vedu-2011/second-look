@@ -22,18 +22,21 @@ export function VerdictField({
   instruction,
   className,
   compact = false,
+  live = true,
 }: {
   verdict: Verdict;
   /** Override the default one-line instruction (e.g. "This imprint belongs to …"). */
   instruction?: string;
   className?: string;
   compact?: boolean;
+  /** False when the page announces the result itself. */
+  live?: boolean;
 }) {
   const copy = VERDICT_COPY[verdict];
   const Icon = ICONS[verdict];
   return (
     <section
-      role="status"
+      role={live ? "status" : undefined}
       aria-label={`Result: ${copy.word}`}
       data-verdict={verdict}
       className={cn(
