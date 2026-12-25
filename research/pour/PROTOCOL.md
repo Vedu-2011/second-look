@@ -89,3 +89,8 @@ Dec 25, 2026, 2:50 PM PT, before any verdict was looked at or scored. No pour, k
    that its last answer does not list. This raised the app's cost. No other row changed.
 4. **Added after the results were seen, so not a planned result:** how often the app's yellow "Looks different" mark was on the
    wrong pill. The frozen rule counts that mark as "can't tell", and the main table still does.
+5. **Corrections from the audit** (a fresh reviewer, after scoring). The sentence "no medicine appears in two pours" above is wrong.
+   No *product* is in two pours, but six medicines are, from different makers: simvastatin 5 mg (p009, p070), famotidine 40 mg
+   (p015, p040), metoprolol 50 mg (p028, p067), prochlorperazine 10 mg (p029, p034), cefuroxime 500 mg (p035, p044) and trazodone
+   100 mg (p043, p061). Also, 12 app pours were picked up again, not only the 7 above: p049, p053, p054, p055 and p064 stopped
+   before an answer was saved. In all, 76 requests never reported a cost (75 app, 1 plain).
