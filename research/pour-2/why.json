@@ -1,0 +1,4198 @@
+{
+ "counts": {
+  "right": {
+   "2 other print, not clear, too unsure for a second read": 102,
+   "3 other print, second read did not agree": 29,
+   "2 right print, not clear, too unsure for a second read": 16,
+   "5 right print, clear, but color or shape differs from the FDA record": 17,
+   "4 right print, two reads agreed on part of the print": 43,
+   "3 right print, second read did not agree": 27,
+   "1 no print seen": 98,
+   "1 no print seen (marked face down)": 75,
+   "5 other print, clear, but color or shape differs from the FDA record": 2,
+   "2 right print, not clear, no second read left": 8,
+   "5 right print, clear, but still not enough": 5,
+   "2 other print, not clear, no second read left": 2,
+   "5 other print, clear, but still not enough": 2,
+   "4 other print, two reads agreed on part of the print": 3
+  },
+  "wrong": {
+   "3 other print, second read did not agree": 5,
+   "2 other print, not clear, too unsure for a second read": 5,
+   "1 no print seen": 11,
+   "2 other print, not clear, no second read left": 2,
+   "4 right print, two reads agreed on part of the print": 1
+  }
+ },
+ "list": [
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "6/ 25"
+   ],
+   "confidence": 0.45,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5/25"
+   ],
+   "confidence": 0.3,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "G"
+   ],
+   "confidence": 0.35,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5A 25"
+   ],
+   "confidence": 0.3,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "L"
+   ],
+   "confidence": 0.3,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "G"
+   ],
+   "confidence": 0.5,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "54 25"
+   ],
+   "confidence": 0.35,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "25"
+   ],
+   "confidence": 0.4,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p001",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5/4 25"
+   ],
+   "confidence": 0.35,
+   "expected": "SA;25"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "7253"
+   ],
+   "confidence": 0.8,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "7253"
+   ],
+   "confidence": 0.85,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "7253"
+   ],
+   "confidence": 0.85,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "93"
+   ],
+   "confidence": 0.85,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "wrong",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "MYLAN L23"
+   ],
+   "confidence": 0.6,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "93"
+   ],
+   "confidence": 0.8,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "7253"
+   ],
+   "confidence": 0.6,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "7253"
+   ],
+   "confidence": 0.5,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p002",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "93"
+   ],
+   "confidence": 0.6,
+   "expected": "93;7253"
+  },
+  {
+   "pour": "p003",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "C51"
+   ],
+   "confidence": 0.7,
+   "expected": "C51"
+  },
+  {
+   "pour": "p003",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "C51"
+  },
+  {
+   "pour": "p003",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "C51"
+   ],
+   "confidence": 0.6,
+   "expected": "C51"
+  },
+  {
+   "pour": "p003",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C51"
+  },
+  {
+   "pour": "p003",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C51"
+  },
+  {
+   "pour": "p003",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C51"
+  },
+  {
+   "pour": "p003",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C51"
+  },
+  {
+   "pour": "p004",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "D"
+   ],
+   "confidence": 0.3,
+   "expected": "D;04"
+  },
+  {
+   "pour": "p004",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "D;04"
+  },
+  {
+   "pour": "p004",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "D;04"
+  },
+  {
+   "pour": "p004",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "D;04"
+  },
+  {
+   "pour": "p004",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "D;04"
+  },
+  {
+   "pour": "p004",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "D;04"
+  },
+  {
+   "pour": "p004",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "D;04"
+  },
+  {
+   "pour": "p005",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "Z;2407"
+  },
+  {
+   "pour": "p005",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "Z;2407"
+  },
+  {
+   "pour": "p005",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "Z;2407"
+  },
+  {
+   "pour": "p005",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "Z;2407"
+  },
+  {
+   "pour": "p005",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "Z;2407"
+  },
+  {
+   "pour": "p005",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "2407"
+   ],
+   "confidence": 0.6,
+   "expected": "Z;2407"
+  },
+  {
+   "pour": "p006",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "Cleocin;75;mg"
+  },
+  {
+   "pour": "p006",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "Cleocin;75;mg"
+  },
+  {
+   "pour": "p006",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "CLEOCIN 75 mg"
+   ],
+   "confidence": 0.4,
+   "expected": "Cleocin;75;mg"
+  },
+  {
+   "pour": "p006",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "CLEOCIN 75 mg"
+   ],
+   "confidence": 0.6,
+   "expected": "Cleocin;75;mg"
+  },
+  {
+   "pour": "p006",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "Cleocin;75;mg"
+  },
+  {
+   "pour": "p006",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "Cleocin;75;mg"
+  },
+  {
+   "pour": "p007",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "pauc"
+   ],
+   "confidence": 0.3,
+   "expected": "869;2;barr"
+  },
+  {
+   "pour": "p007",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "barr"
+   ],
+   "confidence": 0.6,
+   "expected": "869;2;barr"
+  },
+  {
+   "pour": "p007",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "Jeq"
+   ],
+   "confidence": 0.3,
+   "expected": "869;2;barr"
+  },
+  {
+   "pour": "p007",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "Z 869"
+   ],
+   "confidence": 0.4,
+   "expected": "869;2;barr"
+  },
+  {
+   "pour": "p007",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "Z 33 9"
+   ],
+   "confidence": 0.3,
+   "expected": "869;2;barr"
+  },
+  {
+   "pour": "p007",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "869 2"
+   ],
+   "confidence": 0.5,
+   "expected": "869;2;barr"
+  },
+  {
+   "pour": "p007",
+   "role": "wrong",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "H"
+   ],
+   "confidence": 0.5,
+   "expected": "869;2;barr"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "STO 3"
+   ],
+   "confidence": 0.3,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "GX CL5"
+   ],
+   "confidence": 0.55,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "wrong",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "10"
+   ],
+   "confidence": 0.4,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p008",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "GX CL5"
+   ],
+   "confidence": 0.35,
+   "expected": "GX;CL5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "U 3 5"
+   ],
+   "confidence": 0.3,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "L5 5"
+   ],
+   "confidence": 0.2,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5V5"
+   ],
+   "confidence": 0.3,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "SV 5"
+   ],
+   "confidence": 0.5,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "U U"
+   ],
+   "confidence": 0.3,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p009",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5 RS"
+   ],
+   "confidence": 0.3,
+   "expected": "SV;5"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "confidence": 0.85,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "confidence": 0.85,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "confidence": 0.8,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "ZATTAC 150"
+   ],
+   "confidence": 0.4,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "confidence": 0.8,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "confidence": 0.6,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "confidence": 0.85,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p010",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "confidence": 0.85,
+   "expected": "ZANTAC;150;Glaxo"
+  },
+  {
+   "pour": "p011",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "252"
+   ],
+   "confidence": 0.6,
+   "expected": "b;252"
+  },
+  {
+   "pour": "p011",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [
+    "logo"
+   ],
+   "confidence": 0.2,
+   "expected": "b;252"
+  },
+  {
+   "pour": "p011",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "b"
+   ],
+   "confidence": 0.4,
+   "expected": "b;252"
+  },
+  {
+   "pour": "p011",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [
+    "logo"
+   ],
+   "confidence": 0.2,
+   "expected": "b;252"
+  },
+  {
+   "pour": "p011",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "9"
+   ],
+   "confidence": 0.3,
+   "expected": "b;252"
+  },
+  {
+   "pour": "p011",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "b;252"
+  },
+  {
+   "pour": "p012",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "185"
+  },
+  {
+   "pour": "p012",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "185"
+  },
+  {
+   "pour": "p012",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "185"
+  },
+  {
+   "pour": "p012",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "185"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "TAP"
+   ],
+   "confidence": 0.5,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "TR"
+   ],
+   "confidence": 0.5,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "RP"
+   ],
+   "confidence": 0.6,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "TAP"
+   ],
+   "confidence": 0.6,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "TAP"
+   ],
+   "confidence": 0.6,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p013",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TAP;PREVACID;30"
+  },
+  {
+   "pour": "p014",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "AMC"
+   ],
+   "confidence": 0.6,
+   "expected": "500125;AMC"
+  },
+  {
+   "pour": "p014",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "AMC"
+   ],
+   "confidence": 0.6,
+   "expected": "500125;AMC"
+  },
+  {
+   "pour": "p014",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "AMC"
+   ],
+   "confidence": 0.6,
+   "expected": "500125;AMC"
+  },
+  {
+   "pour": "p014",
+   "role": "wrong",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "850 100"
+   ],
+   "confidence": 0.35,
+   "expected": "500125;AMC"
+  },
+  {
+   "pour": "p015",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "WATSON 424"
+   ],
+   "confidence": 0.55,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p015",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p015",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "WATSON 124"
+   ],
+   "confidence": 0.6,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p015",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "WAT-SON 421"
+   ],
+   "confidence": 0.5,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p015",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p015",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "WATSON 121"
+   ],
+   "confidence": 0.35,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p015",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p015",
+   "role": "wrong",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "M 2 L"
+   ],
+   "confidence": 0.3,
+   "expected": "WATSON;424"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "10"
+   ],
+   "confidence": 0.2,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.2,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.2,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p017",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "WATSON;528"
+  },
+  {
+   "pour": "p018",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "LASIX"
+   ],
+   "confidence": 0.45,
+   "expected": "LASIX"
+  },
+  {
+   "pour": "p018",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "LASIX"
+  },
+  {
+   "pour": "p018",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "LASIX"
+  },
+  {
+   "pour": "p018",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "LASIX"
+  },
+  {
+   "pour": "p018",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "LASIX"
+  },
+  {
+   "pour": "p018",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "LASIX"
+  },
+  {
+   "pour": "p018",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "LASIX"
+  },
+  {
+   "pour": "p019",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "1174"
+   ],
+   "confidence": 0.45,
+   "expected": "9;3;1174"
+  },
+  {
+   "pour": "p019",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "3 6"
+   ],
+   "confidence": 0.55,
+   "expected": "9;3;1174"
+  },
+  {
+   "pour": "p019",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "1174"
+   ],
+   "confidence": 0.4,
+   "expected": "9;3;1174"
+  },
+  {
+   "pour": "p019",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "3 1 9 6 1"
+   ],
+   "confidence": 0.3,
+   "expected": "9;3;1174"
+  },
+  {
+   "pour": "p019",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "3 6"
+   ],
+   "confidence": 0.45,
+   "expected": "9;3;1174"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "PL 110 MS"
+   ],
+   "confidence": 0.4,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "PL 710 N"
+   ],
+   "confidence": 0.3,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p020",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "452;PLENDIL"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "5 other print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "3141 west-ward"
+   ],
+   "confidence": 0.85,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p021",
+   "role": "right",
+   "why": "5 other print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "3141 West-ward"
+   ],
+   "confidence": 0.85,
+   "expected": "West;ward;3141"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "7077 with triangle below"
+   ],
+   "confidence": 0.4,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "7077 V"
+   ],
+   "confidence": 0.3,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "50"
+   ],
+   "confidence": 0.6,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "TAV 1071"
+   ],
+   "confidence": 0.3,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "50"
+   ],
+   "confidence": 0.6,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "70 A1 ∇"
+   ],
+   "confidence": 0.2,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "7044 V"
+   ],
+   "confidence": 0.3,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p022",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "50"
+   ],
+   "confidence": 0.6,
+   "expected": "4404;50"
+  },
+  {
+   "pour": "p024",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "56"
+   ],
+   "confidence": 0.4,
+   "expected": "93;233"
+  },
+  {
+   "pour": "p024",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "86"
+   ],
+   "confidence": 0.5,
+   "expected": "93;233"
+  },
+  {
+   "pour": "p024",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "86"
+   ],
+   "confidence": 0.4,
+   "expected": "93;233"
+  },
+  {
+   "pour": "p024",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "9 3"
+   ],
+   "confidence": 0.35,
+   "expected": "93;233"
+  },
+  {
+   "pour": "p024",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "93;233"
+  },
+  {
+   "pour": "p024",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "233"
+   ],
+   "confidence": 0.6,
+   "expected": "93;233"
+  },
+  {
+   "pour": "p024",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "36"
+   ],
+   "confidence": 0.45,
+   "expected": "93;233"
+  },
+  {
+   "pour": "p025",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "A700"
+   ],
+   "confidence": 0.3,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p025",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p025",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "0040"
+   ],
+   "confidence": 0.25,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p025",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "5411"
+   ],
+   "confidence": 0.6,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p025",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "OC14"
+   ],
+   "confidence": 0.3,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p025",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "X100"
+   ],
+   "confidence": 0.5,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p025",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "OOL4"
+   ],
+   "confidence": 0.3,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p025",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "100"
+   ],
+   "confidence": 0.5,
+   "expected": "5411;100"
+  },
+  {
+   "pour": "p026",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "LUPIN"
+   ],
+   "confidence": 0.5,
+   "expected": "LUPIN;30"
+  },
+  {
+   "pour": "p026",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "LUPIN"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;30"
+  },
+  {
+   "pour": "p026",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "LUPIN"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;30"
+  },
+  {
+   "pour": "p026",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "30"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;30"
+  },
+  {
+   "pour": "p026",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "O 3"
+   ],
+   "confidence": 0.4,
+   "expected": "LUPIN;30"
+  },
+  {
+   "pour": "p026",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "LUPIN"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;30"
+  },
+  {
+   "pour": "p026",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "30"
+   ],
+   "confidence": 0.5,
+   "expected": "LUPIN;30"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "5 right print, clear, but still not enough",
+   "print": [
+    "759"
+   ],
+   "confidence": 0.85,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "5 right print, clear, but still not enough",
+   "print": [
+    "759"
+   ],
+   "confidence": 0.85,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "5 right print, clear, but still not enough",
+   "print": [
+    "759"
+   ],
+   "confidence": 0.7,
+   "expected": "759"
+  },
+  {
+   "pour": "p027",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "759"
+  },
+  {
+   "pour": "p028",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "Z C 4"
+   ],
+   "confidence": 0.3,
+   "expected": "C;74"
+  },
+  {
+   "pour": "p028",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C;74"
+  },
+  {
+   "pour": "p028",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C;74"
+  },
+  {
+   "pour": "p028",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "C;74"
+  },
+  {
+   "pour": "p028",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5 V C"
+   ],
+   "confidence": 0.3,
+   "expected": "C;74"
+  },
+  {
+   "pour": "p028",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C;74"
+  },
+  {
+   "pour": "p028",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "C;74"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "TL 115"
+   ],
+   "confidence": 0.7,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "115 TL"
+   ],
+   "confidence": 0.5,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "TL 115"
+   ],
+   "confidence": 0.5,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p029",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "TL 115"
+   ],
+   "confidence": 0.8,
+   "expected": "TL115"
+  },
+  {
+   "pour": "p030",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "10 54"
+   ],
+   "confidence": 0.3,
+   "expected": "Sankyo;C14"
+  },
+  {
+   "pour": "p030",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "C14"
+   ],
+   "confidence": 0.6,
+   "expected": "Sankyo;C14"
+  },
+  {
+   "pour": "p030",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "SAVIO"
+   ],
+   "confidence": 0.3,
+   "expected": "Sankyo;C14"
+  },
+  {
+   "pour": "p030",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "10 SA"
+   ],
+   "confidence": 0.3,
+   "expected": "Sankyo;C14"
+  },
+  {
+   "pour": "p030",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "SA 10"
+   ],
+   "confidence": 0.3,
+   "expected": "Sankyo;C14"
+  },
+  {
+   "pour": "p030",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "C14"
+   ],
+   "confidence": 0.6,
+   "expected": "Sankyo;C14"
+  },
+  {
+   "pour": "p031",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "WATSON 609"
+   ],
+   "confidence": 0.5,
+   "expected": "WATSON;607"
+  },
+  {
+   "pour": "p031",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "WATSON;607"
+  },
+  {
+   "pour": "p031",
+   "role": "right",
+   "why": "2 other print, not clear, no second read left",
+   "print": [
+    "WATSON 609"
+   ],
+   "confidence": 0.5,
+   "expected": "WATSON;607"
+  },
+  {
+   "pour": "p031",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "WATSON R 607"
+   ],
+   "confidence": 0.5,
+   "expected": "WATSON;607"
+  },
+  {
+   "pour": "p031",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "WATSON;607"
+  },
+  {
+   "pour": "p031",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "WATSON 601"
+   ],
+   "confidence": 0.5,
+   "expected": "WATSON;607"
+  },
+  {
+   "pour": "p031",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "WATSON;607"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "AR"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "AR"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "AR"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "C"
+   ],
+   "confidence": 0.3,
+   "expected": "AR"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "R 4"
+   ],
+   "confidence": 0.3,
+   "expected": "AR"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "AR"
+   ],
+   "confidence": 0.6,
+   "expected": "AR"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "V V"
+   ],
+   "confidence": 0.3,
+   "expected": "AR"
+  },
+  {
+   "pour": "p032",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "AR"
+  },
+  {
+   "pour": "p033",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "T;57"
+  },
+  {
+   "pour": "p033",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "T 57"
+   ],
+   "confidence": 0.6,
+   "expected": "T;57"
+  },
+  {
+   "pour": "p033",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "T;57"
+  },
+  {
+   "pour": "p033",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "T;57"
+  },
+  {
+   "pour": "p033",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "T;57"
+  },
+  {
+   "pour": "p033",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "57 T"
+   ],
+   "confidence": 0.5,
+   "expected": "T;57"
+  },
+  {
+   "pour": "p033",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "T;57"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "C 2 C 5"
+   ],
+   "confidence": 0.2,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "wrong",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "9652"
+   ],
+   "confidence": 0.45,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p034",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "RX526"
+  },
+  {
+   "pour": "p035",
+   "role": "right",
+   "why": "5 other print, clear, but still not enough",
+   "print": [
+    "505"
+   ],
+   "confidence": 0.8,
+   "expected": "P126;500"
+  },
+  {
+   "pour": "p036",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "OP;706"
+  },
+  {
+   "pour": "p036",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "OP;706"
+  },
+  {
+   "pour": "p036",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "OP;706"
+  },
+  {
+   "pour": "p036",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "OP;706"
+  },
+  {
+   "pour": "p036",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "OP 706"
+   ],
+   "confidence": 0.6,
+   "expected": "OP;706"
+  },
+  {
+   "pour": "p036",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "OP;706"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "WARFARIN TARO"
+   ],
+   "confidence": 0.6,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "WARFARIN TARO"
+   ],
+   "confidence": 0.6,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "L"
+   ],
+   "confidence": 0.3,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p037",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "4 7"
+   ],
+   "confidence": 0.3,
+   "expected": "4;WARFARIN;TARO"
+  },
+  {
+   "pour": "p038",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "GG738"
+  },
+  {
+   "pour": "p038",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "GG738"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5"
+   ],
+   "confidence": 0.2,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "W"
+   ],
+   "confidence": 0.4,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "M"
+   ],
+   "confidence": 0.4,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "M"
+   ],
+   "confidence": 0.5,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.4,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p039",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5"
+   ],
+   "confidence": 0.2,
+   "expected": "V;1;M"
+  },
+  {
+   "pour": "p040",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "SZ7G"
+   ],
+   "confidence": 0.3,
+   "expected": "TEVA;5729"
+  },
+  {
+   "pour": "p040",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "TEVA"
+   ],
+   "confidence": 0.6,
+   "expected": "TEVA;5729"
+  },
+  {
+   "pour": "p040",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "CZLS"
+   ],
+   "confidence": 0.3,
+   "expected": "TEVA;5729"
+  },
+  {
+   "pour": "p040",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "TEVA"
+   ],
+   "confidence": 0.6,
+   "expected": "TEVA;5729"
+  },
+  {
+   "pour": "p040",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "5729"
+   ],
+   "confidence": 0.4,
+   "expected": "TEVA;5729"
+  },
+  {
+   "pour": "p041",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "IP;112"
+  },
+  {
+   "pour": "p041",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "IP;112"
+  },
+  {
+   "pour": "p041",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "IP;112"
+  },
+  {
+   "pour": "p041",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "IP;112"
+  },
+  {
+   "pour": "p042",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "PLIVA"
+   ],
+   "confidence": 0.6,
+   "expected": "PLIVA;787"
+  },
+  {
+   "pour": "p042",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "T81"
+   ],
+   "confidence": 0.6,
+   "expected": "PLIVA;787"
+  },
+  {
+   "pour": "p042",
+   "role": "right",
+   "why": "5 other print, clear, but still not enough",
+   "print": [
+    "T87"
+   ],
+   "confidence": 0.85,
+   "expected": "PLIVA;787"
+  },
+  {
+   "pour": "p042",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "L81"
+   ],
+   "confidence": 0.5,
+   "expected": "PLIVA;787"
+  },
+  {
+   "pour": "p042",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "787"
+   ],
+   "confidence": 0.5,
+   "expected": "PLIVA;787"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "61 / 61"
+   ],
+   "confidence": 0.5,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5"
+   ],
+   "confidence": 0.4,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5 5"
+   ],
+   "confidence": 0.3,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "2 / 5"
+   ],
+   "confidence": 0.3,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5"
+   ],
+   "confidence": 0.4,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "61 / 61"
+   ],
+   "confidence": 0.4,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "5"
+   ],
+   "confidence": 0.35,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p043",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "S 9 2 (partially legible, scored line ac"
+   ],
+   "confidence": 0.3,
+   "expected": "61;61;V"
+  },
+  {
+   "pour": "p044",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TEVA;4069"
+  },
+  {
+   "pour": "p044",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TEVA;4069"
+  },
+  {
+   "pour": "p044",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TEVA;4069"
+  },
+  {
+   "pour": "p044",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TEVA;4069"
+  },
+  {
+   "pour": "p044",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TEVA;4069"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "ZOLOFT"
+   ],
+   "confidence": 0.2,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "L U N"
+   ],
+   "confidence": 0.3,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "N L"
+   ],
+   "confidence": 0.3,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "LU N1"
+   ],
+   "confidence": 0.3,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "N 1"
+   ],
+   "confidence": 0.3,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "01 0"
+   ],
+   "confidence": 0.3,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "LU NN"
+   ],
+   "confidence": 0.35,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p045",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "10"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;10"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "5 right print, clear, but still not enough",
+   "print": [
+    "Lilly 3238 18 mg"
+   ],
+   "confidence": 0.85,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "5 right print, clear, but still not enough",
+   "print": [
+    "Lilly 3238 18 mg"
+   ],
+   "confidence": 0.8,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "18 mg",
+    "Strattera 3238"
+   ],
+   "confidence": 0.5,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p046",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "LILLY;3238;18;mg"
+  },
+  {
+   "pour": "p048",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TEVA;7198"
+  },
+  {
+   "pour": "p048",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "TEVA;7198"
+  },
+  {
+   "pour": "p048",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TEVA;7198"
+  },
+  {
+   "pour": "p048",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "7198 TEVA"
+   ],
+   "confidence": 0.9,
+   "expected": "TEVA;7198"
+  },
+  {
+   "pour": "p048",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "TEVA 7198"
+   ],
+   "confidence": 0.9,
+   "expected": "TEVA;7198"
+  },
+  {
+   "pour": "p048",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TEVA;7198"
+  },
+  {
+   "pour": "p049",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "738"
+   ],
+   "confidence": 0.6,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p049",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "3EL"
+   ],
+   "confidence": 0.35,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p049",
+   "role": "wrong",
+   "why": "2 other print, not clear, no second read left",
+   "print": [
+    "325"
+   ],
+   "confidence": 0.6,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p049",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "730"
+   ],
+   "confidence": 0.5,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p049",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "TEVA"
+   ],
+   "confidence": 0.6,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p049",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "TEVA"
+   ],
+   "confidence": 0.6,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p049",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "TEVA"
+   ],
+   "confidence": 0.6,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p049",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "73C"
+   ],
+   "confidence": 0.5,
+   "expected": "TEVA;738"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "A3"
+   ],
+   "confidence": 0.4,
+   "expected": "A3"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "K13"
+   ],
+   "confidence": 0.3,
+   "expected": "A3"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A3"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A3"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A3"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A3"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A3"
+  },
+  {
+   "pour": "p050",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "CW"
+   ],
+   "confidence": 0.3,
+   "expected": "A3"
+  },
+  {
+   "pour": "p051",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "G21"
+   ],
+   "confidence": 0.35,
+   "expected": "M;G21"
+  },
+  {
+   "pour": "p051",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "G21"
+   ],
+   "confidence": 0.6,
+   "expected": "M;G21"
+  },
+  {
+   "pour": "p051",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "G21"
+   ],
+   "confidence": 0.55,
+   "expected": "M;G21"
+  },
+  {
+   "pour": "p051",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "G21"
+   ],
+   "confidence": 0.35,
+   "expected": "M;G21"
+  },
+  {
+   "pour": "p051",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "M"
+   ],
+   "confidence": 0.5,
+   "expected": "M;G21"
+  },
+  {
+   "pour": "p051",
+   "role": "right",
+   "why": "2 other print, not clear, no second read left",
+   "print": [
+    "129"
+   ],
+   "confidence": 0.5,
+   "expected": "M;G21"
+  },
+  {
+   "pour": "p051",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "S"
+   ],
+   "confidence": 0.3,
+   "expected": "M;G21"
+  },
+  {
+   "pour": "p052",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "62"
+   ],
+   "confidence": 0.6,
+   "expected": "C;62"
+  },
+  {
+   "pour": "p052",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "U"
+   ],
+   "confidence": 0.3,
+   "expected": "C;62"
+  },
+  {
+   "pour": "p052",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "7962"
+   ],
+   "confidence": 0.3,
+   "expected": "C;62"
+  },
+  {
+   "pour": "p052",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [
+    "◡"
+   ],
+   "confidence": 0.2,
+   "expected": "C;62"
+  },
+  {
+   "pour": "p052",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "C"
+   ],
+   "confidence": 0.6,
+   "expected": "C;62"
+  },
+  {
+   "pour": "p052",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "U"
+   ],
+   "confidence": 0.3,
+   "expected": "C;62"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "A 7 C"
+   ],
+   "confidence": 0.2,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "A 1C"
+   ],
+   "confidence": 0.3,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "unclear"
+   ],
+   "confidence": 0.1,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p053",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "unclear marking"
+   ],
+   "confidence": 0.1,
+   "expected": "A;TC"
+  },
+  {
+   "pour": "p054",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "B"
+   ],
+   "confidence": 0.6,
+   "expected": "B;120;mg"
+  },
+  {
+   "pour": "p054",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "120"
+   ],
+   "confidence": 0.6,
+   "expected": "B;120;mg"
+  },
+  {
+   "pour": "p054",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "120"
+   ],
+   "confidence": 0.6,
+   "expected": "B;120;mg"
+  },
+  {
+   "pour": "p054",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "B"
+   ],
+   "confidence": 0.5,
+   "expected": "B;120;mg"
+  },
+  {
+   "pour": "p054",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "120"
+   ],
+   "confidence": 0.6,
+   "expected": "B;120;mg"
+  },
+  {
+   "pour": "p054",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "20"
+   ],
+   "confidence": 0.5,
+   "expected": "B;120;mg"
+  },
+  {
+   "pour": "p055",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "G;2004"
+  },
+  {
+   "pour": "p055",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "G;2004"
+  },
+  {
+   "pour": "p056",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "WW;300"
+  },
+  {
+   "pour": "p056",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "WW;300"
+  },
+  {
+   "pour": "p056",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "WW;300"
+  },
+  {
+   "pour": "p056",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "300 / MK"
+   ],
+   "confidence": 0.5,
+   "expected": "WW;300"
+  },
+  {
+   "pour": "p056",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "WW;300"
+  },
+  {
+   "pour": "p056",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "WW;300"
+  },
+  {
+   "pour": "p057",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "TK"
+   ],
+   "confidence": 0.5,
+   "expected": "a;KL"
+  },
+  {
+   "pour": "p057",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "e"
+   ],
+   "confidence": 0.5,
+   "expected": "a;KL"
+  },
+  {
+   "pour": "p057",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "LK"
+   ],
+   "confidence": 0.4,
+   "expected": "a;KL"
+  },
+  {
+   "pour": "p057",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "logo: rectangular spiral/bracket-shaped"
+   ],
+   "confidence": 0.3,
+   "expected": "a;KL"
+  },
+  {
+   "pour": "p058",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "ZE;65"
+  },
+  {
+   "pour": "p058",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "ZE 65"
+   ],
+   "confidence": 0.6,
+   "expected": "ZE;65"
+  },
+  {
+   "pour": "p058",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "ZE 59"
+   ],
+   "confidence": 0.45,
+   "expected": "ZE;65"
+  },
+  {
+   "pour": "p058",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "ZE;65"
+  },
+  {
+   "pour": "p058",
+   "role": "wrong",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "OZ 20"
+   ],
+   "confidence": 0.5,
+   "expected": "ZE;65"
+  },
+  {
+   "pour": "p058",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "ZE;65"
+  },
+  {
+   "pour": "p059",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "VGR50"
+   ],
+   "confidence": 0.6,
+   "expected": "VGR50;Pfizer"
+  },
+  {
+   "pour": "p059",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "VGR50"
+   ],
+   "confidence": 0.6,
+   "expected": "VGR50;Pfizer"
+  },
+  {
+   "pour": "p059",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "Pfizer"
+   ],
+   "confidence": 0.6,
+   "expected": "VGR50;Pfizer"
+  },
+  {
+   "pour": "p059",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "Pfizer"
+   ],
+   "confidence": 0.6,
+   "expected": "VGR50;Pfizer"
+  },
+  {
+   "pour": "p059",
+   "role": "wrong",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "Pfizer"
+   ],
+   "confidence": 0.6,
+   "expected": "VGR50;Pfizer"
+  },
+  {
+   "pour": "p059",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "Pfizer"
+   ],
+   "confidence": 0.6,
+   "expected": "VGR50;Pfizer"
+  },
+  {
+   "pour": "p059",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "VGR50"
+   ],
+   "confidence": 0.6,
+   "expected": "VGR50;Pfizer"
+  },
+  {
+   "pour": "p060",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "112"
+  },
+  {
+   "pour": "p060",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "112"
+  },
+  {
+   "pour": "p060",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.2,
+   "expected": "112"
+  },
+  {
+   "pour": "p060",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "112"
+  },
+  {
+   "pour": "p060",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "112"
+  },
+  {
+   "pour": "p061",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "MP;114"
+  },
+  {
+   "pour": "p061",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "MP;114"
+  },
+  {
+   "pour": "p061",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "MP;114"
+  },
+  {
+   "pour": "p061",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "MP 114"
+   ],
+   "confidence": 0.6,
+   "expected": "MP;114"
+  },
+  {
+   "pour": "p061",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "MP;114"
+  },
+  {
+   "pour": "p061",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "NP 114"
+   ],
+   "confidence": 0.6,
+   "expected": "MP;114"
+  },
+  {
+   "pour": "p062",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "C53"
+  },
+  {
+   "pour": "p062",
+   "role": "wrong",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "COP"
+   ],
+   "confidence": 0.3,
+   "expected": "C53"
+  },
+  {
+   "pour": "p062",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "C53"
+  },
+  {
+   "pour": "p062",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.6,
+   "expected": "C53"
+  },
+  {
+   "pour": "p062",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "C53"
+  },
+  {
+   "pour": "p063",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "L7"
+   ],
+   "confidence": 0.3,
+   "expected": "LL;B02"
+  },
+  {
+   "pour": "p063",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "LI"
+   ],
+   "confidence": 0.4,
+   "expected": "LL;B02"
+  },
+  {
+   "pour": "p063",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "F"
+   ],
+   "confidence": 0.3,
+   "expected": "LL;B02"
+  },
+  {
+   "pour": "p063",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "LF"
+   ],
+   "confidence": 0.5,
+   "expected": "LL;B02"
+  },
+  {
+   "pour": "p063",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "LL"
+   ],
+   "confidence": 0.5,
+   "expected": "LL;B02"
+  },
+  {
+   "pour": "p063",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "BC2"
+   ],
+   "confidence": 0.5,
+   "expected": "LL;B02"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "4 other print, two reads agreed on part of the print",
+   "print": [
+    "2.5"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "4 other print, two reads agreed on part of the print",
+   "print": [
+    "2.5"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "LUPIN 207"
+   ],
+   "confidence": 0.5,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "S2"
+   ],
+   "confidence": 0.35,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "wrong",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "4 other print, two reads agreed on part of the print",
+   "print": [
+    "2.5"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "LUPIN"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "52"
+   ],
+   "confidence": 0.35,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p064",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "LUPIN"
+   ],
+   "confidence": 0.6,
+   "expected": "LUPIN;2;5"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "W9A"
+   ],
+   "confidence": 0.35,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "W9A"
+   ],
+   "confidence": 0.35,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "45"
+   ],
+   "confidence": 0.6,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "W94"
+   ],
+   "confidence": 0.6,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "W94"
+   ],
+   "confidence": 0.4,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "W94"
+   ],
+   "confidence": 0.35,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "45"
+   ],
+   "confidence": 0.6,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "W94"
+   ],
+   "confidence": 0.35,
+   "expected": "W945"
+  },
+  {
+   "pour": "p066",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "W94"
+   ],
+   "confidence": 0.4,
+   "expected": "W945"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "775"
+   ],
+   "confidence": 0.3,
+   "expected": "477"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "477"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "477"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "3 right print, second read did not agree",
+   "print": [
+    "477"
+   ],
+   "confidence": 0.5,
+   "expected": "477"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "L77"
+   ],
+   "confidence": 0.4,
+   "expected": "477"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "477"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "2 right print, not clear, too unsure for a second read",
+   "print": [
+    "477"
+   ],
+   "confidence": 0.4,
+   "expected": "477"
+  },
+  {
+   "pour": "p067",
+   "role": "right",
+   "why": "1 no print seen (marked face down)",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "477"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "C"
+   ],
+   "confidence": 0.3,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.3,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "MACRODANTIN"
+   ],
+   "confidence": 0.2,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "C"
+   ],
+   "confidence": 0.3,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "COUMADIN 2"
+   ],
+   "confidence": 0.3,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "stylized script mark, possibly partial t"
+   ],
+   "confidence": 0.2,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "wrong",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "AN 21"
+   ],
+   "confidence": 0.5,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p068",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "ISOPTIN 2"
+   ],
+   "confidence": 0.3,
+   "expected": "3;COUMADIN"
+  },
+  {
+   "pour": "p069",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TOP;15mg"
+  },
+  {
+   "pour": "p069",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TOP;15mg"
+  },
+  {
+   "pour": "p069",
+   "role": "right",
+   "why": "1 no print seen",
+   "print": [],
+   "confidence": 0.5,
+   "expected": "TOP;15mg"
+  },
+  {
+   "pour": "p069",
+   "role": "wrong",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "FH1"
+   ],
+   "confidence": 0.6,
+   "expected": "TOP;15mg"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "7152"
+   ],
+   "confidence": 0.6,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "3 other print, second read did not agree",
+   "print": [
+    "N"
+   ],
+   "confidence": 0.5,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "TV"
+   ],
+   "confidence": 0.5,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "2 right print, not clear, no second read left",
+   "print": [
+    "7152"
+   ],
+   "confidence": 0.6,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "TV"
+   ],
+   "confidence": 0.5,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "4 right print, two reads agreed on part of the print",
+   "print": [
+    "TV"
+   ],
+   "confidence": 0.55,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "2 other print, not clear, too unsure for a second read",
+   "print": [
+    "11"
+   ],
+   "confidence": 0.35,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "wrong",
+   "why": "2 other print, not clear, no second read left",
+   "print": [
+    "TARO WARFARIN"
+   ],
+   "confidence": 0.6,
+   "expected": "7152;TV"
+  },
+  {
+   "pour": "p070",
+   "role": "right",
+   "why": "5 right print, clear, but color or shape differs from the FDA record",
+   "print": [
+    "7152"
+   ],
+   "confidence": 0.8,
+   "expected": "7152;TV"
+  }
+ ]
+}
