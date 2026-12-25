@@ -1,0 +1,323 @@
+{
+ "seed": 20261225,
+ "camera": "Canon PowerShot G10",
+ "checked": 96,
+ "usable": 60,
+ "skips": {
+  "wrong number of photos from the chosen camera, not 2": 6
+ },
+ "pours": [
+  {
+   "id": "p001",
+   "kind": "none",
+   "label": {
+    "ndc": "68180040301",
+    "generic": "197452",
+    "title": "Cefprozil 250 mg",
+    "imprint": "LUPIN;250",
+    "colorCodes": [
+     "C48331"
+    ],
+    "colorText": "ORANGE",
+    "shape": "oval",
+    "sizeMm": 15,
+    "productCode": "681800403",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc27/images/BARJ3NZ8YKI4!K9RE3GBDRJJ3VSSI1I.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BDT99KYW4IADUBIPD8A-AH1_SY0ASYW.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p002",
+   "kind": "alike",
+   "label": {
+    "ndc": "00173052600",
+    "generic": "311265",
+    "title": "Lamotrigine 5 mg",
+    "imprint": "GX;CL2",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(white to off-white)",
+    "shape": "oval",
+    "sizeMm": 8,
+    "productCode": "001730526",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc86/images/E-UZC8-SJ5E7ZA7AUPJR0MRF41Q_1C.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc87/images/F!7891QZ5RG4-S-3D-GF3_D7P2H0KA.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "65862014301",
+    "generic": "200031",
+    "title": "Carvedilol 6.25 mg",
+    "imprint": "E;02",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(White to Off-white)",
+    "shape": "oval",
+    "sizeMm": 8,
+    "productCode": "658620143",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc61/images/CE5Q5OH11O1J5A6P!-ZA3NEU0WR70A5.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc75/images/CRPDDV!5FZRC01S4OED_6M_-HXT4RKT.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p003",
+   "kind": "none",
+   "label": {
+    "ndc": "68382000116",
+    "generic": "1738511",
+    "title": "Paroxetine hydrochloride 40 mg",
+    "imprint": "ZC18",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(WHITE TO OFF-WHITE)",
+    "shape": "round",
+    "sizeMm": 11,
+    "productCode": "683820001",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc19/images/B3H4EN-N6H0YKLH4XIHZZYTYDWMZ9QH.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc49/images/BV4Y8ZNRO78N5T-GT!-HE_J_!1C!DB_.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p004",
+   "kind": "alike",
+   "label": {
+    "ndc": "00378512301",
+    "generic": "1922765",
+    "title": "Atrial Fibrillation sotalol hydrochloride 80 mg",
+    "imprint": "M;S23",
+    "colorCodes": [
+     "C48331"
+    ],
+    "colorText": "ORANGE(light orange)",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "003785123",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc104/images/UX9HJRKGF1IWWFLIFS-RM32HP44NH9.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc20/images/B3WTCXGID719WS15KBLHWCUN31D42AQ.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00228212910",
+    "generic": "884189",
+    "title": "Clonidine hydrochloride 0.3 mg",
+    "imprint": "R129",
+    "colorCodes": [
+     "C48331"
+    ],
+    "colorText": "orange",
+    "shape": "round",
+    "sizeMm": 9,
+    "productCode": "002282129",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc32/images/BFTDEQFSKG0E!_N7TSX4!HIO39GGT97.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc7/images/3Z-NUK6R790BBOBGD8E0T3M8KZ8_28.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p005",
+   "kind": "different",
+   "label": {
+    "ndc": "62584097601",
+    "generic": "830837",
+    "title": "24 HR diltiazem hydrochloride 240 mg",
+    "imprint": "R;2578",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN",
+    "shape": "capsule",
+    "sizeMm": 23,
+    "productCode": "625840976",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc80/images/CVPV3HGHAR9ZZCE4_GD31JRY4OIMXMA.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc86/images/EQU1U2V39JBE4N5FO7OS6EHCTUMYS.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00555102201",
+    "generic": "860707",
+    "title": "24 HR galantamine hydrobromide 24 mg",
+    "imprint": "barr;24;mg;1022",
+    "colorCodes": [
+     "C48332"
+    ],
+    "colorText": "BROWN(tan)",
+    "shape": "capsule",
+    "sizeMm": 19,
+    "productCode": "005551022",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc55/images/C0H78VO9YV1!Z-FY6K4-B3_TCQXSCDG.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc85/images/DL2!DBBFSPWV_CQDYT_KNJ0VMXHPR_.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p006",
+   "kind": "none",
+   "label": {
+    "ndc": "00002322930",
+    "generic": "349594",
+    "title": "Atomoxetine 40 mg",
+    "imprint": "LILLY;3229;40;mg",
+    "colorCodes": [
+     "C48333"
+    ],
+    "colorText": "blue(opaque blue)",
+    "shape": "capsule",
+    "sizeMm": 16,
+    "productCode": "000023229",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc106/images/WPU-81TFJF0LIMJJ2UW96XA9UHRKC6.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc29/images/BCRLVS3BD2D6DX-M8YPOZ8I38BAECJU.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p007",
+   "kind": "different",
+   "label": {
+    "ndc": "65597070118",
+    "generic": "866910",
+    "title": "Colesevelam hydrochloride 625 mg",
+    "imprint": "Sankyo;C01",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "oval",
+    "sizeMm": 19,
+    "productCode": "655970701",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc52/images/BYHZPF450!QG9UOLU7LCL3IRR8OGC7T.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc6/images/3-SCY-HKZX07LG7FZTXYOSW-LV895T.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00093716798",
+    "generic": "197361",
+    "title": "Amlodipine 5 mg",
+    "imprint": "93;7167",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(white to off-white)",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "000937167",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc47/images/BTFWHWC6894ZW_0I06IH1680OTR5E-8.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc85/images/D42D!F29PLL!WMMWQMNUIWAR9RFF!7.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p008",
+   "kind": "alike",
+   "label": {
+    "ndc": "62175048737",
+    "generic": "897596",
+    "title": "24 HR verapamil hydrochloride 300 mg",
+    "imprint": "KU;487;300;mg",
+    "colorCodes": [
+     "C48327"
+    ],
+    "colorText": "PURPLE(Lavender opaque, amethyst)",
+    "shape": "capsule",
+    "sizeMm": 23,
+    "productCode": "621750487",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc64/images/CH8E7IOCTC37P1PX94R8V39-A6I5FW6.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc8/images/4M71V9KT4H0K!AAWLW70RI!XACGSEW.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "62175048637",
+    "generic": "897590",
+    "title": "24 HR verapamil hydrochloride 200 mg",
+    "imprint": "KU;486;200;mg",
+    "colorCodes": [
+     "C48327"
+    ],
+    "colorText": "PURPLE(amethyst, opaque)",
+    "shape": "capsule",
+    "sizeMm": 22,
+    "productCode": "621750486",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc107/images/XV91BMOCLWD-S971H33FFDC6Q3RXFI.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc55/images/C0B!NO!1W70P88CR7HAOQS94JRQ8I5L.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p009",
+   "kind": "none",
+   "label": {
+    "ndc": "00002446330",
+    "generic": "484814",
+    "title": "Tadalafil 10 mg",
+    "imprint": "C;10",
+    "colorCodes": [
+     "C48330"
+    ],
+    "colorText": "yellow",
+    "shape": "oval",
+    "sizeMm": 11,
+    "productCode": "000024463",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc29/images/BD24241N42TO3UZMPE1XNTB1G85I146.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc70/images/CM4PDTDDSOB_MUC49S1_ZAN20ZDWXJS.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p010",
+   "kind": "different",
+   "label": {
+    "ndc": "00007414220",
+    "generic": "200033",
+    "title": "Carvedilol 25 mg",
+    "imprint": "4142;SB",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "oval",
+    "sizeMm": 14,
+    "productCode": "000074142",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXC98JGEO0QABEXF5_2ZJ0M0CGFUITX.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc99/images/QKL4!HNH5L5K9M2XZETZ2IPBB!UXM3.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "68462030205",
+    "generic": "197818",
+    "title": "Indomethacin 50 mg",
+    "imprint": "G302;G",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN",
+    "shape": "capsule",
+    "sizeMm": 19,
+    "productCode": "684620302",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BR8X9C4R7ZLDESG2HXK243YZEHU4FGS.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc9/images/67HCGR-HJ5OZD-9S9IQE2HT3NTIAHA.JPG"
+    ]
+   }
+  }
+ ]
+}
