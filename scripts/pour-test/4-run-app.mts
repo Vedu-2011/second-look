@@ -1,0 +1,69 @@
+// Step 4: the live app's own path on each pour. Find the pills, read each one, check it against FDA records.
+// The same calls as src/app/api/check-bottle/route.ts, with an in-memory/file store in place of Redis. src/ is not changed.
+// Usage: tsx 4-run-app.mts <key.json> <pour dir> <out dir> <cap usd> <count> [part] [parts]
+// Resumable: finished pours are skipped, and readings already paid for in an unfinished pour are reused.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import type { ImageInput, ReadOptions } from "../../src/lib/ai/client";
+import { requestReadCache } from "../../src/lib/ai/read-cache";
+import { readPill, readPillGroup } from "../../src/lib/ai/readers";
+import { runBottleCheck } from "../../src/lib/bottle/check-bottle";
+import { captureCoaching } from "../../src/lib/bottle/coaching";
+import { bottleDisplayState } from "../../src/lib/bottle/display";
+import { segmentBottle, SegmentationError } from "../../src/lib/bottle/segment";
+import type { BottleEvent } from "../../src/lib/bottle/types";
+import { isAccountTrouble, prepareEnv, readJson, saveJson, SpendLog, type Key, type KeyPour } from "./common";
+
+const [keyFile, pourDir, outDir, cap, count, part = "0", parts = "1"] = process.argv.slice(2);
+const READ_DEADLINE_MS = 262_000; // the live route's
+prepareEnv();
+const log = new SpendLog(path.join(outDir, `spend-app-${part}.jsonl`), Number(cap));
+type Reader<T> = (image: ImageInput, options: ReadOptions) => Promise<T>;
+
+async function check(pour: KeyPour): Promise<void> {
+  const out = path.join(outDir, "app", `${pour.id}.json`), readsFile = path.join(outDir, "app-reads", `${pour.id}.json`);
+  if (existsSync(out)) return;
+  const photo = readFileSync(path.join(pourDir, `${pour.id}.jpg`));
+  if (createHash("sha256").update(photo).digest("hex") !== pour.sha256) throw new Error(`${pour.id}: the photo is not the one in the key`);
+  const reads: Record<string, unknown> = existsSync(readsFile) ? readJson(readsFile) : {}, resumed = Object.keys(reads).length > 0;
+  const store = {
+    get: async (k: string): Promise<unknown> => structuredClone(reads[k] ?? null),
+    set: async (k: string, value: unknown): Promise<void> => { reads[k] = value; saveJson(readsFile, reads); },
+  };
+  let trouble: unknown;
+  const failures: string[] = [], usage: { input: number; output: number }[] = [], events: BottleEvent[] = [];
+  const started = performance.now(), deadline = Date.now() + READ_DEADLINE_MS;
+  /** Same reader, same options. Only the spend log and the route's deadline are added. */
+  const metered = <T,>(reader: Reader<T>, maxOutput: number): Reader<T> => async (image, options) => {
+    let id = -1;
+    try {
+      return await reader(image, { ...options, deadline,
+        beforeAttempt: async () => { if (trouble) throw trouble; await options.beforeAttempt?.(); id = log.reserve(pour.id, maxOutput); },
+        onUsage: (model, input, output) => { log.settle(id, pour.id, input, output); usage.push({ input, output }); options.onUsage?.(model, input, output); } });
+    } catch (error) { if (isAccountTrouble(error)) trouble = error; failures.push(error instanceof Error ? error.message.slice(0, 300) : "unknown"); throw error; }
+  };
+  const cache = requestReadCache(pour.id, store);
+  const save = (value: object): void => saveJson(out, { id: pour.id, sha256: pour.sha256, seconds: Math.round(performance.now() - started) / 1000, resumed, usage, failures, ...value });
+  let prepared;
+  try { prepared = await segmentBottle(photo); }
+  catch (error) { if (!(error instanceof SegmentationError)) throw error; save({ retake: error.code }); return; }
+  const tips = captureCoaching(prepared);
+  const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, photo, async () => {}, (e) => events.push(e), {
+    prepared, checkAnyway: true, label: { ndc: pour.labelNdc, drugName: pour.labelName },
+    readPill: cache("pill", metered(readPill, 1200)), readPillGroup: cache("group", metered(readPillGroup, 4000)),
+  });
+  if (trouble) throw trouble;
+  if (!result) { save({ retake: events.find((e) => e.type === "retake")?.code ?? "no result" }); return; }
+  save({
+    tips, decision: result.decision.verdict, clumps: result.clumps ?? [],
+    pills: result.pills.map((p) => ({ number: p.number, box: p.box, state: bottleDisplayState(p), verdict: p.result.verdict, print: p.result.pill.imprintSides, printConfidence: p.result.pill.imprintConfidence,
+      colors: p.result.pill.colors, shape: p.result.pill.shape, expected: p.result.expected?.imprintRaw ?? null, matched: p.result.matchedProduct?.title ?? null, saidToBe: p.result.identifiedAs?.title ?? null,
+      reasons: p.result.reasons, odd: p.odd ?? null, warning: p.appearanceWarning ?? null, fromRegion: p.fromRegion ?? false, fromPile: p.fromPile ?? false, doubleRead: p.doubleRead ?? null })),
+  });
+}
+const pours = readJson<Key>(keyFile).pours.slice(0, Number(count)).filter((_, i) => i % Number(parts) === Number(part));
+for (const pour of pours) {
+  await check(pour);
+  console.log(new Date().toLocaleTimeString("en-US"), pour.id, "saved, committed $" + log.committed().toFixed(3));
+}

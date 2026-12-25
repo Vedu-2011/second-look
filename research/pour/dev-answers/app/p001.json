@@ -1,0 +1,322 @@
+{
+ "id": "p001",
+ "sha256": "72e09fc20562cbc270863ff6fd645fe12f380debcf80e1332e703929ec3319a2",
+ "seconds": 9.65,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 1472,
+   "output": 337
+  },
+  {
+   "input": 1485,
+   "output": 339
+  },
+  {
+   "input": 1467,
+   "output": 337
+  },
+  {
+   "input": 1483,
+   "output": 337
+  },
+  {
+   "input": 1494,
+   "output": 338
+  },
+  {
+   "input": 1472,
+   "output": 337
+  },
+  {
+   "input": 1472,
+   "output": 334
+  },
+  {
+   "input": 1485,
+   "output": 338
+  },
+  {
+   "input": 1472,
+   "output": 337
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.08895502645502645,
+    "y": 0.1763668430335097,
+    "width": 0.09523809523809523,
+    "height": 0.1027336860670194
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "250"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "yellow / beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4289021164021164,
+    "y": 0.1763668430335097,
+    "width": 0.052248677248677246,
+    "height": 0.13624338624338625
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LUPIN"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6398809523809523,
+    "y": 0.4731040564373898,
+    "width": 0.08763227513227513,
+    "height": 0.10934744268077601
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "250"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "shape": "oblong",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "yellow / beige oblong vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.3697089947089947,
+    "y": 0.6432980599647267,
+    "width": 0.10052910052910052,
+    "height": 0.07892416225749559
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LUPIN"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.7430555555555556,
+    "y": 0.6432980599647267,
+    "width": 0.09788359788359788,
+    "height": 0.08818342151675485
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LUPIN"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.3158068783068783,
+    "y": 0.7544091710758377,
+    "width": 0.05853174603174603,
+    "height": 0.1335978835978836
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LUPIN"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.4255952380952381,
+    "y": 0.7799823633156967,
+    "width": 0.10119047619047619,
+    "height": 0.08597883597883597
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "250"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oblong",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige oblong vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.6706349206349206,
+    "y": 0.7874779541446209,
+    "width": 0.06117724867724868,
+    "height": 0.13403880070546736
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LUPIN"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.8296957671957672,
+    "y": 0.8020282186948854,
+    "width": 0.0787037037037037,
+    "height": 0.12257495590828923
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LUPIN"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oblong",
+   "expected": "LUPIN;250",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Cefprozil 250 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige oblong vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

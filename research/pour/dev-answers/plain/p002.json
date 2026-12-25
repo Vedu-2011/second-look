@@ -1,0 +1,71 @@
+{
+ "id": "p002",
+ "sha256": "d025feba411086a8435a3874c5b18405a3effed5d90a0dcb0d8b0751d2533492",
+ "seconds": 8.9,
+ "usage": [
+  {
+   "input": 5405,
+   "output": 987
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.154,
+    "y": 0.149,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.545,
+    "y": 0.181,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.89,
+    "y": 0.187,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.092,
+    "y": 0.275,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.764,
+    "y": 0.295,
+    "print": "GX CL2",
+    "answer": "matches"
+   },
+   {
+    "x": 0.799,
+    "y": 0.429,
+    "print": "E",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.683,
+    "y": 0.512,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.16,
+    "y": 0.57,
+    "print": "GX CL2",
+    "answer": "matches"
+   },
+   {
+    "x": 0.149,
+    "y": 0.724,
+    "print": "GX CL2",
+    "answer": "matches"
+   }
+  ]
+ }
+}

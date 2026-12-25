@@ -1,0 +1,310 @@
+{
+ "id": "p003",
+ "sha256": "3c3191a9a9b3797c7c777fa94d0723639047ce270f05645d5cf8da58c3d049af",
+ "seconds": 7.539,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 1467,
+   "output": 334
+  },
+  {
+   "input": 1467,
+   "output": 335
+  },
+  {
+   "input": 1467,
+   "output": 335
+  },
+  {
+   "input": 1467,
+   "output": 332
+  },
+  {
+   "input": 1467,
+   "output": 535
+  },
+  {
+   "input": 1467,
+   "output": 334
+  },
+  {
+   "input": 1467,
+   "output": 335
+  },
+  {
+   "input": 1467,
+   "output": 334
+  },
+  {
+   "input": 1467,
+   "output": 329
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "LOOKS_RIGHT",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.27414021164021163,
+    "y": 0.1164021164021164,
+    "width": 0.0744047619047619,
+    "height": 0.09611992945326278
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.75,
+    "y": 0.12433862433862433,
+    "width": 0.0701058201058201,
+    "height": 0.10052910052910052
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.17328042328042328,
+    "y": 0.1988536155202822,
+    "width": 0.0710978835978836,
+    "height": 0.10008818342151675
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "ZC18"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": "Paroxetine hydrochloride 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Paroxetine hydrochloride 40 mg."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.5806878306878307,
+    "y": 0.17195767195767195,
+    "width": 0.07208994708994709,
+    "height": 0.0992063492063492
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "ZC18"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": "Paroxetine hydrochloride 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Paroxetine hydrochloride 40 mg."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.38657407407407407,
+    "y": 0.39109347442680775,
+    "width": 0.0744047619047619,
+    "height": 0.09567901234567901
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.583994708994709,
+    "y": 0.582010582010582,
+    "width": 0.07043650793650794,
+    "height": 0.10141093474426807
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.06481481481481481,
+    "y": 0.6931216931216931,
+    "width": 0.07208994708994709,
+    "height": 0.0992063492063492
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "ZC18"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": "Paroxetine hydrochloride 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Paroxetine hydrochloride 40 mg."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.2791005291005291,
+    "y": 0.6688712522045855,
+    "width": 0.0701058201058201,
+    "height": 0.10008818342151675
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "ZC18"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": "Paroxetine hydrochloride 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Paroxetine hydrochloride 40 mg."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.40906084656084657,
+    "y": 0.7508818342151675,
+    "width": 0.0744047619047619,
+    "height": 0.09479717813051146
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "ZC18",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

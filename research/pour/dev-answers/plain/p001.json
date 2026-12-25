@@ -1,0 +1,71 @@
+{
+ "id": "p001",
+ "sha256": "72e09fc20562cbc270863ff6fd645fe12f380debcf80e1332e703929ec3319a2",
+ "seconds": 10.397,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 660
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.137,
+    "y": 0.228,
+    "print": "250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.457,
+    "y": 0.244,
+    "print": "LUPIN",
+    "answer": "matches"
+   },
+   {
+    "x": 0.684,
+    "y": 0.528,
+    "print": "250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.42,
+    "y": 0.68,
+    "print": "LUPIN",
+    "answer": "matches"
+   },
+   {
+    "x": 0.792,
+    "y": 0.69,
+    "print": "LUPIN",
+    "answer": "matches"
+   },
+   {
+    "x": 0.348,
+    "y": 0.82,
+    "print": "LUPIN",
+    "answer": "matches"
+   },
+   {
+    "x": 0.476,
+    "y": 0.823,
+    "print": "250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.699,
+    "y": 0.855,
+    "print": "LUPIN",
+    "answer": "matches"
+   },
+   {
+    "x": 0.867,
+    "y": 0.864,
+    "print": "LUPIN",
+    "answer": "matches"
+   }
+  ]
+ }
+}
