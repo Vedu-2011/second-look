@@ -1,1605 +1,4164 @@
 {
- "note": "Originals only. The cutouts are not made yet; 2b-cut-pills.py list rewrites this file.",
  "photos": [
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!72-7A!G9A361GUUV-82I0-KIWTQTT.JPG",
    "sha256": "6fa03f9be4f68e848013cc755d47018a1d84c0263fb7aa24c6244d729923e509",
-   "bytes": 4142838
+   "bytes": 4142838,
+   "file": "cd9366335912440a.png",
+   "longPx": 690.2,
+   "shortPx": 228.7,
+   "solidity": 0.988,
+   "halfTurn": 0.957,
+   "score": 0.792,
+   "box": "tight",
+   "cutSha256": "0218e2418f999977ce699d9d99132f7e576f0c35b644bce64d5a15ebb85eadbd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!CTHHSW7FGDD3HU1UMRVKUF9WMP05Z.JPG",
    "sha256": "839391f6dbadf554c5c4746e833263fd690a0a1f5fea5f83d24504178e1923f5",
-   "bytes": 5641125
+   "bytes": 5641125,
+   "file": "bf98f257809e4c25.png",
+   "longPx": 329.0,
+   "shortPx": 317.0,
+   "solidity": 0.993,
+   "halfTurn": 0.979,
+   "score": 0.8,
+   "box": "tight",
+   "cutSha256": "e6dd47a93c3fd887306626c4b1a439464fd290d2b27dd286e20878101dccd0fe"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!J20_GBAZXAEO-PH21UQFJ0P2UQGED.JPG",
    "sha256": "898c49c3e471bd3f99d30993d62b6bdee0eea0f85b7435ac8bf2cb9fa9afaebe",
-   "bytes": 4333475
+   "bytes": 4333475,
+   "file": "86fc5f7e646506a2.png",
+   "longPx": 512.0,
+   "shortPx": 505.0,
+   "solidity": 0.995,
+   "halfTurn": 0.97,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "5ddd8e35abdd442b10ea236e580a11733546ddc1c9b54561fa35f25860a30bf1"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!L-2PHPZHCQZB_SQ8TVD6I1PH1LPCE.JPG",
    "sha256": "70c202cf798c634455d022f625baf25be30f09466471ce86db29496651da98de",
-   "bytes": 4314852
+   "bytes": 4314852,
+   "file": "7985bb0ed3cf36dd.png",
+   "longPx": 636.0,
+   "shortPx": 319.0,
+   "solidity": 0.993,
+   "halfTurn": 0.983,
+   "score": 0.935,
+   "box": "tight",
+   "cutSha256": "f5fcb07a826a612f8dc6fed4bd452ef3e4b1e30d2d67ab59bd77837ad8232343"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!PDHRMPARLUOU_7AZBFQ05MO97HVVD.JPG",
    "sha256": "ba7dbab542093ef4342058b7a8e78e9fb4acc3f862dea23d7331e3b98c194370",
-   "bytes": 4257246
+   "bytes": 4257246,
+   "file": "7a9544eac40d539b.png",
+   "longPx": 642.7,
+   "shortPx": 602.7,
+   "solidity": 0.976,
+   "halfTurn": 0.984,
+   "score": 0.937,
+   "box": "tight",
+   "cutSha256": "d363cfd4876f46d53ba506b9fd62ef8fe433f62bf037dae4b28a8aab88d4b0bd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!XIE9ZUCY-XAR6-99IKA2GF33_CPF2.JPG",
    "sha256": "d716ed9eaeeca68be9973aaaf86d3e88d6ee50807211d4a2ccb928fe77198455",
-   "bytes": 4285858
+   "bytes": 4285858,
+   "file": "9d19f0eb7ae3b493.png",
+   "longPx": 665.0,
+   "shortPx": 229.0,
+   "solidity": 0.99,
+   "halfTurn": 0.963,
+   "score": 0.865,
+   "box": "loose",
+   "cutSha256": "cd29f482a57441b15f32b9955fb6998a71abf63f54a564668d969638cce6e360"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc10/images/6TMT9_L242IV!0K5JU!DF!EUBLPPA8.JPG",
    "sha256": "d443cbe9b0eb46d48d9c18ba8f1533dbf2784536e23db411778b7137aecde4d7",
-   "bytes": 4296861
+   "bytes": 4296861,
+   "file": "4dc2d44adce3e924.png",
+   "longPx": 633.0,
+   "shortPx": 302.0,
+   "solidity": 0.994,
+   "halfTurn": 0.977,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "597c5d87131ec993dc6aff881d9c5dbf14b973e822d4c57c749845c936ec7013"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc10/images/6W02QFVLQ3-4N16K5YXUZ!84-14LP5.JPG",
    "sha256": "c02963c43750d504b63a97e9166dc413f4aa1b2a6654bcd35e39a40eef1fdee8",
-   "bytes": 5720215
+   "bytes": 5720215,
+   "file": "60ce5266dd343e6c.png",
+   "longPx": 538.0,
+   "shortPx": 515.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "7eab6ebbbd3c6e822c9964a7c284437520857a87fcddd5a577cb6df224a2bbbc"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc10/images/6_PQ1GGCFBQKLEB7!LTXHKC79PUXLH.JPG",
    "sha256": "ec7728f0c599d75ce3bcd80e90d3c7b0e4b803b0e84716cbfd383c013ea9b5ce",
-   "bytes": 5635037
+   "bytes": 5635037,
+   "file": "6b41400f267bc6d1.png",
+   "longPx": 285.0,
+   "shortPx": 281.0,
+   "solidity": 0.992,
+   "halfTurn": 0.987,
+   "score": 0.832,
+   "box": "tight",
+   "cutSha256": "e2bc79959874c0af096681d23972f8433fcf19546ff0625762b687df7bf7532b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc10/images/70N06I29EV_3-30GJV9-RFQ!ROK0K8.JPG",
    "sha256": "c05d6572a48e60875ee387246a7bb763ba76a001b43b21a657ef0aa927c722f1",
-   "bytes": 4261545
+   "bytes": 4261545,
+   "file": "1690151b42b85df5.png",
+   "longPx": 633.0,
+   "shortPx": 336.0,
+   "solidity": 0.994,
+   "halfTurn": 0.972,
+   "score": 0.977,
+   "box": "tight",
+   "cutSha256": "39fc707980c0fe9c764fa3bdb496dae48931ce192de67363213c5a5c1c6afccd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc10/images/72XBSSLXHBFD_L2J33SQWD4TD0DC58.JPG",
    "sha256": "7741ce14f95990730e16a79e40c90f02acb80084e19cbd859f052373878dc229",
-   "bytes": 4446499
+   "bytes": 4446499,
+   "file": "9fe4fe78e9968402.png",
+   "longPx": 443.0,
+   "shortPx": 432.0,
+   "solidity": 0.995,
+   "halfTurn": 0.981,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "69e756c45c60c4f27cbf075b26a9bf2bbcf3776230ae90cc62f4fc807996ca84"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc100/images/RHEFZNOH_YAW4JROPNKQVVDLHMMLS.JPG",
    "sha256": "46d7191803f90a180f3c7b184efbdebed109e4acc309c810760cd87559043a75",
-   "bytes": 4303859
+   "bytes": 4303859,
+   "file": "50271a5cf2497831.png",
+   "longPx": 629.2,
+   "shortPx": 293.7,
+   "solidity": 0.994,
+   "halfTurn": 0.99,
+   "score": 0.981,
+   "box": "tight",
+   "cutSha256": "8106138961a3fa7458463a4c50906f9100f10fde741220c6ce176829e5e27051"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/SSQQNI1POJL9UNK3S76N5KTBFDD7U6.JPG",
    "sha256": "772a59e8d339ff8938b916f5d98a39f3c7b527f435cae47001d6c85d4785e0bf",
-   "bytes": 4197380
+   "bytes": 4197380,
+   "file": "d1942eb5aab209e5.png",
+   "longPx": 633.0,
+   "shortPx": 290.0,
+   "solidity": 0.995,
+   "halfTurn": 0.966,
+   "score": 0.985,
+   "box": "tight",
+   "cutSha256": "fb789084df124bbe4084fab1c791ab92a7440ab38fb9a3a31fd66dce6701ddfe"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/T-ALE728BVKBTRLZV-ZJT2TXND5LMZ.JPG",
    "sha256": "d042b0029cd33c98ceac85b88802bf72e5cace75f7bf7e6a0cf11f6119c675a9",
-   "bytes": 4193550
+   "bytes": 4193550,
+   "file": "38cc8aa589dc2528.png",
+   "longPx": 644.0,
+   "shortPx": 287.0,
+   "solidity": 0.98,
+   "halfTurn": 0.974,
+   "score": 0.777,
+   "box": "tight",
+   "cutSha256": "86a4a92df5562d772d6803b3c7cb996fb49ab70ddc6086a7fb85f0ea0c7e5713"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/T5SKSSD266P4V099IJB9G4B-UY1C3J.JPG",
    "sha256": "1329438fb2a8f07bc279b8cadd3dbeb6a3447d5565f04200f7c11cf6aeb44570",
-   "bytes": 4365539
+   "bytes": 4365539,
+   "file": "6abf4c437975835f.png",
+   "longPx": 523.0,
+   "shortPx": 509.0,
+   "solidity": 0.996,
+   "halfTurn": 0.982,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "681c6347d552dd95aad8eb437981b6c18a3fc9e851c2f82bbefbc5d859e39595"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/TFTJ1LDFP2DQEIIBB-AS59ZC0MJXCZ.JPG",
    "sha256": "bfd6848624607e588f03dc4ab4fbb640fa3a51b898b07a5b7cae7736ac813d98",
-   "bytes": 5565045
+   "bytes": 5565045,
+   "file": "a87813b0e48fc292.png",
+   "longPx": 635.0,
+   "shortPx": 282.0,
+   "solidity": 0.99,
+   "halfTurn": 0.974,
+   "score": 0.444,
+   "box": "tight",
+   "cutSha256": "8332b6fbb24dd3b7ddb054761322aeadf954eac5b8bb1025c34b1f1f8480ad95"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc103/images/TJIYKNUWHXZ1DCHOTKLYC!39QQPBU4.JPG",
    "sha256": "bf9cb03fe5909e9dcdbb1032373a24a237a022c835dc7c88c59dfc56e7fa6149",
-   "bytes": 4310733
+   "bytes": 4310733,
+   "file": "8c0865da6e192d60.png",
+   "longPx": 586.0,
+   "shortPx": 547.0,
+   "solidity": 0.994,
+   "halfTurn": 0.984,
+   "score": 0.899,
+   "box": "tight",
+   "cutSha256": "85bfdb27ebf42b8343b82181314c4712b2eb4f5b77009189074293692e4332a8"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc103/images/U4J0TQTJZV!97_V17VX0XLA1T13CZX.JPG",
    "sha256": "451f682b96cb944cf9ed90a17e2d891bddecdf2cd8c81b6bbd491f6f3955361d",
-   "bytes": 4277052
+   "bytes": 4277052,
+   "file": "ae744dddc62d6808.png",
+   "longPx": 637.0,
+   "shortPx": 359.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.988,
+   "box": "tight",
+   "cutSha256": "fbd34bfaf658fd7ed547860d508a3371baac35b81da05dc77ba790665a8c0cb5"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc103/images/UA9BRSGUBUH8J7TPLA_61N_QK45ZU0.JPG",
    "sha256": "77e8753648f2f675eaa07caaf992aa1b4ebfc12d71641b00b37f1f06d9f2ce19",
-   "bytes": 4299448
+   "bytes": 4299448,
+   "file": "dcf72969831cac0c.png",
+   "longPx": 621.0,
+   "shortPx": 578.0,
+   "solidity": 0.996,
+   "halfTurn": 0.984,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "311040e3f9defdec4ca07ca2a62fb2a5798eaad3060aa35339def0a2e70e7f16"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc104/images/UHKGM4C6ERCTN4IRFTR4V2GRXTQRZ.JPG",
    "sha256": "0aeb5231f4787e37f7dce1fb4b0b4e97477de8cea3974a065b4fb568e44f6f77",
-   "bytes": 5553293
+   "bytes": 5553293,
+   "file": "4ae34335820fca13.png",
+   "longPx": 632.0,
+   "shortPx": 284.0,
+   "solidity": 0.995,
+   "halfTurn": 0.975,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "5fe080bd2951a85112966c9b854f6f644acb64efe1566b418e1852a0436ef9bd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc104/images/UIU2S6KJU-NFREBTFQIN!N4J3808JT.JPG",
    "sha256": "5d83c15a8a7b2e3f2fe4519fc19a07ebdad84b55e21b61295c1da7d3b1cc697a",
-   "bytes": 4331055
+   "bytes": 4331055,
+   "file": "b6ca24ffcd4c5629.png",
+   "longPx": 640.0,
+   "shortPx": 405.0,
+   "solidity": 0.995,
+   "halfTurn": 0.979,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "e8e7a4ebbe27267baa8ebaadb7efd4652b58336ce53ba70923e007ce1588f4da"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc104/images/UMX3UVJESAX4KE5D2DFOZ_5LFF7MQD.JPG",
    "sha256": "814537d112d481d9907d6664e24cdc31be4a202bd7550e4f7ed14c5b6eddf02c",
-   "bytes": 4281226
+   "bytes": 4281226,
+   "file": "44e290426c4f147e.png",
+   "longPx": 643.0,
+   "shortPx": 636.0,
+   "solidity": 0.995,
+   "halfTurn": 0.961,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "2cdbd1894cbdaa4b016aef75f1cbf495404193f6c4c3753fcb50752eb80f9c79"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc104/images/UOYQZXK!ZE6HHTRFQVOTIJYO0V0_8E.JPG",
    "sha256": "564dff039a0d581606fb7191611da7dbf300bc8ce9d5c2cd46a96beece98fcf1",
-   "bytes": 4239592
+   "bytes": 4239592,
+   "file": "a9fb47ef011b3b47.png",
+   "longPx": 640.0,
+   "shortPx": 303.0,
+   "solidity": 0.994,
+   "halfTurn": 0.973,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "4ab10f4c55942b13c961976eecc119fae7de98f02fd8d64667d237f86c646518"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc104/images/UT-D8KZADE0SW7CMGUBI5DQCSYRFU6.JPG",
    "sha256": "6694a378176c2549a83159633c2ab4c85905887856612f845d42f10e8e7579c2",
-   "bytes": 4273058
+   "bytes": 4273058,
+   "file": "3fb49474be352087.png",
+   "longPx": 602.0,
+   "shortPx": 602.0,
+   "solidity": 0.996,
+   "halfTurn": 0.977,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "271533bcee1c5e39343f0f2ab6c433910976fbe5d424564c62172d6a5b910e52"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc105/images/VKHC-F0V-FHKI9HQI5APFQE43-DEHZ.JPG",
    "sha256": "b796417ae456f9e040773e609dd0879ce7016bd31f9b3e9a3957795b1f755f3d",
-   "bytes": 4123834
+   "bytes": 4123834,
+   "file": "c43e63075bf03860.png",
+   "longPx": 648.0,
+   "shortPx": 227.0,
+   "solidity": 0.99,
+   "halfTurn": 0.964,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "560a69235abe19c1d878efc98429d4086d216f24458710fd4888f6adba26b322"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc105/images/VVG5C0SXW!AJUNF!507VQELPZBXS4L.JPG",
    "sha256": "e34595a5782afdb6b78b17a8ce42ca6907713ba95c4f1c307ce2d09865b4a5c8",
-   "bytes": 6148842
+   "bytes": 6148842,
+   "file": "24dd0d7e33f49dbc.png",
+   "longPx": 633.0,
+   "shortPx": 316.0,
+   "solidity": 0.998,
+   "halfTurn": 0.983,
+   "score": 0.993,
+   "box": "hand",
+   "cutSha256": "259f377a8094a81cb79387790f6845fbd6782d8310f4528edaff5209c91fc3c8"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc106/images/X1F2LHK5CS57MO255TM3TGTRFYDNW-.JPG",
    "sha256": "c0df6d2ea8ddccf33d1e80a171aba24eed737e8bf582bd2a0bc22fb6a13608e5",
-   "bytes": 4231331
+   "bytes": 4231331,
+   "file": "d8098e61e22fabd1.png",
+   "longPx": 345.8,
+   "shortPx": 334.7,
+   "solidity": 0.995,
+   "halfTurn": 0.981,
+   "score": 0.925,
+   "box": "loose",
+   "cutSha256": "46bf407e7ddd548ce4d917a031dfcebb5f7df20599a8b23e9e14caaacfc3c373"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc107/images/X4SB-LNP7CTTJ_HHZFIBBPKNFFOUA2.JPG",
    "sha256": "edc39cbe305bdc4e61b106f2aabae2c5696ff885dbb69c680137b8077bd42a2a",
-   "bytes": 4273983
+   "bytes": 4273983,
+   "file": "06ee7d6d3046be15.png",
+   "longPx": 654.0,
+   "shortPx": 232.0,
+   "solidity": 0.988,
+   "halfTurn": 0.96,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "1e0e763d7f44ec8ede78e11a5bb6fd6dbdb963d72a0c9a6c38fdc14c64739f6d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc107/images/X5C7BBCMYJ!QUQAY43!HJ_SPOYRTXX.JPG",
    "sha256": "e0ec42dcfc99746f746e50793298cd9c819eebb5f1711f7616c0e5dca3e11e0f",
-   "bytes": 5669526
+   "bytes": 5669526,
+   "file": "64c955c619440466.png",
+   "longPx": 437.0,
+   "shortPx": 421.0,
+   "solidity": 0.995,
+   "halfTurn": 0.987,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "26863029ecc3c8e0d7d537558cdad508298f29fbc76e0154e0e556179356ffdd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc107/images/X7-4UWUY1APMLFJ7UI7U8X1UG5Z!WS.JPG",
    "sha256": "96de47c7064822d02507d437b2d6131a0f7a476993f6ddd028475da76c46ddd1",
-   "bytes": 4319608
+   "bytes": 4319608,
+   "file": "fa242a0145ce1ec7.png",
+   "longPx": 498.0,
+   "shortPx": 339.0,
+   "solidity": 0.997,
+   "halfTurn": 0.983,
+   "score": 0.988,
+   "box": "hand",
+   "cutSha256": "9fda5769ef645048460e318f2402ac3a4d4f295e921d0cb3f384553a9cc22159"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc107/images/XVRI7CWQ5WO9LMSX_6XFS!932RKMVP.JPG",
    "sha256": "ac3fd639b03fcee42f80df01b6742be247ee99a8dae862cbfa87a9523062de9a",
-   "bytes": 4268627
+   "bytes": 4268627,
+   "file": "3977993486bae6d8.png",
+   "longPx": 638.0,
+   "shortPx": 352.0,
+   "solidity": 0.994,
+   "halfTurn": 0.955,
+   "score": 0.908,
+   "box": "loose",
+   "cutSha256": "db4d8d8ea6b138dde74ec1a3be3ff52ae2b2fae3c4a008b3d390b0d3c542e593"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc108/images/YI6-TYVYT8LM449S8IONU5LAVIC4ZM.JPG",
    "sha256": "ddcfd5d5ce61082d35f3315985ed5fd13155a31012c7985c3e6eba73cb83405a",
-   "bytes": 4338975
+   "bytes": 4338975,
+   "file": "fe489c99c6800d79.png",
+   "longPx": 551.0,
+   "shortPx": 549.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "68b2c885bd3ecc885ffc08e1c5c8f4a172c9d13e52ff024a617a0037c33ce483"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc108/images/YKDFP8!L20W4E490!SJYUVC896RSCK.JPG",
    "sha256": "1fb82ee475eabb25cdbeaa7749cb9b9e0315d73f5cc21d19e95d42e6c9535fdc",
-   "bytes": 4302376
+   "bytes": 4302376,
+   "file": "03aaf5b7b8689c35.png",
+   "longPx": 436.0,
+   "shortPx": 412.0,
+   "solidity": 0.995,
+   "halfTurn": 0.969,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "f071c141ab43d5ab04791bd65580fdf221b2485355ccac43d2d2023f3a930c1e"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc108/images/YW4K2Q8_OUGFTUAM5!R33FT-CNNWDF.JPG",
    "sha256": "7bcd2456a1ce6acb76b5613457004dc30ecee74c6be3e8cad79bb4c9b2a53b48",
-   "bytes": 4269038
+   "bytes": 4269038,
+   "file": "f335caf8463917dc.png",
+   "longPx": 617.0,
+   "shortPx": 584.0,
+   "solidity": 0.996,
+   "halfTurn": 0.985,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "f52e016feb8c2e66a9af1339354bfad0f43df9ac3c4d871d973c5fcfa95a4f08"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc108/images/Z1_HCKCSXO01-66M77MBRM2_SAZ2IJ.JPG",
    "sha256": "f880fa77a0252467ce6e577a61ed3d4868d04ecc163a20b1d5d2003b70aa353a",
-   "bytes": 4385540
+   "bytes": 4385540,
+   "file": "f7140ba8fa1088c4.png",
+   "longPx": 642.0,
+   "shortPx": 351.0,
+   "solidity": 0.978,
+   "halfTurn": 0.98,
+   "score": 0.84,
+   "box": "tight",
+   "cutSha256": "508ddae2c055274816717bccaa01419ad54e60877ce9122abdd460799a75e1a7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc109/images/Z5Y-21AVNTFCEA_8EUKRS8XFGJBS6C.JPG",
    "sha256": "b294d37600c6742af083147caf2ff131cee30749f8d54ddb6c964946fc1734d6",
-   "bytes": 4166623
+   "bytes": 4166623,
+   "file": "088d33db744426b1.png",
+   "longPx": 650.0,
+   "shortPx": 356.0,
+   "solidity": 0.997,
+   "halfTurn": 0.965,
+   "score": 0.993,
+   "box": "hand",
+   "cutSha256": "701e4dd07d048f215795e606e857ff543ed086312075aa75f35b8be336d08c40"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc109/images/Z6RN5P9QN2!DBV2OQZ70D-EWYASPIJ.JPG",
    "sha256": "e0922f9cd0ad90c5982d1f079a645a1064f24373f853b6239256f44985021672",
-   "bytes": 4349794
+   "bytes": 4349794,
+   "file": "617312cb962b7348.png",
+   "longPx": 561.0,
+   "shortPx": 556.0,
+   "solidity": 0.996,
+   "halfTurn": 0.982,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "b55bc27cfdad31bbdaa89f02982114f77068bfc49666b027fd04f05d2703cf3b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc109/images/ZBL68YTS-2E93NQML7524-GRRVJD5.JPG",
    "sha256": "a84463ec213bf93a62db08f36aae00a5c7dc432df46e710180d4a50f973bab83",
-   "bytes": 4318575
+   "bytes": 4318575,
+   "file": "964fe2194b276cc4.png",
+   "longPx": 455.0,
+   "shortPx": 450.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.962,
+   "box": "loose",
+   "cutSha256": "9ae568ed7077f9a48cbbc5095d7dd9dbd3b017072b2dba8dd837fcdead906d15"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc110/images/_9HC99UBT0_4_1YAGE3D!JASWNZ9ZO.JPG",
    "sha256": "756f4cf272d70d8e41c7edb4e2d3b55ea8fa0e293ea1f0888107ef3ad4322f5f",
-   "bytes": 4337290
+   "bytes": 4337290,
+   "file": "5f962425f145709d.png",
+   "longPx": 483.0,
+   "shortPx": 482.0,
+   "solidity": 0.996,
+   "halfTurn": 0.978,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "7023c1b04288cfef9115e5b6ad4080f58a35a462b6e82b852713036f6b86e4d2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc110/images/_JJHT8HM9NRN!N5W8P5ILQAOI2R15.JPG",
    "sha256": "4b0ff2e07a7f7d4b8ea2d872abbcf35d42e305af47119fcd9d06189db395751f",
-   "bytes": 5606750
+   "bytes": 5606750,
+   "file": "241cbfdfea5eb191.png",
+   "longPx": 336.0,
+   "shortPx": 328.0,
+   "solidity": 0.993,
+   "halfTurn": 0.977,
+   "score": 0.836,
+   "box": "loose",
+   "cutSha256": "dda07c400774c742cfbab8e73e6821247127a07735fa194b72665d93198f68d0"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc110/images/_ZS3L0DPTGUHY9XBTPAFGUP-HJXKN8.JPG",
    "sha256": "917b1e4fc7cd33ba68a2c51a46416cc7344bac6f8d3f1eb27debb73fa3b55ef3",
-   "bytes": 4393402
+   "bytes": 4393402,
+   "file": "ed9faa3dfb099e21.png",
+   "longPx": 632.0,
+   "shortPx": 217.0,
+   "solidity": 0.987,
+   "halfTurn": 0.953,
+   "score": 0.985,
+   "box": "tight",
+   "cutSha256": "50ad95e2d44caeae31881784fce5604c4b0e7b8f0881ca23ab9a67f4d3fad8a7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc12/images/8FVN9C3C4VP5J269FCX80YX_K2!JTH.JPG",
    "sha256": "d2666c0e7925499f3719b54aac36e171a5b93d1e70e5778530b7b2e71fa7e284",
-   "bytes": 5665512
+   "bytes": 5665512,
+   "file": "ea96a19e6a4c8a16.png",
+   "longPx": 289.0,
+   "shortPx": 288.0,
+   "solidity": 0.994,
+   "halfTurn": 0.99,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "2eee8117cf4929bc1fddf005f88b14eabe3ac030c4c4191acb543f52cc2041f2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc12/images/94WN1P_N_TASE7G2EERREW!NQWR85M.JPG",
    "sha256": "4d61f9c339499462ac94e02a20d3224fa1b918288fd08515b2bcc58be6399747",
-   "bytes": 4338706
+   "bytes": 4338706,
+   "file": "699a9b158de11d06.png",
+   "longPx": 653.0,
+   "shortPx": 231.0,
+   "solidity": 0.99,
+   "halfTurn": 0.961,
+   "score": 0.981,
+   "box": "tight",
+   "cutSha256": "f918044f281e97a3473c61e2be95e6d0e94b570e29f9f430da92ff217c7ab6a0"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc13/images/9FY!DTVC77NGWB5!DDY_LWE8OS3S9E.JPG",
    "sha256": "0b6b4bcb80184dcd543910762b5e4ef9264c20ed8dfecf609e9f8e1ad986626c",
-   "bytes": 4680665
+   "bytes": 4680665,
+   "file": "c6264df51b28f98f.png",
+   "longPx": 574.0,
+   "shortPx": 571.0,
+   "solidity": 0.996,
+   "halfTurn": 0.996,
+   "score": 0.988,
+   "box": "tight",
+   "cutSha256": "c83016b51ba938a4bab463131345fad36201c0c8aa7a6a63be52f394a5b65f84"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc14/images/B!7ZWTQIC5LMKW4WVX1PO_31SFQQ88W.JPG",
    "sha256": "1cdf992416ca5d0b92b8334f201b02f4ae4154e4baa5a3c098b759ea3b88032e",
-   "bytes": 4278095
+   "bytes": 4278095,
+   "file": "64268b68d220c877.png",
+   "longPx": 639.0,
+   "shortPx": 634.0,
+   "solidity": 0.995,
+   "halfTurn": 0.967,
+   "score": 0.674,
+   "box": "tight",
+   "cutSha256": "f5abc037f792f3c0e1ecd1f42ddcc785aee7b4e10a69726d34f4022ba7905762"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc14/images/B!OSH7_1KJC-M4O5BJ4DD-2K1-44ZGA.JPG",
    "sha256": "4d95677bc2ead44a316ef01dcbc8c236e7b5284e63fa442c74c38fd86545ccca",
-   "bytes": 4196082
+   "bytes": 4196082,
+   "file": "6daf7f3a19925df1.png",
+   "longPx": 561.1,
+   "shortPx": 459.3,
+   "solidity": 0.993,
+   "halfTurn": 0.982,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "97109bc7a05791ef288bbe156d8640f05e6c7ff6a1189d904f8402433838c95b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc14/images/B-29K7M-ULLR9TRDH-UZ5W9SCDXX5OZ.JPG",
    "sha256": "c50abad870c4f91897c55c6367ede0d09e88663a9a6bfaa8f6a8da57e124e995",
-   "bytes": 5624345
+   "bytes": 5624345,
+   "file": "3ca5ab5e540d3988.png",
+   "longPx": 289.0,
+   "shortPx": 284.0,
+   "solidity": 0.994,
+   "halfTurn": 0.982,
+   "score": 0.784,
+   "box": "loose",
+   "cutSha256": "72505d084b0908916bc899627f1cd59adf3bef9102871cdbb94256e34436e7b3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc15/images/B-G1TVSRVW5_DV9_GCPX05DB!V1UL98.JPG",
    "sha256": "846168b0e7ffd69869d3621dec13f142c753f39d95f88a7bf1fdcbe880faa83a",
-   "bytes": 5583725
+   "bytes": 5583725,
+   "file": "109f4fe484f15576.png",
+   "longPx": 631.0,
+   "shortPx": 281.0,
+   "solidity": 0.996,
+   "halfTurn": 0.975,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "b332e5d91dc3330d50c52e55c9b3fd9cf7a9d1b30172411ae8c80680e76d1381"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc15/images/B-R9FXYXKJQIJ74C04_PPI3GJVD2SMP.JPG",
    "sha256": "ea363e43200ab7832a7614d6637341a17ec6ced7502e6966b7fc9ab5b2083991",
-   "bytes": 4275748
+   "bytes": 4275748,
+   "file": "cdbccd3a4d52955a.png",
+   "longPx": 635.0,
+   "shortPx": 314.0,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "5131255892a7925c52a9834b623e40379d73d68c279061d8fc2ba222a6a0c124"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc15/images/B-WVZVM3Y!ACZF5-PP9V3U2YL9CK3M_.JPG",
    "sha256": "d108b50c75183bfaa8cd4ef257b49ae77c712aa611fc6a5599b3abc54a098358",
-   "bytes": 5179958
+   "bytes": 5179958,
+   "file": "9c804c9e58ded564.png",
+   "longPx": 500.0,
+   "shortPx": 209.0,
+   "solidity": 0.997,
+   "halfTurn": 0.984,
+   "score": 0.992,
+   "box": "hand",
+   "cutSha256": "dc7c0e36ff24802303e3e321a650df6e110e0ee9f0a91206dad05cf32907e5ca"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc16/images/B0862VKQNABKR5JB!16UE2QAS7CR_J8.JPG",
    "sha256": "150d43ba656fea8ef3faf8f28fefce47282bdad0244d6d5c19b26a2a9cac1307",
-   "bytes": 4314616
+   "bytes": 4314616,
+   "file": "c3dc2fdac8485d2f.png",
+   "longPx": 584.0,
+   "shortPx": 583.0,
+   "solidity": 0.996,
+   "halfTurn": 0.975,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "d3e2516add30db86330f929c9cb289c1e3c6fb7b4208d707db9cdcf71c97f2cf"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc17/images/B10XRTA8KP7FQ469HI!3WZN90YRAJHV.JPG",
    "sha256": "67043f1ad33c843aa81198037d9516966518469fefa7b09ca0605e5a42d6c8af",
-   "bytes": 4302260
+   "bytes": 4302260,
+   "file": "4f2beea22f1a7f22.png",
+   "longPx": 532.0,
+   "shortPx": 526.0,
+   "solidity": 0.996,
+   "halfTurn": 0.979,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "6f0e68c66ca80147deb2b82ea5ed56f393d968a6800eba4db72a5424d9d53d34"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc17/images/B1FL9H0Y6TUVWN0C6I_OM-!U1F2SC5E.JPG",
    "sha256": "8bb4530d62e646234d1e83837555f2f291fed29ca7ed0c9d2a4df3e94677581e",
-   "bytes": 4303054
+   "bytes": 4303054,
+   "file": "d4504b8c7ebeaed3.png",
+   "longPx": 611.0,
+   "shortPx": 607.0,
+   "solidity": 0.996,
+   "halfTurn": 0.968,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "8a9e75175ba9b72bb44fc50382809e614a5ff4b24f1d81f353c5936e43b4eb30"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc17/images/B1GE45DC!QOJ-K!M64IQF28D0JV9WMG.JPG",
    "sha256": "a8067341579491e4fa2968375e74879acf503bc8349845edeac3a4cee89fc6e6",
-   "bytes": 4278995
+   "bytes": 4278995,
+   "file": "b474e3bc0923829d.png",
+   "longPx": 633.0,
+   "shortPx": 299.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.968,
+   "box": "tight",
+   "cutSha256": "0fc4853379bcdb52a1135d9ab98bc1121d99af07e066b2428fd075e23c92a19f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc18/images/B25R2ZEHD6TL755NUG7SKJUE6GEJ376.JPG",
    "sha256": "c0248a5ed384dd688f70966ae902a3babcf781ab424712d71d9f74008f2718fe",
-   "bytes": 4319443
+   "bytes": 4319443,
+   "file": "5386db5a2c4d4e91.png",
+   "longPx": 612.0,
+   "shortPx": 592.0,
+   "solidity": 0.996,
+   "halfTurn": 0.983,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "cba17150d45b75991ada9af1ab400a93afe0702139d247db47c48d4f8ce80ee0"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc18/images/B2RFFL2W5KC-URQ9YQ9SIPY-6L8B5QG.JPG",
    "sha256": "e78619098847ad6cbc2bb74b5158c86201bdb3b9e55caa928ca1f133225a8dc1",
-   "bytes": 4301754
+   "bytes": 4301754,
+   "file": "3c8be334aeda32c2.png",
+   "longPx": 537.0,
+   "shortPx": 278.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "e97fe2279ffae9d3456f6513dfccbb301aa48701fc237cef7e7d6d3b42370f54"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc18/images/B2RSRUGKM8Y4SFIV96OWAM1-IA7D6BJ.JPG",
    "sha256": "53fb3452a85d1ab723e4dc66872cba3c86677995a1834f864619a47ff1f35f49",
-   "bytes": 4291308
+   "bytes": 4291308,
+   "file": "46c185110edcb6a1.png",
+   "longPx": 522.0,
+   "shortPx": 518.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "876439069f1ba7c52d13e03da0e8b3e09617a611738fec76b22c6a4960b47641"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc19/images/B38EO0X_EA29-!2UXYWSUW94CZUSP83.JPG",
    "sha256": "0c46bb8c0e6095a6345431d157d549e171d8d2c1cba0b1c20df93781cdc90858",
-   "bytes": 4406672
+   "bytes": 4406672,
+   "file": "923e8c9b734f9f2e.png",
+   "longPx": 443.6,
+   "shortPx": 437.4,
+   "solidity": 0.994,
+   "halfTurn": 0.975,
+   "score": 0.993,
+   "box": "loose",
+   "cutSha256": "65a5e38aefe6f7316cdf1cc62e8c009cc24b39f0b11a36bc3d2046d967596a3d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc19/images/B3F6HA0JDYS2H9CP3_Z46Z3VDS8WB5-.JPG",
    "sha256": "ad63248c5ebaac483f5753c9c883c5167ec490094d4758efe394eb0745ccb437",
-   "bytes": 5678390
+   "bytes": 5678390,
+   "file": "9852a214e9b27c72.png",
+   "longPx": 536.0,
+   "shortPx": 520.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "3c72091af7a5652bc4681be4a2f1ffe73d3ae8a0527512a81ffae74acf6fd8d1"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc2/images/-4EHLFK5P40L71LPUCNXB!4S_OYV26.JPG",
    "sha256": "f49c71deb79bbf3a777ff957bcb13a7199cdc333772aa3d252ebec6b1b471f99",
-   "bytes": 4224930
+   "bytes": 4224930,
+   "file": "15ff02894b12feb4.png",
+   "longPx": 659.0,
+   "shortPx": 232.0,
+   "solidity": 0.989,
+   "halfTurn": 0.963,
+   "score": 0.909,
+   "box": "loose",
+   "cutSha256": "949da028f4eec498950dc28387fe08a583e7e8bc5d6d09fb10d93e14bdcab7c4"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc2/images/-5QWNLV4VMXHQSBM9TNZ5!572KMBRL.JPG",
    "sha256": "ca181872fd6e19412caf5d579da2d10def29777b723f67aa1b18ee25940d46e3",
-   "bytes": 4267624
+   "bytes": 4267624,
+   "file": "93a90ef37415ef8f.png",
+   "longPx": 631.0,
+   "shortPx": 225.5,
+   "solidity": 0.986,
+   "halfTurn": 0.963,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "50e973f5a7f334937b5d22dd0a1697c94779182a16b8627d7e5fbf674b911165"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc2/images/-8BLK8-53HAEI0QNEI2L_UQKAXEJ_7.JPG",
    "sha256": "e36e6922c829d1c3569f4a1e41583332b0465a7aa0cc7d06ea1eeceb0472a092",
-   "bytes": 4224522
+   "bytes": 4224522,
+   "file": "46f25cdfdd3a8344.png",
+   "longPx": 645.7,
+   "shortPx": 237.4,
+   "solidity": 0.987,
+   "halfTurn": 0.96,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "77e67309fb8414eafd05baaf900c87f2863af7c31198f326ffd4a75ac5cc0cee"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc2/images/-TDGKVZ!71R6XLEC9EL978WCJ5U0SV.JPG",
    "sha256": "ae9e0c77c88346f4279a2ef633a86699221641c0d0caad3f8679b2f248f4de2c",
-   "bytes": 5544841
+   "bytes": 5544841,
+   "file": "4a5dbc1702215d15.png",
+   "longPx": 639.0,
+   "shortPx": 373.0,
+   "solidity": 0.995,
+   "halfTurn": 0.968,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "f4ab9dd5597a7637d5a7ad1d2f08d2a658e843bbdf05e65201916a3ce5f06c53"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc20/images/B3S4LY9YMD!4E2-447P8VXYM4PIPDOM.JPG",
    "sha256": "9ded4d7544e15e1c61aad28e80fca580675ed820bfc8107117699913ccaa0fdd",
-   "bytes": 5650219
+   "bytes": 5650219,
+   "file": "860cfd1cca8c6e3a.png",
+   "longPx": 626.0,
+   "shortPx": 337.0,
+   "solidity": 0.994,
+   "halfTurn": 0.971,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "a8ecf161a9bdaed83aebdea3809411360c2766219a808f2f3430abb9512686aa"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc20/images/B3WQCTXYSW6XATGMLDG1L3N36BKPXLQ.JPG",
    "sha256": "9969994abd88e20035e79e7cb0e0e76cb3ccff1df77c57e24c3d9df958105d6f",
-   "bytes": 4292647
+   "bytes": 4292647,
+   "file": "1ff7daa0ce0211dd.png",
+   "longPx": 562.0,
+   "shortPx": 554.0,
+   "solidity": 0.996,
+   "halfTurn": 0.983,
+   "score": 0.996,
+   "box": "tight",
+   "cutSha256": "e9b162f8ab5b0d0109c1fb4093ba4d1bd89cf7addce769d156e43efc999d9591"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc20/images/B44T89C-ZXISS0RC7W21EVW!GRAOGA5.JPG",
    "sha256": "adca97c80069a04e7fc730b175719622defbbbdcca291aca507a7a9db2741ec5",
-   "bytes": 4473497
+   "bytes": 4473497,
+   "file": "7f89da5f20871909.png",
+   "longPx": 639.0,
+   "shortPx": 323.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "26000cbbeea364465ea673f86c6682973e8866d641674d9bb5dd82d4694ae81e"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc20/images/B4EH3_TEXR3EVFVVUBT!3MU!ITWPE8O.JPG",
    "sha256": "b2d6f8458ded31ee51200c3d9035388ab626ce4db63363a56cabdc880d5e1791",
-   "bytes": 4281974
+   "bytes": 4281974,
+   "file": "4724a06ba3c71f6b.png",
+   "longPx": 554.0,
+   "shortPx": 544.0,
+   "solidity": 0.996,
+   "halfTurn": 0.981,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "8fe2e369434c6e324f098f4973d53ee887ae9cb5213bc4d346187eae2d00ad4c"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc20/images/B4JPFL2H7W2FC_B15G2FMZRLHU9E19M.JPG",
    "sha256": "efac0968b106b704a1a8448d1dc06da3b461ebdd0cb242ec5a333e1e76432b93",
-   "bytes": 5266488
+   "bytes": 5266488,
+   "file": "2fa4f9224d742fa1.png",
+   "longPx": 514.0,
+   "shortPx": 512.0,
+   "solidity": 0.996,
+   "halfTurn": 0.994,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "ce60404489b52c0dfdd897405da77dbb16e21972ab1209041dc0436ba9b0106a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc21/images/B5!DLZAG18E0GGXI9PZ!360NK4XSLNQ.JPG",
    "sha256": "df3e3e3a0b6dd9dba0eebdc1c8f8f0758094c6c92638121feecb45629174182a",
-   "bytes": 4316313
+   "bytes": 4316313,
+   "file": "0d90640066405111.png",
+   "longPx": 644.0,
+   "shortPx": 634.0,
+   "solidity": 0.995,
+   "halfTurn": 0.963,
+   "score": 0.327,
+   "box": "tight",
+   "cutSha256": "250bfd414b5091db045ff6ec3c70585ce04c34d473f872286f286fd261771ac9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc21/images/B5!KXB0Y2WJZG05D-JIM_I6WA2-KP6F.JPG",
    "sha256": "5f128fde9a320ad67c921d84f2e2b7b41c76d0a0c51a59bc8dee72c8ae0c3906",
-   "bytes": 4275539
+   "bytes": 4275539,
+   "file": "947c30ac87fc471c.png",
+   "longPx": 656.0,
+   "shortPx": 307.0,
+   "solidity": 0.994,
+   "halfTurn": 0.975,
+   "score": 0.85,
+   "box": "tight",
+   "cutSha256": "9af9e788e6f8f32c0697783780ee3a062c253caae014f0695a19e4bfe9885aca"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc21/images/B5R18EVOAQJ7FUUCFRYQ3OMFKUTK6J8.JPG",
    "sha256": "e0c0287c9db6ca7b3c7e58335f1769a3dc71c9b93ce552c3c2d230b1df97eafd",
-   "bytes": 4271645
+   "bytes": 4271645,
+   "file": "38d969bc98ea7e5a.png",
+   "longPx": 651.0,
+   "shortPx": 225.0,
+   "solidity": 0.991,
+   "halfTurn": 0.962,
+   "score": 0.985,
+   "box": "tight",
+   "cutSha256": "d4a18d9a239271178f6c8c64eee5e3cb5c74d135e56ca265da0b88f68c576b83"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc22/images/B5_!5EMMMWAKZX5SP49LQS0AURAOEJJ.JPG",
    "sha256": "69b96f722c2fac0666e696bc6788d49dce50cb90e790767b55a1d298c97c4553",
-   "bytes": 5673868
+   "bytes": 5673868,
+   "file": "9986c4b90a59e110.png",
+   "longPx": 401.0,
+   "shortPx": 398.0,
+   "solidity": 0.994,
+   "halfTurn": 0.996,
+   "score": 0.953,
+   "box": "tight",
+   "cutSha256": "0ad403a120d935cce6227e08370acaf85c2ad415c79e2613995a2c56aa478ba6"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc22/images/B5_22B61421!G9XWTSU8DXAMKKY!!MN.JPG",
    "sha256": "4e7153f6fcfcdc083f2761c30a6f8b80ed50b28f163d4fde86f302dfcd2c8df2",
-   "bytes": 4365054
+   "bytes": 4365054,
+   "file": "774f03a75a6efd01.png",
+   "longPx": 465.1,
+   "shortPx": 453.9,
+   "solidity": 0.994,
+   "halfTurn": 0.973,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "96362d3cfb5821ed5afae976ffbbe31aae055f9c7dee05d3a8b6490a67490162"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc22/images/B655GR9GT4YOUZ!B7KTQ2IGF2LOL21I.JPG",
    "sha256": "06a6d93d5ac108046d34e0d3015729507cc4e607fea4e61092b184156ce694d5",
-   "bytes": 6196789
+   "bytes": 6196789,
+   "file": "f888fbf3922bb057.png",
+   "longPx": 631.0,
+   "shortPx": 317.0,
+   "solidity": 0.998,
+   "halfTurn": 0.983,
+   "score": 0.993,
+   "box": "hand",
+   "cutSha256": "5710e96f7dd1662880225c8ef223bb8fd73d9c4fb38b46c2a07811e727901c68"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc23/images/B6WYZBI0MAKDHO8VV4S-5AXCWYSO8DT.JPG",
    "sha256": "12382cc0af225576d556831715345a0d2df604acef1245090ffa1411c554962a",
-   "bytes": 4284059
+   "bytes": 4284059,
+   "file": "fe5d82ebbf1a6a5f.png",
+   "longPx": 591.0,
+   "shortPx": 582.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "69819ca154b6c93f01ff9c8f4c94bd5438211976a094368857e856c48d645b93"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc23/images/B70RMBVNRA2C07SPC0JCJTM_97F5RSN.JPG",
    "sha256": "7d480593bf0ec3d97734b8155ef98772d7e75e60a124ced338d92889f847db1b",
-   "bytes": 4420311
+   "bytes": 4420311,
+   "file": "5f8a303fd58dc4a1.png",
+   "longPx": 469.9,
+   "shortPx": 462.0,
+   "solidity": 0.994,
+   "halfTurn": 0.976,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "b071afbd3850b085236e8ce8a119a8d54f3e05dd9fd2223e3106fed34054b863"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc23/images/B73U4VZ1R6!ZILDDQK1UWZ4!VNYCMA3.JPG",
    "sha256": "826e78314740609e41a71c5fa1b162ce1c7a1160814011bd660f7a64de6d2eae",
-   "bytes": 5640751
+   "bytes": 5640751,
+   "file": "5192f72902bb5930.png",
+   "longPx": 395.0,
+   "shortPx": 393.0,
+   "solidity": 0.995,
+   "halfTurn": 0.996,
+   "score": 0.785,
+   "box": "tight",
+   "cutSha256": "74a82d7d671a49146fb3bebe11cf17dfd3bdace9a74f0738908556b8973fbca8"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc23/images/B7964K7TNPG94EF8-SX-D28LIBRLO94.JPG",
    "sha256": "1f50dbb5d915d7ca114589c557ea62ad62aa2e92b053d44b7aea0e009fb290a0",
-   "bytes": 4302617
+   "bytes": 4302617,
+   "file": "29bebfb262dbd536.png",
+   "longPx": 654.0,
+   "shortPx": 234.0,
+   "solidity": 0.989,
+   "halfTurn": 0.961,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "fdda82eba73742b9d62242ec2a4683ca985cf547b2cff1447778ba0104b126de"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc23/images/B7QHZ0UX9C7OLC7O_ZO_TA0PQHIMK_H.JPG",
    "sha256": "597c956e81f4c78baf6369a1498659ddce00661a57c46558910fad5a0cd197b7",
-   "bytes": 4401569
+   "bytes": 4401569,
+   "file": "0ee031683b17b06c.png",
+   "longPx": 435.6,
+   "shortPx": 429.4,
+   "solidity": 0.994,
+   "halfTurn": 0.975,
+   "score": 0.991,
+   "box": "loose",
+   "cutSha256": "8639e0a67f9dd1078eaaa5e358be515a76f79f06544c1f0509b8cd7646add369"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc24/images/B81GUE6XQX3UCQ5WG2SYXO-IG3UAHSW.JPG",
    "sha256": "c5ad7c8ce5de097d1f0a22dc422704a29ba4d409fcb225dc43fcd51fb728cd98",
-   "bytes": 4278238
+   "bytes": 4278238,
+   "file": "125824bca4fd2f99.png",
+   "longPx": 607.1,
+   "shortPx": 603.7,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.878,
+   "box": "loose",
+   "cutSha256": "055bfa43ae52bc69a6253bcd61afd5fcfae159b3cf3342b19a65b77be4eb5158"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc24/images/B86ZEL2SYQO78_WNG6AGKSNA53TNI3U.JPG",
    "sha256": "a06762940ebd00fcb6a93e04aa0974e8cf5ba4064b06410c2beb2e8025a9b901",
-   "bytes": 4120606
+   "bytes": 4120606,
+   "file": "fb5edfcfc8c7920e.png",
+   "longPx": 689.0,
+   "shortPx": 233.0,
+   "solidity": 0.988,
+   "halfTurn": 0.962,
+   "score": 0.971,
+   "box": "tight",
+   "cutSha256": "bd83fbc89134f7b5426ff43c15dd75b541e21b1da5bf8a392583c8e40cb68b50"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc24/images/B8C6139CCB9D5YNQ!H3SVLEBEPRY7AZ.JPG",
    "sha256": "0881de0be9e7aedc3d80c9b01bcfbd3dd2f70b19eee3f9a9b0995f0ec138fcf5",
-   "bytes": 5591319
+   "bytes": 5591319,
+   "file": "3a32ca9a1b2c07a1.png",
+   "longPx": 416.0,
+   "shortPx": 414.0,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "922d421a00efe6fda81d462f9a9f06161603b12a1acd3b47ad13f7ffc256a100"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc24/images/B8NAP24S7Z3C11NS4K5I_!1SE6AAFXD.JPG",
    "sha256": "9dc58fa49262351e7108eb9f80d097164783ec3b140b5bb3f1df010212c7a31d",
-   "bytes": 5515460
+   "bytes": 5515460,
+   "file": "971cec87d72ac61b.png",
+   "longPx": 418.0,
+   "shortPx": 418.0,
+   "solidity": 0.994,
+   "halfTurn": 0.993,
+   "score": 0.519,
+   "box": "tight",
+   "cutSha256": "7192ad85a68f928ae9233d5e901eed2b3be6318ab33735e8611625b030c0273d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc25/images/B8R2AI2!!IIJ!HBSH46YJQ2BI12ZXI.JPG",
    "sha256": "f9a66f39e52bdc236e59409f184a9f6f494ad8b2f3869a0d819e9b8d5133face",
-   "bytes": 4350225
+   "bytes": 4350225,
+   "file": "cdf1115da449aac2.png",
+   "longPx": 396.0,
+   "shortPx": 396.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "43218532e16e24b874dcb262a9dbc548bfe7818afe31b78c7dd5b6af3161f0c2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc25/images/B8XVI_T8SN81!ATV!FW9KDS5GUYU0JU.JPG",
    "sha256": "2a3ad1e1b3176b7210978de7b290d5bcd90d2ddf1a944f91028b01775eaee440",
-   "bytes": 4268999
+   "bytes": 4268999,
+   "file": "2dc16dc0685f9965.png",
+   "longPx": 478.0,
+   "shortPx": 452.0,
+   "solidity": 0.995,
+   "halfTurn": 0.987,
+   "score": 0.503,
+   "box": "tight",
+   "cutSha256": "804a63b3af1f0165397f84834446dbb6dc39d808384c51cfabf6923c84dab4de"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc25/images/B9AV45XKOMCIN7A22333SK0Z_HR8ZX.JPG",
    "sha256": "f5a2d363c238e770febe510a60819a8a8b79d01afb181a5326abb9b9acf38513",
-   "bytes": 5390536
+   "bytes": 5390536,
+   "file": "1fe7e3aba56bb267.png",
+   "longPx": 448.0,
+   "shortPx": 444.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "75e3d8159d718b35c25e408ff30dc54393688e29cd7ed6dd787ac6435368bf25"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc25/images/B9B!HD_HSTC5W1NWJ_-T9DKTUV5EZX!.JPG",
    "sha256": "1cac3ddf37180ea7596174a9b3ecb585f5675c019d5e46309ebf3d6301a51adf",
-   "bytes": 4305454
+   "bytes": 4305454,
+   "file": "3faf947687a0d38f.png",
+   "longPx": 421.0,
+   "shortPx": 418.0,
+   "solidity": 0.995,
+   "halfTurn": 0.978,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "6c848cea37a357a5efef1b15da8f45a5e2a61587401bc5ce6ab886e51a6c7b99"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc25/images/B9HRZR5AXI_0N6HAPXO_JV4TYEE99QF.JPG",
    "sha256": "7812fcc99d434a491e3c30daf7a95a73a8d703f80f9874304e78b5a515de4080",
-   "bytes": 4298071
+   "bytes": 4298071,
+   "file": "9ad7c55711682ec7.png",
+   "longPx": 636.0,
+   "shortPx": 286.0,
+   "solidity": 0.989,
+   "halfTurn": 0.97,
+   "score": 0.771,
+   "box": "tight",
+   "cutSha256": "e9939ec565d9121b63469fd7881a04400fb214ccda113b0a46b73ab14a42e737"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc26/images/B9MO-I21Y!SZ7ATC9!5!L6FW4KJYECT.JPG",
    "sha256": "e859e86e3192ce6dcc1e7da0ef12a763bbf3643551b5fa3149478e0a8e4b3808",
-   "bytes": 4302529
+   "bytes": 4302529,
+   "file": "84da942aa0bed9bd.png",
+   "longPx": 635.0,
+   "shortPx": 284.0,
+   "solidity": 0.994,
+   "halfTurn": 0.969,
+   "score": 0.828,
+   "box": "tight",
+   "cutSha256": "d9e92c17ff6522f8910f223128d32e88d2a1e17a95625c2c8bcfc8e12ad2e287"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc26/images/BA26YLHJNQ6T-XBE244PK2!_FCY5BBB.JPG",
    "sha256": "53e203b9aa51cac200a3d81561415f3400b5db8ecc80d36984d1997bcb6454fd",
-   "bytes": 4275043
+   "bytes": 4275043,
+   "file": "59f22842ac44083a.png",
+   "longPx": 565.0,
+   "shortPx": 541.0,
+   "solidity": 0.995,
+   "halfTurn": 0.979,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "11db5ba7543171bde7b0ae50835f672fda5610c4f6a688db8956b6f0a3f47f62"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc27/images/BAJYQTGOQQP6NBN-D2P4ISBF39USGEW.JPG",
    "sha256": "36b829b63f920c063ae21bc1e46a3ad2648072cbadc25209b8fc337d97f5e466",
-   "bytes": 4430480
+   "bytes": 4430480,
+   "file": "02dd8a118eb79b1c.png",
+   "longPx": 639.0,
+   "shortPx": 367.0,
+   "solidity": 0.992,
+   "halfTurn": 0.981,
+   "score": 0.82,
+   "box": "loose",
+   "cutSha256": "70cf09ad819e909c922f66d45c8b52fde787e63b678b48a3a28b567f62a9d767"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc27/images/BAPZMKLTDFWKDRQBVJM5NB!BR0T5WHI.JPG",
    "sha256": "fd058ce28e909900fb2b00de95736bb85f7394e3e22da526cfad2de23253fed0",
-   "bytes": 4275782
+   "bytes": 4275782,
+   "file": "3af6531e018b9584.png",
+   "longPx": 524.0,
+   "shortPx": 510.0,
+   "solidity": 0.994,
+   "halfTurn": 0.977,
+   "score": 0.748,
+   "box": "loose",
+   "cutSha256": "62dacbd687a929fc60190b99f46c8882a5ef36d13bbd56d239e5fc4212e39493"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc27/images/BA_HCY_140K3JS2B7E76SDACTB9VDUC.JPG",
    "sha256": "af2291e79dde02e304ff45a6ea1814e7cb27f1b721200086300506c876bf5853",
-   "bytes": 4277483
+   "bytes": 4277483,
+   "file": "700a189673cd80df.png",
+   "longPx": 408.0,
+   "shortPx": 398.0,
+   "solidity": 0.995,
+   "halfTurn": 0.987,
+   "score": 0.881,
+   "box": "loose",
+   "cutSha256": "e33799fc17decc2ca61f6f214a66a9ec1a89ce3086f9c19d854c6df03ad9bff2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc27/images/BB-MQPADFV51CQ9RROYZAZS2WQ-OKOM.JPG",
    "sha256": "494a6c29db8dd90c2a6c4e29690094f0edb8de59fbe742f5b8cf66217f7abce2",
-   "bytes": 4382380
+   "bytes": 4382380,
+   "file": "dea4ace1e31776d7.png",
+   "longPx": 271.0,
+   "shortPx": 270.0,
+   "solidity": 0.991,
+   "halfTurn": 0.984,
+   "score": 0.909,
+   "box": "tight",
+   "cutSha256": "b8f1294b145dfb41ffc85e11e194cc33342821ba938203d4e6087dee55989a17"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc29/images/BCEWWG423Z3!12AHD-11W1MEOC95SOF.JPG",
    "sha256": "dc4ce1213648731d205d43b6e60d047c081db7691239f39d4a58488c56417bd9",
-   "bytes": 5553478
+   "bytes": 5553478,
+   "file": "fc7f8fbf806b9f84.png",
+   "longPx": 630.0,
+   "shortPx": 316.0,
+   "solidity": 0.994,
+   "halfTurn": 0.965,
+   "score": 0.973,
+   "box": "tight",
+   "cutSha256": "1b66efd2ee9831d35cbf012ea7a048696579ff9dc15cd7cb9c9b565668dedd90"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc3/images/-UQXC4A7196Z02DE09F3W66XDWD6_!.JPG",
    "sha256": "ff752bf746237a306cc31084fea5ae069a531897d8083ff71c53ecabedb27493",
-   "bytes": 5537989
+   "bytes": 5537989,
+   "file": "24654f00fd251cc6.png",
+   "longPx": 639.0,
+   "shortPx": 374.0,
+   "solidity": 0.994,
+   "halfTurn": 0.966,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "c75132d8521192bc5dcb920acb8af878ebbb60bb3bd23f4789969114989109fe"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc3/images/0-5J1CG54PPM2F!W-PL7NIAAXKFY11.JPG",
    "sha256": "dd4d3247755ce85672ee96ef4d05daf306f82f736228aca0790da788aa7151cc",
-   "bytes": 4323065
+   "bytes": 4323065,
+   "file": "9571fcbe690d3d02.png",
+   "longPx": 629.0,
+   "shortPx": 301.0,
+   "solidity": 0.995,
+   "halfTurn": 0.957,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "997b2fbe7840095a42d47dc1c25e85218879cbcea7c5080714f2dfaba281427b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc3/images/0C5MYEMS69PW47CS9QBGF47M!C85D!.JPG",
    "sha256": "8c3362dedb4a45ff15a114c2002aa4ba67e98dd95a946cc19308415ddda179fc",
-   "bytes": 4282493
+   "bytes": 4282493,
+   "file": "41ae973ee484b9d0.png",
+   "longPx": 490.0,
+   "shortPx": 465.0,
+   "solidity": 0.995,
+   "halfTurn": 0.967,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "c3e8d640bbbe9c698b06f8f170d6a143b17c89812618eb3f0aef42c98c010819"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc3/images/0KTAG-WI7CVEEXJ4KXJSPZPVHIU!JY.JPG",
    "sha256": "c438c5719f6795834d6808097595742a1b5ce55d17e11e045770e994a708abcf",
-   "bytes": 5579078
+   "bytes": 5579078,
+   "file": "fad9affba53e161c.png",
+   "longPx": 631.2,
+   "shortPx": 233.7,
+   "solidity": 0.973,
+   "halfTurn": 0.978,
+   "score": 0.945,
+   "box": "tight",
+   "cutSha256": "4efcdb80d453b7dd4426b5d183d4ecd14c05fcf6706e93c9e71033f9a93c0fc6"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BD5IVP1GO_LM5G411FB43K6KGF23486.JPG",
    "sha256": "b3575cebf95ad06e6814a4abc673c561b756af80c06d68cffff2af080608c78a",
-   "bytes": 4399206
+   "bytes": 4399206,
+   "file": "94fad7458f51b9d0.png",
+   "longPx": 635.0,
+   "shortPx": 347.0,
+   "solidity": 0.995,
+   "halfTurn": 0.994,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "28c91a8d91cec2a2b1f5c958ddc47a4c8db2c0718240611311fb387b1af7ec82"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BDA2_CDA9_92ZUHWDF7LWWHYZYJ8N-A.JPG",
    "sha256": "cdd87b9b2f178e406cbdf20cc7c6d86cb7c4fd039e809640ff43078f3f21e27a",
-   "bytes": 4282307
+   "bytes": 4282307,
+   "file": "5dea86ccef8178be.png",
+   "longPx": 575.0,
+   "shortPx": 570.0,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.902,
+   "box": "tight",
+   "cutSha256": "7bf2bd1e78a6b6776132c4aa35caec0cd98a443d82731c9e2dfbea050a087328"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BDN7M_MDP-1VMFDWL2ZH!B_BB1LE9KI.JPG",
    "sha256": "07cc6d6170fda80f16c4ad584cfdcba27003a25db156d4a1aa53368067caa90a",
-   "bytes": 4334561
+   "bytes": 4334561,
+   "file": "d54c7cc48fffc630.png",
+   "longPx": 698.0,
+   "shortPx": 400.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.984,
+   "box": "loose",
+   "cutSha256": "b0854dfbcd01a3f3f9fca7e769887dfbfeed205ff7c3279a86cd4bc61ceb4c0e"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BDNUU48C3RN_IUOWYLRK9W3YSUWGNC1.JPG",
    "sha256": "036d2df1e28d4b8f9eda0cfdf593b05378b1c442ff8ed38e56d42e2d5ffb3b02",
-   "bytes": 4230762
+   "bytes": 4230762,
+   "file": "9db35bd84354762a.png",
+   "longPx": 632.0,
+   "shortPx": 218.0,
+   "solidity": 0.991,
+   "halfTurn": 0.958,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "0ed21a9a64a269ae0d3dddc2afec1660539bbee879a85b104f5b3514e54c5eb8"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BDSBM0K9P4MUFU-XWUG-TW1N97VZII1.JPG",
    "sha256": "069966c99d849b9f4b78bd988fbb41bd689d69a18696512d125a46a29563c892",
-   "bytes": 4249174
+   "bytes": 4249174,
+   "file": "6565b9026b01cbcb.png",
+   "longPx": 635.7,
+   "shortPx": 228.0,
+   "solidity": 0.988,
+   "halfTurn": 0.961,
+   "score": 0.976,
+   "box": "tight",
+   "cutSha256": "a49fbe677712bc676355241fd65f844616c44ef3ad25c4444e813770590cd8d9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BDSSF156GBUY-RIUS6JYR1TQ8IA49GW.JPG",
    "sha256": "bba68b4b5a86c2a582b4e943a94a5765f198da058efa071f88e1f842f0b111c2",
-   "bytes": 4287300
+   "bytes": 4287300,
+   "file": "7c8e6a37d0d13624.png",
+   "longPx": 401.0,
+   "shortPx": 400.0,
+   "solidity": 0.993,
+   "halfTurn": 0.983,
+   "score": 0.395,
+   "box": "tight",
+   "cutSha256": "be55dd6de92f0f0e9576c94e6c411dbfa7ad55718998a7afec7feef961134860"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc31/images/BEPI_TTX-MBA2RWIO4PH784I3RDL4Z9.JPG",
    "sha256": "7e0b45b127e02d14e9d1a296902ba0a0f1cba8aa3c0cebc926ed1c1544160966",
-   "bytes": 5682857
+   "bytes": 5682857,
+   "file": "5f31790ff2165af7.png",
+   "longPx": 434.8,
+   "shortPx": 424.2,
+   "solidity": 0.982,
+   "halfTurn": 0.986,
+   "score": 0.903,
+   "box": "loose",
+   "cutSha256": "2adb983a85ea4c38cf68e5e06ac17c7a59149698f19f92369163b7f69bf21c1d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc31/images/BEW-HYEV744QRSR3MM-AIL1BK30A6IO.JPG",
    "sha256": "8908d3c99fe908ac8ebd5464116e00ce6b12c2c3e855677cdecca48eca70016d",
-   "bytes": 4950507
+   "bytes": 4950507,
+   "file": "b594c94f2e87949d.png",
+   "longPx": 562.0,
+   "shortPx": 559.0,
+   "solidity": 0.996,
+   "halfTurn": 0.994,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "f294c75a316a80b8a1187d0d6df5fd9adae69e6621ff7d447e36d59e12f2dd73"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc31/images/BF!U9VFHLYWMEGKZ5TRPZ1E2W!SOPFR.JPG",
    "sha256": "43c1c1f942c01cc771ace5b3f266cd85310dffe5cd047d22a5212759ba6f3533",
-   "bytes": 4330093
+   "bytes": 4330093,
+   "file": "8b17185c3010d29a.png",
+   "longPx": 637.0,
+   "shortPx": 363.0,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "d433c62d58f47d8c18b8776ac9e192e0eec40d6f1e71a7750fc638200df5de26"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc32/images/BFHN0JX1H8!PW!!DO2UD--XAHWXS9JZ.JPG",
    "sha256": "0390dce0b6a0ac45482805e5ad5f3cfb7b9e7715d08461b706a4552a425b9d82",
-   "bytes": 5606338
+   "bytes": 5606338,
+   "file": "717119f778716b13.png",
+   "longPx": 289.2,
+   "shortPx": 283.7,
+   "solidity": 0.992,
+   "halfTurn": 0.99,
+   "score": 0.887,
+   "box": "loose",
+   "cutSha256": "4caad875304810e370cbfd96a7a87cd0ac41e2fa9a4456b19ab15adbf221deb1"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc32/images/BF_3UI96ES!WIBSBOAUWFV!X5ERS90U.JPG",
    "sha256": "f60a90da58842a6ebc869da9389243e656e0e4b3c68d8f2b7529e3a8dd86785a",
-   "bytes": 4956800
+   "bytes": 4956800,
+   "file": "fbe1fd0c64b01ba9.png",
+   "longPx": 633.0,
+   "shortPx": 317.0,
+   "solidity": 0.995,
+   "halfTurn": 0.996,
+   "score": 0.978,
+   "box": "tight",
+   "cutSha256": "c434581d6e2d734a5b17e67381ad35f420a246ef849a703e67e3c0ff6002d4ab"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc33/images/BGT-Z!Y030KQE_10JBDHS8BUX0R_YM7.JPG",
    "sha256": "90ed50bc7c2fc56b990d87610fab12c044c395fb01920d0503409df338bd8841",
-   "bytes": 4294496
+   "bytes": 4294496,
+   "file": "541f3fef48f3e27c.png",
+   "longPx": 469.0,
+   "shortPx": 432.0,
+   "solidity": 0.995,
+   "halfTurn": 0.986,
+   "score": 0.523,
+   "box": "tight",
+   "cutSha256": "2242cf410be2fc337a2477a0a6c395e8908069e9ed93ae34ab5fe597107727e4"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc34/images/BH1N_M0T73F2L-2HPA31AP_F9V_DE7D.JPG",
    "sha256": "b99564210de637dec4a8f95fca66f9452b63e546a6b0bf6b7b4cf4401fadc8d3",
-   "bytes": 4246325
+   "bytes": 4246325,
+   "file": "07870dd0057bab5d.png",
+   "longPx": 636.0,
+   "shortPx": 320.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "0d2858dfdddd01158c98a0000019d7fa24786f587fff6d05ff7aaa3414f22780"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc34/images/BH40FYXBFJ0EXS!6_NZHU-GNG7NXEOT.JPG",
    "sha256": "a39182c91cbf8e4d44f6199b277f2031ae519033a88f29091ca112f0eecad178",
-   "bytes": 4309872
+   "bytes": 4309872,
+   "file": "12dcfb8a7aa67dea.png",
+   "longPx": 485.0,
+   "shortPx": 456.0,
+   "solidity": 0.995,
+   "halfTurn": 0.966,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "e3d076c1771f0c777fc3ac84e99f8580e437bcf837b8ccc908a93e17be4b57ed"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc34/images/BHAJBAFU_IHOTDDICX2K1FBD!WUJEMX.JPG",
    "sha256": "166e6d01eb79e2fa10b0cf9c10dd41f6337fa31a21d6b4067f5c02cc9b1f0f2b",
-   "bytes": 4283888
+   "bytes": 4283888,
+   "file": "28851f0ca23a213c.png",
+   "longPx": 636.0,
+   "shortPx": 228.0,
+   "solidity": 0.998,
+   "halfTurn": 0.979,
+   "score": 0.991,
+   "box": "hand",
+   "cutSha256": "6dacf0b73f97b2f2cc48ee4b64c72b169575993c6a030d7441a3c26adf850114"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc35/images/BIF!G5WANO6!17XC31ISF5JN1K_R8FF.JPG",
    "sha256": "60cbc83fc79ef74db70ca573fdab08d0821805349ce5c26b51aa19856c5ad3b2",
-   "bytes": 5677235
+   "bytes": 5677235,
+   "file": "7ac8606b615d788a.png",
+   "longPx": 618.0,
+   "shortPx": 603.0,
+   "solidity": 0.996,
+   "halfTurn": 0.97,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "51d7d92b5621da5278393b3f27e290fa27b49c41c0bbfdf90c387f72e25fee8c"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc36/images/BIV6M7Q3YFJ97KLV__Q5DAZT9T9LVVZ.JPG",
    "sha256": "02ad5963408584fc3b30dae2e3db20e0efe28c9b5a66708d5cd533b4a7535e50",
-   "bytes": 4278076
+   "bytes": 4278076,
+   "file": "fe8c1bb1f86e8655.png",
+   "longPx": 545.5,
+   "shortPx": 442.7,
+   "solidity": 0.993,
+   "halfTurn": 0.986,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "b1be465b382dcf0090b469d0c811cbc1c00eae6a453a1bdae6e01fd18460c983"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc36/images/BI_ASWP08WNQFMD8S1-HZ3UMJ780OAI.JPG",
    "sha256": "8b505c3bf796b09026ebebe676c1562be5bd3d55fc71b5b515043a4143806b54",
-   "bytes": 5536588
+   "bytes": 5536588,
+   "file": "74e56b4e0bd547fa.png",
+   "longPx": 633.0,
+   "shortPx": 315.0,
+   "solidity": 0.994,
+   "halfTurn": 0.967,
+   "score": 0.974,
+   "box": "tight",
+   "cutSha256": "b08a686418327d940a34a08991b4ec3de38a700bab2b27066dbe42d642abc729"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc36/images/BJD82F1QHVXZGLC!EP6MWL07C8LJEP7.JPG",
    "sha256": "9280b06e0a7bc86f60aa4e584cbe6e16fe32b72a0afd7faa8d779ecf6835e21f",
-   "bytes": 4360206
+   "bytes": 4360206,
+   "file": "27f3e62b6d6cc8bd.png",
+   "longPx": 639.6,
+   "shortPx": 256.0,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "c78e1b3692e04eb7654bf889293a1636a5adcc75f20c801bef36fcdc8f77bc74"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc36/images/BJFYDJMWSCTBAI71XSS4-14SR4!G1DK.JPG",
    "sha256": "3604197a78f34187e887de7e0e7bbb3b8efd618a1f67748b38c4fa73a4b80d9d",
-   "bytes": 4561166
+   "bytes": 4561166,
+   "file": "8023897bd91040dd.png",
+   "longPx": 299.0,
+   "shortPx": 297.0,
+   "solidity": 0.994,
+   "halfTurn": 0.987,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "4bd0e1f1de946c2da98f6ed6ace1ee9c681008f15cbe16155ad74672e39a67b3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc37/images/BJV3ZLL4X!-NJCWBNDHSR_8CL!WXY5E.JPG",
    "sha256": "382f2265af251440f9a234a4e9191dc129d49c6b36b757b27241bdb0139c5d1a",
-   "bytes": 4199968
+   "bytes": 4199968,
+   "file": "7367881f25582676.png",
+   "longPx": 571.0,
+   "shortPx": 535.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.909,
+   "box": "tight",
+   "cutSha256": "4f505161fd58956ed30ff56439c0c66cabe855d715d44d1fd04f8c53abac9cc9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc37/images/BK5S9X7D9AZ!WIYH69I54E7WO6BPS8B.JPG",
    "sha256": "ccee10545bfed91b8899f379d45a9d3389380e176f2f833bc6f30fb2b1894b1b",
-   "bytes": 4359483
+   "bytes": 4359483,
+   "file": "b62e5ea8a5896ea9.png",
+   "longPx": 599.0,
+   "shortPx": 591.0,
+   "solidity": 0.996,
+   "halfTurn": 0.975,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "fa1984a3d33c738201b244a62774d933f6260a36dcd862284afeacd5cb7087bf"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc37/images/BKAA_L0IQCHFVXA4GPVNWI53OOULGI8.JPG",
    "sha256": "23b5b1c3f1f5c58a671abce80844a9ffb53914fe724a66d60115c18b23c0828d",
-   "bytes": 4269449
+   "bytes": 4269449,
+   "file": "0de08d23d5ab047e.png",
+   "longPx": 606.0,
+   "shortPx": 600.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "338d5b39a543b0ca2f8b4166ed88551ff07cc3e382e0d103be8c918a38f1768e"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc37/images/BKLPV419JIICQO_6UU162YTPILC-I74.JPG",
    "sha256": "cea22691ed9d385608947a5397985d4416f8fdb7bfa714fdc0d11d5613364042",
-   "bytes": 4238233
+   "bytes": 4238233,
+   "file": "b44c866359c2476c.png",
+   "longPx": 629.0,
+   "shortPx": 223.0,
+   "solidity": 0.987,
+   "halfTurn": 0.964,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "72619eb29833d74790fa49652d3a1e5ca2bdb9738f20d14563d0f5b1b91f3d21"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc38/images/BLMIXQ6HFN4PP2WURR11!4EGXB7YAAI.JPG",
    "sha256": "e6f34775e1819e79704d11787cc3abbbd9f919f11163767a801bc0cfa3b61c37",
-   "bytes": 4332985
+   "bytes": 4332985,
+   "file": "714c16fee8aac44e.png",
+   "longPx": 644.0,
+   "shortPx": 390.0,
+   "solidity": 0.995,
+   "halfTurn": 0.848,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "870927cd2de8142e8caa4e027101d639c1f1fbefbe8f521558c495f5d4c20b40"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc39/images/BLUKFH317TWB_7Q8H17RH1YE27WP92S.JPG",
    "sha256": "62bfcf5adbccd1a986d4b33a255ac02e8e7f147e306625a796c7cdb70c9614a5",
-   "bytes": 5472806
+   "bytes": 5472806,
+   "file": "48fada9236a47f6f.png",
+   "longPx": 608.0,
+   "shortPx": 221.0,
+   "solidity": 0.99,
+   "halfTurn": 0.963,
+   "score": 0.967,
+   "box": "tight",
+   "cutSha256": "84647f6f3d3459bdcca3a92f03f06373361abaa15b3706e3ec3e2d303159dad4"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc39/images/BLZOA_X7YM3F6JT3F57MRT1XAXYVC3K.JPG",
    "sha256": "0c0c0d8b853d06cfa492e9ba1a5c519a666e385bb191e61e8603807364d8227f",
-   "bytes": 4323218
+   "bytes": 4323218,
+   "file": "6dd8f45ee4af5004.png",
+   "longPx": 506.0,
+   "shortPx": 504.0,
+   "solidity": 0.996,
+   "halfTurn": 0.98,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "244169c2751b47f1df63962b68290f3800318eb49f56ed67a146d08273cb5e4f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc39/images/BM445NZKQ2SPMQR24H1_KOH8N9HH7RW.JPG",
    "sha256": "ce8de616f47e41a7dd263a9e2ded247b9b159a6b89b6736cac447e683ab54c18",
-   "bytes": 4253066
+   "bytes": 4253066,
+   "file": "18417b47adbe5147.png",
+   "longPx": 435.0,
+   "shortPx": 427.0,
+   "solidity": 0.991,
+   "halfTurn": 0.989,
+   "score": 0.698,
+   "box": "tight",
+   "cutSha256": "09e038e330844a2d66cd70d5b244169a24de8cb2d59dda10179a5f9f0bf4fd61"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc39/images/BMF63MWX--QWD!C_LZ9V-O7YLN-TEFZ.JPG",
    "sha256": "7f68a7fe9f39dacafbfcd128d5a1ffbe0c41ecd392f412df9adf75bfb684beee",
-   "bytes": 5679391
+   "bytes": 5679391,
+   "file": "578a5605a2f6857a.png",
+   "longPx": 632.0,
+   "shortPx": 346.0,
+   "solidity": 0.994,
+   "halfTurn": 0.97,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "34c485feab385959bcf0c4473a3068c19f450366af3be9b6febf5640f542e1c0"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc4/images/151KIGBL1D!I6ZSWT8F4F0Q3J6EJ4G.JPG",
    "sha256": "e5016dffa9746306f117cdabba02a57c1010b8bff13d032af21ea7df8fa52126",
-   "bytes": 5254586
+   "bytes": 5254586,
+   "file": "86ee746ddcdede0c.png",
+   "longPx": 364.0,
+   "shortPx": 362.0,
+   "solidity": 0.992,
+   "halfTurn": 0.985,
+   "score": 0.815,
+   "box": "tight",
+   "cutSha256": "f92872bc882eee32a5f27755638ff132a981d9be049524092de04dc577e84c97"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc40/images/BMO54A!8_K!H12A5IGFSW6TTDE-ZP4E.JPG",
    "sha256": "8324381d48484e40da68e2f0b9b7fd9bc082aaf9cef652700894c17d5a70f2e1",
-   "bytes": 4332663
+   "bytes": 4332663,
+   "file": "18450c3d2540af93.png",
+   "longPx": 636.0,
+   "shortPx": 297.0,
+   "solidity": 0.993,
+   "halfTurn": 0.981,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "a3c6639d06dc2f45a9c857f31dcf11af023349c65c2b2a338399ac2dbe4842f2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc40/images/BMPZ!7A!-EGAJIEXT2AOY!7R5K53KK7.JPG",
    "sha256": "040e85bba26557af4ef32ffa010fb604719a491ea7b885eccf543bf65199a864",
-   "bytes": 4350365
+   "bytes": 4350365,
+   "file": "c91f8df7aefbe16c.png",
+   "longPx": 636.0,
+   "shortPx": 400.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "0346c6cc2d3fc29313a16358aec5dcd2a76b8f09ee2e4f2289ea2eab24a48687"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc40/images/BMQADVYDQ7BVK0Q5IAWF_G-86O11MY4.JPG",
    "sha256": "62ddc7b1d360f6c8f754ad8e1ef9994c74409a0d1a380e9fdf1c1443e92792e0",
-   "bytes": 4270382
+   "bytes": 4270382,
+   "file": "6e47fca45b3676e1.png",
+   "longPx": 638.5,
+   "shortPx": 231.4,
+   "solidity": 0.989,
+   "halfTurn": 0.962,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "19c3dcdd58a0ede68b7f5f1f0289bdd11539082a3dadf5da0baa08264deab7ce"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc40/images/BN3KOCE45HX2Z48VY_CLQYS6UG425O!.JPG",
    "sha256": "ce913f3376adf3936fd26e095e2d8ef4a1c098c578670886fc07c20c3e5d35cf",
-   "bytes": 4311947
+   "bytes": 4311947,
+   "file": "76ed68444bd44a9d.png",
+   "longPx": 561.0,
+   "shortPx": 537.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "6057101c435fced142771aa0c7c10fdf84c97fbbda08ba7b1ee48295540bcc9b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc40/images/BNE46T30VAMW0YQYYT0HP05K5S8OCNI.JPG",
    "sha256": "1ca9083a4c862dbefc63fb91c023de3ecb6cf76a5102be5c095809df0f69244d",
-   "bytes": 4832423
+   "bytes": 4832423,
+   "file": "d4f8e6214e4fa58d.png",
+   "longPx": 607.7,
+   "shortPx": 226.0,
+   "solidity": 0.986,
+   "halfTurn": 0.959,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "aa77713bbdeadcb1ef803a84e37e6aecfa711fdce8fc83883058cb8237c17c0f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc40/images/BNER_2!OE6J0J_IRFJV09MA287Q1I4Q.JPG",
    "sha256": "ca48b8e98d94ce051353d4faadccd219301366f2b9418478eaf72d8d51894655",
-   "bytes": 4323763
+   "bytes": 4323763,
+   "file": "e10f8bb463b81772.png",
+   "longPx": 398.0,
+   "shortPx": 389.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.902,
+   "box": "tight",
+   "cutSha256": "a5dccc66bf44b4354a4f57dfd5f04392f24de58ea29933893d609ecc5633a4db"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc41/images/BNLU2-0RQ7EF3HDAF1VUYBQIFXAR199.JPG",
    "sha256": "b98aeeb37fdf31819e0d7f0dd95a4d3136e03b355330f5dd01b4ca8f1533b221",
-   "bytes": 4288245
+   "bytes": 4288245,
+   "file": "15ec7ddb19df26b4.png",
+   "longPx": 525.0,
+   "shortPx": 515.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "5fa3dfa4309b9614df1181f06404c653ea4f778f966bbe524c5811a684b2eb19"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc41/images/BO3_KJ_I6_1YB!8RF11YCSMGL5-D9LZ.JPG",
    "sha256": "52a5a41b10fda95310900c84aae955d7294a06371128caed406d71c6a2d554e1",
-   "bytes": 4289852
+   "bytes": 4289852,
+   "file": "e5f08cf0a4feb6f4.png",
+   "longPx": 442.0,
+   "shortPx": 435.9,
+   "solidity": 0.995,
+   "halfTurn": 0.976,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "7e3d6ec2ceef3e939fe8f305f0e59843a733a22fea588186f5775839dfeb7b3d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc41/images/BOFO_T9FWD1M2MZL12SD5WBLWW_55CJ.JPG",
    "sha256": "18463938fa6e91448fae855ca721089eace53ed7f636beec32634ff9ca000d2b",
-   "bytes": 5770537
+   "bytes": 5770537,
+   "file": "828462611fbd89e0.png",
+   "longPx": 433.0,
+   "shortPx": 431.0,
+   "solidity": 0.996,
+   "halfTurn": 0.996,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "ef33f831cf89291f4854c68bf6b01d398177af5815137a4182d3f716898b90ee"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc42/images/BP-AK!0UC4VGOD5YO82TFRCF2OKM1EJ.JPG",
    "sha256": "51a386444e2ab3dbdcea4749ce53aafa4bad9b39ac722933465fdd092a79b930",
-   "bytes": 4270665
+   "bytes": 4270665,
+   "file": "e38b56e5deeef34e.png",
+   "longPx": 398.0,
+   "shortPx": 392.0,
+   "solidity": 0.995,
+   "halfTurn": 0.982,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "3b21a44944a69aab2295e63dbc8cdba2252a4584a345593a450267ebdc3832d7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc43/images/BPHE8UHU2HTVAQX7WW7EBDNAT0!7SMV.JPG",
    "sha256": "392218dcc6b660c3e365f15b14e976d7602390c2e799fced45bad7c2a738e9c7",
-   "bytes": 4306668
+   "bytes": 4306668,
+   "file": "11c281fb87d10104.png",
+   "longPx": 609.0,
+   "shortPx": 602.0,
+   "solidity": 0.995,
+   "halfTurn": 0.97,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "051ae0e8638ea98b7858373af8c069f8d3e13a72183e1a3406b12bb57765dcc7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc43/images/BPU0766R_LM6GL1V-8BP27BG8!I3159.JPG",
    "sha256": "5e2c83ab522bc7182969c1186d9f0a27ae73089e4a7e40ff71dc53bc3edba8e2",
-   "bytes": 4328817
+   "bytes": 4328817,
+   "file": "90c7f900172e138f.png",
+   "longPx": 506.0,
+   "shortPx": 491.0,
+   "solidity": 0.996,
+   "halfTurn": 0.981,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "c0493deb507f517d6110c1f2c5a72ef937f2aa5e983ae8aefc509bfa57a23844"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc43/images/BQ3RTQZ1FMB0L4Q7Q74PO7XX_RCX-5B.JPG",
    "sha256": "9581e791d9a53d81bac7010d6b71b24839497d721a95bdfccdd3c2dd9fdefc28",
-   "bytes": 4221729
+   "bytes": 4221729,
+   "file": "e3c952140be871f4.png",
+   "longPx": 634.0,
+   "shortPx": 390.0,
+   "solidity": 0.995,
+   "halfTurn": 0.972,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "818a6b335ed2b46dbdc7474c6257a2aeb720eb24dec975cc238cbb02cbfe86f9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc44/images/BQG22J9OV42M69_GI!QIYMG9R187!38.JPG",
    "sha256": "410c2517c2707e35a8c7c8f435de9e7dd3cedc66a42cf80dead734789b16bffe",
-   "bytes": 4502961
+   "bytes": 4502961,
+   "file": "5e3d125277fcd3d6.png",
+   "longPx": 638.0,
+   "shortPx": 322.0,
+   "solidity": 0.994,
+   "halfTurn": 0.985,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "564e1511f757323371e39c04bd85723e186beaf56c820290978882fb7f689bbf"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc44/images/BQPJXS6!9V3P09_4-U6CR7GYOVEPTQO.JPG",
    "sha256": "a9f06cbfedb11df6447fea7920631583fc3d44a804de19fe46564ec0ac77883b",
-   "bytes": 5645832
+   "bytes": 5645832,
+   "file": "7b941608b6570d20.png",
+   "longPx": 499.0,
+   "shortPx": 434.0,
+   "solidity": 0.995,
+   "halfTurn": 0.981,
+   "score": 0.912,
+   "box": "loose",
+   "cutSha256": "fb620c26a4188817ce9ff9799dc8d76f4cd1ac9ca970e16df5871e545818cf6a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc44/images/BR43-B8CY_27KA6M_OR21ARL-A03TT1.JPG",
    "sha256": "b0a888141e1b8ffd3fe04e38f1db1eebb7d094b2f3de48b4513d77cbb03182f1",
-   "bytes": 4460815
+   "bytes": 4460815,
+   "file": "cf0befeb2da338e9.png",
+   "longPx": 365.0,
+   "shortPx": 357.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.976,
+   "box": "tight",
+   "cutSha256": "75711254a9dd8d25069c52a6396d4c1be6f3f4435abdb234affbc176f0c6795c"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BRK11LX9-RXVT9NNQ_NF5DVRQR98B6K.JPG",
    "sha256": "5db131089de51900d2b0ddc81e8470c49a3e6fec4782ff5a718f935b8efefac6",
-   "bytes": 4346445
+   "bytes": 4346445,
+   "file": "c4fc45c64448a771.png",
+   "longPx": 637.0,
+   "shortPx": 301.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "dbc82ad59df09800eb11fa779f884da8b531b03abb733d554795be9d715e23e3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BRW23OI5UOJ_3LVX3JDFBRX-UA1_!R7.JPG",
    "sha256": "8d15a3546d0aa069a81bb72d3b2c75ba21786c26d79e570c7dc447458d05b5fd",
-   "bytes": 5311528
+   "bytes": 5311528,
+   "file": "09b0df54c69ca359.png",
+   "longPx": 608.0,
+   "shortPx": 219.0,
+   "solidity": 0.99,
+   "halfTurn": 0.968,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "306122086209bd59dd38660bed2335123a426f0f675c7946b85eb21b318b881d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BRY3AH7DX6URGDPOW6584_3-328XF36.JPG",
    "sha256": "d5f7f52b7edcad9248fb07fd3bdd09fc0b03d1cb45f13bd209cf523b00a1e250",
-   "bytes": 4292449
+   "bytes": 4292449,
+   "file": "590f06b4c2ca1a8a.png",
+   "longPx": 631.4,
+   "shortPx": 223.8,
+   "solidity": 0.987,
+   "halfTurn": 0.952,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "622215b4ce4ffd1b5e8960916deeb3c256b539558d5ebdcbc9761ac0d5f8012f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BS!RI6WV418AGQP91H737WP_H12DSU0.JPG",
    "sha256": "c78fcf6e8f96e35beae23047991f9250e41495a391bcc750cd1b8eaecd3275b3",
-   "bytes": 5521178
+   "bytes": 5521178,
+   "file": "37bb890a85402456.png",
+   "longPx": 632.3,
+   "shortPx": 322.0,
+   "solidity": 0.995,
+   "halfTurn": 0.976,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "d24fec5fac85d0547105457f47ed400f756056013b06b6b5a484fc86a1a1dc93"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BS0BYJ9XV56P8ON5J-430UK9BO_BYJO.JPG",
    "sha256": "1b5b2ed313b1d98a4494ac32dcbcd38251fdb8b1cf2f8293f1d4a3640b547419",
-   "bytes": 4340928
+   "bytes": 4340928,
+   "file": "110c0a53f5cf4349.png",
+   "longPx": 423.0,
+   "shortPx": 417.0,
+   "solidity": 0.995,
+   "halfTurn": 0.987,
+   "score": 0.779,
+   "box": "tight",
+   "cutSha256": "521ece03693d845bf209fdc9f33dd1563ee649aed1b97d8a5ff59a01e4ac4788"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BS1ZA1MKNO76OOC92!75E2WN9Z8529W.JPG",
    "sha256": "66c1e11dbe82ee4c9c4ef8a950a762f8b0d615ad973e5fee03880dfcc0a418ca",
-   "bytes": 4287820
+   "bytes": 4287820,
+   "file": "3e067784520b8cdf.png",
+   "longPx": 640.2,
+   "shortPx": 330.3,
+   "solidity": 0.992,
+   "halfTurn": 0.975,
+   "score": 0.957,
+   "box": "tight",
+   "cutSha256": "1d0d223a4e30f45ee9241efdb0396a13cd90377d208128b9527203ac7acbb6c2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc45/images/BS5YPKF-NTLZGY314GG8ZAQ0F0Y4D1K.JPG",
    "sha256": "6d4361f7b61671a088b3dc85015d29d6eefc652670260bfe68ceefe5099ac8d4",
-   "bytes": 4356363
+   "bytes": 4356363,
+   "file": "910011152b93fed1.png",
+   "longPx": 508.4,
+   "shortPx": 499.9,
+   "solidity": 0.995,
+   "halfTurn": 0.801,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "894db0551eb02cc7ce3efb513db25b2b2df051cbf423ef9d4795b37a09f0d2c2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc46/images/BS8S2P4XBU4-GC1PP0V!4BAUSQ5OVY3.JPG",
    "sha256": "ec2db90d76bf3fb4875c1b636fe93cb5ea54347476c1d2f5ab6c9201dbe657f6",
-   "bytes": 4336447
+   "bytes": 4336447,
+   "file": "022d1fce066be870.png",
+   "longPx": 514.0,
+   "shortPx": 505.0,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "9b995158f68ab3c5bfd7a1db0afa56f0dd43b90cc6266684799d838367a0d8bb"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc46/images/BSG76RF62K_9KLTS-K_UMSJ1EHJYPP9.JPG",
    "sha256": "9fbbc47f4b40f27afbebdb87bbc3df679b7dab4095250c0e7f9e777418c5cc95",
-   "bytes": 4321334
+   "bytes": 4321334,
+   "file": "ca06bcfae0ae8964.png",
+   "longPx": 553.0,
+   "shortPx": 542.0,
+   "solidity": 0.996,
+   "halfTurn": 0.975,
+   "score": 0.945,
+   "box": "tight",
+   "cutSha256": "89a57539e6d0667e22428c55135ec02d86d0f54647160ad33dbd3306b7759886"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc46/images/BSLZ3Z54FN2LXEW!4!4YUDDEE0MY55C.JPG",
    "sha256": "2d4d331d2c99dd4b49da2388c66e0c84ac6b214d2b3211a5db658aa1ddc868e1",
-   "bytes": 4311881
+   "bytes": 4311881,
+   "file": "3e837a9e5a3afbf4.png",
+   "longPx": 443.0,
+   "shortPx": 441.0,
+   "solidity": 0.995,
+   "halfTurn": 0.981,
+   "score": 0.947,
+   "box": "loose",
+   "cutSha256": "d80da01deb08f1d56d54f474e22eba1baf4b1c7ee58bd34c954b003c4001e5c4"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc46/images/BT!D5IUF!V71N1R7M93UMHZPCI1HL-5.JPG",
    "sha256": "c29e7b636e044372589fcde23779b431e6fec95c168775c4b100527fef5b4c19",
-   "bytes": 4341613
+   "bytes": 4341613,
+   "file": "a31aea9eea20248b.png",
+   "longPx": 639.0,
+   "shortPx": 635.0,
+   "solidity": 0.996,
+   "halfTurn": 0.971,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "e53feb5abe68663e9c9af271553a4421e72830d253545eab1276674108403b3d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc46/images/BT2NW1FM2FEBS!Q5!MC1!DZVZU89AU1.JPG",
    "sha256": "503b7625c5f118b7d05c1d02d123aa6b16ca52a94d7cd4f32990e1aba0c9171a",
-   "bytes": 4308065
+   "bytes": 4308065,
+   "file": "670ba2274e8029af.png",
+   "longPx": 636.0,
+   "shortPx": 259.0,
+   "solidity": 0.981,
+   "halfTurn": 0.941,
+   "score": 0.855,
+   "box": "tight",
+   "cutSha256": "abde97726d7bf35932e7e4a3eb1d1ea4f212a522c27f192736466531df73e905"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc47/images/BT43N8WH5-M4-R6!03JWXYGL8PJHWO6.JPG",
    "sha256": "af8fabec8bc272b360feb20f667c3fa1af99ac85b9c580f821e0048b40beb12a",
-   "bytes": 4197011
+   "bytes": 4197011,
+   "file": "adc52fed3d45c52e.png",
+   "longPx": 632.9,
+   "shortPx": 229.9,
+   "solidity": 0.987,
+   "halfTurn": 0.961,
+   "score": 0.988,
+   "box": "tight",
+   "cutSha256": "07b6cc714517807d84362f568c970ed4a2acfbd932e4d0242f3354cbee540591"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc47/images/BTWFNH4W7BOEI8R__I08VN-REU8F2OU.JPG",
    "sha256": "ea3c2f90a5a7317a62d346e75c48ebd28c4dc0daf1403cd6ad3a635f8442da75",
-   "bytes": 4306155
+   "bytes": 4306155,
+   "file": "e9cd7cf305f83ce4.png",
+   "longPx": 593.0,
+   "shortPx": 585.0,
+   "solidity": 0.996,
+   "halfTurn": 0.985,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "44a8de589d1ad4003f2444ab1ec254cc12dcc347d070c15f9d2b7dadb8e7abb2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc47/images/BU305P6LFUNZ0X!9DF3WNR0840O2D!2.JPG",
    "sha256": "887b3283f26721411e7e338f2779af2d18931cfbce50063d003487f841475fe7",
-   "bytes": 4455892
+   "bytes": 4455892,
+   "file": "bf4d11b08c038514.png",
+   "longPx": 446.0,
+   "shortPx": 435.0,
+   "solidity": 0.995,
+   "halfTurn": 0.979,
+   "score": 0.978,
+   "box": "tight",
+   "cutSha256": "26e97442a90f9e4c95021d24a277b1c84754ac01c6cbda5a3e55167202fe2556"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc48/images/BUC!3LDU-!Y8M6Z1W-DJWXVBX!L5TC4.JPG",
    "sha256": "4a1cdecb840feb8639e5081a1c9f643b66f2292e0bb9be31f02ad5141d1b19c5",
-   "bytes": 4298827
+   "bytes": 4298827,
+   "file": "19efecf701c70f3c.png",
+   "longPx": 632.0,
+   "shortPx": 314.0,
+   "solidity": 0.995,
+   "halfTurn": 0.973,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "bdb6cc4cac5401cc2db91cd2d53a6a02af946bfeb9c5893cee8df53ac3e4ec75"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc48/images/BUHRAY573!_WGGP_4QNFZB67MWFQETV.JPG",
    "sha256": "3d3bdc9a48d496d51987e077b6ee0fe18a9f1c7a25389e076c2ae97fb3d18236",
-   "bytes": 4295171
+   "bytes": 4295171,
+   "file": "9cef60a68f8cd63b.png",
+   "longPx": 353.6,
+   "shortPx": 346.6,
+   "solidity": 0.992,
+   "halfTurn": 0.981,
+   "score": 0.56,
+   "box": "tight",
+   "cutSha256": "ffaedb5eff12314f0bb4e0cccd3971ca2657ee75ef6326e09e8db42f5294f51f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc49/images/BV5-E39Y_3TMEYKD9M54YUU0KV6T4SU.JPG",
    "sha256": "8e7dffae38995cac2ee6dc2c5eeda92bd95dc962b0f596270aeaa273defdbc08",
-   "bytes": 4280341
+   "bytes": 4280341,
+   "file": "b9e8c4819247504e.png",
+   "longPx": 635.3,
+   "shortPx": 329.4,
+   "solidity": 0.994,
+   "halfTurn": 0.976,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "149fdc5f7a579504078cef9ddc9b0ab704381ea7886ba3f9c5450e6c4200c474"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc49/images/BVJFH571NR3U2PI1WGQX3PS!-OKLI31.JPG",
    "sha256": "c5c70f59527c664ac12a7d69de6702646c31b8ffb40cc45924b628ba5bc43555",
-   "bytes": 5672092
+   "bytes": 5672092,
+   "file": "cdda74981bf731d5.png",
+   "longPx": 614.0,
+   "shortPx": 599.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "0bf8bd3f5a9b65f7b2e9b2df7db25f77d201894a4796843356b476befe885e7b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc49/images/BVZ7NZ!GP-2_TSFQLBKYB69EM!NV5W1.JPG",
    "sha256": "6f04672be4d3baf02789bda8b592f3f67ed0754f1bb189ccd5f55f68f62fda1d",
-   "bytes": 5623405
+   "bytes": 5623405,
+   "file": "f311b2780bd83973.png",
+   "longPx": 641.0,
+   "shortPx": 606.0,
+   "solidity": 0.994,
+   "halfTurn": 0.979,
+   "score": 0.863,
+   "box": "tight",
+   "cutSha256": "1c2b5c2e4d19dca4ccb6540df77449b295e6fa78b4921abeb3ad8db03e1806b6"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc49/images/BW1-LPC5HQMO0ADAAHIT9ONU85KVJDJ.JPG",
    "sha256": "29936ee33dddc80321e23497a8feba4939926c8477af681260d406e1cf29694f",
-   "bytes": 5659274
+   "bytes": 5659274,
+   "file": "a5174d0a10a093a1.png",
+   "longPx": 629.0,
+   "shortPx": 340.0,
+   "solidity": 0.994,
+   "halfTurn": 0.971,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "edb9122e7998a8422f996333d3b3e9f413f2c770982a7c2ee04cd7c40d438aeb"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc5/images/1TSVVFPX-6TGOIE-3XPDP8LQDW02XX.JPG",
    "sha256": "0fc5bcc552e76a30b4eab54739eb8ebc6a5b6282089d4ab736c91a1fc542acda",
-   "bytes": 4151107
+   "bytes": 4151107,
+   "file": "c22a9a0e2c6b6471.png",
+   "longPx": 647.0,
+   "shortPx": 437.0,
+   "solidity": 0.998,
+   "halfTurn": 0.985,
+   "score": 0.977,
+   "box": "hand",
+   "cutSha256": "da3427ca3df463e559843d6a6d63d2632bc2693e015b0fc1497d9d37af22fa13"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc5/images/1Y4YVMCIMGOR0--R_0JXR7_O_NJRSA.JPG",
    "sha256": "2874c4be357c98a9b8a70ac91309160c421871aff9679ba667317f3041f2c2e6",
-   "bytes": 4359506
+   "bytes": 4359506,
+   "file": "56578e2fb4ba6185.png",
+   "longPx": 272.0,
+   "shortPx": 271.0,
+   "solidity": 0.993,
+   "halfTurn": 0.971,
+   "score": 0.979,
+   "box": "tight",
+   "cutSha256": "a6ed03bc729b2d50e784694c9417602ac9c7a83ed887fde7bd788fc15e25a261"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc5/images/22UZUEU!GY!GI8Z9LIDO1YWX5H!8-Y.JPG",
    "sha256": "8453dab68084c659c7fd2cbd968d3beec45298fd5f84968f2782ea0d4690f54d",
-   "bytes": 4353269
+   "bytes": 4353269,
+   "file": "15dd6873b14c7ffa.png",
+   "longPx": 338.0,
+   "shortPx": 229.0,
+   "solidity": 0.994,
+   "halfTurn": 0.984,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "edd5897d9a2d8610f9aad4fc469fe2043ecd8a2dd9925a4f1efc0d7c6e1a6e96"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc5/images/2CJRQKC4UH0EXWS_CBAJ0NLDB2-D3.JPG",
    "sha256": "6ffd33913fac9bc15a0729a7f2fcbcc71d46db476808f7bc1fea2b4587840e6f",
-   "bytes": 4295174
+   "bytes": 4295174,
+   "file": "4359420af12c0448.png",
+   "longPx": 369.0,
+   "shortPx": 367.0,
+   "solidity": 0.995,
+   "halfTurn": 0.985,
+   "score": 0.701,
+   "box": "tight",
+   "cutSha256": "57eaeabbe2cb7cfc090b462c592f75c19eaf824e6f8b55d306cfabac985175da"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc5/images/2MCNHZ7-5I4URPI3MU86A-LQII52FY.JPG",
    "sha256": "ad9bbe369ee106833ea99b06280509c97aadb3e7d2711a8542d0b3778186670d",
-   "bytes": 4335939
+   "bytes": 4335939,
+   "file": "8361b115eef2e615.png",
+   "longPx": 648.0,
+   "shortPx": 392.0,
+   "solidity": 0.995,
+   "halfTurn": 0.849,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "f863a0113ee4b536da29d9a6be932499e6a90978b288779baca0b925274430bf"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc50/images/BWK13V69A3FOVPLDX0P9V96N9PN6UNV.JPG",
    "sha256": "7cce99124d517c66d3479569c2accb5c2223329d1bfae1c98b739ab3dee1de51",
-   "bytes": 4349186
+   "bytes": 4349186,
+   "file": "c4ee93b91cb33b9a.png",
+   "longPx": 643.5,
+   "shortPx": 228.7,
+   "solidity": 0.986,
+   "halfTurn": 0.964,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "fde97776149eeab4f870328b5f4bad66021c6bb22700169deb3fe2685d989dc5"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc50/images/BWRU26H7N8-AKWGIO368D!379I40E8T.JPG",
    "sha256": "f73a8088da535abae543f07c8fd6b67ed2efb1b67739b624553c5640d4e469ed",
-   "bytes": 4361845
+   "bytes": 4361845,
+   "file": "1a8566b22a85d99f.png",
+   "longPx": 637.0,
+   "shortPx": 362.0,
+   "solidity": 0.994,
+   "halfTurn": 0.971,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "41e769f9cc5144116e87d621a07cd9fa26edd58a3c03e71329b0b44f2908f59f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BX26ZKU9GPF4IS9086VYTEBT71TYO!O.JPG",
    "sha256": "a2781264ae90ab42a47751cd6f52d889db2995d0888e74940f53d2e91ba2fded",
-   "bytes": 4307770
+   "bytes": 4307770,
+   "file": "6e71a2eb56434fec.png",
+   "longPx": 637.7,
+   "shortPx": 305.6,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.949,
+   "box": "tight",
+   "cutSha256": "96ffffa0a31a103822d97151f14a7faf49586d658c757dc092baf392378dbbd6"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXF2772EWOH30U0TC6PA4EEG7M4DBU1.JPG",
    "sha256": "e5d3a7a0341274ab53f7d43917076b31c555dddbbf9b1e34a08599774364db83",
-   "bytes": 4214432
+   "bytes": 4214432,
+   "file": "f26a3452b4ea221b.png",
+   "longPx": 647.0,
+   "shortPx": 227.0,
+   "solidity": 0.989,
+   "halfTurn": 0.964,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "c433086947730f566373e40a329a6a23b1816ec67d78f1ad3f07ca12c64be1a3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXIX8RKNJM3T_FCCEJFBSIBKF1EUKXW.JPG",
    "sha256": "e53c969ed3f244b31b88de27f3155eea42fb29c9cb69f21c6ae6a0c685ca0094",
-   "bytes": 5654239
+   "bytes": 5654239,
+   "file": "4f998dc0b8e4fb7e.png",
+   "longPx": 419.0,
+   "shortPx": 414.0,
+   "solidity": 0.995,
+   "halfTurn": 0.979,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "17bc1de7087b3464ff51e6febe170f2975b828c41c7564d357a1ec16da8502a1"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXKC55K3D3JGOAJYOSK-9WNXM30S7ZL.JPG",
    "sha256": "4fb533b403b428dc17078bb638077f0e6410915abfdabaffd423c27cd026378f",
-   "bytes": 4167564
+   "bytes": 4167564,
+   "file": "66d25b2d1bc60d16.png",
+   "longPx": 647.0,
+   "shortPx": 230.0,
+   "solidity": 0.989,
+   "halfTurn": 0.964,
+   "score": 0.974,
+   "box": "tight",
+   "cutSha256": "983feaf20ab8898848ce088485bcc42a930a0f16ee9b0daf11f5b30d03e789be"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXSDD1A_T1122DP1EIWM9HPRPKZPA12.JPG",
    "sha256": "60b23bae5400f4c4cc9750022a49b474f7f77f3e0336c9b78d5320fca2c5c3ad",
-   "bytes": 4212897
+   "bytes": 4212897,
+   "file": "d2e83347725ec252.png",
+   "longPx": 642.1,
+   "shortPx": 222.0,
+   "solidity": 0.984,
+   "halfTurn": 0.975,
+   "score": 0.836,
+   "box": "tight",
+   "cutSha256": "5eaf999d8f6c1d155c9fa541783d6e63f739c7fe97cfc0df6f1248a2b0ba2242"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXVLMAKU5CXTQB3!U8HO7USJUVRVBGS.JPG",
    "sha256": "d617c5a9c7a56925f87bdba5678c8e4bd9304797dd90d933e78e652db6fe510f",
-   "bytes": 5619153
+   "bytes": 5619153,
+   "file": "945ec517d8458191.png",
+   "longPx": 637.0,
+   "shortPx": 602.0,
+   "solidity": 0.994,
+   "halfTurn": 0.982,
+   "score": 0.765,
+   "box": "tight",
+   "cutSha256": "2aced1a40f8a0f45e92f0178d4ac090aac42b4c1bc16e1e8e197e87c887fb36f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXX-K3O1AGR397T-3IR6OBEEDVVJ4LB.JPG",
    "sha256": "c22aa8a7deca7d6b2a557c3e79b98e8da59cd6c4a039f7279ab9d2dc78cdb4d7",
-   "bytes": 4369333
+   "bytes": 4369333,
+   "file": "f8f9620223296fad.png",
+   "longPx": 368.0,
+   "shortPx": 360.0,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "393ff515692129025d585d9cfca73ef81ec6df82208458ee333e3274d2b6d9fd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc51/images/BXXB9WDK3RZGI8C7OQ!1OR!YNA4MG1_.JPG",
    "sha256": "c0d3f81189ff407d6ebb7ec999614da7dfa7f7d63c0b6c543e67640dcd8b2407",
-   "bytes": 4294500
+   "bytes": 4294500,
+   "file": "e4dd8b4e34a89784.png",
+   "longPx": 638.0,
+   "shortPx": 318.0,
+   "solidity": 0.994,
+   "halfTurn": 0.978,
+   "score": 0.873,
+   "box": "tight",
+   "cutSha256": "45463a16c853684657571ed7a6218e5af9a70f755ba3ecd38697f58780b53432"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc53/images/BZ-XXPB1ZDZ!CJGNEVQI4UM23TNGALD.JPG",
    "sha256": "f37c944c94113e0bf69440bcd8e4fb3db97c881a07fb29f0085f3b3840d21b7f",
-   "bytes": 4157090
+   "bytes": 4157090,
+   "file": "d9bc88518337d9db.png",
+   "longPx": 637.5,
+   "shortPx": 207.7,
+   "solidity": 0.988,
+   "halfTurn": 0.958,
+   "score": 0.972,
+   "box": "tight",
+   "cutSha256": "74e5e169053d496208d25e785112c3baf533bd516c7ec919d05d63ea2e8378c7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc53/images/BZ7AATDF70W8ZUQF65QOK5QU--VL2R8.JPG",
    "sha256": "53b2b580509c42749e07cf89d20aa8524b786288caa812a0ae3959f1f982f84b",
-   "bytes": 4281341
+   "bytes": 4281341,
+   "file": "f3e6822641681595.png",
+   "longPx": 631.0,
+   "shortPx": 317.0,
+   "solidity": 0.994,
+   "halfTurn": 0.98,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "117113c2c0eb9c6268e9baf1fab927fd6ad603726784b461a4a20de4eff6b34c"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc53/images/BZK72WFGS8BV2!!O24-WO80YWL3EOYW.JPG",
    "sha256": "75d0ed2685bf4c4582babebb6efe405422dbacb18806d155a3353ef08d5c85e5",
-   "bytes": 4318243
+   "bytes": 4318243,
+   "file": "99c5e07b161ecec4.png",
+   "longPx": 638.0,
+   "shortPx": 361.0,
+   "solidity": 0.995,
+   "halfTurn": 0.978,
+   "score": 0.979,
+   "box": "tight",
+   "cutSha256": "fb9adf7ddc89a0158bd0938bedce961f3813ed322ca3cd403d82e7174d48ebba"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc54/images/B_9KCAAH8K0R_RE08-45_Y-YZX2FFVJ.JPG",
    "sha256": "3383c80cafcb3354d31a3ebf64a417ea10c08ef17baece394ab9602d0fe23666",
-   "bytes": 4307248
+   "bytes": 4307248,
+   "file": "0b3f696b6e5cc27f.png",
+   "longPx": 632.0,
+   "shortPx": 329.0,
+   "solidity": 0.994,
+   "halfTurn": 0.979,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "aa9eca1976ed535a6bc12793d5a78cb6d24fb256e523327e3c22a2c9a939c0b9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc55/images/C06JY1MTP6T4U5KPFM8-!ZQWTH4U_J.JPG",
    "sha256": "99c84490a551e4ec6816dd645fc4df439d0d60cc4de37ef609dc30b36e402ef8",
-   "bytes": 4552144
+   "bytes": 4552144,
+   "file": "2e4b6ad307aa1d5c.png",
+   "longPx": 583.0,
+   "shortPx": 582.0,
+   "solidity": 0.996,
+   "halfTurn": 0.996,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "3324e413d4326e84879096e90bf7c7529a851c878fd4a6d85861c847a6a86783"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc55/images/C08NA2AGT0XNT8OPX17TF6XQG35OF0L.JPG",
    "sha256": "25628ec36d73eb608124e6af5b42e11ad14e9fc0610227e49b308493c83ba0f2",
-   "bytes": 4358109
+   "bytes": 4358109,
+   "file": "4f89452994284bba.png",
+   "longPx": 562.0,
+   "shortPx": 550.0,
+   "solidity": 0.996,
+   "halfTurn": 0.979,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "aa7540df0a556e2c922fca831e01b3c087cd7c7a05217723ea3101e8b033695a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc56/images/C0XVI69V65C9GT1VF-LW4GK-WNLUIXJ.JPG",
    "sha256": "2986ac8003d1b35c92819b90dbf8e4a75fe4bcc815fa00626c5e6f995b1bd1c5",
-   "bytes": 5652298
+   "bytes": 5652298,
+   "file": "0d65e42974f52879.png",
+   "longPx": 326.0,
+   "shortPx": 311.2,
+   "solidity": 0.994,
+   "halfTurn": 0.984,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "d3930ae063ebe363608bfcdcb86eb6250c5ba6e43655d58c404912ca66771368"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc56/images/C1ULH4A04WA8JIAFBMM_BEPUQXL7NWX.JPG",
    "sha256": "2fddeb80936f4238577c1f41cb5cfe94213fed9decbe0defcccd11201ae5a44f",
-   "bytes": 4302053
+   "bytes": 4302053,
+   "file": "bfad9734cdd78327.png",
+   "longPx": 636.0,
+   "shortPx": 623.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.738,
+   "box": "tight",
+   "cutSha256": "fce581beb87e9a6b461dc4be2575b1dff5669b8c3c072a3dcd742c772e0a0a39"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc56/images/C1V1F4RFOETY4ZZDXHPNF1M1P80!N2B.JPG",
    "sha256": "3f7cd4d44a72b51849e91bebdc34518dfc740acd6cc83124b55ba75950a1f2a7",
-   "bytes": 4345012
+   "bytes": 4345012,
+   "file": "23bf36784e2738ad.png",
+   "longPx": 463.3,
+   "shortPx": 455.7,
+   "solidity": 0.995,
+   "halfTurn": 0.978,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "d7632ab3962a5bfd6a0915c620fed0885da69d9df18c2fc654b6a78dfe184f5b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc56/images/C1VTCL7K8CYWUYERX8!C5FXGIPP9WJO.JPG",
    "sha256": "8076e43866f0c6646fde28a2c26de1e248c58fffc6f1865d35b26c5de6d77aa5",
-   "bytes": 4301527
+   "bytes": 4301527,
+   "file": "9ec9119e8e25a483.png",
+   "longPx": 641.6,
+   "shortPx": 228.6,
+   "solidity": 0.987,
+   "halfTurn": 0.962,
+   "score": 0.984,
+   "box": "tight",
+   "cutSha256": "1d7cd9781881da8d94fac42bbeb1ded154e9e371fb7f92bd7042bdeefde2641a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc56/images/C6-8L55H1PBL_O1JC4PL44KH-PDVR7.JPG",
    "sha256": "d3aaa082b2345aafd20b6b63b49e9fdc0a52ba824221ef2448b87cf7062d908c",
-   "bytes": 4297502
+   "bytes": 4297502,
+   "file": "7eb5333ec179ab65.png",
+   "longPx": 701.0,
+   "shortPx": 634.0,
+   "solidity": 0.994,
+   "halfTurn": 0.878,
+   "score": 0.414,
+   "box": "tight",
+   "cutSha256": "382f445ebd32ed7a62ff26c68001383a156c3626949fabcd57ee4b99c66ed7aa"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc56/images/C67RE64K-GDAO3H5IT361BSYMLMHIZ.JPG",
    "sha256": "5a3f430cf37f72c89a962d7045eb638d04fb3bf3e67c188f03f8eea0f9f6aa2d",
-   "bytes": 4482376
+   "bytes": 4482376,
+   "file": "6979b2327819cdb2.png",
+   "longPx": 447.0,
+   "shortPx": 434.0,
+   "solidity": 0.995,
+   "halfTurn": 0.988,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "68c57cb475c1c6196937cdfbf93b57f9f03002ce15b017b517b26d56aca2b069"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc57/images/CANJKIAUX_!VBEOWP_XFB_T3NACC1IW.JPG",
    "sha256": "1c17c242c02a1ac52cdd9120dabc89fa5f0c20de68c8bf04819b5c4a6a70aebb",
-   "bytes": 4337246
+   "bytes": 4337246,
+   "file": "934aa5a3eb04ee06.png",
+   "longPx": 407.0,
+   "shortPx": 386.0,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "06bb7de95e1bd504d3fe5d3d72a53c60f44e3711456014f52e66684ffdbd4c14"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc58/images/CB!GZ4JPS!ON-5JXH-YEH01I7S9IIXF.JPG",
    "sha256": "aa7b84822f058f4734b2fa1e32b0476d234d20cf133bc92178b9b2a66e3bb18c",
-   "bytes": 4357484
+   "bytes": 4357484,
+   "file": "6628a32c5dc7e054.png",
+   "longPx": 624.0,
+   "shortPx": 620.0,
+   "solidity": 0.996,
+   "halfTurn": 0.981,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "322ba4c2d0394f6dc18de9355a91c4d0d0d2feb514bfc142df3b05de83c8088e"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc58/images/CB0QZ11XQ5_T!SPWO8O9FSQDRACY0I0.JPG",
    "sha256": "007ecd7f98fb28afd132a9a0507316ab2f208da89febe668bf042d939ff5957b",
-   "bytes": 4326727
+   "bytes": 4326727,
+   "file": "68f6b916e9c59d60.png",
+   "longPx": 608.0,
+   "shortPx": 587.0,
+   "solidity": 0.996,
+   "halfTurn": 0.981,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "ac8d749fa4717da014f1f73226763c56d88568e096671f0fc0c3115c1e02cc08"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc58/images/CB5G885RFY9HR17F0SQ7HAL!JCY9!P5.JPG",
    "sha256": "27dada54a2367c71fe183f5bf4f7cbc1eec966230100a5ddf7775f122793f76b",
-   "bytes": 4137913
+   "bytes": 4137913,
+   "file": "5a2da0429a07ce43.png",
+   "longPx": 630.0,
+   "shortPx": 227.0,
+   "solidity": 0.996,
+   "halfTurn": 0.966,
+   "score": 0.983,
+   "box": "hand",
+   "cutSha256": "17c514310a54159b56e42540325c6c838829a6b59d6ac02adea46a81cc50406d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc58/images/CBBQADQ6VYU0ME35DBYC_Q506!J7VYF.JPG",
    "sha256": "abcb08bde46a33da158b2504aaa34467e3f21dd06d6f21ef037f578b66de7c8a",
-   "bytes": 4182504
+   "bytes": 4182504,
+   "file": "b2bc7beb5c4cc396.png",
+   "longPx": 587.0,
+   "shortPx": 576.0,
+   "solidity": 0.995,
+   "halfTurn": 0.966,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "14054fdb11111ba143fba79d62d097538a3ece4d22356ddfc751f9c8da07aa42"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc58/images/CBMH5UGAYXUQDET7ZA9YSPO8PLYQ4AM.JPG",
    "sha256": "e843e9fd0af70b2d203c91176f1579b9b106e0662d97341bdf13628062667da5",
-   "bytes": 4108090
+   "bytes": 4108090,
+   "file": "20fd56a79b78b4b9.png",
+   "longPx": 648.0,
+   "shortPx": 430.0,
+   "solidity": 0.998,
+   "halfTurn": 0.987,
+   "score": 0.985,
+   "box": "hand",
+   "cutSha256": "63aa4c971a1a023d886d87c8c243a16cf0daffabdb749772a80fbbb6e8cc5974"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc59/images/CCSTTS5S!ZAC998DOZ21P6JQP7CBC_R.JPG",
    "sha256": "f87a2a8c77c0f4f91329afd84d15cf8f5db61f2a736b0e2e97b20aef759f78da",
-   "bytes": 4273883
+   "bytes": 4273883,
+   "file": "820bb001e434287a.png",
+   "longPx": 633.0,
+   "shortPx": 318.0,
+   "solidity": 0.993,
+   "halfTurn": 0.968,
+   "score": 0.731,
+   "box": "tight",
+   "cutSha256": "d2faafbc23196a5330be22e6c00c6833505e25054ace6fd7dff1e396d0c7e4b6"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc6/images/3!HK_WYRC6462HQAX3GEKUDT4S5MD.JPG",
    "sha256": "1ab359228f53eb63c97d473d66e7dd0071b4d8a280c45ed12b3f77ad445bf185",
-   "bytes": 4957964
+   "bytes": 4957964,
+   "file": "0f0eede7ac7e14ef.png",
+   "longPx": 632.0,
+   "shortPx": 317.0,
+   "solidity": 0.996,
+   "halfTurn": 0.994,
+   "score": 0.982,
+   "box": "tight",
+   "cutSha256": "256a2fa8c12565fc09b3a8becf66b0ada42c4e0ce33c697f6fe714cf31ec89f2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc60/images/CDFVM7PGODVWXX_9ST0IBCXPQ-JCV3M.JPG",
    "sha256": "032faf116b627d3fb0a01297ebb0889905c1c69f9015df06287ab607dae07dd9",
-   "bytes": 4155849
+   "bytes": 4155849,
+   "file": "37ece96dfa6ce4a3.png",
+   "longPx": 637.0,
+   "shortPx": 319.0,
+   "solidity": 0.995,
+   "halfTurn": 0.966,
+   "score": 0.938,
+   "box": "loose",
+   "cutSha256": "b7ad03420c18f3015d0e1e38bb1be279455f14eab3e85566cec4f9b3550a634f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc60/images/CDNC8NXLKSILVV6OB2R8VZO-D1O2-Q3.JPG",
    "sha256": "6a2c1f5d6b9a04f8f26f0b1f7282957c9c28f7652fa598c05b5235019e269bea",
-   "bytes": 6333277
+   "bytes": 6333277,
+   "file": "fb29495a9a308028.png",
+   "longPx": 629.0,
+   "shortPx": 404.0,
+   "solidity": 0.993,
+   "halfTurn": 0.981,
+   "score": 0.863,
+   "box": "loose",
+   "cutSha256": "1c3b948d92096659cbe6a006c40dfbf5c5b5289213ed2c5b29673c9764b2e1dd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc61/images/CDXERI2G1MBWTNM5EL3H6UY!LO28NLW.JPG",
    "sha256": "bda8437bfac8e6306a5cb3b965914160d41a560c35b3387cf50ee992f60a081a",
-   "bytes": 4460177
+   "bytes": 4460177,
+   "file": "7c2a8b09e5869d92.png",
+   "longPx": 312.2,
+   "shortPx": 308.8,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "ca67e4f463b11c4e98dbc2ad52efc643759c924883b8b25f3785b119efe8da99"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc61/images/CE9KOS257EB4XR_M-!ZPYKQS!RD6OSZ.JPG",
    "sha256": "ec66cbc273b31926a5f1da7d05674daac17870e1a37170ab4b58f002dee48248",
-   "bytes": 4227206
+   "bytes": 4227206,
+   "file": "fc121909dc15754c.png",
+   "longPx": 659.0,
+   "shortPx": 245.0,
+   "solidity": 0.986,
+   "halfTurn": 0.963,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "b013790103eab86d83e0d69895b3620553a420b8fb327d4e94bb596ae7657473"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc61/images/CEBL5W7VFP12KBSBKIDWOW3ILMF3EI7.JPG",
    "sha256": "1089851141e976e6c2e8c23122f9b0931b8cd2095486b0627e24f5d9b2f8a9de",
-   "bytes": 4277946
+   "bytes": 4277946,
+   "file": "09129b900ff0aca8.png",
+   "longPx": 393.0,
+   "shortPx": 393.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.618,
+   "box": "tight",
+   "cutSha256": "d5d866efd554c8657ad9c32c5e5f7bf94aa3656467065a6edcb631fe6fa328a0"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc61/images/CENFH74KH86N_WIWE02CP2RU1306QQH.JPG",
    "sha256": "089de310ce1365338991b1ff97faafad40eb12e573d3b07ba9867e259dc95b76",
-   "bytes": 4316301
+   "bytes": 4316301,
+   "file": "a11418437545eb9d.png",
+   "longPx": 537.0,
+   "shortPx": 534.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "d068a8e3780b095de2ed9f49e07160b69e3a6152da6dcee00b51e2da2a690721"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc62/images/CFE6B9X3C20T!4WPYT8SXRKHU13XYX4.JPG",
    "sha256": "96a6c2dfe786511c4c592f399d9d0303a87d12cda78416ad92f6a15475250f50",
-   "bytes": 4245717
+   "bytes": 4245717,
+   "file": "889502cbc9ae3035.png",
+   "longPx": 637.1,
+   "shortPx": 218.8,
+   "solidity": 0.983,
+   "halfTurn": 0.978,
+   "score": 0.755,
+   "box": "tight",
+   "cutSha256": "b51b09821236021388b669bd0a09bbe6c5a77d3e7a17b3760b9e3953c903cf10"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc63/images/CFWJCTTA!TH!7PWW7QAE5IRC8R9UHFR.JPG",
    "sha256": "5509cec778bfefafe2e3bbb19d853de66915c33a5c5cebe8ea6f54c4791294e5",
-   "bytes": 4390447
+   "bytes": 4390447,
+   "file": "bc3e64e81ef2cc4c.png",
+   "longPx": 368.0,
+   "shortPx": 360.0,
+   "solidity": 0.994,
+   "halfTurn": 0.977,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "58ff7f163a4f212937c09e733e342f0460473443be90d4c862fa49d332150dcb"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc64/images/CGWBC_5R4M35NX2F6_3ZPWD8YYQBL0L.JPG",
    "sha256": "98d404d1524dc9a27026ac32ee4e0b8c12aeabc0accdd6b1cf3e578326f836f3",
-   "bytes": 6164415
+   "bytes": 6164415,
+   "file": "30c4036ab26bdc45.png",
+   "longPx": 350.2,
+   "shortPx": 346.7,
+   "solidity": 0.993,
+   "halfTurn": 0.984,
+   "score": 0.745,
+   "box": "loose",
+   "cutSha256": "95fa39a09c093c4b2794c1222b2e2b2f584f900cde71448b2a60b6594b7ce6cb"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc65/images/CI!8A2!KIV7LHVEGYDNCB38OUW4HIA8.JPG",
    "sha256": "5a53517a3291f56ce6a2abe2cfbf99994ccadc4ef99b7d3a9844df54b272df32",
-   "bytes": 4232475
+   "bytes": 4232475,
+   "file": "fe3f6f452199f779.png",
+   "longPx": 648.0,
+   "shortPx": 232.0,
+   "solidity": 0.99,
+   "halfTurn": 0.964,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "278d37f2994b1df14faaf4fcd604002a971007443013482a8804cf40b6156575"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc65/images/CI4_TTA0KKXGG-7E8SUU!K-!SZZB46.JPG",
    "sha256": "c90031332809c2b5a20ddb0c593bf3215b2069476ebc561ea92367886652f9a9",
-   "bytes": 4281087
+   "bytes": 4281087,
+   "file": "80657754244e51a4.png",
+   "longPx": 439.0,
+   "shortPx": 432.0,
+   "solidity": 0.994,
+   "halfTurn": 0.986,
+   "score": 0.777,
+   "box": "tight",
+   "cutSha256": "c640aec5e98d2f81d90173219329075ad9b90b715674286335cb5811ff3ecbe2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc66/images/CIFFVXHUZDI_QUSBAKFQXWG7RGAE!MJ.JPG",
    "sha256": "f7fb04c9dd8a316d78e45066462bf3bbc706dde11bb0ff38b5529cbd49af4f63",
-   "bytes": 4313370
+   "bytes": 4313370,
+   "file": "829ab12976e731cd.png",
+   "longPx": 542.0,
+   "shortPx": 535.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "ca386a8027d02613066380b6f52a4e1eeb8fcec5b30d4b5431d496186d132254"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc66/images/CIH7HOY9DQ!_W5_S72NLHIFQDDV!UBZ.JPG",
    "sha256": "596dd57144c932f8aebb2a96ac2bc93c0c71cefc25a2291ff38ddf75368fcaf7",
-   "bytes": 4251060
+   "bytes": 4251060,
+   "file": "a6527957a9cd268a.png",
+   "longPx": 521.0,
+   "shortPx": 513.0,
+   "solidity": 0.996,
+   "halfTurn": 0.972,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "9839bc1c3fd6a48a2057689b1af538aa35fb12992cef7eba5742f3ed0b98788e"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc66/images/CIQS1Q_02TO!OV85L98L2N1B380WI78.JPG",
    "sha256": "62656abb632000d126156ff20c6518ecf2fb30b9710c6803b22ae3b3c8340d47",
-   "bytes": 4208268
+   "bytes": 4208268,
+   "file": "b0ae83f878fe3c55.png",
+   "longPx": 659.0,
+   "shortPx": 249.0,
+   "solidity": 0.984,
+   "halfTurn": 0.957,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "85cc582f1d6fc2d87836e00696fd878d66f279b0a9d08503b4aaf1be560b2013"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc66/images/CIUI9G7Z0!K5LQP93_OVBDRS24I-UPO.JPG",
    "sha256": "73642ee79c58c80cfc6013d3749ab07e31a8bfd3e97d4d206aa7cc1dc480b17f",
-   "bytes": 4415251
+   "bytes": 4415251,
+   "file": "1611ef61fa1465bd.png",
+   "longPx": 370.0,
+   "shortPx": 359.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "2195240997a84d8597eaf2d025c51ab9482652986939124e3fba77f9564e3585"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc66/images/CIVCCKBP5K2CDHKB9LN5TN9GURPE4ZH.JPG",
    "sha256": "7faae2f209daeba3e4550a4ec5d10b8e0f8d09bb0b8767d5d1df53ef3e6245ce",
-   "bytes": 4304450
+   "bytes": 4304450,
+   "file": "fc9787e6049edad7.png",
+   "longPx": 636.0,
+   "shortPx": 323.0,
+   "solidity": 0.997,
+   "halfTurn": 0.968,
+   "score": 0.99,
+   "box": "hand",
+   "cutSha256": "917456e8200541bb1c4d9b883810f6c83892ccb71e75f2ff4853509f5fb1896d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc67/images/CJ7_NM273T7G4TZOGYMZG5ZL-0XK5X6.JPG",
    "sha256": "de81b46615b92ff4b668f2aa80aeb38572abcbedccf32a0cf7ac41ffa34eefb4",
-   "bytes": 4299884
+   "bytes": 4299884,
+   "file": "7c9ad8e7ade3d813.png",
+   "longPx": 498.0,
+   "shortPx": 489.0,
+   "solidity": 0.996,
+   "halfTurn": 0.977,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "eb4009487a3bb80ceda2ec321bae0ece8c1bd1379216d514c23422a6ec67035c"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc67/images/CJ9C61B2XCP1D3LA7YA8ZL58AJU7WQQ.JPG",
    "sha256": "1303e8593e5061012f1c99b6eff21443aa09d26a89b9fe4cc4eee629493d4e7e",
-   "bytes": 4267260
+   "bytes": 4267260,
+   "file": "2c4c84c9209a3253.png",
+   "longPx": 637.0,
+   "shortPx": 333.0,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "f395cb4d59b5f8df5d087c4b9bc5787a6340f1f9572247c93b4561e26a6098cc"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc67/images/CJFK8VASYC57G_7OXIQW!I-TTA9EDAR.JPG",
    "sha256": "6114a4c5f2b66ecc2fee9e828d4d091a5373de96b3f0529526e2d3ab2e760b8d",
-   "bytes": 4273240
+   "bytes": 4273240,
+   "file": "a295c2a70a050974.png",
+   "longPx": 468.0,
+   "shortPx": 450.0,
+   "solidity": 0.996,
+   "halfTurn": 0.986,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "622b5353135d324eee760160b454fc79de9ef7da77e48fefbdeb6b8d8ed2995a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc67/images/CK0941UKU_XDG-JIC3LU9SSH_2KMULK.JPG",
    "sha256": "63e6897d49f06f5c451fb21a6a7466e49f8af92cac2e4364f096c217e3cf9e0d",
-   "bytes": 5625497
+   "bytes": 5625497,
+   "file": "db8e4d46198c54ad.png",
+   "longPx": 599.0,
+   "shortPx": 443.0,
+   "solidity": 0.994,
+   "halfTurn": 0.975,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "e9e704a4a0a3a7c6202b3746d328d4df9d699378a3a484b50fbb451c1c310157"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc68/images/CKGTQ5MCGVB5YDLJXA484GOH_Z81V8I.JPG",
    "sha256": "6b35025f2b66eec8d633f454bdad17adb116fe86bef9b2a2fbbbcee13b30ca10",
-   "bytes": 5562657
+   "bytes": 5562657,
+   "file": "04b23a60adf981d7.png",
+   "longPx": 278.0,
+   "shortPx": 277.0,
+   "solidity": 0.994,
+   "halfTurn": 0.989,
+   "score": 0.988,
+   "box": "tight",
+   "cutSha256": "b00b16cdd678cc04829db87a1931d5050f23ffe620cbffdd78a78ebde5360b43"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc68/images/CKLUXS8B_CSMQUQJG!CKJ0WGQMN98IE.JPG",
    "sha256": "5c74b0fb35fa687865e12a9cdc7ec469998407cc023bbb50e091c655cb09138f",
-   "bytes": 5624572
+   "bytes": 5624572,
+   "file": "cbdf7228344f172e.png",
+   "longPx": 630.0,
+   "shortPx": 219.0,
+   "solidity": 0.988,
+   "halfTurn": 0.964,
+   "score": 0.988,
+   "box": "tight",
+   "cutSha256": "7022498ec64398495f9c9a414de33a96d70964e7b41f9f1d7fd415eaa9ca0650"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc69/images/CLFKNBV384-06L0RDIWZ7-BJJ4OCIJA.JPG",
    "sha256": "50af77cab8534de061db173c05b7247deab5d9c187837e65e9dbf48ba2b5d462",
-   "bytes": 4237683
+   "bytes": 4237683,
+   "file": "40562b5aba94b29e.png",
+   "longPx": 646.0,
+   "shortPx": 637.0,
+   "solidity": 0.996,
+   "halfTurn": 0.969,
+   "score": 0.592,
+   "box": "tight",
+   "cutSha256": "669899d6420bdd6e093022a4a0dfd3476df0fd5d5195ef1fa2a1d6c4795cd632"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc69/images/CLKB6YBHEP1-S9C7SZWRF4_3NZ7WWPW.JPG",
    "sha256": "9001dba02060ef6a8d7e0b4eb6179da5f4fef409b105287ede1bfb911a805f92",
-   "bytes": 4309867
+   "bytes": 4309867,
+   "file": "79677c1b5ce754b7.png",
+   "longPx": 669.0,
+   "shortPx": 384.0,
+   "solidity": 0.994,
+   "halfTurn": 0.974,
+   "score": 0.983,
+   "box": "loose",
+   "cutSha256": "bb27092e68018fcfe6f9d6be89b2c69e843b58def4c60c0e3d9cbbca84f232fa"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc69/images/CLL-GKO!S7GS8!FX7RSH-UA4I_FIQ!9.JPG",
    "sha256": "9b24033b77cee40a2e30c3b5e8482a5b6d751eddc3701baad67417d1c4bb9ab9",
-   "bytes": 4366966
+   "bytes": 4366966,
+   "file": "bffe626c4f750a46.png",
+   "longPx": 324.0,
+   "shortPx": 320.0,
+   "solidity": 0.994,
+   "halfTurn": 0.979,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "774c5a38b8cb16dbd1a7e8624a63f1962b1aa040b9691a09cb045c7bd08364ad"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc69/images/CLL5LGPF5FFEZ-GMODU6O8RBQTRZTO4.JPG",
    "sha256": "c9390e5b29c1b03662512fa2cce17e6d18229f5414ec08f650fae8818af7c483",
-   "bytes": 4387801
+   "bytes": 4387801,
+   "file": "fac31ef89a312e8b.png",
+   "longPx": 632.0,
+   "shortPx": 227.0,
+   "solidity": 0.989,
+   "halfTurn": 0.966,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "daa079f084244f27055a65ea631fdf53ea572b98b827a60c6384d112c1ad5101"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc7/images/47ALT!G_P_BQBD_68KS-88V4VOC0X!.JPG",
    "sha256": "5696440c2eb1364af1df8fc58def67c2d43549a53bc697dc28edbcff82a7c77e",
-   "bytes": 5575706
+   "bytes": 5575706,
+   "file": "d58a69133a7e6eca.png",
+   "longPx": 632.0,
+   "shortPx": 323.0,
+   "solidity": 0.996,
+   "halfTurn": 0.97,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "4b433c3b5dd70485ba37b49114b9582e456068d22be359b13c527f99ae5373e1"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc70/images/CMA9Y2J6Z9LTJOP_658-E65Z4JW28G6.JPG",
    "sha256": "43214367c6289b02f8a1b035843ea4891b0cfa69222df99f22a12dc1d0620265",
-   "bytes": 4315474
+   "bytes": 4315474,
+   "file": "f38ecacedc946925.png",
+   "longPx": 453.0,
+   "shortPx": 442.0,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "fe5388f8ccf98d5875cfbc3b952e7bcfffb5825ef5b90811aa7b9121e47eb7a1"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc71/images/CN!AZ9NME1HDN3FJAQUSSD25RYAKWL2.JPG",
    "sha256": "932dc4e55729437aecd911ab29b269e5d90929e8e34d00b1717c8849b9eb3b2a",
-   "bytes": 4327241
+   "bytes": 4327241,
+   "file": "2d3a53a0bc891eef.png",
+   "longPx": 376.2,
+   "shortPx": 373.4,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "6ebc2e9c1eeee10f79bdd58c16b687c6832555d814f3134ad9ad66d9089d3b94"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc71/images/CNN8RME10TTBOOFP3MI3YSNLW8AOG0-.JPG",
    "sha256": "4a28be67148c1b27ab087ec200d47a3333a1ec1981627747a692eff733a0b078",
-   "bytes": 4299570
+   "bytes": 4299570,
+   "file": "82daf52f48f2f100.png",
+   "longPx": 462.0,
+   "shortPx": 456.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "826c882961c4cdebec74ebf56f1e0d35a02d55d3962f9a405472f1f722563406"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc72/images/CN_6K2VHDXJRO!8ONZY0MF8907GPKN8.JPG",
    "sha256": "6c103a301b2f55245347b60ad7b7e0150a9f0cd34c8784ea0516678d615cb913",
-   "bytes": 4350203
+   "bytes": 4350203,
+   "file": "7c1def872c376c8d.png",
+   "longPx": 594.0,
+   "shortPx": 584.0,
+   "solidity": 0.996,
+   "halfTurn": 0.975,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "d9a004b83b75a56778b4bb5b335bb4cd5585473518b95324f68e5e96db6492ab"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc72/images/CO-IENQBU_ILRHPWI9FA5-RJJ94Z9SJ.JPG",
    "sha256": "e3db899457e06780ca86454a6700e3ae9a84ce924e1bc42b5dbe62b19498b9ca",
-   "bytes": 4275424
+   "bytes": 4275424,
+   "file": "29938e786df094ae.png",
+   "longPx": 645.0,
+   "shortPx": 352.0,
+   "solidity": 0.994,
+   "halfTurn": 0.965,
+   "score": 0.795,
+   "box": "loose",
+   "cutSha256": "b4eb3af4a6641f08da952aedcb65489a4e7885ed112118b84317daaf46da273b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc72/images/CO3KXJQZ-O8KPOJ49MZRT!U8C3VB!9U.JPG",
    "sha256": "a38c7ec5163d74191854e6367a35a628e546b91f25f06c8601a83d6f89795c47",
-   "bytes": 5061764
+   "bytes": 5061764,
+   "file": "6c6bf1c80e9926b5.png",
+   "longPx": 557.0,
+   "shortPx": 557.0,
+   "solidity": 0.996,
+   "halfTurn": 0.995,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "ec17fe3215681136fea0329b2905058dee6dddba91c2b82115c79f94059cf643"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc72/images/COTIEJ!WQQI-W3C8P466P5O7X5G_MEC.JPG",
    "sha256": "3c2f9891e6976153960b119ef042b3905c8f85a2522c3df655bb812c96a09436",
-   "bytes": 4294395
+   "bytes": 4294395,
+   "file": "d1d59c02d4119f8c.png",
+   "longPx": 631.0,
+   "shortPx": 300.0,
+   "solidity": 0.995,
+   "halfTurn": 0.96,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "8725205ddd1192994dc4d926308dadb142bc5d08d57b1fc7597a0ac9282e6fe9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc73/images/CP!ZB5D_YV2MAB4XKS96!3NQ4FJGXRJ.JPG",
    "sha256": "5a12ca248fdd1e35e48819df0e191e4ef32cfbee91a3b6628a8e389b25448a03",
-   "bytes": 4332647
+   "bytes": 4332647,
+   "file": "cf07d3a38b5b10e4.png",
+   "longPx": 405.0,
+   "shortPx": 403.0,
+   "solidity": 0.995,
+   "halfTurn": 0.981,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "aaeaa5ff2f81b3bd50ee318045011a01f753f08e3219b2298569593076b90f03"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc73/images/CPQ-N_BI!YX5V3N2157VYZCU3D0PLQ6.JPG",
    "sha256": "604e25a5d05538208e7985eb0315574cd100c72964c3e4e3e2e57b4c751285ff",
-   "bytes": 4290909
+   "bytes": 4290909,
+   "file": "3fde9278ecd9c5a7.png",
+   "longPx": 699.1,
+   "shortPx": 631.9,
+   "solidity": 0.995,
+   "halfTurn": 0.874,
+   "score": 0.651,
+   "box": "tight",
+   "cutSha256": "76bf5da239b28ecc551ab2c0901fdf36fea11a7d56c0a8360c773315b8de7cdb"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc73/images/CPSTCADLC3C6PR51QYO9UY4YZAMG0HC.JPG",
    "sha256": "7ff64d4681eaf7ad15ec6f73d7340aa9337373485064ad1c912e0eddb8e2b5ec",
-   "bytes": 4909978
+   "bytes": 4909978,
+   "file": "b4c4f688195afc86.png",
+   "longPx": 498.0,
+   "shortPx": 282.0,
+   "solidity": 0.995,
+   "halfTurn": 0.982,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "3f4dccc7f8aa3c14cbffcf7c41ef26edc9347b4fc4960875de16556e52783251"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc73/images/CPUEJQPA!VU-DU5WL4-G0R5D12E_T-H.JPG",
    "sha256": "307aa9e7e9226e8f8781dd3aa91dacf3ce048c1f7d8ec64d9c52920dad9e827d",
-   "bytes": 4421144
+   "bytes": 4421144,
+   "file": "508014c1f63b9a83.png",
+   "longPx": 634.0,
+   "shortPx": 332.0,
+   "solidity": 0.994,
+   "halfTurn": 0.981,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "30c8ca90b6f4fad574808490b20203b5466b185a8ed79d469834ede7cc148d92"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc74/images/CQ501WRAXFNJ-8NWBMV09144HWAXK5R.JPG",
    "sha256": "fbf0ddaecbfb5d25b5b3a59031407af874924655c2d3863f98a8af1bd4e0cfd5",
-   "bytes": 4197772
+   "bytes": 4197772,
+   "file": "4ec9afcf1ffddab6.png",
+   "longPx": 639.1,
+   "shortPx": 282.8,
+   "solidity": 0.985,
+   "halfTurn": 0.973,
+   "score": 0.779,
+   "box": "tight",
+   "cutSha256": "d1939d40b4baca80b32c1405eac92407acf3aa9d690681554a9ef630266257e3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc74/images/CQ63DEW!VG-P2NBKHDZD64XBEN-22KN.JPG",
    "sha256": "720c82032475353029118a85da4007dc97390b5752a49008e393bb51482f26a5",
-   "bytes": 4828235
+   "bytes": 4828235,
+   "file": "42f8e59cdfb413f1.png",
+   "longPx": 494.0,
+   "shortPx": 276.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.978,
+   "box": "tight",
+   "cutSha256": "a5f24a6d10477ea2b733e101327b692b533c0677432842d8d011ad0f5b6b3933"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc74/images/CQ9Z49W-7WBC-1JHM8C1WE167W36KP1.JPG",
    "sha256": "a970225c275450577c508b5f449a036aec4554fd4f6d6b40d6eefb34ea4f58e1",
-   "bytes": 4333635
+   "bytes": 4333635,
+   "file": "ad92ab9975bb22fa.png",
+   "longPx": 539.0,
+   "shortPx": 538.0,
+   "solidity": 0.995,
+   "halfTurn": 0.977,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "1f486449de09e8b32501f14016843896ada6319fd6752eb891e566c9754cecd7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc75/images/CR4G0!2H8DC2ST2SB5FP3BE64_L8TXO.JPG",
    "sha256": "42c1bcd9f5831ed59999020627396b14116d211ceb47a1acc2c8ece67f7df5d4",
-   "bytes": 4220992
+   "bytes": 4220992,
+   "file": "412eaccd1833e1df.png",
+   "longPx": 639.3,
+   "shortPx": 234.1,
+   "solidity": 0.987,
+   "halfTurn": 0.955,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "3eff0856f1d9a087940348a7ea5fe5e2435f7ad4b005b97bdcb960c29313894f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc75/images/CRSBSD3ZKT1D083HOPPUAAZI3KO!017.JPG",
    "sha256": "cf1cb8cdde18effa609ed8364e9f8386e8dffbf42f378f29448285b9d3bcddc9",
-   "bytes": 4334433
+   "bytes": 4334433,
+   "file": "9ded3346bb040202.png",
+   "longPx": 616.0,
+   "shortPx": 614.0,
+   "solidity": 0.996,
+   "halfTurn": 0.982,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "97b6ab30fde5672a54ef5ec71a71c04ae69259a2c9887a32daaefe17d4fed56d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc76/images/CS-GAD9RNPB!VV23KVAKA9662N-M0T8.JPG",
    "sha256": "3483be1cbf3d08679d212ce4834bc08d327966eebd80a160b3ca1c9314cee556",
-   "bytes": 4335404
+   "bytes": 4335404,
+   "file": "1f8e95f1bd069118.png",
+   "longPx": 473.0,
+   "shortPx": 473.0,
+   "solidity": 0.996,
+   "halfTurn": 0.979,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "a21e7c9839793329b5b9b09616f8cfb4ac0e0de6d2c5cb6695dbb725bd200524"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc76/images/CS1UW4MH2AMTHLSFCML8SPQJZ3YLDI3.JPG",
    "sha256": "2ee5fbbf1560d06150a99ec51ff5a7832cc22dbf3421c22857fb888f50280233",
-   "bytes": 5696854
+   "bytes": 5696854,
+   "file": "1e43044d2689484d.png",
+   "longPx": 420.0,
+   "shortPx": 418.0,
+   "solidity": 0.995,
+   "halfTurn": 0.996,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "cc2bab5901ba67dba1ebac53b605f14a435bc228294a8cd4b9eb0c37b17e33c4"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc76/images/CS6-NB5D6QQNO5HWMB9I32DLYW1MFR6.JPG",
    "sha256": "1d7aa6ef4aa50d044149568f1b375c24dfb9ab62439206158764273dae5cfb14",
-   "bytes": 4459297
+   "bytes": 4459297,
+   "file": "bc48a39de92673c1.png",
+   "longPx": 463.0,
+   "shortPx": 449.0,
+   "solidity": 0.996,
+   "halfTurn": 0.99,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "78d7ff6b7dfcbc10e7162d73d4834df194be609c333c0b3c9eb431f4f613a16d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc76/images/CS7_TSL-FD0D9BQ2L3CO674TZDBUM5S.JPG",
    "sha256": "d912d9df6d00575a9c9cf5c309e775c1b63534ed5563a75327349f3c350c9e86",
-   "bytes": 4360375
+   "bytes": 4360375,
+   "file": "c15e671a310f6a92.png",
+   "longPx": 548.7,
+   "shortPx": 472.9,
+   "solidity": 0.995,
+   "halfTurn": 0.986,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "3909e2d5bcc50a03d463dd98f2b2f75a9229f500a8aea2687ba449a2d148e6e9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc76/images/CSLZHMOI24M8IF2ELKJLK6HVSX2SE4Y.JPG",
    "sha256": "d3f8200e5f1bc2b616a54a8aac9c1c7580783b8676df40f27c2fe9659bef5abc",
-   "bytes": 4193782
+   "bytes": 4193782,
+   "file": "4b06f7e2928b2e64.png",
+   "longPx": 631.0,
+   "shortPx": 289.0,
+   "solidity": 0.994,
+   "halfTurn": 0.966,
+   "score": 0.928,
+   "box": "tight",
+   "cutSha256": "0b3e1af80f2c7e419b0e0581b3075905e5b98a68c9020b5c8b36470861b22a79"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc76/images/CSP4!_X7O!WVQ9OS4QFH4H2VTES39RY.JPG",
    "sha256": "05e84d6591e473f4aea41c9f529e5dc5e1b359bbe2381103eeae63cb2e4e5830",
-   "bytes": 4450167
+   "bytes": 4450167,
+   "file": "ffc8f8b44e5e466c.png",
+   "longPx": 367.7,
+   "shortPx": 367.0,
+   "solidity": 0.995,
+   "halfTurn": 0.989,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "aaef539594d0038bed658b934f12d9cce6cad49dabef1146e5647acdb2d89eac"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc77/images/CSV8A08F0EPQ18CUOCKJ43HO-CXM9DX.JPG",
    "sha256": "6701d39673b8131907a827eeb30bd55e5f98d2680fe3358b30050184ea0b370b",
-   "bytes": 4277271
+   "bytes": 4277271,
+   "file": "b1009d918937bc64.png",
+   "longPx": 635.0,
+   "shortPx": 630.0,
+   "solidity": 0.998,
+   "halfTurn": 0.967,
+   "score": 0.993,
+   "box": "hand",
+   "cutSha256": "f9952409ccfcc89a42d4572b184336984fd6b4675099692f905b1639e4f873cd"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc77/images/CSVC5N9!0UPILF_HNLS6G74EC0XBTZ9.JPG",
    "sha256": "d0d23b000fe2eafd97bf8a7dafd47240d4eec3d50f3991af8dbb3ad778757f77",
-   "bytes": 4235427
+   "bytes": 4235427,
+   "file": "5171661c04244136.png",
+   "longPx": 635.0,
+   "shortPx": 337.0,
+   "solidity": 0.997,
+   "halfTurn": 0.972,
+   "score": 0.991,
+   "box": "hand",
+   "cutSha256": "5c3c9062ec52cff4fdf7cd2c6e5a56aa8fbe6e008e824cc2c589dda7efc3ddb4"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc77/images/CT-F9_E5JE28WW0YJE0WH5JPJ0_FTAU.JPG",
    "sha256": "429fa7db3aaf920f27467059b56b37bd8591afb48e16b79dda3314f53115b77a",
-   "bytes": 4417628
+   "bytes": 4417628,
+   "file": "f978e0ae3c6431a5.png",
+   "longPx": 636.0,
+   "shortPx": 353.0,
+   "solidity": 0.995,
+   "halfTurn": 0.975,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "2f23442866fe84a319f945c58550811e619c5106d95851701282bb415b2f32e9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc77/images/CTBXNDOFP!EZFMPA4BINLUTVP69V53D.JPG",
    "sha256": "3085039db44fe4cc60b4173c57f2b295d66acf790325005f64cc12197442aa64",
-   "bytes": 4268192
+   "bytes": 4268192,
+   "file": "21dc1fb2db544fb2.png",
+   "longPx": 625.3,
+   "shortPx": 293.3,
+   "solidity": 0.993,
+   "halfTurn": 0.987,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "646771ec73a481f3524c80c5b3bb4092adb7b4184cd11320b8477f5390b6a631"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc77/images/CTHXLLBB26LVDMQF05IIQPTLCYEPT55.JPG",
    "sha256": "696a50db6dccbbfdd2879ada7af50e1ac0dd89879536ea55a5c0c758ad568c65",
-   "bytes": 6303031
+   "bytes": 6303031,
+   "file": "19d80b4d0ead74c3.png",
+   "longPx": 428.0,
+   "shortPx": 415.0,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "1337f0ab9b683c6ea7ea8722aa7ebace9ccb3b9b459819af16ad4b483ffeac06"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc78/images/CTM0Y5MRD9539AYHN9F1MJIKBUSWRKM.JPG",
    "sha256": "50a4001048bb2693970c4132bf42bf5d4d8e3c871994f134ac1319f5f48f2d8f",
-   "bytes": 4259065
+   "bytes": 4259065,
+   "file": "52918578b6708052.png",
+   "longPx": 598.0,
+   "shortPx": 596.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.996,
+   "box": "tight",
+   "cutSha256": "a222386b1fd3c97a13c8254888d7eaf15609d2f50c3bb01e8e89be74f038569f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc78/images/CTP36DH75QOFOX_-FFU2MC9B1LI2_Q0.JPG",
    "sha256": "d7d389a216af1c76b95a84a8eece88336e9599d06b27ffb8b14f7aeb061ee80e",
-   "bytes": 5311864
+   "bytes": 5311864,
+   "file": "181b9294c028b724.png",
+   "longPx": 529.0,
+   "shortPx": 529.0,
+   "solidity": 0.996,
+   "halfTurn": 0.996,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "03e9bc3f1c888f444c67eb96b29004403af7d9243c58c8efbf99eeaf6f9e9e4e"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc78/images/CTVC52UJTARJ7XUXCD01Y2P9FWGTMHJ.JPG",
    "sha256": "9463682ce3c1ef33ffb7d31373497b385557277b5f0f9ea5fea11788a1efd71a",
-   "bytes": 4307308
+   "bytes": 4307308,
+   "file": "142ed0a73de57230.png",
+   "longPx": 622.0,
+   "shortPx": 372.0,
+   "solidity": 0.995,
+   "halfTurn": 0.982,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "82f249310d1642c3fa87e1ca34016882416f7b7e5952116473405bbab86d2fef"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc78/images/CTXYOKET3JPZTVQJC6P9VC!WAPEVMZJ.JPG",
    "sha256": "13d032cf6790b0cf917fc3b092702f6819017d21fefc825ce1c882523531c26f",
-   "bytes": 4178401
+   "bytes": 4178401,
+   "file": "ae6f381bed319902.png",
+   "longPx": 637.0,
+   "shortPx": 207.0,
+   "solidity": 0.99,
+   "halfTurn": 0.969,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "58686cc31ed73bddb9936be75a039ee959c2bc5e234e0001adb78c48ac8fceac"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc79/images/CUEVLR10J6HKCVLQ9IOY7I7T3DSIWK8.JPG",
    "sha256": "58ed7e52286b281e24090b606bc7151823ca043506acc955b766c0529c1d959b",
-   "bytes": 4361315
+   "bytes": 4361315,
+   "file": "7ce37ba36b2a7791.png",
+   "longPx": 338.0,
+   "shortPx": 226.0,
+   "solidity": 0.994,
+   "halfTurn": 0.981,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "d97e1cf422ddf997d33d879c9d949e1ff4eabf8ab4a0afac7c61f9204a1e1739"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc79/images/CUP5Y!KDF!IPC4N2DZCANGJ8YVFREM4.JPG",
    "sha256": "44946a9d7bc4ad955a1f497294d22cec696c69c2178e50863c64e4725ae17755",
-   "bytes": 5640570
+   "bytes": 5640570,
+   "file": "76db2e62b7b120e7.png",
+   "longPx": 578.0,
+   "shortPx": 432.0,
+   "solidity": 0.995,
+   "halfTurn": 0.978,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "2c92e4ba7b5936565101a739fa9ec845d6d63adf6f339c8e83e66c569b3f6303"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc79/images/CUP9ZLRNVFV3-V!MJ3INYD4W0DMJJ4M.JPG",
    "sha256": "3c05a9db1bf6e87a4a6a920c7049247f9fc7ce7044e378f58a7fdec76b70c138",
-   "bytes": 4211043
+   "bytes": 4211043,
+   "file": "eba2b2c745df69e9.png",
+   "longPx": 641.0,
+   "shortPx": 321.0,
+   "solidity": 0.997,
+   "halfTurn": 0.975,
+   "score": 0.989,
+   "box": "hand",
+   "cutSha256": "ff21f9001ceece563cd7aaba3e41c332510519fbc8ce1d768f70d456325f4a58"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc8/images/4O1KUBM46FRS!FHRJL4HRZG0Y!!KDL.JPG",
    "sha256": "21f4093a6719817f8b30455cbb8654fd705f2eaa20afc79bc48ccae8116aad6a",
-   "bytes": 4259580
+   "bytes": 4259580,
+   "file": "c1a8681358c52c24.png",
+   "longPx": 634.8,
+   "shortPx": 229.5,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.987,
+   "box": "hand",
+   "cutSha256": "a89d34662cc146c8120f3199671b92232334a5157b1b5413e4c4e11cb439a8b8"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc8/images/4QQL!02F2A6FTHGBBVB!HRW0_QBPJB.JPG",
    "sha256": "c085df609a9f671e0487f82b60383bf3d50a8445455ff1cb3ecbb138732a8c49",
-   "bytes": 4309741
+   "bytes": 4309741,
+   "file": "555e4c5ef22957dc.png",
+   "longPx": 701.0,
+   "shortPx": 239.0,
+   "solidity": 0.988,
+   "halfTurn": 0.967,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "f68af14412052633a3c2f206dfce573e25bd9c433b412f3ad2de5be795107e95"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc80/images/CW64!I0H92_IEAKS28A397K412N6WMK.JPG",
    "sha256": "138f6f8841fd0e1c2b94ad6ec744423f9244ed7052053248f094253d3eb5271a",
-   "bytes": 4909771
+   "bytes": 4909771,
+   "file": "8582581ab9df8fae.png",
+   "longPx": 323.0,
+   "shortPx": 321.0,
+   "solidity": 0.995,
+   "halfTurn": 0.989,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "ef8c60d4dec61053b980e140a8dc58bba32127463cad85c5ae26b4b6c5d74172"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc80/images/CW8M46-77OB_CXV_KURZ5V_15KWVWX3.JPG",
    "sha256": "27c1f09839111a68dc3b10e6590e5c58378344d88b2c3081b3bec235082e7d48",
-   "bytes": 4317982
+   "bytes": 4317982,
+   "file": "03c3bbae91d5f6f6.png",
+   "longPx": 537.8,
+   "shortPx": 507.6,
+   "solidity": 0.995,
+   "halfTurn": 0.808,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "75214323301137af964bb8a785dff5d0cd611ddfd6ab397869a6ee1eb4f39ba2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc81/images/CWOLM94QRKEJ-I!M0HMKEMQ3!MW0JF1.JPG",
    "sha256": "0d54a77e854a41b34ba8449eccbdbb09d15c6ca3ebdc696e59a9edad3970e48c",
-   "bytes": 4199853
+   "bytes": 4199853,
+   "file": "16aac2875fe2625f.png",
+   "longPx": 630.0,
+   "shortPx": 217.0,
+   "solidity": 0.987,
+   "halfTurn": 0.954,
+   "score": 0.99,
+   "box": "tight",
+   "cutSha256": "fd7346c8b34d14864316568e5f7bf1d63d7c2d08100bd609424eba5f3529ac2c"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc81/images/CWS6_-H6IN!3_13BM25PKXBXRDI-9LK.JPG",
    "sha256": "b9b2b5dfaa4199ead25724b03feb804de30a6b9263a52df87292e5877a2da5dd",
-   "bytes": 5629274
+   "bytes": 5629274,
+   "file": "3446e16ff3d6ba7e.png",
+   "longPx": 300.0,
+   "shortPx": 284.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.914,
+   "box": "loose",
+   "cutSha256": "cd01a7f358b20b1ad1fe228c513226cedd17a8a69a35bade515186286b2ef76b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc82/images/CX7WE8A6PJSNUDA8VQCEKTAYB79EP2B.JPG",
    "sha256": "74eb173782d258a2d7e2d35e190d5a4851e7e84beeedd32fbec41f530b5791f7",
-   "bytes": 5523412
+   "bytes": 5523412,
+   "file": "058ffb3b24e5d921.png",
+   "longPx": 412.0,
+   "shortPx": 411.0,
+   "solidity": 0.997,
+   "halfTurn": 0.994,
+   "score": 0.994,
+   "box": "hand",
+   "cutSha256": "2128a92b3f5a3b86ec010e5b58acf1235122a899bd46563464e82831e22bf086"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc83/images/CY1UDI1-O2DIN0T_T-__31IKIEN63PG.JPG",
    "sha256": "ec70011e441908bf51b58094e397d66fdc50bcb3cdb6ee98a932d611433c07b0",
-   "bytes": 5563221
+   "bytes": 5563221,
+   "file": "2a0cfbe519db10a2.png",
+   "longPx": 633.0,
+   "shortPx": 229.0,
+   "solidity": 0.997,
+   "halfTurn": 0.965,
+   "score": 0.984,
+   "box": "hand",
+   "cutSha256": "3a4bad8d5b133340a244e9cf6393a26e7d6af2be26ccaef53430c38ac9aae7b1"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc83/images/CY2ZC3TZ0X1DOI7BBVYNZEKNB3-1YC_.JPG",
    "sha256": "49cc571a1f6ffa1214adc64813e32776a6f6750059726ac754ddb9931bcd8bca",
-   "bytes": 4218729
+   "bytes": 4218729,
+   "file": "59c417e12b17fef2.png",
+   "longPx": 640.0,
+   "shortPx": 636.0,
+   "solidity": 0.994,
+   "halfTurn": 0.964,
+   "score": 0.853,
+   "box": "tight",
+   "cutSha256": "ffc013cfb3df46575b8970359ea51802497fa115d30502945ba9a119cb3e9788"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc83/images/CYAS13!EALFOKFWQD_VB39SF02NRIW4.JPG",
    "sha256": "8fd8df7cfec9c11c84aca6d866c139f985f51c523ef34ac9acdec6b98b2180ef",
-   "bytes": 4299051
+   "bytes": 4299051,
+   "file": "98e8d77a89c772b0.png",
+   "longPx": 462.0,
+   "shortPx": 459.0,
+   "solidity": 0.996,
+   "halfTurn": 0.981,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "c50daed1952c12a6a1a675fcb3595b5b94c58cac5d9c42c92a26f3dc50fa8f8a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc83/images/CYG!L!47Y!Z3A8ZS1J5VST6OIYD1!6K.JPG",
    "sha256": "72d1283026ee0713db158a0c3b56f882584757047be5ab586c8d451f97c265b3",
-   "bytes": 5644605
+   "bytes": 5644605,
+   "file": "0c3b5b39a4f61fd5.png",
+   "longPx": 635.0,
+   "shortPx": 598.0,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "abfcafac9d1d3de8102da0d46c43dde68676d45d51abb7cfa3335c128d99c21c"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc83/images/CYYDWJB3Z8TYIUCG9YTH_S6FTI1EEED.JPG",
    "sha256": "f097a2a78dad51b3dc24a9b253f317b1e1e10b83fa8afb7f283cb1ae7a3bd2f4",
-   "bytes": 4490490
+   "bytes": 4490490,
+   "file": "57138057f458743a.png",
+   "longPx": 290.0,
+   "shortPx": 289.0,
+   "solidity": 0.995,
+   "halfTurn": 0.99,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "24f7ac74abcb9cd6c22ffcb5e25c24249b2c340a8bedbe7336955c298d6fa6bb"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc84/images/CZ-!BR0X!WYUL9XUXNJS30J04Q3B3KO.JPG",
    "sha256": "07d7fc78049dc22b11a7aabf2546cda8909bdf35a39ea00c73c1cf1005f99059",
-   "bytes": 4281840
+   "bytes": 4281840,
+   "file": "6b3b7d4ac00d44e6.png",
+   "longPx": 637.0,
+   "shortPx": 622.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.706,
+   "box": "tight",
+   "cutSha256": "409d29dc76c08a17240c843eb1e627ab6ce7b0f4fe4832fbb9ad5b0445ea65fe"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc85/images/D1E4AFNI4HL24DPI48HK2URUZJVNP5.JPG",
    "sha256": "d7f209d588d88965d1da920a812bd667c5dbe1653abb813d2e1b6d50e7a2be31",
-   "bytes": 4199296
+   "bytes": 4199296,
+   "file": "ba26ad8ab06fc8c1.png",
+   "longPx": 647.0,
+   "shortPx": 233.2,
+   "solidity": 0.988,
+   "halfTurn": 0.967,
+   "score": 0.966,
+   "box": "tight",
+   "cutSha256": "74ac132705bcb9c4566c1518a10eab4c09bb9cd3f7a0e4d476dd5665c83f4a3a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc85/images/DTM6SNRGA78BGKVWJM4VT31_KL1KDT.JPG",
    "sha256": "7e125566ec73193fc918077c82779452e0aa8aafe7cbb52680bce6d77dff174a",
-   "bytes": 5189524
+   "bytes": 5189524,
+   "file": "988a17a642735cb4.png",
+   "longPx": 375.0,
+   "shortPx": 374.0,
+   "solidity": 0.995,
+   "halfTurn": 0.985,
+   "score": 0.798,
+   "box": "tight",
+   "cutSha256": "f5ffa34c1aef6269a7721cd7dce7d12a82b11b2a3ef67b243e578be37a492a53"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc86/images/EEDZQ5COTYIH3CW_XPOLB70ISF2WBQ.JPG",
    "sha256": "7f3bfcec2cb344f74e25ccf3db02fba8ba55ee3fc03b892d7d8f70fb1bf24ebb",
-   "bytes": 4249974
+   "bytes": 4249974,
+   "file": "6119dd0dc6df0b41.png",
+   "longPx": 636.0,
+   "shortPx": 391.0,
+   "solidity": 0.995,
+   "halfTurn": 0.967,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "47f91f0a95b94492361ad999ec57fea8e5bfc7e9a56f8095d052d8cf8346cada"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc86/images/EFIV5B0TPR9W4ASRI38!SPLCV-COV3.JPG",
    "sha256": "ed5f1ce29066ac628c6a423f83d1f88679aab6cdf358db609152928cbb82ae0a",
-   "bytes": 4332568
+   "bytes": 4332568,
+   "file": "938a637c8f4f5ec9.png",
+   "longPx": 597.0,
+   "shortPx": 595.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "131997b44ff3438cf38d7da05a9dc987f8a2e7b5856e42605af205e709657fb3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc86/images/EN5YXUMHN5A862BOZJ74TSI-E!SF3S.JPG",
    "sha256": "32ca37ce59f64596c0b5a532a44350e2e5a6a7b30996f1472f9508c4b914c171",
-   "bytes": 4367011
+   "bytes": 4367011,
+   "file": "5d018c6be0196bac.png",
+   "longPx": 563.0,
+   "shortPx": 554.0,
+   "solidity": 0.996,
+   "halfTurn": 0.98,
+   "score": 0.996,
+   "box": "tight",
+   "cutSha256": "633a951ba39b0349863e2c18737e442a5733e5d366b1551a3e5de5ae1603f48d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc86/images/EPC4OY75QCLNQHP5_MA59CEZJKAPU!.JPG",
    "sha256": "83e3303e272c23ee919be31713568c696961462fe5186d69b08de674f6fadbba",
-   "bytes": 4250171
+   "bytes": 4250171,
+   "file": "8bd70745ffa25522.png",
+   "longPx": 594.0,
+   "shortPx": 584.0,
+   "solidity": 0.996,
+   "halfTurn": 0.966,
+   "score": 0.995,
+   "box": "tight",
+   "cutSha256": "a115650ce9ecc55d86ddd26c7e80ae49dffa03b01a84ca2df602e5621e4326eb"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc87/images/FG612PROA11I_K53EXILXTBIMAPQGG.JPG",
    "sha256": "ad716d9fd368fc29017be46694d1955d6f3f27396bb44b15e44cf009fcb079d1",
-   "bytes": 4385935
+   "bytes": 4385935,
+   "file": "b115b0d858428db4.png",
+   "longPx": 507.0,
+   "shortPx": 342.0,
+   "solidity": 0.997,
+   "halfTurn": 0.979,
+   "score": 0.985,
+   "box": "hand",
+   "cutSha256": "02067660be030cb7110d2cf9a3ff7245871a5e50449083226d8c89a25d254f19"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc87/images/FJDR4PVY-6B5SX_RU7BT7XH9HJB8A2.JPG",
    "sha256": "63adbcc2a684c983c4f3ff2ff1fa29bf5afc452a66936320d8c5bdd39e242ddc",
-   "bytes": 5208557
+   "bytes": 5208557,
+   "file": "ebf2acc3213bbf18.png",
+   "longPx": 507.8,
+   "shortPx": 215.7,
+   "solidity": 0.994,
+   "halfTurn": 0.987,
+   "score": 0.882,
+   "box": "tight",
+   "cutSha256": "6e859254bd3dc1ed190990307feb196abe231f2f2c57d55cb70d8926fe710015"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc88/images/G9TFKSS4!3V2G-RX3YJ5IFA44LO!UE.JPG",
    "sha256": "b5301741797723f0187866ee77ba69deb87564fd5cf2595c04b593d9e692f564",
-   "bytes": 4309184
+   "bytes": 4309184,
+   "file": "7ff8d85c6e1a648b.png",
+   "longPx": 599.0,
+   "shortPx": 595.0,
+   "solidity": 0.996,
+   "halfTurn": 0.974,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "d87efa82226db4ebef3be1e818599998ee8a0a9b27d9d79917751cbd0fc879b7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc88/images/GBI_8HY6XM3_RER2OQ1VB6_DZ_FKHU.JPG",
    "sha256": "9e21fcbda07ea630a128e17786dd622cd5b5cd1d7dee2b6421e0aa4c68bd4575",
-   "bytes": 4367096
+   "bytes": 4367096,
+   "file": "9e363936ae6fad3c.png",
+   "longPx": 584.0,
+   "shortPx": 574.0,
+   "solidity": 0.995,
+   "halfTurn": 0.981,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "dc95ec0071d5bb0bd819519098cd73dd507a4418f3620e7c69ea08bcbb11be8a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc88/images/GBR6EQ7LUS446ZVU44PGWS8JHBYN-K.JPG",
    "sha256": "ef8eca23b9320c4997aafc24ca8e31f29e79b13290c51989cee19621305cd70f",
-   "bytes": 4325317
+   "bytes": 4325317,
+   "file": "4777a72ddfed1ae4.png",
+   "longPx": 642.0,
+   "shortPx": 306.0,
+   "solidity": 0.997,
+   "halfTurn": 0.978,
+   "score": 0.993,
+   "box": "hand",
+   "cutSha256": "fe4932761dd04e462c5c071c9c28ec7e0eadb120a2a7aea187addd73f88a335f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc88/images/GBZ97IZCX9V6IPYZ056FLRWERIAQB_.JPG",
    "sha256": "d5f6d02b8acdc51bf1296963c47bb59275c6f72a6bb47eb78c69c36323971955",
-   "bytes": 4252087
+   "bytes": 4252087,
+   "file": "3b7f6f946ebe24fd.png",
+   "longPx": 553.0,
+   "shortPx": 461.2,
+   "solidity": 0.994,
+   "halfTurn": 0.98,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "577f9a1f626085d5e14ab044c826c58f683839c7c1355cb1dc9ec10af1613af7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc89/images/GRCPFEQXZ3!S-GK-WQK!PN2TRAHXIJ.JPG",
    "sha256": "e806c6ac954a8797ee262d1b8f19d9108cd63635ba12c107840b8a365fa11d15",
-   "bytes": 5290796
+   "bytes": 5290796,
+   "file": "ef253dbb3f10f1d3.png",
+   "longPx": 580.0,
+   "shortPx": 576.0,
+   "solidity": 0.996,
+   "halfTurn": 0.979,
+   "score": 0.994,
+   "box": "tight",
+   "cutSha256": "8f3e9fd31cffcd8aa7e6140cedcf62639c6014c4428487ff6a9762356191f840"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc89/images/HCJUUB8AMVCRED03G3Y15G_IUU4HPL.JPG",
    "sha256": "2da5bf8e0618944934d71581df4c1df521f962778f39938163bb2340869a4af8",
-   "bytes": 4746180
+   "bytes": 4746180,
+   "file": "bd49b6e57b832e45.png",
+   "longPx": 631.0,
+   "shortPx": 231.0,
+   "solidity": 0.988,
+   "halfTurn": 0.966,
+   "score": 0.985,
+   "box": "tight",
+   "cutSha256": "638d92e02410944a45d0d5b2c2c6db2017c30771a6670424e8c949055f1d9c8d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc9/images/5I81NT47AGPK9NHDBXLP_7D5O0W0ZH.JPG",
    "sha256": "1ab99c3faea9f7e6f00579037d54aef0d6691eac94fa8cee2d898b4a78662546",
-   "bytes": 4281331
+   "bytes": 4281331,
+   "file": "6b0382ded582c161.png",
+   "longPx": 602.0,
+   "shortPx": 601.0,
+   "solidity": 0.996,
+   "halfTurn": 0.98,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "4e7dfb76011df8e6f6298a7f2b8d05887e883f772439f5fc040955bf3cdc1a5d"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc9/images/5S-QZLCUFC2R9J-BVVN25VC8G-WWB0.JPG",
    "sha256": "b11543c60c7c240d56319df5ede2430e31c72287b6c5fa11261ea3a943f140d7",
-   "bytes": 5598702
+   "bytes": 5598702,
+   "file": "d0a3c20f4fcc3319.png",
+   "longPx": 650.0,
+   "shortPx": 232.0,
+   "solidity": 0.987,
+   "halfTurn": 0.957,
+   "score": 0.986,
+   "box": "tight",
+   "cutSha256": "93ae7a0e4f81b84733265bba7ad9f68bace547664159ec463752c046ea17424a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc90/images/HVQSQXULO2WK3XBC-S9L_0WCNCGFI-.JPG",
    "sha256": "5e3416a9885d646f831b6a63edd9e91f7fda487cc254f1cfe363c7c0cf6e1f97",
-   "bytes": 5581200
+   "bytes": 5581200,
+   "file": "8a9fc463ff8eaef6.png",
+   "longPx": 630.0,
+   "shortPx": 219.0,
+   "solidity": 0.99,
+   "halfTurn": 0.959,
+   "score": 0.985,
+   "box": "tight",
+   "cutSha256": "4768665f5f5c9437eea3494e9af50d47cafae1d474c5dd6f46aa165fbae2c3f7"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc90/images/HXZBEAZ6!YO0X!SDF6YRUKUPDOXSZ_.JPG",
    "sha256": "cf8d44ec23f6b6f1802fcbe44003b69103dcee1deaa4b9f472928ba552918ef4",
-   "bytes": 4343293
+   "bytes": 4343293,
+   "file": "aab8fd0ed1de70f9.png",
+   "longPx": 354.0,
+   "shortPx": 352.0,
+   "solidity": 0.995,
+   "halfTurn": 0.988,
+   "score": 0.769,
+   "box": "tight",
+   "cutSha256": "5634a7cb833afbea8e9f073f03494ceb62138fe1849e5f06111c0911c805ba45"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc91/images/INTDYMFZBT3B_3_F4ZWI2GV1E1TV!I.JPG",
    "sha256": "1215f0bd234e6985ab5212cff0a646e2388f183dbdd86a405c77ab456d9a3709",
-   "bytes": 4268187
+   "bytes": 4268187,
+   "file": "e17f73a99705bf26.png",
+   "longPx": 646.0,
+   "shortPx": 637.0,
+   "solidity": 0.995,
+   "halfTurn": 0.967,
+   "score": 0.855,
+   "box": "tight",
+   "cutSha256": "ab041a16d07fa98599fdb2364afd0b396fed165d5344e610d8fbab9e999fbe5f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc91/images/IOZF-3S5MHY4GMWF_RXIR6A!DQRY73.JPG",
    "sha256": "035fc5ca0fe726c6e8f0462a093040a56fcc6ce7aa9368c220ad2798bd876210",
-   "bytes": 5052056
+   "bytes": 5052056,
+   "file": "8d5659bccf17f7a8.png",
+   "longPx": 349.0,
+   "shortPx": 349.0,
+   "solidity": 0.995,
+   "halfTurn": 0.99,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "60f3b610858ae8b37b929e3e795e22c321d0a16f0e86468368dd3da71ad67e4a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc92/images/JU8X7O2UT8S82F815EJQQRTF6M!-6T.JPG",
    "sha256": "620230998177cc817304a3cb84acd69a2d7cc0c091505a574f522abcfd97f157",
-   "bytes": 5695516
+   "bytes": 5695516,
+   "file": "3769c5b2a018a3a1.png",
+   "longPx": 630.0,
+   "shortPx": 343.0,
+   "solidity": 0.994,
+   "halfTurn": 0.974,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "96a48ec529d6f3903665314fd8bcd1a9596b11a33f64f83d3c9ce14e272f4d20"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc92/images/JY37LT34OWF_VH1T9MSVM-41T2SFXD.JPG",
    "sha256": "09bb94a963e0e691c90678496d22901d1791d3d244650be6b26972e65c0e15f0",
-   "bytes": 4271102
+   "bytes": 4271102,
+   "file": "0cf337662a1bcbaf.png",
+   "longPx": 634.0,
+   "shortPx": 349.0,
+   "solidity": 0.997,
+   "halfTurn": 0.956,
+   "score": 0.988,
+   "box": "hand",
+   "cutSha256": "c6f952c188456b1169f79758400bab45f2361f6e4244a202e6f2325d00440854"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc92/images/J_SYVE5S--CIFIW9E-F4KP3SS8OY_0.JPG",
    "sha256": "b560390cfa968af1eb339c4d69e87b60a6051d88ac8003be0bfe46b936f36a09",
-   "bytes": 4273212
+   "bytes": 4273212,
+   "file": "bc49f0c0412fdd1c.png",
+   "longPx": 419.0,
+   "shortPx": 413.0,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.992,
+   "box": "tight",
+   "cutSha256": "ce283338c4e6b354134710ffdd0698fdd7f8ea28aed04c02a9686556e1c8a52b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc93/images/K_P5HGFSD62M7KJKIS3LMWPXW6L077.JPG",
    "sha256": "9e35835590cd9dda6a2bd1bacf7512e6c93499b26723ffc42fc4be0a3ba1dd80",
-   "bytes": 5577192
+   "bytes": 5577192,
+   "file": "d9b98d8ed7662271.png",
+   "longPx": 510.0,
+   "shortPx": 434.0,
+   "solidity": 0.99,
+   "halfTurn": 0.988,
+   "score": 0.468,
+   "box": "tight",
+   "cutSha256": "86ba3822cbdcfee54900f6147b6024e7bb8524e3dc7e496d16e02595ad7ec6a3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc94/images/LK4ZA0S2T43MIFSA60VHRQHZW2XS!C.JPG",
    "sha256": "1e9da91f58396297d08e31ed3d7e0e3830c603df5fdf47987feb5a5bb9fc9180",
-   "bytes": 5564048
+   "bytes": 5564048,
+   "file": "edce5b3b246868ee.png",
+   "longPx": 635.0,
+   "shortPx": 285.0,
+   "solidity": 0.997,
+   "halfTurn": 0.972,
+   "score": 0.991,
+   "box": "hand",
+   "cutSha256": "d7a4f4ae0ca916ae19749359fed7e96278662d994179062ed9f35f9e4bc0300a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc94/images/LQV13VB!8MX-F-HRO77M1T23MXEFS!.JPG",
    "sha256": "0dc0cf9cefce986ad3164c90273ee5b0c72615318bbad787ac20d79ce4568064",
-   "bytes": 5576255
+   "bytes": 5576255,
+   "file": "35a4aac0eaac98d9.png",
+   "longPx": 649.0,
+   "shortPx": 227.0,
+   "solidity": 0.986,
+   "halfTurn": 0.96,
+   "score": 0.965,
+   "box": "tight",
+   "cutSha256": "11bd3a24faa459e8e9005c30e3bd51fd8867085906685e5a91a217442ef443c9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc94/images/LY37Z4DZD5C5NUO4F5J425SJRWY4H5.JPG",
    "sha256": "69b3135c85d7ac301b33356e2275885609ee33c14cb5e872e66e0ccd80a70616",
-   "bytes": 4305136
+   "bytes": 4305136,
+   "file": "a8a41ab2cbc8361f.png",
+   "longPx": 390.0,
+   "shortPx": 372.0,
+   "solidity": 0.995,
+   "halfTurn": 0.982,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "c4e99edbf233e2dc6542cc2347c188b8538512718e657a4d055339feaca79fd2"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc94/images/M-V3OW-MYRPFYNM7YEDP75QHV90RBA.JPG",
    "sha256": "98d5eafa85e13b0a712ebba089ef41a32274f1faf0a061c46cd4105262d6586c",
-   "bytes": 4279251
+   "bytes": 4279251,
+   "file": "c9e996b612b3a760.png",
+   "longPx": 520.9,
+   "shortPx": 502.9,
+   "solidity": 0.994,
+   "halfTurn": 0.968,
+   "score": 0.984,
+   "box": "loose",
+   "cutSha256": "875526127deecb03accf1cd8287e4af12c65098fc5ab70e4e2317e93eda1e586"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc95/images/M2HUR8HKK89IIC_K-_T3QX9R0J!DLY.JPG",
    "sha256": "481e0c9337421b4ba443f9ea34e87a156cb8225ddf41a404b6791ff493555769",
-   "bytes": 4253116
+   "bytes": 4253116,
+   "file": "535087902259461e.png",
+   "longPx": 616.0,
+   "shortPx": 609.0,
+   "solidity": 0.995,
+   "halfTurn": 0.971,
+   "score": 0.86,
+   "box": "tight",
+   "cutSha256": "7d3e23dd3c011d47dd388e57d3d870fae65365897201320928cc89d02e71a0ee"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc95/images/MCLN7RDRL0NN!VSMYI_ILGVHG9F13X.JPG",
    "sha256": "bdf6d02a9ed4199962abcc425e94e46550497a3fac34cc1d116235a6300d1492",
-   "bytes": 4321848
+   "bytes": 4321848,
+   "file": "831a32701a8f9b67.png",
+   "longPx": 381.0,
+   "shortPx": 376.0,
+   "solidity": 0.995,
+   "halfTurn": 0.981,
+   "score": 0.792,
+   "box": "tight",
+   "cutSha256": "7d13f3b965351759e6946cc211827e0b3ce14c2afc25387ddcd99edc0447ccab"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc95/images/MU_ML7YUVLQ9WOFR_78ORJ_!!CENHW.JPG",
    "sha256": "8149365a4aca92417bf5057298404ba18f2badc0b94dee4e5fddf07630feb7fd",
-   "bytes": 4341511
+   "bytes": 4341511,
+   "file": "74ffbbe1245ba334.png",
+   "longPx": 565.0,
+   "shortPx": 298.0,
+   "solidity": 0.993,
+   "halfTurn": 0.974,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "261c0a07a7bfa32c2b601dcf67efc1e595663af49d0efc96dee865f72d3113d3"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc96/images/N7Q0EQTS6T8IMC!G3G_O_PN9PH80QI.JPG",
    "sha256": "8195459aad8974cf1d16ef721f74aafb0a522b48437cde35518d64230fe93d20",
-   "bytes": 4315458
+   "bytes": 4315458,
+   "file": "873a83cadf77e655.png",
+   "longPx": 638.0,
+   "shortPx": 337.0,
+   "solidity": 0.995,
+   "halfTurn": 0.98,
+   "score": 0.982,
+   "box": "tight",
+   "cutSha256": "913c0354dacf950092216779315a6cda8793d189fb7ce7f7fe1a50087bedd0c5"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc96/images/NONM0IL94C4JU-0RK0-!C90F-KQZ!P.JPG",
    "sha256": "7151ae685d26101ca0877929f127683e0813e701637e277b60eaa02a30d2623a",
-   "bytes": 4277325
+   "bytes": 4277325,
+   "file": "4567bff091dc710b.png",
+   "longPx": 638.3,
+   "shortPx": 584.5,
+   "solidity": 0.987,
+   "halfTurn": 0.975,
+   "score": 0.885,
+   "box": "tight",
+   "cutSha256": "b47568283b5dd573e418e6f72593fa6bccfc22819f9acac893c2dabf6f0646a8"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc97/images/O8J_1JHDONKK5MPB5-U!4IZAA5!83B.JPG",
    "sha256": "ce4c5bcd6a38404844acc5951eb96f1f58fc1ab57408c722ccd14f0ec78308da",
-   "bytes": 5535533
+   "bytes": 5535533,
+   "file": "7508faf12a624a01.png",
+   "longPx": 401.6,
+   "shortPx": 400.9,
+   "solidity": 0.998,
+   "halfTurn": 0.997,
+   "score": 0.993,
+   "box": "hand",
+   "cutSha256": "b7f23000111a1028a4248b5625adf113afe1f598745a343a91091397e5865d27"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc97/images/OE6W!FBVXBYLQ1I6V32A1BBWJVBXZ8.JPG",
    "sha256": "1a09dbd51b5e8c0e02e29487832fe400894d66a788086910bdc7bdac98d6de1c",
-   "bytes": 5629458
+   "bytes": 5629458,
+   "file": "313997d510211e37.png",
+   "longPx": 636.0,
+   "shortPx": 598.0,
+   "solidity": 0.994,
+   "halfTurn": 0.971,
+   "score": 0.991,
+   "box": "tight",
+   "cutSha256": "668da743d7ff2b2e5f410c86f96e76ac8ecaedc774f3621805a376eca9fd021f"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc97/images/OIA8P0Y2Z40MUPH_MTPLRO_3TJYR7J.JPG",
    "sha256": "8adbb7cac399d1acb7ad650eba4766faee841f6c0eb7ec6ce7ac92faa9329cca",
-   "bytes": 4208761
+   "bytes": 4208761,
+   "file": "d0795fa4137dc09e.png",
+   "longPx": 558.8,
+   "shortPx": 550.2,
+   "solidity": 0.995,
+   "halfTurn": 0.983,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "8f441b87b0e05a50fa5d4d33b97a937905385ea81a708f902bd5dc64cf8ccd22"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/OTY516W-PHN0T2TE2TPBROBJF4M8H4.JPG",
    "sha256": "d337e2065d734ce17ecaff89f2ce98e25b4d98188e2f89dc6c06783d75dbe75a",
-   "bytes": 4283339
+   "bytes": 4283339,
+   "file": "d2c22bd4d7d7a1fd.png",
+   "longPx": 496.0,
+   "shortPx": 482.0,
+   "solidity": 0.995,
+   "halfTurn": 0.978,
+   "score": 0.634,
+   "box": "tight",
+   "cutSha256": "34e954e7233bc9a646de6c1de802cc567d47f20e27864985e49b8fc3cb55b9c0"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/O_9__MAH_KNS8B9D8H1_WKZPR3BN_X.JPG",
    "sha256": "803b0ecf84e27ff68be2c1b49feac528c0a72decb0e642fa3019a5219dbed653",
-   "bytes": 4298463
+   "bytes": 4298463,
+   "file": "da8d7eb30e8056ba.png",
+   "longPx": 639.0,
+   "shortPx": 362.0,
+   "solidity": 0.994,
+   "halfTurn": 0.983,
+   "score": 0.989,
+   "box": "tight",
+   "cutSha256": "702dc6123dc63ec8fbe8f8f456042ffd9a06c37b850f97561c8aee2d1b45983a"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/O_ODN1BYAJKE2EL3DRJ1H!50AZP!0.JPG",
    "sha256": "78851daecc6b5661d15f7bfb7e10d4b981f72735ee8205cde37d6c507a863821",
-   "bytes": 4289258
+   "bytes": 4289258,
+   "file": "967a9240dbd43060.png",
+   "longPx": 599.0,
+   "shortPx": 585.0,
+   "solidity": 0.996,
+   "halfTurn": 0.972,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "cd7cde9dde9bc590f7c74861a5aa5fd994a4cf1df6b3e6a32846432b623fa8b9"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/PEDJKIHTBVH1IGP8KVQGV_P88LHSQ3.JPG",
    "sha256": "a6fee029ab2369018034fb6e46801df863308a7fd5ce0eb4e7abdd37cef8d207",
-   "bytes": 6376453
+   "bytes": 6376453,
+   "file": "f7dd459d700eb73c.png",
+   "longPx": 615.0,
+   "shortPx": 394.0,
+   "solidity": 0.993,
+   "halfTurn": 0.971,
+   "score": 0.988,
+   "box": "tight",
+   "cutSha256": "98f20aa7095dd5afd5fc7046040e0bfb407b51d21cb70d77ec2a20f31737241b"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/PP!OJO9W9EI53HON!R33G4ZP7!M62V.JPG",
    "sha256": "13baa5f517e742fb3f75daae1624f55ec9ab8794aecb4f760f1e1c5de198919f",
-   "bytes": 4308587
+   "bytes": 4308587,
+   "file": "7ea8bb7378238bca.png",
+   "longPx": 502.0,
+   "shortPx": 499.0,
+   "solidity": 0.995,
+   "halfTurn": 0.973,
+   "score": 0.993,
+   "box": "tight",
+   "cutSha256": "7e20e3d91900e3231fd75c6396def0ea81d2b651245c49f97496ecc83e26a385"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/PQHQOXXH-PKDQH2J-UBX!CFAX9KXYP.JPG",
    "sha256": "d87305ff45a9ae79fbfeb295239aa9eee5d30ee2fdd380d501c1451e47ca359c",
-   "bytes": 4342817
+   "bytes": 4342817,
+   "file": "903d46b2a872222b.png",
+   "longPx": 638.0,
+   "shortPx": 258.0,
+   "solidity": 0.994,
+   "halfTurn": 0.967,
+   "score": 0.987,
+   "box": "tight",
+   "cutSha256": "c69ea367832e399ebb46413eb93b8fbc41b2cf6ea83170532c8878398847a7ad"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc99/images/PTOBJLNNQQ0!!7CYPE9RYV749XQKSN.JPG",
    "sha256": "6046ccf4f3eb7835878f38710ba6f28c3494611f7aefa919bb2df6299820c7f1",
-   "bytes": 4267852
+   "bytes": 4267852,
+   "file": "284428462dc5fe8e.png",
+   "longPx": 639.0,
+   "shortPx": 306.0,
+   "solidity": 0.995,
+   "halfTurn": 0.974,
+   "score": 0.97,
+   "box": "tight",
+   "cutSha256": "d8f6d38420a62d38c403c28413a22ef3ffba49a5c24e33571f19a25bb40cd955"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc99/images/QEP14KT7L_UKYQG9X7PZKSDWWPWB9L.JPG",
    "sha256": "1de2ec778b1aceafa2d5fcbc5a0d03c230cd5b8ee4d054e2c239836bc2e98899",
-   "bytes": 4234395
+   "bytes": 4234395,
+   "file": "ce930e81f9fe0a19.png",
+   "longPx": 644.0,
+   "shortPx": 639.0,
+   "solidity": 0.995,
+   "halfTurn": 0.962,
+   "score": 0.814,
+   "box": "tight",
+   "cutSha256": "88183589f42cf7651d3fbb134b0d963ab887e409875ea3c6111d481db2435fbc"
   },
   {
    "url": "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc99/images/QJ-0P_WZIP48-3A0KK48Q0LJHXJ5GO.JPG",
    "sha256": "6854063529f3b1a45ad2d6a3d72ab11e9db5c5dea1f7821bb2112fc8e9693268",
-   "bytes": 4276044
+   "bytes": 4276044,
+   "file": "feac43b543f52a3d.png",
+   "longPx": 686.0,
+   "shortPx": 234.0,
+   "solidity": 0.987,
+   "halfTurn": 0.974,
+   "score": 0.983,
+   "box": "tight",
+   "cutSha256": "b1d372aba82bdc90f1a093a63550baa075a6a303f7ef738ce95dac8f21d13906"
   }
  ]
 }

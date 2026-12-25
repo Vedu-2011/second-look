@@ -1,8 +1,11 @@
 """Step 1c: cut the pill out of each crop with SAM 2.1 (a general cut-out model; it is not the model under test).
 
 Usage: python -I 2b-cut-pills.py cut <crop dir> <sam dir> <cut dir> <part> <parts>     (parts can run side by side)
+       python -I 2b-cut-pills.py again <crop dir> <sam dir> <cut dir> <hand-boxes.json>
        python -I 2b-cut-pills.py list <products.json> <crop dir> <cut dir> <photos.json>
 The same code cuts every pill, right or wrong. Four crops share one model run. Resumable.
+"again" recuts photos whose first cut went wrong: every one with solidity under 0.97, plus 4 more seen by eye (light under a
+clear gel, a lost edge). Their boxes were drawn by hand, without looking up which pour or role the photo has.
 SAM files: huggingface.co/onnx-community/sam2.1-hiera-base-plus-ONNX, onnx/{vision_encoder,prompt_encoder_mask_decoder}.onnx(_data)
 """
 import glob, hashlib, json, os, sys
@@ -104,6 +107,48 @@ def cut_all(crop_dir, sam_dir, cut_dir, part, parts):
     print("part", part, "done:", len(groups), "groups")
 
 
+def smooth(mask, box):
+    """Keep to the hand box, drop thin scraps, close the outline. Every pill recut here is convex but for two small notches."""
+    grow = 0.02 * (box[2] - box[0])
+    keep = np.zeros(mask.shape, np.uint8)
+    keep[int(max(0, box[1] - grow)):int(box[3] + grow), int(max(0, box[0] - grow)):int(box[2] + grow)] = 1
+    size = int(0.12 * (box[2] - box[0])) | 1
+    opened = cv2.morphologyEx(mask.astype(np.uint8) & keep, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size)))
+    out = np.zeros(mask.shape, np.uint8)
+    contours, _ = cv2.findContours(opened, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if contours:
+        cv2.drawContours(out, [cv2.convexHull(max(contours, key=cv2.contourArea))], -1, 1, -1)
+    return out > 0
+
+
+def cut_again(crop_dir, sam_dir, cut_dir, boxes_file):
+    import onnxruntime as ort
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 4
+    encoder = ort.InferenceSession(os.path.join(sam_dir, "vision_encoder.onnx"), options)
+    decoder = ort.InferenceSession(os.path.join(sam_dir, "prompt_encoder_mask_decoder.onnx"), options)
+    mean, spread = np.array([0.485, 0.456, 0.406], np.float32), np.array([0.229, 0.224, 0.225], np.float32)
+    for name, box in json.load(open(boxes_file)).items():
+        image, info = cv2.imread(os.path.join(crop_dir, name + ".png")), json.load(open(os.path.join(crop_dir, name + ".json")))
+        h, w = image.shape[:2]
+        s = SIDE / max(h, w)
+        sheet = np.full((SIDE, SIDE, 3), 150, np.uint8)
+        tile = cv2.resize(image, (round(w * s), round(h * s)), interpolation=cv2.INTER_AREA)
+        sheet[:tile.shape[0], :tile.shape[1]] = tile
+        x = (cv2.cvtColor(sheet, cv2.COLOR_BGR2RGB).astype(np.float32) / 255 - mean) / spread
+        seen = encoder.run(None, {"pixel_values": x.transpose(2, 0, 1)[None]})
+        scaled = np.array(box, np.float32) * s
+        middle = np.array([(scaled[0] + scaled[2]) / 2, (scaled[1] + scaled[3]) / 2], np.float32)
+        scores, masks = decoder.run(None, {"input_points": middle[None, None, None], "input_labels": np.ones((1, 1, 1), np.int64),
+                                           "input_boxes": scaled[None, None], **{f"image_embeddings.{i}": seen[i] for i in range(3)}})[:2]
+        tries = []
+        for i in range(masks.shape[2]):
+            logits = cv2.resize(masks[0, 0, i], (SIDE, SIDE), interpolation=cv2.INTER_CUBIC)[:round(h * s), :round(w * s)]
+            tries.append(("hand", scores[0, 0, i], smooth(cv2.resize(logits, (w, h), interpolation=cv2.INTER_CUBIC) > 0, box)))
+        save_cut(image, info, tries, os.path.join(cut_dir, name))
+        print(name, [round(float(v), 3) for v in scores[0, 0]], flush=True)
+
+
 def list_all(products_file, crop_dir, cut_dir, photos_file):
     pours = json.load(open(products_file))["pours"]
     urls = sorted({u for p in pours for side in ("label", "wrong") if side in p for u in p[side]["photos"]})
@@ -114,5 +159,7 @@ def list_all(products_file, crop_dir, cut_dir, photos_file):
 
 if sys.argv[1] == "cut":
     cut_all(*sys.argv[2:5], int(sys.argv[5]), int(sys.argv[6]))
+elif sys.argv[1] == "again":
+    cut_again(*sys.argv[2:6])
 else:
     list_all(*sys.argv[2:6])
