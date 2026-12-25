@@ -99,6 +99,33 @@ export type ImprintComparison = {
   requiresExact?: true;
 };
 
+/** A reader's own words about where the print is ("on cap", "(faint)"). They are not stamped on the pill. */
+const READER_NOTES = /\bon (?:the )?(?:cap|body|top|bottom|left|right)\b|\([a-z ,-]*\)/g;
+/** Every way one reading can be split into pieces: as written, with "/" and "|" between sides, and with a side that was written twice counted once. */
+function readingVariants(pillRaw: string | readonly string[] | null | undefined): string[][] {
+  const sides = (!pillRaw ? [] : typeof pillRaw === "string" ? [pillRaw] : [...pillRaw]).map((s) => s.replace(READER_NOTES, " "));
+  const split = sides.map((s) => tokenizeImprint(s.replace(/[/|\\]/g, " ")));
+  const once = split.filter((tokens, i) => split.findIndex((t) => t.join(" ") === tokens.join(" ")) === i);
+  return [tokenizeImprint(sides), split.flat(), once.flat()];
+}
+
+/** Pieces this short say nothing about which side came first, so they are never glued together out of order. */
+const MIN_GLUED_PIECE = 2;
+/** What is left of the FDA pieces after `word` is spelled from whole pieces, in any order. One answer per way. */
+function spelledFrom(word: string, fda: readonly string[]): string[][] {
+  if (!word) return [[...fda]];
+  return fda.flatMap((piece, i) => piece.length >= MIN_GLUED_PIECE && word.startsWith(piece) ? spelledFrom(word.slice(piece.length), fda.filter((_, k) => k !== i)) : []);
+}
+/** True when the reading is made only of whole FDA pieces, each used once: "TV7152" or "7152 T V" for "7152;TV". */
+function assembles(fda: readonly string[], pill: readonly string[]): boolean {
+  if (!pill.length) return true;
+  const joined = pill.some((_, n) => {
+    const at = fda.indexOf(pill.slice(0, n + 1).join(""));
+    return at >= 0 && assembles(fda.filter((_f, k) => k !== at), pill.slice(n + 1));
+  });
+  return joined || spelledFrom(pill[0], fda).some((rest) => assembles(rest, pill.slice(1)));
+}
+
 /** Compare what we read on the pill with an FDA imprint. Side order and separators don't matter. */
 export function compareImprint(
   fdaRaw: string | readonly string[] | null | undefined,
@@ -111,7 +138,11 @@ export function compareImprint(
 
   const partial = pill.join("").length < fda.join("").length;
   if (tokensMatch(fda, pill)) return { result: "exact", partial };
-  if (fold && tokensMatch(fda.map(foldConfusables), pill.map(foldConfusables))) {
+  const same = readingVariants(pillRaw).find((v) => v.length > 0 && (tokensMatch(fda, v) || assembles(fda, v)));
+  if (same) return { result: "exact", partial: same.join("").length < fda.join("").length };
+  if (!fold) return { result: "none", partial: false };
+  const foldAll = (tokens: readonly string[]): string[] => tokens.map(foldConfusables);
+  if (tokensMatch(foldAll(fda), foldAll(pill))) {
     // Phase 6 explicitly retains the complete I2/12 legacy case. It is NOT
     // permission to fold a short side of a longer imprint (e.g. 598;S vs 5).
     const fullI2 = !partial && [fda.join(""), pill.join("")].sort().join("|") === "12|I2";
@@ -120,7 +151,26 @@ export function compareImprint(
     if (partial || (!fullI2 && shortFold)) return { result: "close", partial, requiresExact: true };
     return { result: "close", partial };
   }
+  // Look-alike characters AND another order: two loose steps at once, so it is never enough for a pass.
+  const alike = readingVariants(pillRaw).find((v) => v.length > 0 && assembles(foldAll(fda), foldAll(v)));
+  if (alike) return { result: "close", partial: alike.join("").length < fda.join("").length, requiresExact: true };
   return { result: "none", partial: false };
+}
+
+/** The FDA print must be at least this long, with a number in it, before extra letters beside it can be a maker's name. */
+const MIN_WHOLE_PRINT = 3;
+/**
+ * The whole FDA print is there, plus letters its record leaves out ("PAD 112" for "112"). This is never a match.
+ * It only says that a red mark would be unfair.
+ */
+export function hasExtraLettersOnly(fdaRaw: string | null | undefined, pillRaw: readonly string[]): boolean {
+  const fda = tokenizeImprint(fdaRaw), whole = fda.join("");
+  if (whole.length < MIN_WHOLE_PRINT || !/\d/.test(whole)) return false;
+  return readingVariants(pillRaw).some((pill) => {
+    if (!covers(pill, fda)) return false;
+    const extra = fda.reduce<string[]>((left, token) => left.filter((_, i) => i !== left.indexOf(token)), pill);
+    return extra.length > 0 && extra.every((token) => /^[A-Z]+$/.test(token));
+  });
 }
 
 /** "44;291" → "44 / 291" for display. Descriptor words are left out. */

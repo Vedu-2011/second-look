@@ -24,7 +24,7 @@ function cause(p: Read): string {
 const counts: Record<"right" | "wrong", Record<string, number>> = { right: {}, wrong: {} };
 const list: object[] = [];
 for (const pour of pours) {
-  const row = readJson<AppRow & { pills?: Read[] }>(path.join(dir, "app", `${pour.id}.json`));
+  const row = readJson<Omit<AppRow, "pills"> & { pills?: Read[] }>(path.join(dir, "app", `${pour.id}.json`));
   const told = scoreApp(pour, row, key, () => 0).told;
   pour.pills.forEach((k, i) => {
     if (told[i] !== "cantTell") return;

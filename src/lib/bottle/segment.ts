@@ -1,5 +1,6 @@
 import sharp from "sharp";
 import { stillFormat } from "@/lib/still-photo";
+import { isOneBigPill, isOneFaintPill } from "./lone-pill";
 import type { BottleClump, NormalizedBox, PillFeatures, PillOutline } from "./types";
 
 export const MAX_BOTTLE_PILLS = 20;
@@ -24,6 +25,7 @@ export type SegmentedBottle = {
   /** Same order as clumps: a crop and outline only for "touching" regions about one pill in size (else null). */
   clumpCrops?: (Buffer | null)[];
   clumpOutlines?: (PillOutline | null)[];
+  clumpFeatures?: (PillFeatures | null)[];
   /** Touching pills and pills cut off at the edge: circled, never read, never green. */
   clumps: BottleClump[];
   /** Request-local only. Never serialize or store this object. */
@@ -185,8 +187,9 @@ function measure(pixels: Int32Array, w: number, labs: Float32Array, n: number): 
   return { length, width, aspect: length / width, area: c / n, lab: ch.map((v) => Math.round(median(v) * 10) / 10) as [number, number, number] };
 }
 type Component = { x: number; y: number; width: number; height: number; area: number; solidity: number; neck: boolean; edge: boolean; pixels: Int32Array };
-const toBox = (p: Component, w: number, h: number, image: { width: number; height: number }) => {
-  const pad = Math.max(4, Math.round(Math.max(p.width, p.height) * 0.08));
+const CROP_MARGIN = 0.08, FAINT_CROP_MARGIN = 0.35;
+const toBox = (p: Component, w: number, h: number, image: { width: number; height: number }, margin = CROP_MARGIN) => {
+  const pad = Math.max(4, Math.round(Math.max(p.width, p.height) * margin));
   const left = Math.max(0, Math.floor((p.x - pad) * image.width / w)), top = Math.max(0, Math.floor((p.y - pad) * image.height / h));
   const right = Math.min(image.width, Math.ceil((p.x + p.width + pad) * image.width / w)), bottom = Math.min(image.height, Math.ceil((p.y + p.height + pad) * image.height / h));
   return { region: { left, top, width: right - left, height: bottom - top }, box: { x: left / image.width, y: top / image.height, width: (right - left) / image.width, height: (bottom - top) / image.height } };
@@ -258,7 +261,9 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
   // Every detected edge foreground remains unchecked, even if it resembles a surface or a thin sliver.
   const cutoffs = components.filter((c) => c.edge);
   const inside = objects.filter((c) => !c.edge);
-  const touching = inside.filter((c) => c.neck || c.area > typical * 2.2 || c.solidity < 0.91 || thin(c));
+  // Only part of a faint pill stood out, so its crop gets a wider margin to hold the whole pill.
+  const faint = inside.filter((c) => !thin(c) && isOneFaintPill(c, components, typical));
+  const touching = inside.filter((c) => !faint.includes(c) && (c.neck || (c.area > typical * 2.2 && !isOneBigPill(c)) || c.solidity < 0.91 || thin(c)));
   const pills = inside.filter((c) => !touching.includes(c));
   options.diagnostics?.({ threshold, typical, pills, touching, cutoffs, surfaces: surfaces.length, ignoredAtEdge: objects.filter((c) => c.edge && !cutoffs.includes(c)).length });
   if (!pills.length && !touching.length && !cutoffs.length) throw new SegmentationError("none", "We couldn't find any separate pills.");
@@ -268,7 +273,7 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
   const pillArea = median(pills.map((p) => p.area)) || typical;
   const boxes: NormalizedBox[] = [], crops: Buffer[] = [], features: PillFeatures[] = [], outlines: PillOutline[] = [];
   for (const p of pills) {
-    const { region, box } = toBox(p, w, h, image);
+    const { region, box } = toBox(p, w, h, image, faint.includes(p) ? FAINT_CROP_MARGIN : CROP_MARGIN);
     boxes.push(box);
     features.push({ ...measure(p.pixels, w, labs, n), relativeArea: p.area / pillArea });
     outlines.push(outlineOf(p.pixels, w, h));
@@ -287,5 +292,6 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
   const oneSized = ordered.map(({ c, kind }) => kind === "touching" && oneSizedRegion(relative(c)));
   const clumpCrops = await Promise.all(ordered.map(({ c }, i) => oneSized[i] ? sharp(original.data).extract(toBox(c, w, h, image).region).png().toBuffer() : null));
   const clumpOutlines = ordered.map(({ c }, i) => oneSized[i] ? outlineOf(c.pixels, w, h) : null);
-  return { image, boxes, features, outlines, clumps, crops, clumpCrops, clumpOutlines };
+  const clumpFeatures = ordered.map(({ c }, i) => oneSized[i] ? { ...measure(c.pixels, w, labs, n), relativeArea: c.area / pillArea } : null);
+  return { image, boxes, features, outlines, clumps, crops, clumpCrops, clumpOutlines, clumpFeatures };
 }

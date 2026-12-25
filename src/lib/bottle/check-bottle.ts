@@ -6,9 +6,10 @@ import { normalizeToken } from "@/lib/match/imprint";
 import { AiUnavailableError, DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { readLabel, readPill, readPillGroup } from "@/lib/ai/readers";
 import { earlyExit } from "@/lib/check-input";
-import { resolveLabelData, runResolvedCheck, type ResolvedLabelData } from "@/lib/check-service";
+import { resolveLabelData, type ResolvedLabelData } from "@/lib/check-service";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import { annotatePills, appearanceWarning, decideBottle } from "./decide-bottle";
+import { checkBottlePill } from "./extra-letters";
 import { keepNumbers, planFollowUp } from "./match-positions";
 import { oneRegionsToRead, pileCrop, pilePills, pilesToRead, PILE_READ_UNITS, readingOrder, type PilePill, type PileReader } from "./pile";
 import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottle } from "./segment";
@@ -124,7 +125,7 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
     const combined = reading && before && followUp ? mergePillViews([before.result.pill, reading]) : reading;
     let result = kept && !reading ? { ...kept.result, verdict: "UNSURE" as const, matchedProduct: null, identifiedAs: null,
       reasons: ["Earlier photo only. Position cannot confirm the pill in this photo; a new green result requires reading it again."] }
-      : await runResolvedCheck(label, combined ?? unreadablePill(), resolved);
+      : await checkBottlePill(label, combined ?? unreadablePill(), resolved);
     // A reverse view cannot erase an already confident mismatch (including an unreadable/conflicting reverse).
     if (before?.result.verdict === "MISMATCH" && result.verdict !== "MISMATCH") result = { ...result, verdict: "MISMATCH", identifiedAs: null, reasons: [...result.reasons, "The first view already showed an imprint that does not match your label. That mismatch still stands."] };
     const pill: BottlePill = { number: i + 1, box, result, features: segmented.features[i], ...(segmented.outlines?.[i] ? { outline: segmented.outlines[i] } : {}), ...(reading && followUp ? { reread: true } : {}), ...(kept && !reading ? { carried: true, previousVerdict: kept.previousVerdict ?? kept.result.verdict } : {}) };
@@ -222,8 +223,8 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
   const pills: BottlePill[] = [];
   for (const r of read) {
     if (!r) continue;
-    const result = await runResolvedCheck(label, r.reading, resolved), outline = segmented.clumpOutlines?.[r.i];
-    const pill = withDoubleRead({ number: firstNumber + pills.length + 1, box: clumps[r.i].box, result, fromRegion: true, ...(outline ? { outline } : {}) }, r.doubleRead);
+    const result = await checkBottlePill(label, r.reading, resolved), outline = segmented.clumpOutlines?.[r.i], features = segmented.clumpFeatures?.[r.i];
+    const pill = withDoubleRead({ number: firstNumber + pills.length + 1, box: clumps[r.i].box, result, fromRegion: true, ...(features ? { features } : {}), ...(outline ? { outline } : {}) }, r.doubleRead);
     pills.push(await confirmNearMiss(pill, async () => r.crop, reader, budget, onUsage));
     clumps[r.i] = { ...clumps[r.i], readAsOne: true };
   }
@@ -262,7 +263,7 @@ async function readPiles(photo: Buffer, label: LabelReading, segmented: Segmente
       const second = await secondRead(reading, Buffer.from((await pileCrop(photo, p.box)).base64, "base64"), single, budget, resolved, onUsage);
       if (second) { reading = second.reading; doubleRead = second.evidence; }
     }
-    const result = await runResolvedCheck(label, reading, resolved);
+    const result = await checkBottlePill(label, reading, resolved);
     const pill = withDoubleRead({ number: firstNumber + k + 1, box: p.box, result, fromPile: true, ...(p.guessed ? { boxGuessed: true } : {}) }, doubleRead);
     return confirmNearMiss(pill, async () => Buffer.from((await pileCrop(photo, p.box)).base64, "base64"), single, budget, onUsage);
   });
