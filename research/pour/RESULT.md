@@ -72,7 +72,7 @@ npx tsx scripts/pour-test/6-score.mts
 
 It reads the saved answers in `answers/`, uses no AI and no network, and writes `score.json`.
 
-A fresh reviewer that did not write the code (a separate Claude agent) wrote its own scorer from the rules and got the same counts in all 15 rows.
+A fresh reviewer that did not write the code (a separate Claude agent) wrote its own scorer from the rules and got the same counts in all 15 rows (`python3 research/pour/audit/second-scorer.py`).
 It found no leak and no tuning after the freeze. It also found the mistakes corrected at the end of PROTOCOL.md.
 
 ## Spend
