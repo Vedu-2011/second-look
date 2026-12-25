@@ -25,7 +25,7 @@ Apple Watch feature pages. Judges should think "this looks like a real product".
 - --ink-2       #6E6E73   secondary text
 - --brand       #FF9500   Second Look orange (bottle) — vivid, used for the logo, primary button, key highlights
 - --brand-deep  #C93400   orange text on white when needed (AA)
-- --blue        #0071E3   links / secondary actions (Apple link blue)
+- --blue        #006DDA   links / secondary actions (Apple link blue, a touch darker: 4.59 to 1 on --foil)
 - Verdicts (tinted cards, NOT solid slabs):
   - match      icon #34C759, title #1F7A3A, card gradient #F2FBF4 → #E3F6E8
   - same       icon #30B0C7 (teal), title #0E6F80, card gradient #EEF9FB → #DDF2F6
