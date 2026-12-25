@@ -1,0 +1,71 @@
+{
+ "id": "p069",
+ "sha256": "45a10adec13d89a78c362008761bcf2c3168d48582c97d050234b45f319c17f7",
+ "seconds": 5.97,
+ "usage": [
+  {
+   "input": 5403,
+   "output": 732
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.674,
+    "y": 0.163,
+    "print": "TOP 15 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.835,
+    "y": 0.178,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.868,
+    "y": 0.377,
+    "print": "FHL",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.457,
+    "y": 0.413,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.347,
+    "y": 0.53,
+    "print": "TOP 15 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.594,
+    "y": 0.555,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.152,
+    "y": 0.708,
+    "print": "TOP 15 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.75,
+    "y": 0.687,
+    "print": "TOP 15 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.619,
+    "y": 0.745,
+    "print": "TOP 15 mg",
+    "answer": "matches"
+   }
+  ]
+ }
+}

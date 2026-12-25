@@ -1,0 +1,71 @@
+{
+ "id": "p046",
+ "sha256": "766c9472157b5af7068ea757267088888b0f68c1d5b5c4863e53335ac0a70051",
+ "seconds": 3.72,
+ "usage": [
+  {
+   "input": 5405,
+   "output": 361
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.182,
+    "y": 0.172,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.517,
+    "y": 0.15,
+    "print": "18 mg Lilly 3238",
+    "answer": "matches"
+   },
+   {
+    "x": 0.246,
+    "y": 0.307,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.402,
+    "y": 0.309,
+    "print": "Lilly 3238 18 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.258,
+    "y": 0.617,
+    "print": "Lilly 3238 18 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.64,
+    "y": 0.622,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.401,
+    "y": 0.71,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.694,
+    "y": 0.771,
+    "print": "Lilly 3238 18 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.564,
+    "y": 0.842,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

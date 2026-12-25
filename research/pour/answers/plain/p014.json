@@ -1,0 +1,71 @@
+{
+ "id": "p014",
+ "sha256": "6753ee6415d81452de09db16d60370fe4814b2edb1d0f13ddfdd3c6b7e24bad5",
+ "seconds": 4.023,
+ "usage": [
+  {
+   "input": 5416,
+   "output": 335
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.371,
+    "y": 0.283,
+    "print": "500 (scored, pink)",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.324,
+    "y": 0.405,
+    "print": "AMC",
+    "answer": "matches"
+   },
+   {
+    "x": 0.614,
+    "y": 0.391,
+    "print": "500/125",
+    "answer": "matches"
+   },
+   {
+    "x": 0.172,
+    "y": 0.464,
+    "print": "500/125",
+    "answer": "matches"
+   },
+   {
+    "x": 0.844,
+    "y": 0.554,
+    "print": "AMC",
+    "answer": "matches"
+   },
+   {
+    "x": 0.45,
+    "y": 0.585,
+    "print": "AMC",
+    "answer": "matches"
+   },
+   {
+    "x": 0.102,
+    "y": 0.608,
+    "print": "500/125",
+    "answer": "matches"
+   },
+   {
+    "x": 0.248,
+    "y": 0.692,
+    "print": "AMC",
+    "answer": "matches"
+   },
+   {
+    "x": 0.677,
+    "y": 0.786,
+    "print": "AMC",
+    "answer": "matches"
+   }
+  ]
+ }
+}

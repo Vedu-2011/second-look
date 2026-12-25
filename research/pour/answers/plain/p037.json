@@ -1,0 +1,71 @@
+{
+ "id": "p037",
+ "sha256": "cdb895771e088a7341092ff537069d9b6fe4fa4066726243b2b7d6a338295a5b",
+ "seconds": 6.302,
+ "usage": [
+  {
+   "input": 5406,
+   "output": 765
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.433,
+    "y": 0.236,
+    "print": "4",
+    "answer": "matches"
+   },
+   {
+    "x": 0.804,
+    "y": 0.336,
+    "print": "WARFARIN TARO",
+    "answer": "matches"
+   },
+   {
+    "x": 0.392,
+    "y": 0.357,
+    "print": "",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.244,
+    "y": 0.436,
+    "print": "4",
+    "answer": "matches"
+   },
+   {
+    "x": 0.327,
+    "y": 0.601,
+    "print": "4",
+    "answer": "matches"
+   },
+   {
+    "x": 0.184,
+    "y": 0.643,
+    "print": "4",
+    "answer": "matches"
+   },
+   {
+    "x": 0.698,
+    "y": 0.611,
+    "print": "4",
+    "answer": "matches"
+   },
+   {
+    "x": 0.804,
+    "y": 0.627,
+    "print": "WARFARIN TARO",
+    "answer": "matches"
+   },
+   {
+    "x": 0.713,
+    "y": 0.858,
+    "print": "4",
+    "answer": "matches"
+   }
+  ]
+ }
+}

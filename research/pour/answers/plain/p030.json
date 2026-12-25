@@ -1,0 +1,71 @@
+{
+ "id": "p030",
+ "sha256": "75830902179425abd91bc0a9a8a4549c841625742666fc2347b72886f0e0618f",
+ "seconds": 8.464,
+ "usage": [
+  {
+   "input": 5409,
+   "output": 1023
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.806,
+    "y": 0.272,
+    "print": "SANKYO",
+    "answer": "matches"
+   },
+   {
+    "x": 0.578,
+    "y": 0.378,
+    "print": "SANKYO",
+    "answer": "matches"
+   },
+   {
+    "x": 0.823,
+    "y": 0.502,
+    "print": "C14",
+    "answer": "matches"
+   },
+   {
+    "x": 0.671,
+    "y": 0.548,
+    "print": "60274 180mg",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.528,
+    "y": 0.618,
+    "print": "C14",
+    "answer": "matches"
+   },
+   {
+    "x": 0.432,
+    "y": 0.699,
+    "print": "C14",
+    "answer": "matches"
+   },
+   {
+    "x": 0.601,
+    "y": 0.821,
+    "print": "SANKYO",
+    "answer": "matches"
+   },
+   {
+    "x": 0.907,
+    "y": 0.855,
+    "print": "SANKYO",
+    "answer": "matches"
+   },
+   {
+    "x": 0.26,
+    "y": 0.879,
+    "print": "C14",
+    "answer": "matches"
+   }
+  ]
+ }
+}

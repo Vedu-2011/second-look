@@ -1,0 +1,219 @@
+{
+ "sl:read:68c3bb97293d119110c8c1bdfd8a301f312a854bf818a397d6676c99982adbb5:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:16c0fa17cbd882e76c3fc77042ead76c78c7e3e9734faf486fcdd94a43c3827f:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0850c3968dc6a0ddb8aceb345a56ba791944c5b4787448eadbd330bffd59d0fb:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:4d60693d2abbd5874256e48b79e0cdaffcc0a9ce1f2be89a85bbfb25e8daf893:0": {
+  "imprintSides": [
+   "300 MM"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:1033485759216f6cfd24b4a7d30a283102739f056256cc8ca9ba3e5a1ed5e623:0": {
+  "imprintSides": [
+   "300 / MK"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:f52db8fe2c34812706c325460e746be283473c517eae1ca469eac64481e12fee:0": {
+  "imprintSides": [
+   "300 MM"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:a3d65fbc4cc90db55c4204967e3a5c33ef026bcaf5b30b729832a463f0ce57bd:0": {
+  "imprintSides": [
+   "WW 300"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Lithium carbonate",
+   "strength": "300 mg"
+  }
+ },
+ "sl:read:98a2c2de5c7bf74eb5ac1dd0506d342a128ead1d7157e0f17c27f95a8982b0f6:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:6d160cca5c7dc5203e3a5d8f02c58c3468279369056bfcc0dcde31573638b2b6:0": {
+  "imprintSides": [
+   "300 MM"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:030f1f627619931b2456c40590e8da10a033131e91de168833f3429877bb98c9:0": {
+  "imprintSides": [
+   "300 / MM"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:34af7e3ca19acbb2578ffca919e447393d51aaaef974b386829144d731bdd3b1:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far",
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:2699fb698a70f389e62548b084e57724126aaabbfeb72d5d2b45fd83fee0697f:0": {
+  "imprintSides": [
+   "300 MM"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ }
+}

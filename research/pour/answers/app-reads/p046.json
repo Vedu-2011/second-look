@@ -75,5 +75,122 @@
    "drugName": "Strattera (atomoxetine)",
    "strength": "18 mg"
   }
+ },
+ "sl:read:d2251ad9309d4d7ad826f458647f4812a07c32884f93856e0e072cf1d1576a66:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white",
+   "yellow"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:808bc2af66eacbd2654ea44bfb100647e313c5753ac8e794e0471b9a60df346d:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:4e8f4b619250d95c158a917dd6bbd3e20103b727853ebf696619e7095a35923f:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:f400ac0ddf8efd205c10cda2ea59dc25bb8d9a4c56545c6809a123203b6d8136:0": {
+  "imprintSides": [
+   "Lilly 3238 18 mg"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white",
+   "yellow"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Strattera (atomoxetine)",
+   "strength": "18 mg"
+  }
+ },
+ "sl:read:0df2705289f2f020e0109ac3ceb5ae05eeaea23ab22fd5302157dadae08d7d16:0": {
+  "imprintSides": [
+   "18 mg",
+   "Strattera 3238"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white",
+   "yellow"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Strattera (atomoxetine)",
+   "strength": "18 mg"
+  }
+ },
+ "sl:read:97f6e40236ae40382c3dbb741b3cb3bf51746d610a8540361fe65b5baa8198ca:0": {
+  "imprintSides": [
+   "18 mg",
+   "Sandoz 3238"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white",
+   "yellow"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
  }
 }

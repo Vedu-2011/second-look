@@ -1,0 +1,71 @@
+{
+ "id": "p010",
+ "sha256": "f853880f57ccad82c2c1a5b85e44c89df8789e0dce0b3b2cfa7b94d913d65f47",
+ "seconds": 5.551,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 677
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.144,
+    "y": 0.241,
+    "print": "TEVA 7372",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.494,
+    "y": 0.146,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.325,
+    "y": 0.232,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.43,
+    "y": 0.306,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.738,
+    "y": 0.418,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.887,
+    "y": 0.568,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.556,
+    "y": 0.632,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.829,
+    "y": 0.695,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.109,
+    "y": 0.853,
+    "print": "ZANTAC 150",
+    "answer": "matches"
+   }
+  ]
+ }
+}

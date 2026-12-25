@@ -1,0 +1,71 @@
+{
+ "id": "p012",
+ "sha256": "4d117eda0f072f28548e6f827ea10323d60f96c0b4b11249f62e3fcd99cee348",
+ "seconds": 6.404,
+ "usage": [
+  {
+   "input": 5407,
+   "output": 713
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.284,
+    "y": 0.214,
+    "print": "1 85",
+    "answer": "matches"
+   },
+   {
+    "x": 0.794,
+    "y": 0.224,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.489,
+    "y": 0.424,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.651,
+    "y": 0.422,
+    "print": "1 85",
+    "answer": "matches"
+   },
+   {
+    "x": 0.796,
+    "y": 0.547,
+    "print": "1 85",
+    "answer": "matches"
+   },
+   {
+    "x": 0.137,
+    "y": 0.495,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.643,
+    "y": 0.758,
+    "print": "1 85",
+    "answer": "matches"
+   },
+   {
+    "x": 0.896,
+    "y": 0.78,
+    "print": "IP 254",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.129,
+    "y": 0.814,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

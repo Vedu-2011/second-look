@@ -1,0 +1,71 @@
+{
+ "id": "p002",
+ "sha256": "4ac95ea35f7e11ff2265fe334fc3e5f151561796a480637e68ad47661f4a6b50",
+ "seconds": 7.351,
+ "usage": [
+  {
+   "input": 5411,
+   "output": 810
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.165,
+    "y": 0.163,
+    "print": "7253",
+    "answer": "matches"
+   },
+   {
+    "x": 0.544,
+    "y": 0.194,
+    "print": "7253",
+    "answer": "matches"
+   },
+   {
+    "x": 0.88,
+    "y": 0.201,
+    "print": "7253",
+    "answer": "matches"
+   },
+   {
+    "x": 0.103,
+    "y": 0.285,
+    "print": "7253",
+    "answer": "matches"
+   },
+   {
+    "x": 0.761,
+    "y": 0.298,
+    "print": "MYLAN 32",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.792,
+    "y": 0.432,
+    "print": "93",
+    "answer": "matches"
+   },
+   {
+    "x": 0.679,
+    "y": 0.511,
+    "print": "93",
+    "answer": "matches"
+   },
+   {
+    "x": 0.168,
+    "y": 0.569,
+    "print": "7253",
+    "answer": "matches"
+   },
+   {
+    "x": 0.16,
+    "y": 0.715,
+    "print": "93",
+    "answer": "matches"
+   }
+  ]
+ }
+}

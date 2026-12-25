@@ -1,0 +1,71 @@
+{
+ "id": "p011",
+ "sha256": "f7255db05f891131316c7edba4e657a356ef0639773aa0e270d5bcb4fbd52d3e",
+ "seconds": 5.757,
+ "usage": [
+  {
+   "input": 5405,
+   "output": 649
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.312,
+    "y": 0.193,
+    "print": "MYLAN 184",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.483,
+    "y": 0.197,
+    "print": "b logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.585,
+    "y": 0.448,
+    "print": "b logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.246,
+    "y": 0.681,
+    "print": "252",
+    "answer": "matches"
+   },
+   {
+    "x": 0.09,
+    "y": 0.703,
+    "print": "252",
+    "answer": "matches"
+   },
+   {
+    "x": 0.533,
+    "y": 0.743,
+    "print": "b logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.921,
+    "y": 0.758,
+    "print": "b logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.192,
+    "y": 0.824,
+    "print": "b logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.296,
+    "y": 0.884,
+    "print": "b logo",
+    "answer": "matches"
+   }
+  ]
+ }
+}

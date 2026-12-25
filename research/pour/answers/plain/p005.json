@@ -1,0 +1,71 @@
+{
+ "id": "p005",
+ "sha256": "bf16af3b0ca27e7cb0367cec0a5c85b731f6fc74d255e5eb9591f921887ad591",
+ "seconds": 6.721,
+ "usage": [
+  {
+   "input": 5410,
+   "output": 809
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.124,
+    "y": 0.228,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.454,
+    "y": 0.23,
+    "print": "ZOVIRAX",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.615,
+    "y": 0.231,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.804,
+    "y": 0.167,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.352,
+    "y": 0.369,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.656,
+    "y": 0.553,
+    "print": "IVAX 2407",
+    "answer": "matches"
+   },
+   {
+    "x": 0.222,
+    "y": 0.794,
+    "print": "IVAX 2407",
+    "answer": "matches"
+   },
+   {
+    "x": 0.409,
+    "y": 0.769,
+    "print": "IVAX 2407",
+    "answer": "matches"
+   },
+   {
+    "x": 0.822,
+    "y": 0.755,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

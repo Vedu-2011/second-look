@@ -1,0 +1,376 @@
+{
+ "id": "p051",
+ "sha256": "a117ef4d71120aabd77af0cb54dc479f7c6dcd70a7bddc73a087d73f18ed0039",
+ "seconds": 7.378,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 1420,
+   "output": 337
+  },
+  {
+   "input": 1485,
+   "output": 336
+  },
+  {
+   "input": 1485,
+   "output": 335
+  },
+  {
+   "input": 1420,
+   "output": 337
+  },
+  {
+   "input": 1420,
+   "output": 336
+  },
+  {
+   "input": 1420,
+   "output": 339
+  },
+  {
+   "input": 1485,
+   "output": 334
+  },
+  {
+   "input": 1420,
+   "output": 338
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.2099867724867725,
+    "y": 0.09876543209876543,
+    "width": 0.04265873015873016,
+    "height": 0.06481481481481481
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "W"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "gray"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Galantamine 4 mg the FDA lists has \"W\" on it. We checked 12 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "W"
+    ],
+    "secondImprint": [
+     "W"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6574074074074074,
+    "y": 0.07848324514991181,
+    "width": 0.04265873015873016,
+    "height": 0.050705467372134036
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "129"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "gray"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Galantamine 4 mg the FDA lists has \"129\" on it. We checked 12 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "129"
+    ],
+    "secondImprint": [
+     "129"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6832010582010583,
+    "y": 0.15299823633156967,
+    "width": 0.0419973544973545,
+    "height": 0.050705467372134036
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "G21"
+   ],
+   "printConfidence": 0.35,
+   "colors": [
+    "gray"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says G21)."
+   ],
+   "odd": null,
+   "warning": "gray round vs blue round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.9047619047619048,
+    "y": 0.14109347442680775,
+    "width": 0.04298941798941799,
+    "height": 0.05026455026455026
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "G21"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "gray"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says G21).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": "gray round vs blue round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "G21"
+    ],
+    "secondImprint": [
+     "G21"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.07572751322751323,
+    "y": 0.26851851851851855,
+    "width": 0.0419973544973545,
+    "height": 0.051587301587301584
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "G21"
+   ],
+   "printConfidence": 0.55,
+   "colors": [
+    "gray"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says G21).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": "gray round vs blue round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.55,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "G21"
+    ],
+    "secondImprint": [
+     "G21"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.2222222222222222,
+    "y": 0.38315696649029984,
+    "width": 0.04034391534391534,
+    "height": 0.05599647266313933
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "S"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says S)."
+   ],
+   "odd": null,
+   "warning": "white round vs blue round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.4748677248677249,
+    "y": 0.373015873015873,
+    "width": 0.0419973544973545,
+    "height": 0.05291005291005291
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "M"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says M).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": "white round vs blue round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "M"
+    ],
+    "secondImprint": [
+     "M"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.18055555555555555,
+    "y": 0.6084656084656085,
+    "width": 0.0419973544973545,
+    "height": 0.051587301587301584
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "G21"
+   ],
+   "printConfidence": 0.35,
+   "colors": [
+    "gray"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says G21)."
+   ],
+   "odd": null,
+   "warning": "gray round vs blue round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.07738095238095238,
+    "y": 0.8430335097001763,
+    "width": 0.0419973544973545,
+    "height": 0.051587301587301584
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "129"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "gray"
+   ],
+   "shape": "round",
+   "expected": "M;G21",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 129)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

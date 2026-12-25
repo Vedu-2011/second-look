@@ -1,0 +1,71 @@
+{
+ "id": "p070",
+ "sha256": "1d4de1a6071511092de32f47fee6fcf9fa07abfa84ea1138285b0e0e56be3ab8",
+ "seconds": 4.933,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 635
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.358,
+    "y": 0.104,
+    "print": "TV",
+    "answer": "matches"
+   },
+   {
+    "x": 0.911,
+    "y": 0.167,
+    "print": "TV",
+    "answer": "matches"
+   },
+   {
+    "x": 0.165,
+    "y": 0.315,
+    "print": "TV",
+    "answer": "matches"
+   },
+   {
+    "x": 0.737,
+    "y": 0.435,
+    "print": "7152",
+    "answer": "matches"
+   },
+   {
+    "x": 0.801,
+    "y": 0.521,
+    "print": "TV",
+    "answer": "matches"
+   },
+   {
+    "x": 0.681,
+    "y": 0.638,
+    "print": "TV",
+    "answer": "matches"
+   },
+   {
+    "x": 0.481,
+    "y": 0.7,
+    "print": "7152",
+    "answer": "matches"
+   },
+   {
+    "x": 0.783,
+    "y": 0.703,
+    "print": "TARO WARFARIN",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.085,
+    "y": 0.872,
+    "print": "7152",
+    "answer": "matches"
+   }
+  ]
+ }
+}

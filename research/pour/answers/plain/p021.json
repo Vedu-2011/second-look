@@ -1,0 +1,71 @@
+{
+ "id": "p021",
+ "sha256": "492cdf95676e81096061642a4b9f02485efdd026ae8788de49c8078bc77c4555",
+ "seconds": 5.901,
+ "usage": [
+  {
+   "input": 5408,
+   "output": 729
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.27,
+    "y": 0.16,
+    "print": "West-ward 3141",
+    "answer": "matches"
+   },
+   {
+    "x": 0.662,
+    "y": 0.211,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.868,
+    "y": 0.218,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.523,
+    "y": 0.32,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.566,
+    "y": 0.508,
+    "print": "West-ward 3141",
+    "answer": "matches"
+   },
+   {
+    "x": 0.338,
+    "y": 0.533,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.482,
+    "y": 0.746,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.627,
+    "y": 0.715,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.814,
+    "y": 0.838,
+    "print": "West-ward 3141",
+    "answer": "matches"
+   }
+  ]
+ }
+}

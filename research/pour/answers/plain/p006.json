@@ -1,0 +1,71 @@
+{
+ "id": "p006",
+ "sha256": "b6dccc8c1f8f6f188974412f0460e2381f9794e12b205a63ff4426a2ae1d3371",
+ "seconds": 3.291,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 371
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.142,
+    "y": 0.183,
+    "print": "CLEOCIN 75 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.125,
+    "y": 0.438,
+    "print": "CLEOCIN 75 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.553,
+    "y": 0.312,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.76,
+    "y": 0.328,
+    "print": "CLEOCIN 75 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.653,
+    "y": 0.434,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.482,
+    "y": 0.53,
+    "print": "CLEOCIN 75 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.813,
+    "y": 0.517,
+    "print": "CLEOCIN 75 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.828,
+    "y": 0.708,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.492,
+    "y": 0.829,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

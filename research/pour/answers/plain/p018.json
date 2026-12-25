@@ -1,0 +1,71 @@
+{
+ "id": "p018",
+ "sha256": "c0cc7dee3a77ab28f28cf9816cd8b32ed03b180f9812e3778a321475166233ea",
+ "seconds": 5.723,
+ "usage": [
+  {
+   "input": 5403,
+   "output": 705
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.559,
+    "y": 0.215,
+    "print": "LASIX",
+    "answer": "matches"
+   },
+   {
+    "x": 0.415,
+    "y": 0.29,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.5,
+    "y": 0.346,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.888,
+    "y": 0.318,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.572,
+    "y": 0.553,
+    "print": "LASIX",
+    "answer": "matches"
+   },
+   {
+    "x": 0.755,
+    "y": 0.577,
+    "print": "LASIX",
+    "answer": "matches"
+   },
+   {
+    "x": 0.893,
+    "y": 0.568,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.428,
+    "y": 0.612,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.221,
+    "y": 0.825,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

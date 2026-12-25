@@ -1,0 +1,71 @@
+{
+ "id": "p013",
+ "sha256": "1d2559c3bef2c7a390807cfc71f1008a7844d144d1a371ed48105f4482fa9315",
+ "seconds": 10.142,
+ "usage": [
+  {
+   "input": 5405,
+   "output": 1126
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.124,
+    "y": 0.202,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.59,
+    "y": 0.155,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.855,
+    "y": 0.238,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.264,
+    "y": 0.342,
+    "print": "TAP EVACID 30",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.705,
+    "y": 0.322,
+    "print": "TAP EVACID 30",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.448,
+    "y": 0.458,
+    "print": "TAP EVACID 30",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.871,
+    "y": 0.449,
+    "print": "TAP EVACID 30",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.755,
+    "y": 0.746,
+    "print": "TAP EVACID 30",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.509,
+    "y": 0.769,
+    "print": "",
+    "answer": "matches"
+   }
+  ]
+ }
+}

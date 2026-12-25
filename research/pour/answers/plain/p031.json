@@ -1,0 +1,71 @@
+{
+ "id": "p031",
+ "sha256": "0e2b3107e2e1d8a3a4a788811b39d85bf2c825974993e9b8b078653dcc75092f",
+ "seconds": 6.52,
+ "usage": [
+  {
+   "input": 5409,
+   "output": 748
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.367,
+    "y": 0.256,
+    "print": "WATSON 607",
+    "answer": "matches"
+   },
+   {
+    "x": 0.603,
+    "y": 0.246,
+    "print": "WATSON 607",
+    "answer": "matches"
+   },
+   {
+    "x": 0.759,
+    "y": 0.259,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.492,
+    "y": 0.378,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.712,
+    "y": 0.46,
+    "print": "WATSON 607",
+    "answer": "matches"
+   },
+   {
+    "x": 0.486,
+    "y": 0.6,
+    "print": "WATSON 607",
+    "answer": "matches"
+   },
+   {
+    "x": 0.125,
+    "y": 0.671,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.574,
+    "y": 0.67,
+    "print": "V",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.747,
+    "y": 0.864,
+    "print": "WATSON 607",
+    "answer": "matches"
+   }
+  ]
+ }
+}

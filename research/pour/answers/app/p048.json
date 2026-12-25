@@ -1,0 +1,409 @@
+{
+ "id": "p048",
+ "sha256": "3e082cef8ae2d83d766a0f9e772b2607872213d6ddc1b8b0b9aad287251e68fb",
+ "seconds": 8.059,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 1493,
+   "output": 344
+  },
+  {
+   "input": 1493,
+   "output": 348
+  },
+  {
+   "input": 1512,
+   "output": 346
+  },
+  {
+   "input": 1512,
+   "output": 340
+  },
+  {
+   "input": 1527,
+   "output": 342
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.33134920634920634,
+    "y": 0.12654320987654322,
+    "width": 0.09623015873015874,
+    "height": 0.1349206349206349
+   },
+   "relativeArea": 0.99,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.7073412698412699,
+    "y": 0.10317460317460317,
+    "width": 0.11375661375661375,
+    "height": 0.10934744268077601
+   },
+   "relativeArea": 1.03,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.17162698412698413,
+    "y": 0.19753086419753085,
+    "width": 0.08267195767195767,
+    "height": 0.15035273368606702
+   },
+   "relativeArea": 1,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.4656084656084656,
+    "y": 0.24735449735449735,
+    "width": 0.06944444444444445,
+    "height": 0.16049382716049382
+   },
+   "relativeArea": 1.04,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.32142857142857145,
+    "y": 0.3664021164021164,
+    "width": 0.0763888888888889,
+    "height": 0.15696649029982362
+   },
+   "relativeArea": 0.99,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.8055555555555556,
+    "y": 0.3575837742504409,
+    "width": 0.12202380952380952,
+    "height": 0.08465608465608465
+   },
+   "relativeArea": 0.96,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.5724206349206349,
+    "y": 0.4651675485008818,
+    "width": 0.07539682539682539,
+    "height": 0.15828924162257496
+   },
+   "relativeArea": 1.03,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.3373015873015873,
+    "y": 0.5987654320987654,
+    "width": 0.09292328042328042,
+    "height": 0.1424162257495591
+   },
+   "relativeArea": 1.01,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.7281746031746031,
+    "y": 0.5877425044091711,
+    "width": 0.12367724867724868,
+    "height": 0.07451499118165784
+   },
+   "relativeArea": 0.96,
+   "readAsOne": true
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.33134920634920634,
+    "y": 0.12654320987654322,
+    "width": 0.09623015873015874,
+    "height": 0.1349206349206349
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "TEVA 7198"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange",
+    "turquoise"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": "Fluoxetine 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Fluoxetine 40 mg."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.7073412698412699,
+    "y": 0.10317460317460317,
+    "width": 0.11375661375661375,
+    "height": 0.10934744268077601
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "gray",
+    "blue"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / gray / blue capsule vs blue / orange capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.17162698412698413,
+    "y": 0.19753086419753085,
+    "width": 0.08267195767195767,
+    "height": 0.15035273368606702
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "7198 TEVA"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "turquoise"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": "Fluoxetine 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Fluoxetine 40 mg."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.4656084656084656,
+    "y": 0.24735449735449735,
+    "width": 0.06944444444444445,
+    "height": 0.16049382716049382
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "blue"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.32142857142857145,
+    "y": 0.3664021164021164,
+    "width": 0.0763888888888889,
+    "height": 0.15696649029982362
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7198 TEVA"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "gray"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fluoxetine 40 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "orange / gray capsule vs blue / orange capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.8055555555555556,
+    "y": 0.3575837742504409,
+    "width": 0.12202380952380952,
+    "height": 0.08465608465608465
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "7198 TEVA"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "orange",
+    "blue"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": "Fluoxetine 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Fluoxetine 40 mg."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5724206349206349,
+    "y": 0.4651675485008818,
+    "width": 0.07539682539682539,
+    "height": 0.15828924162257496
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "gray",
+    "blue"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / gray / blue capsule vs blue / orange capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.3373015873015873,
+    "y": 0.5987654320987654,
+    "width": 0.09292328042328042,
+    "height": 0.1424162257495591
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "gray",
+    "turquoise"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / gray / turquoise capsule vs blue / orange capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.7281746031746031,
+    "y": 0.5877425044091711,
+    "width": 0.12367724867724868,
+    "height": 0.07451499118165784
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "TEVA 7198"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "gray",
+    "orange",
+    "blue"
+   ],
+   "shape": "capsule",
+   "expected": "TEVA;7198",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fluoxetine 40 mg, but the color doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "gray / orange / blue capsule vs blue / orange capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "p040",
+ "sha256": "da05eda75bd4c10970e0d61c956fa22608a9db383476e1a3bc510fe265e1d2b2",
+ "seconds": 3.248,
+ "usage": [
+  {
+   "input": 5403,
+   "output": 329
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.459,
+    "y": 0.266,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.341,
+    "y": 0.385,
+    "print": "NVR",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.53,
+    "y": 0.413,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.652,
+    "y": 0.416,
+    "print": "5723",
+    "answer": "matches"
+   },
+   {
+    "x": 0.221,
+    "y": 0.46,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.685,
+    "y": 0.59,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.39,
+    "y": 0.803,
+    "print": "5723",
+    "answer": "matches"
+   },
+   {
+    "x": 0.76,
+    "y": 0.807,
+    "print": "5723",
+    "answer": "matches"
+   },
+   {
+    "x": 0.196,
+    "y": 0.88,
+    "print": "5723",
+    "answer": "matches"
+   }
+  ]
+ }
+}
