@@ -22,3 +22,16 @@ it("drops the hidden details, and leaves a clean photo exactly as it was", async
   const plain = (await photo.clone().png().toBuffer()).toString("base64");
   expect(await cleanStill(plain)).toEqual({ mediaType: "image/png", base64: plain });
 });
+it("drops notes that are not in the usual place, and anything glued on after the picture", async () => {
+  const jpeg = await photo.clone().jpeg().toBuffer(), png = await photo.clone().png().toBuffer(), webp = await photo.clone().webp().toBuffer(), gif = await photo.clone().gif().toBuffer();
+  const secret = Buffer.from("SecretPlace 12 Elm St"), size = (n: number) => { const b = Buffer.alloc(2); b.writeUInt16BE(n); return b; };
+  const segment = (mark: number) => Buffer.concat([jpeg.subarray(0, 2), Buffer.from([0xff, mark]), size(secret.length + 2), secret, jpeg.subarray(2)]);
+  const length = Buffer.alloc(4); length.writeUInt32BE(secret.length);
+  const note = Buffer.concat([length, Buffer.from("tEXt"), secret, Buffer.alloc(4)]), chunk = Buffer.concat([Buffer.from("NOTE"), Buffer.from([secret.length, 0, 0, 0]), secret, Buffer.alloc(secret.length % 2)]);
+  const riff = Buffer.concat([webp, chunk]); riff.writeUInt32LE(riff.length - 8, 4);
+  const files = { comment: segment(0xfe), app5: segment(0xe5), app0: segment(0xe0), jpegTail: Buffer.concat([jpeg, secret]), pngText: Buffer.concat([png.subarray(0, 33), note, png.subarray(33)]), pngTail: Buffer.concat([png, secret]), webpChunk: riff, webpTail: Buffer.concat([webp, secret]), gifTail: Buffer.concat([gif, secret]) };
+  for (const [name, file] of Object.entries(files)) expect([name, Buffer.from((await cleanStill(file.toString("base64"))).base64, "base64").includes("SecretPlace")]).toEqual([name, false]);
+});
+it("leaves a photo that is only a picture untouched, whatever way it was packed", async () => {
+  for (const file of [await photo.clone().jpeg().toBuffer(), await photo.clone().jpeg({ progressive: true }).toBuffer(), await photo.clone().png().toBuffer(), await photo.clone().webp().toBuffer(), await photo.clone().webp({ lossless: true }).toBuffer()]) expect((await cleanStill(file.toString("base64"))).base64).toBe(file.toString("base64"));
+});
