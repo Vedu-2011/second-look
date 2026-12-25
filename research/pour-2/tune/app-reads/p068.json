@@ -1,0 +1,201 @@
+{
+ "sl:read:a8d308a812371ae1d75cabe70c1fb25d1bc689d6c1fe2ab06256602f942c4e35:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:38aa02baa5e18a3a3f407f146efa112eef8326b322024248a5d23cffc4f0007b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:5da910833ab76264e12f96a17ac3a051e29ed3151ab3cfe0d66bc77f53ba11f1:0": {
+  "imprintSides": [
+   "COUMADIN 2"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": {
+   "drugName": "Coumadin",
+   "strength": "2 mg"
+  }
+ },
+ "sl:read:80f10e5fc0d3a602c4a1595634545a626e5a5a60460944666f872c349ec0f5b4:0": {
+  "imprintSides": [
+   "ISOPTIN 2"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:5bfd471628ba93d7862ffb4085429558b6e5a4231751ece6d5e5961e06b27b7f:0": {
+  "imprintSides": [
+   "stylized script mark, possibly partial t"
+  ],
+  "imprintConfidence": 0.2,
+  "colors": [
+   "gray",
+   "beige"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:2bf19355c3e3290736d692fd2c0e018286d69808ed96b652a4df6a4080187259:0": {
+  "imprintSides": [
+   "C"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:a466ed053b5de7a34cd1783d9047e0e6eb5a8460e005dbd5331d63e1b22bc3e1:0": {
+  "imprintSides": [
+   "MACRODANTIN"
+  ],
+  "imprintConfidence": 0.2,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:e5d7e5ad51872a00ec2da57b09afd8b2a21bc955682b2a62b1f916da9f5e4071:0": {
+  "imprintSides": [
+   "AN 21"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "brown",
+   "yellow"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e62d2ad6d0a3add19b33f9aa00514230b0959b2d204d2edbadb5a7338b0545dd:0": {
+  "imprintSides": [
+   "C"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:ed846b6307b89e0d7b24c8c963418ddb747cf6ad49df68f76346c168c9dc3ef2:0": {
+  "imprintSides": [
+   "ZAN"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "brown",
+   "yellow"
+  ],
+  "colorConfidence": 0.4,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

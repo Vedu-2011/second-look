@@ -1,0 +1,134 @@
+{
+ "id": "p022",
+ "seconds": 5.332,
+ "usage": {
+  "input": 6007,
+  "output": 798
+ },
+ "pills": [
+  {
+   "x": 0.657,
+   "y": 0.137,
+   "imprintSides": [
+    "50"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.511,
+   "y": 0.192,
+   "imprintSides": [
+    "50"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.411,
+   "y": 0.222,
+   "imprintSides": [
+    "TEVA 7044"
+   ],
+   "imprintConfidence": 0.4,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.505,
+   "y": 0.302,
+   "imprintSides": [],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.439,
+   "y": 0.445,
+   "imprintSides": [
+    "TEVA 7044"
+   ],
+   "imprintConfidence": 0.4,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.184,
+   "y": 0.47,
+   "imprintSides": [
+    "TEVA 7044"
+   ],
+   "imprintConfidence": 0.4,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.612,
+   "y": 0.667,
+   "imprintSides": [
+    "TEVA 7044"
+   ],
+   "imprintConfidence": 0.4,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.221,
+   "y": 0.737,
+   "imprintSides": [
+    "50"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.486,
+   "y": 0.838,
+   "imprintSides": [
+    "TEVA 7044"
+   ],
+   "imprintConfidence": 0.4,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

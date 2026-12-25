@@ -1,0 +1,142 @@
+{
+ "id": "p013",
+ "seconds": 6.445,
+ "usage": {
+  "input": 6007,
+  "output": 847
+ },
+ "pills": [
+  {
+   "x": 0.125,
+   "y": 0.2,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.59,
+   "y": 0.155,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.855,
+   "y": 0.24,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.265,
+   "y": 0.345,
+   "imprintSides": [
+    "TAP",
+    "LEVACID 30"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.705,
+   "y": 0.33,
+   "imprintSides": [
+    "TAP",
+    "LEVACID 30"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.45,
+   "y": 0.46,
+   "imprintSides": [
+    "TAP",
+    "LEVACID 30"
+   ],
+   "imprintConfidence": 0.75,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.873,
+   "y": 0.465,
+   "imprintSides": [
+    "TAP",
+    "LEVACID 30"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.565,
+   "y": 0.79,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.755,
+   "y": 0.76,
+   "imprintSides": [
+    "TAP",
+    "LEVACID 30"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "black",
+    "pink"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  }
+ ]
+}

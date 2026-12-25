@@ -1,0 +1,144 @@
+{
+ "id": "p026",
+ "seconds": 4.992,
+ "usage": {
+  "input": 6007,
+  "output": 801
+ },
+ "pills": [
+  {
+   "x": 0.173,
+   "y": 0.216,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.538,
+   "y": 0.213,
+   "imprintSides": [
+    "913"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.655,
+   "y": 0.241,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.863,
+   "y": 0.199,
+   "imprintSides": [
+    "30"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.72,
+   "y": 0.383,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.568,
+   "y": 0.457,
+   "imprintSides": [
+    "30"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.444,
+   "y": 0.57,
+   "imprintSides": [
+    "30"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.61,
+   "y": 0.661,
+   "imprintSides": [
+    "30"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.362,
+   "y": 0.76,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

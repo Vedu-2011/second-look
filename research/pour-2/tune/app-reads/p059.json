@@ -1,0 +1,289 @@
+{
+ "sl:read:b0bccdf3c112d455f844b5b3081f01ff6377cac1997fb2e602875e257e7f73ba:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:4b0fc5d7085c076ce3e64656616ada502343ee3417c12c187b17f55afa340983:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:87287aa2e9e6dbe4e732efa78f66d78b872302e55c0d400973b5e1a59d564ccb:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:d48bf416d243a1214e1125151b35404518586da9b033d6c15022ba807175a966:0": {
+  "imprintSides": [
+   "VGR50"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "sildenafil citrate",
+   "strength": "50 mg"
+  }
+ },
+ "sl:read:c84101c0df8ea0c7d175fa8c69293c5661c77412844061befd673e6f24567d86:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.93,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:95e900aa683ac43892c3d9d3f1cb94ce804fbd8f2b0c97e4e8b763bce726f3c6:0": {
+  "imprintSides": [
+   "VGR50"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "sildenafil citrate",
+   "strength": "50 mg"
+  }
+ },
+ "sl:read:4291ebff2211e7c029581cc9cfe34795c4be636b4a8c97bd6c9104d6ff7b021d:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.75,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:f4812026a9b5024816fbee570114618721c99368e610bb5dbf2855c26ad6c7ed:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:e4b80352a8308ae8266a42ae37877347ff4df9561da8a2b243d13b4995751fc3:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:3ecb8a16cb931941d944043c58f39e5191e1af8f1551c882198eda4ab231177a:0": {
+  "imprintSides": [
+   "VGR50"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.93,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)",
+   "strength": "50 mg"
+  }
+ },
+ "sl:read:c0485b03759ee3993e89dc12b6dc9df57d770c22a826d554a9fd600609bc69d6:0": {
+  "imprintSides": [
+   "VGR50"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "diamond",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)",
+   "strength": "50 mg"
+  }
+ },
+ "sl:read:de263d32d6aadfbb934fbe94cc35bab4bebfe07aec42300abd01657024effa5d:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:28bfc435fd49f2631ec616b0d2f6c80f244a2c768f63ed540a42c2786755cae8:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:c8c266e7c2553f4cc1008cce5585c4f722f73a22f284cc71c1aeb04446c5bfd5:0": {
+  "imprintSides": [
+   "VGR50"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)",
+   "strength": "50 mg"
+  }
+ }
+}

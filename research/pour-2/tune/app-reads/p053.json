@@ -1,0 +1,174 @@
+{
+ "sl:read:469fa31c61f40059a8ce04a8cbf664f9b0fdba4b49ae25d7f23206bca5b7d5a7:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far",
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:e2ee34d1eddd84d5961b1aacbec5784a3b67e7f62eb01cf9a644e790a49dabe2:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far",
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:145c9e5a68d835afdbfc0c8303c4006faa0873f2dd76ea62df3d7ab83c29d1fb:0": {
+  "imprintSides": [
+   "unclear"
+  ],
+  "imprintConfidence": 0.1,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:433aeeb42f134e6705bfc6761bdfc66c4d1c81a2e780983175b759b2f880269f:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:b6a906a5a83f39c9664e4e949c081b64b98a8005b3bbbf34a39e39d8f12a4847:0": {
+  "imprintSides": [
+   "unclear marking"
+  ],
+  "imprintConfidence": 0.1,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:997e3b876133c0879cf3dfd02ee21d4a7529f92a52d08c57c901301a6999d08f:0": {
+  "imprintSides": [
+   "A 7 C"
+  ],
+  "imprintConfidence": 0.2,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:de48abae4dc5a5b3417bc934bbf8c261efb5257fb5395d6fa04221e55975d446:0": {
+  "imprintSides": [
+   "A 1C"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ec74946e3015401819f5e97304098a6e841b594fc2cb92b9c49cb570bc9f313d:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far",
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:fc630d7e21f3cd9e48749769615696cfc86b1a0c1fb0a1a31404972fa275e1f2:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far",
+   "blur"
+  ],
+  "guess": null
+ }
+}

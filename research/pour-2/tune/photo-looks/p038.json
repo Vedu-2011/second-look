@@ -1,0 +1,141 @@
+{
+ "id": "p038",
+ "seconds": 4.972,
+ "usage": {
+  "input": 6007,
+  "output": 801
+ },
+ "pills": [
+  {
+   "x": 0.494,
+   "y": 0.129,
+   "imprintSides": [
+    "GG 738"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.124,
+   "y": 0.516,
+   "imprintSides": [
+    "712"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "red",
+    "brown"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.499,
+   "y": 0.579,
+   "imprintSides": [
+    "GG 738"
+   ],
+   "imprintConfidence": 0.88,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.818,
+   "y": 0.582,
+   "imprintSides": [
+    "GG 738"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.275,
+   "y": 0.676,
+   "imprintSides": [
+    "GG 738"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.795,
+   "y": 0.732,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.711,
+   "y": 0.816,
+   "imprintSides": [
+    "GG 738"
+   ],
+   "imprintConfidence": 0.92,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.378,
+   "y": 0.866,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.872,
+   "y": 0.852,
+   "imprintSides": [
+    "GG 738"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

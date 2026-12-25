@@ -1,0 +1,142 @@
+{
+ "id": "p047",
+ "seconds": 5.236,
+ "usage": {
+  "input": 6007,
+  "output": 809
+ },
+ "pills": [
+  {
+   "x": 0.147,
+   "y": 0.24,
+   "imprintSides": [
+    "DAN",
+    "DAN"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.218,
+   "y": 0.42,
+   "imprintSides": [
+    "DAN",
+    "DAN"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.428,
+   "y": 0.41,
+   "imprintSides": [
+    "5325"
+   ],
+   "imprintConfidence": 0.75,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.559,
+   "y": 0.55,
+   "imprintSides": [
+    "5325"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.877,
+   "y": 0.51,
+   "imprintSides": [
+    "DAN",
+    "DAN"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.312,
+   "y": 0.62,
+   "imprintSides": [
+    "DAN",
+    "DAN"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.787,
+   "y": 0.78,
+   "imprintSides": [
+    "5325"
+   ],
+   "imprintConfidence": 0.75,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.123,
+   "y": 0.92,
+   "imprintSides": [
+    "DAN",
+    "DAN"
+   ],
+   "imprintConfidence": 0.45,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.244,
+   "y": 0.97,
+   "imprintSides": [
+    "DAN",
+    "DAN"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.85
+  }
+ ]
+}

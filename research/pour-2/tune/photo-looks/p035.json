@@ -1,0 +1,136 @@
+{
+ "id": "p035",
+ "seconds": 5.077,
+ "usage": {
+  "input": 6007,
+  "output": 774
+ },
+ "pills": [
+  {
+   "x": 0.742,
+   "y": 0.168,
+   "imprintSides": [
+    "P126"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.514,
+   "y": 0.255,
+   "imprintSides": [
+    "500"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.26,
+   "y": 0.318,
+   "imprintSides": [
+    "500"
+   ],
+   "imprintConfidence": 0.92,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.77,
+   "y": 0.414,
+   "imprintSides": [
+    "P126"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.266,
+   "y": 0.541,
+   "imprintSides": [
+    "500"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.69,
+   "y": 0.6,
+   "imprintSides": [
+    "500"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.867,
+   "y": 0.608,
+   "imprintSides": [
+    "P126"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.587,
+   "y": 0.753,
+   "imprintSides": [
+    "P126"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.132,
+   "y": 0.857,
+   "imprintSides": [
+    "500"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  }
+ ]
+}

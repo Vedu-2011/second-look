@@ -1,0 +1,128 @@
+{
+ "id": "p050",
+ "seconds": 4.747,
+ "usage": {
+  "input": 6007,
+  "output": 760
+ },
+ "pills": [
+  {
+   "x": 0.365,
+   "y": 0.232,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.568,
+   "y": 0.248,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.475,
+   "y": 0.476,
+   "imprintSides": [
+    "A13"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.832,
+   "y": 0.527,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.611,
+   "y": 0.612,
+   "imprintSides": [
+    "5",
+    "5",
+    "5"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "rectangle",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.227,
+   "y": 0.669,
+   "imprintSides": [
+    "A13"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.376,
+   "y": 0.676,
+   "imprintSides": [
+    "A13"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.851,
+   "y": 0.677,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.529,
+   "y": 0.75,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  }
+ ]
+}

@@ -84,3 +84,17 @@ export const pillGroupReadingSchema = z.object({
   somePillsMayBeHidden: z.boolean(),
 });
 export type AiPillGroupReading = z.infer<typeof pillGroupReadingSchema>;
+
+// Bottle mode: one reading per pill in the whole photo (prompt photo-v1). x and y are fractions of the photo.
+export const photoReadingSchema = z.object({
+  pills: z.array(z.object({
+    x: fraction, y: fraction,
+    imprintSides: z.array(z.string().trim().max(40)).max(4),
+    imprintConfidence: confidence,
+    colors: z.array(color).max(3),
+    colorConfidence: confidence,
+    shape: z.string().trim().max(30),
+    shapeConfidence: confidence,
+  })).max(40),
+});
+export type AiPhotoReading = z.infer<typeof photoReadingSchema>;

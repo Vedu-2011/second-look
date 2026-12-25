@@ -1,0 +1,136 @@
+{
+ "id": "p015",
+ "seconds": 5.202,
+ "usage": {
+  "input": 6007,
+  "output": 790
+ },
+ "pills": [
+  {
+   "x": 0.458,
+   "y": 0.109,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.889,
+   "y": 0.233,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.161,
+   "y": 0.272,
+   "imprintSides": [
+    "WATSON",
+    "424"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.325,
+   "y": 0.415,
+   "imprintSides": [
+    "M",
+    "F2"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.151,
+   "y": 0.428,
+   "imprintSides": [
+    "WATSON",
+    "424"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.452,
+   "y": 0.497,
+   "imprintSides": [
+    "WATSON",
+    "424"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.709,
+   "y": 0.495,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.564,
+   "y": 0.827,
+   "imprintSides": [
+    "WATSON",
+    "424"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.635,
+   "y": 0.859,
+   "imprintSides": [
+    "WATSON",
+    "424"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "id": "p009",
+ "seconds": 5.37,
+ "usage": {
+  "input": 6007,
+  "output": 782
+ },
+ "pills": [
+  {
+   "x": 0.57,
+   "y": 0.185,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.67,
+   "y": 0.333,
+   "imprintSides": [
+    "SV 5"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.391,
+   "y": 0.366,
+   "imprintSides": [
+    "SV 5"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.198,
+   "y": 0.6,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.262,
+   "y": 0.654,
+   "imprintSides": [
+    "SV 5"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.099,
+   "y": 0.745,
+   "imprintSides": [
+    "SV 5"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.908,
+   "y": 0.814,
+   "imprintSides": [
+    "SV 5"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.476,
+   "y": 0.894,
+   "imprintSides": [
+    "SV 5"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.636,
+   "y": 0.89,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "p010",
+ "seconds": 5.852,
+ "usage": {
+  "input": 6007,
+  "output": 851
+ },
+ "pills": [
+  {
+   "x": 0.144,
+   "y": 0.242,
+   "imprintSides": [
+    "7372",
+    "TEVA"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "pink",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.325,
+   "y": 0.232,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.494,
+   "y": 0.146,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.43,
+   "y": 0.306,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.738,
+   "y": 0.418,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.888,
+   "y": 0.568,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.557,
+   "y": 0.637,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.828,
+   "y": 0.693,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  },
+  {
+   "x": 0.11,
+   "y": 0.853,
+   "imprintSides": [
+    "ZANTAC 150"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "pentagon",
+   "shapeConfidence": 0.8
+  }
+ ]
+}

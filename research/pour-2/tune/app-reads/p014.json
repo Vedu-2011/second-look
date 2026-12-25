@@ -1,0 +1,229 @@
+{
+ "sl:read:04887de13e1b4f4b6afe03663f3cb85df231cc5fa0f1131433bf6fb99b8d30c1:0": {
+  "imprintSides": [
+   "850 100"
+  ],
+  "imprintConfidence": 0.35,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:64ec3498ca6f22e80c3e6e31334b725059219638cf94c46e3d2e8e577e1d7998:0": {
+  "imprintSides": [
+   "500/125"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "amoxicillin and clavulanate potassium",
+   "strength": "500 mg/125 mg"
+  }
+ },
+ "sl:read:49fda607cf86b7fe1a46e91a34b5ac4c8c70413116e8c3c47be398fb87feff85:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:fee59a486fdfe94b8041b3baf0918b41d9cfa7707bac280dd0f139431781261f:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b5a0717743a42d689b5f830efd0380949365a711495b9343e7bb1b07f39b66b4:0": {
+  "imprintSides": [
+   "500/125"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "amoxicillin and clavulanate potassium",
+   "strength": "500 mg/125 mg"
+  }
+ },
+ "sl:read:669f787b3910b0801134ef168b87e532b1acfbe7b1a78cac9ebb2a209b45c6ac:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:36326b95c3c41de27b30b093ecb3bd6e19f9eeaaaac82870869c5cfae727f69a:0": {
+  "imprintSides": [
+   "500/125"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "amoxicillin and clavulanate potassium",
+   "strength": "500 mg/125 mg"
+  }
+ },
+ "sl:read:8b466c15649998ebe6a7cbab46f9f82b3a7c4180467169cd5ed1bc58af2f251d:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a2edfa07b0664de2f8bf6a7cb3110bd957cce3c01cd66c88bac471abe40da76d:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c0f230314b9d47eb31fe88425b10800470926bb2d74c71feb0d4b1daddcc3b93:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f88201e1f582ba456731c470e20d76095627261dfac97d8f0b4e1bb592385c9c:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:fdb8d064482e2497a06067058f803b88b9ee4a6671047a3550a7aa617cfdddb3:0": {
+  "imprintSides": [
+   "AMC"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

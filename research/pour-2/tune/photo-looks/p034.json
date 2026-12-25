@@ -1,0 +1,122 @@
+{
+ "id": "p034",
+ "seconds": 4.977,
+ "usage": {
+  "input": 6007,
+  "output": 747
+ },
+ "pills": [
+  {
+   "x": 0.475,
+   "y": 0.165,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.856,
+   "y": 0.442,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.716,
+   "y": 0.541,
+   "imprintSides": [
+    "9652"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.167,
+   "y": 0.539,
+   "imprintSides": [
+    "DXC 25"
+   ],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.297,
+   "y": 0.631,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.154,
+   "y": 0.714,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.249,
+   "y": 0.734,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.581,
+   "y": 0.783,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.52,
+   "y": 0.817,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}
