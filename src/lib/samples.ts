@@ -10,7 +10,7 @@ export type PhotoSample = { result: CheckResult; explanation: Explanation; recor
 const saved = { match, "different-maker": differentMaker, mismatch } as unknown as Record<string, PhotoSample | null>;
 export const SAMPLES = SAMPLE_RESULTS.map(sample => {
   const photoSample = saved[sample.scenario.id];
-  // Titles describe the saved photo result, not the typed example: this photo was too unclear to call.
-  const scenario = photoSample?.result.verdict === "UNSURE" ? { ...sample.scenario, title: "When the photo isn't clear" } : sample.scenario;
+  // Titles describe the saved photo result, not the typed example: this photo was too unclear to call. True of a live rerun too.
+  const scenario = photoSample?.result.verdict === "UNSURE" ? { ...sample.scenario, title: "A hard-to-read photo" } : sample.scenario;
   return { ...sample, scenario, result: photoSample?.result ?? sample.result, explanation: photoSample?.explanation ?? templateExplanation(sample.result), photos: photoSample?.photos ?? null, recordedAt: photoSample?.recordedAt ?? sample.result.checkedAt };
 });

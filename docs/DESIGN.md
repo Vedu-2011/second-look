@@ -38,16 +38,16 @@ Apple Watch feature pages. Judges should think "this looks like a real product".
   On --bg-soft sections cards float; on white sections use subtle elevation only.
 - Buttons: pill-shaped, 52px tall, primary = --brand fill with white bold text ONLY if AA passes at that size
   (else #1D1D1F text, or --brand-deep fill) — test it; secondary = --bg-soft fill, ink text. Gentle press scale 0.98.
-- Sticky translucent nav: white at 72% + backdrop blur 20px, logo left, links right, "Check a pill" pill button.
+- Sticky nav: solid white (see-through let headings show behind it), logo left, links right, "Check a pill" pill button.
 - The drawn pill: larger, softer 3D (inner highlight + soft contact shadow), sits on a white "stage" with a soft
   radial glow in the pill's own color. No gray boxes behind pills.
 - Generous whitespace: section padding 140/80px. Max content width 1080px; text columns ≤ 640px.
 
 ## Layout — home (center-aligned, Apple product-page rhythm)
 1. Hero (white): small orange "Second Look" eyebrow is NOT allowed (no eyebrows) — instead: huge centered headline
-   "Is this the right pill?", one line under it ("Snap the label and one pill. Get the answer, with the FDA's proof,
-   in about 10 seconds."), two buttons (Check a pill · Try a sample). Below: a large, CSS-built iPhone frame showing
-   a REAL rendered result (the mismatch: verdict card + FDA pill vs photo), with 2–3 big drawn FDA pills floating
+   "Is this the right pill?", one line under it ("Snap your label, pour out your pills, take one photo."), two
+   equally loud buttons (Check a pill · Try a sample, which opens the saved pour). Below: a large, CSS-built iPhone frame showing
+   a REAL saved result (the poured-out bottle with the red ring on the wrong pill, plus the verdict, marked as a saved example), with 2–3 big drawn FDA pills floating
    around it (soft float animation, off with reduced motion).
 2. Stat band (soft gray): one giant number "51.5 million" + "pharmacy dispensing errors a year in the US" +
    tiny source. Second line: "34% / 66%" story in one sentence.

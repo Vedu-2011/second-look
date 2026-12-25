@@ -10,8 +10,8 @@ const root = fileURLToPath(new URL("../", import.meta.url)), out = root + "docs/
 const base = process.argv[2] || "http://localhost:3000";
 const saved = async name => { const r = JSON.parse(await fs.readFile(root + `test-images/bottle/generated/phase10b-${name}.json`, "utf8")); return r.result ?? r; };
 const scenes = [
-  {name: "metformin-before", label: "test-images/real/bottle/label.jpg", photo: "test-images/real/bottle/pills.jpg", result: await saved("before"), expect: "Its print says 93 — that's not on any metformin 1,000 mg."},
-  {name: "metformin-after", label: "test-images/real/bottle/label.jpg", photo: "test-images/real/bottle/pills-flipped.jpg", result: await saved("after"), expect: "Its print says 93 / 2263 — that's Amoxicillin 500 mg, not your Metformin."},
+  {name: "metformin-before", label: "test-images/real/bottle/label.jpg", photo: "test-images/real/bottle/pills.jpg", result: await saved("before"), expect: "Its print says 93. That's not on any metformin 1,000 mg."},
+  {name: "metformin-after", label: "test-images/real/bottle/label.jpg", photo: "test-images/real/bottle/pills-flipped.jpg", result: await saved("after"), expect: "Its print says 93 / 2263. That's Amoxicillin 500 mg, not your Metformin."},
   {name: "user-test-coaching", label: "test-images/real/different-maker/label.jpg", photo: "test-images/real/extra/user-test-ibuprofen-tylenol.jpg", expect: "Spread them out so none touch."},
 ];
 await fs.mkdir(out, {recursive: true});

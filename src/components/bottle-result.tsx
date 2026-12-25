@@ -95,7 +95,7 @@ export function BottleResultView({ result, photo, shareId, onRetake, onNext, onM
         : mismatchLead(pill) ? <><p className="mt-4 text-lg font-semibold">{mismatchLead(pill)}</p>{pill.odd && <p className="mt-3 text-lg">It also has {pill.odd} from the others.</p>}</>
         : pill.odd ? <p className="mt-4 text-lg">{pill.result.verdict === "MATCH" || pill.result.verdict === "SAME_MEDICINE_DIFFERENT_MAKER" ? "Its imprint matches, but it has " : "It has "}{pill.odd} from the others. Check with your pharmacist.</p>
         : <p className="mt-4 text-lg">{pill.result.reasons[0]}</p>}
-      {pill.shapeNote && <p className="mt-3 text-lg">Looked a little different in shape — probably the angle.</p>}
+      {pill.shapeNote && <p className="mt-3 text-lg">Looked a little different in shape. It&apos;s probably the angle.</p>}
       {pill.appearanceWarning && <p className="mt-3 text-lg font-semibold">Looks different: {pill.appearanceWarning}. Check with your pharmacist.</p>}
       {pill.result.identifiedAs?.title && !mismatchLead(pill) && <p className="mt-3 text-lg font-semibold">FDA-listed imprint for {pill.result.identifiedAs.title}</p>}
       <details className="mt-4"><summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold text-blue">FDA evidence and comparison</summary>

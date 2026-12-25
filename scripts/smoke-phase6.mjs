@@ -37,12 +37,15 @@ try {
   assert.equal(notFound.status(),404);
   await page.getByRole("heading",{name:"We couldn’t find that page."}).waitFor();
   await visit("/");
+  await page.getByRole("link",{name:"Try a sample"}).first().click();
+  await page.waitForURL("**/samples/pour");
+  await page.getByText("Pill 5 doesn't match your label.").first().waitFor();
   const sampleMs=timing();
-  await page.getByRole("link",{name:/^(Run the sample check|Try a sample)$/}).first().click();
+  await visit("/samples/match?live=1");
   await page.locator('[data-verdict="MATCH"][aria-label]').waitFor();
   await page.getByText(/no photos|saved FDA example|recorded FDA example/i).first().waitFor();
   assert.equal(photoPosts,0,"the empty-photo fallback must not call AI");
-  console.log(JSON.stringify({check:"home → sample live entry → recorded FDA fallback",verdict:"MATCH",elapsedMs:sampleMs(),photoPosts}));
+  console.log(JSON.stringify({check:"home → saved pour; sample live entry → recorded FDA fallback",verdict:"MATCH",elapsedMs:sampleMs(),photoPosts}));
   await visit("/type");
   await page.getByRole("textbox",{name:/NDC on the label/}).fill("0113-0517");
   await page.getByRole("textbox",{name:/Imprint on one side/}).fill("I2");
