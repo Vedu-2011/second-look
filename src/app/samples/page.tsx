@@ -63,7 +63,7 @@ export default function SamplesPage() {
             >
               <h2 className="text-2xl font-bold tracking-[-0.01em] text-ink">{s.title}</h2>
               {photos ? <div className="grid grid-cols-2 gap-2"><img src={photos.label} alt="Made-up pharmacy label" className="aspect-square w-full rounded-[var(--radius-row)] bg-foil object-contain" /><img src={photos.pill} alt="Real sample pill" className="aspect-square w-full rounded-[var(--radius-row)] bg-foil object-contain" /></div> : <p className="text-base text-ink-soft">Recorded FDA example · {formatDate(RECORDED_ON)}. This bottle has no demo photos yet.</p>}
-              {photos && <p className="text-sm text-ink-soft">Photo check saved {formatDate(recordedAt)}</p>}
+              {photos && <p className="text-sm text-ink-soft">Photo check saved {formatDate(recordedAt.slice(0, 10))}</p>}
               <div className="grid grid-cols-2 gap-3">
                 <PillSlot caption="Your label says" p={labelSays} />
                 <PillSlot caption="In the bottle" p={inBottle} />
