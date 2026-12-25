@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { drugGroup } from "@/lib/fda/rxnav";
 
-export const metadata: Metadata = { title: "Data sources" };
+export const metadata = pageMeta({ title: "Data sources", description: "The public records behind every check: FDA DailyMed labels, NLM RxNorm and the NIH pill photo dataset.", path: "/sources" });
 
 async function LiveCounts() {
   await connection();
@@ -88,8 +88,10 @@ export default function SourcesPage() {
       </ol>
 
       <p className="mt-8 text-base text-pretty text-ink-soft">
-        Second Look only reads your photos to make the comparison. We don&apos;t keep your photos, and we never read
-        or store the patient name on your label. Demo sample photos are intentionally public.
+        Your photos are used only to make the comparison, and Second Look doesn&apos;t keep them. The whole label photo
+        goes to Anthropic&apos;s AI to be read, so cover the patient&apos;s name first if you want it kept private. The{" "}
+        <Link href="/privacy" className="font-semibold text-ink underline decoration-amber decoration-2 underline-offset-4">privacy page</Link>{" "}
+        has the details. Demo sample photos are intentionally public.
       </p>
     </div>
   );

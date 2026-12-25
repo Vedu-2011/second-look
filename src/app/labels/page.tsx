@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { Suspense } from "react";
 import { demoLabels, type LabelParams } from "@/lib/demo-labels";
 import "./print.css";
 
-export const metadata: Metadata = { title: "Print demo labels", robots: { index: false, follow: false } };
+export const metadata = pageMeta({ title: "Print demo labels", description: "Made-up pharmacy labels to print for a Second Look demo.", path: "/labels", index: false });
 
 export default function LabelsPage({ searchParams }: { searchParams: Promise<LabelParams> }) {
   return <Suspense fallback={<p>Preparing labels…</p>}><Labels searchParams={searchParams} /></Suspense>;

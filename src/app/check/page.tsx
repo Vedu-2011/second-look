@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { CheckMode } from "./check-mode";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Check your pills" };
+export const metadata = pageMeta({ title: "Check your pills", description: "Take a photo of the pharmacy label, then the pills you poured out. Second Look compares each pill with its FDA record.", path: "/check" });
 
 export default function CheckPage() {
   return (

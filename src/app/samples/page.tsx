@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/button";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { PillDrawing } from "@/components/pill-drawing";
 import { instructionFor } from "@/components/result-view";
@@ -14,7 +14,7 @@ import type { Product } from "@/lib/fda/types";
 import { displayImprint } from "@/lib/match/imprint";
 import { SAMPLES } from "@/lib/samples";
 
-export const metadata: Metadata = { title: "Sample bottles" };
+export const metadata = pageMeta({ title: "Sample bottles", description: "See how a matching pill, a different maker and a wrong pill compare, using real FDA records and made-up patients.", path: "/samples" });
 
 const PX = 9; // same scale on every card so the pills compare to size
 

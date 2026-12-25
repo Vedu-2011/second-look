@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import type { ReactNode } from "react";
 import { Button } from "@/components/button";
 import { CheckingSteps } from "@/components/checking-steps";
@@ -13,7 +13,7 @@ import { pillGeometry } from "@/lib/pill";
 import { VERDICTS } from "@/lib/verdict";
 
 // Internal design gallery: every component and verdict state, for screenshots and review.
-export const metadata: Metadata = { title: "Style", robots: { index: false } };
+export const metadata = pageMeta({ title: "Style", description: "The parts Second Look pages are built from.", path: "/style", index: false });
 
 const TOKENS = [
   ["--ink", "#1D1D1F", "Text, icons"],

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { QRCodeSVG } from "qrcode.react";
 import { BrandMark } from "@/components/site-chrome";
 import { PillDrawing } from "@/components/pill-drawing";
@@ -7,7 +7,7 @@ import type { Product } from "@/lib/fda/types";
 import { REAL_DEMO } from "@/lib/sample-results";
 import "./print.css";
 
-export const metadata: Metadata = { title:"One-page project description", description:"Second Look: the problem, FDA-backed checker, frozen NIH results and limits on one printable page.", robots:{index:false,follow:false} };
+export const metadata = pageMeta({ title:"One-page project description", description:"Second Look: the problem, FDA-backed checker, frozen NIH results and limits on one printable page.", path:"/one-pager", index:false });
 const app="https://getsecondlook.vercel.app";
 // The demo label's medicine: metformin 1,000 mg (NDC 70010-065). Count of FDA-listed products in its RxNorm group,
 // from the recorded FDA snapshot the app's samples use (src/lib/fda/__fixtures__/real-demo.json).

@@ -9,6 +9,8 @@ import { VerdictField } from "@/components/verdict-field";
 import { REAL_DEMO, SAMPLE_RESULTS } from "@/lib/sample-results";
 import { drugGroup } from "@/lib/fda/rxnav";
 import type { Product } from "@/lib/fda/types";
+import { pageMeta } from "@/lib/page-meta";
+export const metadata = pageMeta({ description: "Take a photo of your pharmacy label and one pill. Second Look checks the pill against the FDA record for your medicine.", path: "/" });
 // Addendum 3 demo pills: the label's metformin, the look-alike amoxicillin, and the IB200 softgel look.
 const metformin=REAL_DEMO.products['70010-065'] as Product;
 const amoxicillin=REAL_DEMO.products['0093-2263'] as Product;

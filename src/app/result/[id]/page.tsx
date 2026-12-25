@@ -3,9 +3,13 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ResultView } from "@/components/result-view";
 import { BottleResults } from "@/components/bottle-results";
+import { pageMeta } from "@/lib/page-meta";
 import { getBottleResult, getResult } from "@/lib/result-store";
 
-export const metadata: Metadata = { title: "Shared check result" };
+export async function generateMetadata({ params }: PageProps<"/result/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  return pageMeta({ title: "Shared check result", description: "One saved Second Look check. It deletes itself after seven days.", path: `/result/${encodeURIComponent(id)}`, index: false });
+}
 export const instant = false;
 
 export default async function ResultPage({ params }: PageProps<"/result/[id]">) {

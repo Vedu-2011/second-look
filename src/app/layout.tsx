@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Inter } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SITE } from "@/lib/page-meta";
 import "./globals.css";
 import "./home.css";
 
@@ -18,7 +19,7 @@ const atkinsonMono = Atkinson_Hyperlegible_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://getsecondlook.vercel.app"),
+  metadataBase: new URL(SITE),
   title: {
     default: "Second Look — is this the right pill?",
     template: "%s · Second Look",

@@ -4,9 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SampleCheck } from "@/components/sample-check";
+import { pageMeta } from "@/lib/page-meta";
 import { SAMPLES } from "@/lib/samples";
 
-export const metadata: Metadata = { title: "Sample bottle" };
+export async function generateMetadata({ params }: PageProps<"/samples/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const sample = SAMPLES.find(({ scenario }) => scenario.id === id);
+  if (!sample) return { title: "Sample bottle" };
+  return pageMeta({ title: `Sample: ${sample.scenario.title}`, description: `${sample.scenario.title}: a real pill and a made-up pharmacy label, checked against FDA records.`, path: `/samples/${sample.scenario.id}` });
+}
 
 export function generateStaticParams() {
   return SAMPLES.map(({ scenario }) => ({ id: scenario.id }));

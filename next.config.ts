@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  poweredByHeader: false,
+  headers: async () => [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV === "development") }],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

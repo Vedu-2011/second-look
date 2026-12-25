@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import {
   HOLDOUT_RESULTS as h,
   DEVELOPMENT_RESULTS as d,
@@ -9,7 +9,7 @@ import { HoldoutCharts } from "@/components/holdout-charts";
 import { percent } from "@/lib/research";
 import postHoldout from "../../../research/out/post-fix-holdout.json";
 import postDevelopment from "../../../research/out/post-fix-development.json";
-export const metadata: Metadata = { title: "Research: the frozen NIH photo test", description: "Every outcome from 150 NIH photos: correct answers, mistakes and uncertainty, with a separate post-hoc safety-fix audit." };
+export const metadata = pageMeta({ title: "Research: the frozen NIH photo test", description: "Every outcome from 150 NIH photos: correct answers, mistakes and uncertainty, with a separate post-hoc safety-fix audit.", path: "/research" });
 const github = "https://github.com/Vedu-2011/second-look/blob/main/research/";
 function Outcomes({
   metrics,
