@@ -85,3 +85,7 @@ Dec 25, 2026, 2:50 PM PT, before any verdict was looked at or scored. No pour, k
    `answers/dropped/` and are not scored. They are picked up again, and readings already paid for are reused.
 2. **70 pours, not 80.** 73 dropped requests never reported their cost. If each one was billed at the highest price seen, 80 pours
    could pass the $8 cap and 70 could not. So both columns use p001 to p070 (21 look-alike, 21 different, 28 clean). Decided by money only.
+3. **Cost per pour** (changed after scoring). It now comes from the spend log, because a pour that was picked up again has paid readings
+   that its last answer does not list. This raised the app's cost. No other row changed.
+4. **Added after the results were seen, so not a planned result:** how often the app's yellow "Looks different" mark was on the
+   wrong pill. The frozen rule counts that mark as "can't tell", and the main table still does.
