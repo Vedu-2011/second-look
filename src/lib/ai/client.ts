@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { reserveAiCall } from "@/lib/rate-limit";
 
 export const DEFAULT_VISION_MODEL = "claude-sonnet-5-5";
 export const DEFAULT_TEXT_MODEL = "claude-haiku-5-5";
@@ -10,9 +11,24 @@ export class AiUnavailableError extends Error {
   }
 }
 
+/** Today's total is used up, or can't be counted right now. Retrying can't help, so nothing retries it. */
+export class AiBudgetError extends AiUnavailableError {
+  constructor() { super("No more AI readings today."); this.name = "AiBudgetError"; }
+}
+/** Counts each real request (the SDK's own retries too) against the day's total BEFORE it leaves. */
+const countedFetch: typeof fetch = async (input, init) => {
+  if (!(await reserveAiCall())) throw new AiBudgetError();
+  return fetch(input, init);
+};
+/** The SDK wraps what its fetch throws; this finds our own error inside. */
+function unavailable(error: unknown): AiUnavailableError | null {
+  for (let e = error, depth = 0; e instanceof Error && depth < 5; e = e.cause, depth++) if (e instanceof AiUnavailableError) return e;
+  return null;
+}
+
 export function getAnthropic(maxRetries?: number) {
   if (!process.env.ANTHROPIC_API_KEY) throw new AiUnavailableError();
-  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, ...(maxRetries === undefined ? {} : { maxRetries }) });
+  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, fetch: countedFetch, ...(maxRetries === undefined ? {} : { maxRetries }) });
 }
 
 export function visionModel() {
@@ -107,6 +123,8 @@ export async function toolRead<T>({
       if (!block || block.type !== "tool_use") throw new Error("Claude did not return the reading tool.");
       return validate(block.input);
     } catch (error) {
+      const stop = unavailable(error);
+      if (stop) throw stop;
       lastError = error;
     }
   }

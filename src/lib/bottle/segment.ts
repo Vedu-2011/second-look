@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { stillFormat } from "@/lib/still-photo";
 import type { BottleClump, NormalizedBox, PillFeatures, PillOutline } from "./types";
 
 export const MAX_BOTTLE_PILLS = 20;
@@ -195,9 +196,12 @@ const rowMajor = <T extends { y: number; x: number; height: number }>(a: T, b: T
 /** Deterministic foreground finding only. No drug recognition, no splitting ambiguous blobs. */
 export async function segmentBottle(input: Buffer, options: { diagnostics?: (value: unknown) => void } = {}): Promise<SegmentedBottle> {
   if (!input.length || input.length > MAX_BOTTLE_BYTES) throw new SegmentationError("bytes", "Choose a photograph under 12 MB.");
+  const format = stillFormat(input);
+  if (!format) throw new SegmentationError("image", "Choose a JPG, PNG, WebP, or GIF photograph.");
   const source = sharp(input, { limitInputPixels: MAX_BOTTLE_PIXELS, failOn: "warning" });
   let metadata;
   try { metadata = await source.metadata(); } catch { throw new SegmentationError("image", "We couldn't open that photograph (maximum 32 megapixels)."); }
+  if (metadata.format !== format) throw new SegmentationError("image", "Choose a JPG, PNG, WebP, or GIF photograph.");
   if ((metadata.pages ?? 1) > 1) throw new SegmentationError("animation", "Choose a still photograph.");
   if (!metadata.width || !metadata.height || metadata.width * metadata.height > MAX_BOTTLE_PIXELS) throw new SegmentationError("pixels", "Choose a photograph under 32 megapixels.");
   // Normalize orientation once, keeping original pixel resolution for all extracts.

@@ -52,7 +52,9 @@ it('logs a real internal exception and never describes it as an FDA outage',asyn
  try{
   const output=await events(await POST(await input()));
   expect(output.at(-1)).toEqual({type:'error',retryable:true,message:'Something went wrong on our side checking this pill. Please try again.'});
-  expect(log).toHaveBeenCalledWith('Bottle check failed',expect.objectContaining({name:'TypeError',message:error.message,stack:expect.any(String)}));
+  expect(log).toHaveBeenCalledWith('Bottle check failed',expect.objectContaining({name:'TypeError',at:expect.arrayContaining([expect.stringContaining('phase11f.test')])}));
+  // Where it broke, but never its words: they could quote the label.
+  expect(JSON.stringify(log.mock.calls)).not.toContain(error.message);
  }finally{log.mockRestore();}
 });
 it('still distinguishes a real FDA failure',async()=>{

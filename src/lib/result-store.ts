@@ -6,6 +6,14 @@ import type { Explanation } from "@/lib/ai/guard";
 export type StoredResult = { result: CheckResult; explanation: Explanation; createdAt: string };
 const memory = new Map<string, StoredResult>();
 const RESULT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+/** Ids this server makes. Anything else never reaches the database. */
+const isId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+/** One server's own copies, newest last, so a busy day can't fill its memory. */
+const MEMORY_MAX = 200;
+function remember<T>(map: Map<string, T>, id: string, value: T) {
+  map.delete(id); map.set(id, value);
+  while (map.size > MEMORY_MAX) map.delete(map.keys().next().value!);
+}
 
 function pruneExpired(now = Date.now()) {
   for (const [id, value] of memory) if (now - Date.parse(value.createdAt) >= RESULT_TTL_MS) memory.delete(id);
@@ -15,7 +23,7 @@ export async function saveResult(value: Omit<StoredResult, "createdAt">) {
   const id = crypto.randomUUID();
   const stored = { ...value, createdAt: new Date().toISOString() };
   pruneExpired();
-  memory.set(id, stored);
+  remember(memory, id, stored);
   const redis = getRedis();
   if (redis) {
     try { await redis.set(key(`result:${id}`), stored, { ex: 7 * 24 * 60 * 60 }); } catch { /* local fallback remains usable */ }
@@ -24,6 +32,7 @@ export async function saveResult(value: Omit<StoredResult, "createdAt">) {
 }
 
 export async function getResult(id: string) {
+  if (!isId(id)) return null;
   pruneExpired();
   const local = memory.get(id);
   if (local) return local;
@@ -47,7 +56,7 @@ export function canContinueBottle(stored: StoredBottleResult, token: string) {
 export async function saveBottleResult(value: import("./bottle/types").BottleResult, continuationToken?: string) {
   const id = crypto.randomUUID();
   // Allow-list the serialized result. Request-local crop buffers/photos cannot enter the store.
-  const safeLabel = (label: CheckResult["label"]) => ({ ndc: label.ndc, drugName: label.drugName, strength: label.strength, form: label.form, pharmacyName: label.pharmacyName, directions: label.directions, isPrescriptionLabel: label.isPrescriptionLabel, confidence: label.confidence ? { drugName: label.confidence.drugName, strength: label.confidence.strength, ndc: label.confidence.ndc, form: label.confidence.form } : undefined });
+  const safeLabel = (label: CheckResult["label"]) => ({ ndc: label.ndc, drugName: label.drugName, strength: label.strength, form: label.form, isPrescriptionLabel: label.isPrescriptionLabel, confidence: label.confidence ? { drugName: label.confidence.drugName, strength: label.confidence.strength, ndc: label.confidence.ndc, form: label.confidence.form } : undefined });
   const safePill = (pill: CheckResult["pill"]) => ({ imprintSides: pill.imprintSides, imprintConfidence: pill.imprintConfidence, colors: pill.colors, colorConfidence: pill.colorConfidence, shape: pill.shape, shapeConfidence: pill.shapeConfidence, form: pill.form, guess: pill.guess ? { drugName: pill.guess.drugName, strength: pill.guess.strength } : pill.guess, pillVisible: pill.pillVisible, multiplePills: pill.multiplePills, photoProblems: pill.photoProblems, scored: pill.scored, viewCount: pill.viewCount, viewConflict: pill.viewConflict });
   const safeBox = (b: import("./bottle/types").NormalizedBox) => ({ x: b.x, y: b.y, width: b.width, height: b.height });
   const safeCheck = (r: CheckResult): CheckResult => ({
@@ -80,12 +89,13 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
   };
   const stored: StoredBottleResult = JSON.parse(JSON.stringify({ kind: "bottle", result, createdAt: new Date().toISOString(), ...(continuationToken ? { continuationHash: createHash("sha256").update(continuationToken).digest("hex") } : {}) }));
   for (const [k, v] of bottleMemory) if (Date.now() - Date.parse(v.createdAt) >= RESULT_TTL_MS) bottleMemory.delete(k);
-  bottleMemory.set(id, stored);
+  remember(bottleMemory, id, stored);
   const redis = getRedis();
   if (redis) { try { await redis.set(key(`bottle-result:${id}`), stored, { ex: RESULT_TTL_MS / 1000 }); } catch { /* local fallback */ } }
   return id;
 }
 export async function getBottleResult(id: string) {
+  if (!isId(id)) return null;
   const local = bottleMemory.get(id);
   if (local && Date.now() - Date.parse(local.createdAt) < RESULT_TTL_MS) return local;
   bottleMemory.delete(id);
@@ -108,11 +118,12 @@ export function canUseLabelSession(session: LabelSession, token: string) {
 export async function saveLabelSession(id: string, readings: import("./verdict-engine").LabelReading[], token: string) {
   const session: LabelSession = JSON.parse(JSON.stringify({ readings, createdAt: new Date().toISOString(), tokenHash: hashToken(token) }));
   for (const [k, v] of labelMemory) if (Date.now() - Date.parse(v.createdAt) >= LABEL_TTL_SECONDS * 1000) labelMemory.delete(k);
-  labelMemory.set(id, session);
+  remember(labelMemory, id, session);
   const redis = getRedis();
   if (redis) { try { await redis.set(key(`label:${id}`), session, { ex: LABEL_TTL_SECONDS }); } catch { /* local fallback */ } }
 }
 export async function getLabelSession(id: string): Promise<LabelSession | null> {
+  if (!isId(id)) return null;
   const local = labelMemory.get(id);
   if (local && Date.now() - Date.parse(local.createdAt) < LABEL_TTL_SECONDS * 1000) return local;
   labelMemory.delete(id);

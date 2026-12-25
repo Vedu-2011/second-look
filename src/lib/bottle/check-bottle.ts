@@ -3,7 +3,7 @@ import { applyConsensus } from "./consensus";
 import { agreeReadings, borderline, expectedFragment, MAX_EXTRA_READS, nearMissSide, secondReadImage, spacedImprint } from "./double-read";
 import { mergePillViews } from "@/lib/pill-views";
 import { normalizeToken } from "@/lib/match/imprint";
-import { DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
+import { AiUnavailableError, DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { readLabel, readPill, readPillGroup } from "@/lib/ai/readers";
 import { earlyExit } from "@/lib/check-input";
 import { resolveLabelData, runResolvedCheck, type ResolvedLabelData } from "@/lib/check-service";
@@ -15,6 +15,8 @@ import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottl
 import type { BottleClump, BottleEvent, BottlePill, BottleResult } from "./types";
 
 export class BottleQuotaError extends Error {}
+/** A used-up limit or no AI at all ends the whole check; one failed reading only leaves that pill unread. */
+const stops = (error: unknown) => error instanceof BottleQuotaError || error instanceof AiUnavailableError;
 export const unreadablePill = (): PillReading => ({ imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "unknown", shapeConfidence: 0, pillVisible: false });
 
 /** At most five in-flight Sonnet readers. Each request has its own accounting callback. */
@@ -111,7 +113,7 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
       reading = await reader({ mediaType: "image/png", base64: segmented.crops[i].toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage });
       const second = await secondRead(reading, segmented.crops[i], reader, budget, resolved, onUsage);
       if (second) { reading = second.reading; doubleReads.set(i, second.evidence); }
-    } catch (error) { if (error instanceof BottleQuotaError) throw error; reading = unreadablePill(); } // A failed reader abstains; never turns a partial bottle green.
+    } catch (error) { if (stops(error)) throw error; reading = unreadablePill(); } // A failed reader abstains; never turns a partial bottle green.
     send({ type: "progress", completed: ++completed, total: read.length });
     return [i, reading];
   }));
@@ -148,7 +150,7 @@ async function secondRead(reading: PillReading, crop: Buffer, reader: NonNullabl
     if (agreed.evidence.agreed && expectedFragment(reading, resolved.data?.labelProduct)) { agreed.reading.imprintConfidence = reading.imprintConfidence; agreed.evidence.partial = true; }
     return agreed;
   } catch (error) {
-    if (error instanceof BottleQuotaError) throw error;
+    if (stops(error)) throw error;
     // A refused or failed second read never confirms: capped below the engine's bar, and said plainly.
     return { reading: { ...reading, imprintConfidence: Math.min(reading.imprintConfidence, .69) }, evidence: { agreed: false, failed: true, firstConfidence: reading.imprintConfidence, secondConfidence: 0, firstImprint: reading.imprintSides, secondImprint: [] } };
   }
@@ -188,7 +190,7 @@ async function confirmNearMiss(pill: BottlePill, crop: () => Promise<Buffer>, re
     const transformed = await secondReadImage(await crop());
     second = await reader({ mediaType: "image/png", base64: transformed.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, beforeAttempt: async () => { if (++attempt > 1) throw new Error("One independent second read only"); } });
   } catch (error) {
-    if (error instanceof BottleQuotaError) throw error;
+    if (stops(error)) throw error;
     return unsure("We tried to read it a second time but couldn't, so it isn't marked as wrong.", { agreed: false, failed: true, ...first, secondConfidence: 0, secondImprint: [] });
   }
   const evidence = { ...first, secondConfidence: second.imprintConfidence, secondImprint: second.imprintSides };
@@ -215,7 +217,7 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
       let doubleRead: DoubleRead | undefined;
       if (second) { reading = second.reading; doubleRead = second.evidence; }
       return { i, crop, reading, doubleRead };
-    } catch (error) { if (error instanceof BottleQuotaError) throw error; return null; }
+    } catch (error) { if (stops(error)) throw error; return null; }
   });
   const pills: BottlePill[] = [];
   for (const r of read) {
@@ -238,7 +240,7 @@ async function readPiles(photo: Buffer, label: LabelReading, segmented: Segmente
   const reader = dependencies.readPillGroup ?? readPillGroup;
   const groups = await Promise.all(order.map(async (i) => {
     try { return await reader(await pileCrop(photo, clumps[i].box), { model: DEFAULT_VISION_MODEL, onUsage }); }
-    catch (error) { if (error instanceof BottleQuotaError) throw error; return null; } // That region stays "Not read".
+    catch (error) { if (stops(error)) throw error; return null; } // That region stays "Not read".
   }));
   const taken = [...segmented.boxes], found: PilePill[] = [];
   order.forEach((i, k) => {

@@ -72,10 +72,6 @@ export function mergeLabelReadings(readings: readonly LabelReading[], choices: L
   if (readings.length === 1) return { label: structuredClone(readings[0]), conflicts, missing };
   const form = readings.map((r, photo) => ({ value: r.form?.trim(), confidence: confidenceOf(r, "form"), photo })).filter((c) => c.value).sort((a, b) => b.confidence - a.confidence)[0];
   if (form?.value) { label.form = form.value; confidence.form = form.confidence; }
-  const first = <K extends "pharmacyName" | "directions">(k: K) => readings.map((r) => r[k]?.trim()).find(Boolean);
-  const pharmacyName = first("pharmacyName"), directions = first("directions");
-  if (pharmacyName) label.pharmacyName = pharmacyName;
-  if (directions) label.directions = directions;
   // One photo of the bottle's side may not show the pharmacy header; any photo that does settles it.
   const rx = readings.map((r) => r.isPrescriptionLabel);
   if (rx.includes(true)) label.isPrescriptionLabel = true; else if (rx.includes(false)) label.isPrescriptionLabel = false;

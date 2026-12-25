@@ -24,7 +24,7 @@ const CHECK_TIMEOUT_MS = 305_000;
 function reportFailure(failure: CheckFailure, extra: { attempt: number; elapsedMs: number; bytes: number; followUp: boolean; thrown?: unknown }) {
   try {
     const { thrown, ...rest } = extra;
-    const note = JSON.stringify({ ...rest, kind: failure.kind, why: failure.why, status: failure.status, name: thrown instanceof Error ? thrown.name : undefined, message: thrown instanceof Error ? thrown.message.slice(0, 160) : undefined, online: navigator.onLine });
+    const note = JSON.stringify({ ...rest, kind: failure.kind, why: failure.why, status: failure.status, name: thrown instanceof Error ? thrown.name : undefined, online: navigator.onLine });
     if (!navigator.sendBeacon?.("/api/client-error", new Blob([note], { type: "application/json" }))) void fetch("/api/client-error", { method: "POST", body: note, keepalive: true }).catch(() => {});
   } catch {}
 }

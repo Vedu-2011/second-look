@@ -5,6 +5,8 @@ import { labelMeta } from "@/lib/fda/dailymed";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import { isPlausibleNdc } from "@/lib/fda/ndc";
 import { approximateTerm, drugGroup, drugTerm, lookupNdc } from "@/lib/fda/rxnav";
+import { allowRecordLookup } from "@/lib/rate-limit";
+import { visitorKey } from "@/lib/visitor";
 import type { Product } from "@/lib/fda/types";
 import { displayImprint } from "@/lib/match/imprint";
 
@@ -47,6 +49,9 @@ export async function GET(request: NextRequest) {
       { status: 400 },
     );
   }
+
+  if ((q?.length ?? 0) > 120) return Response.json({ error: "Please use 120 characters or fewer." }, { status: 400 });
+  if (!(await allowRecordLookup(visitorKey(request)))) return Response.json({ error: "That's a lot of lookups. Please wait a minute and try again." }, { status: 429, headers: { "cache-control": "no-store" } });
 
   try {
     if (ndc) {

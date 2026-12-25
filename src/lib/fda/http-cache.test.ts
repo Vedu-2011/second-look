@@ -84,3 +84,15 @@ describe("cached", () => {
     await expect(cached('https://x.test/recover-label',async()=>3)).resolves.toBe(3);
   });
 });
+
+it("says it is busy instead of letting the line grow without end", async () => {
+  const { fetchJson, friendlyFdaMessage, FDA_MAX_CONCURRENT, FDA_MAX_WAITING } = await import("./http");
+  let open = () => {};
+  const gate = new Promise<void>((resolve) => { open = resolve; });
+  const fetchImpl = (async () => { await gate; return Response.json({ ok: true }); }) as unknown as typeof fetch;
+  const line = Array.from({ length: FDA_MAX_CONCURRENT + FDA_MAX_WAITING }, () => fetchJson("https://example.test/", { fetchImpl }));
+  const refused = await fetchJson("https://example.test/", { fetchImpl }).catch((e: unknown) => e);
+  expect(friendlyFdaMessage(refused)).toMatch(/A lot of people/);
+  open(); await Promise.all(line);
+  expect(await fetchJson("https://example.test/", { fetchImpl })).toEqual({ ok: true });
+});

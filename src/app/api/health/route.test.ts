@@ -40,6 +40,13 @@ describe("GET /api/health", () => {
     expect([a.status, b.status]).toEqual([200, 200]);
   });
 
+  it("asks the database once however many times it is asked in half a minute", async () => {
+    const redis = fakeRedis();
+    getRedis.mockReturnValue(redis);
+    for (let i = 0; i < 20; i++) expect((await GET()).status).toBe(200);
+    expect(redis.set).toHaveBeenCalledTimes(1);
+  });
+
   it("says Redis isn't set up when there are no credentials", async () => {
     getRedis.mockReturnValue(null);
     const res = await GET();

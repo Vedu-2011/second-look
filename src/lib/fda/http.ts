@@ -1,6 +1,6 @@
 // Fetching from the free NLM/FDA APIs: 8 s timeout, one retry, and errors a person can read.
 
-export type FdaErrorCode = "timeout" | "network" | "bad_response";
+export type FdaErrorCode = "timeout" | "network" | "bad_response" | "busy";
 
 export class FdaError extends Error {
   constructor(
@@ -17,6 +17,7 @@ const FRIENDLY: Record<FdaErrorCode, string> = {
   timeout: "The FDA database took too long to answer. Please try again in a moment.",
   network: "We couldn't reach the FDA database. Check your connection and try again.",
   bad_response: "The FDA database sent back something we couldn't read. Please try again in a moment.",
+  busy: "A lot of people are checking pills right now. Please try again in a minute.",
 };
 
 export function friendlyFdaMessage(err: unknown) {
@@ -26,8 +27,11 @@ export function friendlyFdaMessage(err: unknown) {
 // Bound requests (including JSON body reads), not whole recursive drug-group operations: no nested-lock deadlock.
 export const FDA_MAX_CONCURRENT = 4;
 let active = 0;
+/** A line this long already means minutes of waiting: better to say so than to let it grow without end. */
+export const FDA_MAX_WAITING = 1000;
 const waiting: Array<() => void> = [];
 async function withSlot<T>(work: () => Promise<T>): Promise<T> {
+  if (waiting.length >= FDA_MAX_WAITING) throw new FdaError("busy", "Too many requests waiting", "");
   if (active >= FDA_MAX_CONCURRENT) await new Promise<void>(resolve => waiting.push(resolve));
   else active++;
   try { return await work(); }

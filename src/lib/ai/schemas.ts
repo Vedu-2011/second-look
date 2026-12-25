@@ -48,8 +48,8 @@ export function toLabelReading(value: AiLabelReading): LabelReading {
     drugName: value.drugName ?? undefined,
     strength: value.strength ?? undefined,
     form: value.dosageForm ?? undefined,
-    pharmacyName: value.pharmacyName ?? undefined,
-    directions: value.directions ?? undefined,
+    // The pharmacy's name and the directions are read (the prompt our tests froze asks for them) but dropped right here:
+    // no check uses them, so they are never kept, shown or sent back.
     isPrescriptionLabel: value.isPrescriptionLabel,
     confidence: { ...value.confidence, form: value.confidence.dosageForm },
   };

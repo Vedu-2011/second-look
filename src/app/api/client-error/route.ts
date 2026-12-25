@@ -1,6 +1,8 @@
 // Phase 11g: when a bottle check fails before the server ever sees it (a phone's upload dropping), our logs had nothing.
 // The browser now sends a tiny note here: what kind of failure, never photos, readings or labels.
 import { allowFailureNote } from "@/lib/rate-limit";
+import { crossSite } from "@/lib/request-guard";
+import { visitorKey } from "@/lib/visitor";
 
 const MAX_BODY = 2000;
 /** Reads at most MAX_BODY bytes, whatever Content-Length says; null if the body is bigger. */
@@ -16,21 +18,27 @@ async function smallBody(request: Request): Promise<string | null> {
   }
   return Buffer.concat(chunks).toString("utf8");
 }
-const text = (v: unknown, n = 160) => typeof v === "string" ? v.slice(0, n) : undefined;
-const num = (v: unknown) => typeof v === "number" && Number.isFinite(v) ? Math.round(v) : undefined;
+// Only words from these lists reach our logs. Anyone can post here, so free text would let a stranger write in them.
+const WHY = ["retake", "server-error", "http", "too-large", "network", "timeout", "ended-early", "bad-stream"];
+const KIND = ["photo", "ours", "blocked"];
+const NAME = ["TypeError", "AbortError", "TimeoutError", "SyntaxError", "NetworkError", "QuotaExceededError", "NotAllowedError", "Error"];
+const oneOf = (list: string[], v: unknown) => typeof v === "string" && list.includes(v) ? v : undefined;
+/** The kind of device, not the browser's full name. */
+const device = (ua: string | null) => /iPhone|iPad/.test(ua ?? "") ? "ios" : /Android/.test(ua ?? "") ? "android" : ua ? "other" : undefined;
+const num = (v: unknown) => typeof v === "number" && Number.isFinite(v) ? Math.min(1e9, Math.max(0, Math.round(v))) : undefined;
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+  if (crossSite(request)) return new Response(null, { status: 403, headers: { "cache-control": "no-store" } });
   // Our notes are a few hundred bytes; anything bigger, or past the per-IP limit, isn't read or logged.
-  if (Number(request.headers.get("content-length") || 0) > MAX_BODY || !(await allowFailureNote(ip))) return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+  if (Number(request.headers.get("content-length") || 0) > MAX_BODY || !(await allowFailureNote(visitorKey(request)))) return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
   let body: Record<string, unknown> = {};
   const raw = await smallBody(request).catch(() => null);
   if (raw === null) return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
   try { const parsed = JSON.parse(raw); if (parsed && typeof parsed === "object") body = parsed; } catch {}
   console.warn("Bottle check failed in the browser", JSON.stringify({
-    why: text(body.why, 40), kind: text(body.kind, 20), status: num(body.status), name: text(body.name, 60), message: text(body.message),
+    why: oneOf(WHY, body.why), kind: oneOf(KIND, body.kind), status: num(body.status), name: oneOf(NAME, body.name),
     attempt: num(body.attempt), elapsedMs: num(body.elapsedMs), bytes: num(body.bytes), online: typeof body.online === "boolean" ? body.online : undefined,
-    followUp: body.followUp === true, userAgent: request.headers.get("user-agent")?.slice(0, 160),
+    followUp: body.followUp === true, device: device(request.headers.get("user-agent")),
   }));
   return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 }
