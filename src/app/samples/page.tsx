@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/button";
 import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { PillDrawing } from "@/components/pill-drawing";
+import { PourPicture } from "@/components/pour-picture";
 import { instructionFor } from "@/components/result-view";
 import { SourceBadge } from "@/components/source-badge";
 import { VerdictField } from "@/components/verdict-field";
@@ -12,9 +13,10 @@ import { formatDate } from "@/lib/fda/fixtures";
 import { DEMO_RECORDED_ON as RECORDED_ON } from "@/lib/sample-results";
 import type { Product } from "@/lib/fda/types";
 import { displayImprint } from "@/lib/match/imprint";
+import { POUR_SAMPLE } from "@/lib/pour-sample";
 import { SAMPLES } from "@/lib/samples";
 
-export const metadata = pageMeta({ title: "Sample bottles", description: "See how a matching pill, a different maker and a wrong pill compare, using real FDA records and made-up patients.", path: "/samples" });
+export const metadata = pageMeta({ title: "Sample bottles", description: "See a wrong pill caught in a poured-out bottle, a matching pill, a different maker and an unclear photo, using real FDA records and made-up patients.", path: "/samples" });
 
 const PX = 9; // same scale on every card so the pills compare to size
 
@@ -47,9 +49,19 @@ export default function SamplesPage() {
       <div className="max-w-[40rem]">
         <h1 className="text-4xl font-bold tracking-[-0.025em] text-ink">Sample bottles</h1>
         <p className="mt-4 text-lg text-pretty text-ink-soft">
-          See how a matching pill, a different maker, and a wrong pill compare. Each saved result comes from our checker and real FDA records. Demo patient details are made up.
+          See a wrong pill, a matching pill, a different maker, and a photo that isn&apos;t clear enough. Each saved result comes from our checker and real FDA records. Demo patient details are made up.
         </p>
       </div>
+
+      <section aria-labelledby="pour-title" className="mt-12 grid items-center gap-6 rounded-[var(--radius-photo)] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-6 lg:grid-cols-2 lg:gap-10">
+        <PourPicture result={POUR_SAMPLE.result} photo={POUR_SAMPLE.photos.pills} trim={{ top: .26, bottom: .14 }} className="rounded-[var(--radius-row)]" alt="Ten pills poured out of one bottle. A red ring marks pill 5, the one that doesn't match the label." />
+        <div className="flex flex-col gap-5">
+          <h2 id="pour-title" className="text-2xl font-bold tracking-[-0.01em] text-ink">{POUR_SAMPLE.title}</h2>
+          <p className="text-sm text-ink-soft">Photo check saved {formatDate(POUR_SAMPLE.savedOn)}</p>
+          <VerdictField verdict="MISMATCH" instruction={POUR_SAMPLE.result.decision.title} compact />
+          <ButtonLink href={POUR_SAMPLE.path} className="w-full" size="lg">See this saved check</ButtonLink>
+        </div>
+      </section>
 
       <ul className="sample-grid mt-12 grid gap-8 lg:grid-cols-3">
         {SAMPLES.map(({ scenario: s, result: r, photos, recordedAt }) => {
