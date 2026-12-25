@@ -2,7 +2,7 @@
 // recorded fixture, and pill readings recorded live from Vedhanth's real photos (__fixtures__/real-readings.json).
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ImageInput } from "@/lib/ai/client";
+import { AiBudgetError, type ImageInput } from "@/lib/ai/client";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { layout, type ScenePill } from "./test-scenes";
@@ -27,14 +27,16 @@ const spread = (change: Record<number, Partial<ScenePill>> = {}, move: (p: Scene
   layout(Array.from({ length: 10 }, (_, i) => move({ ...spot(i), rx: 60, ry: 33, color: WHITE, ...change[i + 1] })), { gradient: true });
 
 let readings: Record<string, PillReading> = {};
-const reads = vi.fn(async (image: ImageInput): Promise<PillReading> => {
+const standIn = async (image: ImageInput): Promise<PillReading> => {
   const crop = sharp(Buffer.from(image.base64, "base64")), { width = 0, height = 0 } = await crop.metadata();
   const { data } = await crop.extract({ left: Math.floor(width / 2), top: Math.floor(height / 2), width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
   const hex = `#${[...data.subarray(0, 3)].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
   if (!readings[hex]) throw new Error(`No reading for ${hex}`);
   return structuredClone(readings[hex]);
-});
-const deps = () => ({ label: LABEL, readPill: reads });
+};
+const reads = vi.fn(standIn);
+// No recorded pile readings: a pile read fails here, so that region stays "Not read".
+const deps = () => ({ label: LABEL, readPill: reads, readPillGroup: async () => { throw new Error("no recorded pile reading"); } });
 const check = async (photo: Buffer) => (await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, photo, async () => {}, () => {}, deps()))!;
 beforeEach(() => { reads.mockClear(); readings = { [WHITE]: recorded.g12 as PillReading }; });
 
@@ -101,6 +103,11 @@ describe("flip and snap again", () => {
   });
 });
 
+it("when today's AI total is used up the check stops, instead of trying pill after pill", async () => {
+  reads.mockRejectedValue(new AiBudgetError());
+  try { await expect(check(await spread())).rejects.toBeInstanceOf(AiBudgetError); expect(reads.mock.calls.length).toBeLessThanOrEqual(5); }
+  finally { reads.mockReset(); reads.mockImplementation(standIn); }
+});
 
 describe("fresh review regressions", () => {
   it("a same-looking replacement is read instead of inheriting an old MATCH", async () => {

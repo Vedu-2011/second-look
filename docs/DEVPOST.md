@@ -35,7 +35,9 @@ your label, and prove it?
 - Every result shows the evidence: a drawing of what the FDA says the pill should look like (real shape, color,
   size and imprint) next to your photo, a feature-by-feature comparison, and links to the exact FDA DailyMed record.
 - For a mismatch, it gives you a short script for what to say when you call your pharmacy.
-- Try it without pills: the sample bottles run the real check live.
+- Try it without pills: "Try a sample" opens a saved check of ten real pills poured out of one bottle, and pill 5
+  doesn't match the label. It opens right away and makes no new AI call. The three single-pill samples can also run the
+  check live.
 
 ## How we built it
 **AI reads. Code decides.** That's the core idea.

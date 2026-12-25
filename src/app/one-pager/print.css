@@ -37,6 +37,7 @@
 .sheet-links { margin-top: 8px; font-size: 10pt; }
 .sheet-bottom figure { text-align: center; flex-shrink: 0; font-size: 9pt; }
 .sheet-citations { margin-top: 10px; font-size: 8pt; line-height: 1.25; color: var(--ink-soft); }
+.sheet-citations a { font-weight: 700; }
 .social-export { display: none; width: 1200px; height: 630px; padding: 65px; background: var(--label); color: var(--ink); gap: 35px; align-items: center; }
 .social-copy { flex: 1; }
 .social-brand { display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; }

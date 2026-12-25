@@ -1,0 +1,60 @@
+/**
+ * What /privacy says. Written from the code: change it (and the date) whenever Second Look starts collecting, sending
+ * or keeping something new. privacy-words.test.ts checks the claims a test can check.
+ */
+export const PRIVACY_UPDATED = "December 25, 2026";
+/** Public, and already where the project lives. */
+export const PRIVACY_CONTACT = "https://github.com/Vedu-2011/second-look/issues";
+
+export const PRIVACY_LEAD =
+  "Second Look has no accounts, ads, cookies or visitor-tracking tools. It does send your photos to an AI company to be read, and it keeps each photo check's result for 7 days. Here is all of it.";
+
+export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: readonly string[] }[] = [
+  { id: "photos", title: "When you check a photo", points: [
+    "Your label photo and pill photo go through this site's server to Anthropic, the company that makes the Claude AI. The AI reads the words on the label and what the pill looks like.",
+    "On “Check my pills”, the label photo is sent as soon as you pick it. On “Check one pill”, nothing is sent until you start the check.",
+    "The whole label photo goes, so anything printed on it goes too, like a name, address or prescription number. The AI is told not to repeat the patient's name, and I don't ask it for an address or prescription number. To keep those private, cover them before you take the photo.",
+    "I don't save your photos. Hidden details in the photo file, like where it was taken, are removed before it goes to Anthropic.",
+    "Anthropic says it deletes what it gets this way within 30 days, with some exceptions. Its safety systems can flag something and keep it for up to 2 years, and the law can make it keep things longer.",
+  ] },
+  { id: "results", title: "What is kept from a photo check", points: [
+    "The result is saved for 7 days, then deleted by itself. It holds the medicine name, strength, form and code read from the label, what the pills looked like, where they were in the photo, the answer and the time. It does not hold your photos.",
+    "The AI also reads the pharmacy name and directions. Those are thrown away right after.",
+    "The result has its own link with a long random code. Anyone who has the link can open it, so share it only with people you trust.",
+    "To finish a check, a few things are kept for a shorter time: the label reading for 1 hour, a check waiting for the pill's other side for 10 minutes, and the AI's readings for 15 minutes so a retry doesn't start over.",
+    "These are kept in a database run by Upstash.",
+  ] },
+  { id: "typed", title: "When you type what's on your pill", points: [
+    "What you type goes to this site's server to be compared with the records. No AI is used, and I don't save your result.",
+  ] },
+  { id: "records", title: "Looking up the FDA records", points: [
+    "The server asks two public services of the National Library of Medicine, RxNav and DailyMed, about the medicine. They get the medicine's name, strength and form, or its code. The question comes from the server, so they don't get your internet address or your photos.",
+    "Their answers are kept for up to 24 hours to make the next check faster. The medicine that was looked up is kept with the answer, but not who asked.",
+  ] },
+  { id: "limits", title: "Your internet address, and keeping the site fair", points: [
+    "The site runs on Vercel, a hosting company. Vercel gets your internet (IP) address, the page you open, the time and what kind of browser you use. Any web host gets these.",
+    "To stop one visitor from using up everyone's checks, I turn your internet address into a scrambled code and count checks under it. The code changes every day, and each count is deleted within about 2 days. The address itself is not saved in my database.",
+    "If a whole-bottle check fails, your browser sends a short note: what kind of failure, which try it was, how long it took, how big the photos were, and whether you were online. The server adds whether it was an iPhone, an Android phone or something else. It never has photos or what was read.",
+    "The server also writes down which AI model ran and how much text it used, with nothing about who asked. These notes sit in Vercel's records, and Vercel's own rules say how long.",
+  ] },
+  { id: "device", title: "What stays on your device", points: [
+    "The site sets no cookies and saves nothing in your browser's storage. Your browser's history keeps the pages you opened, including any result links.",
+  ] },
+  { id: "links", title: "Links to other sites", points: [
+    "Links to DailyMed, PubMed, GitHub and other sites open those sites, which have their own privacy rules.",
+  ] },
+  { id: "young", title: "If you are under 18", points: [
+    "Second Look never asks your name or age. Check medicine with a parent or guardian, and ask a pharmacist before you take a pill you are not sure about.",
+  ] },
+];
+
+export const PRIVACY_REMOVE = [
+  "Saved results delete themselves after 7 days. There is no list of visitors, so I can't look up a result by your name.",
+  "If you want one gone sooner, or have a question, write to me on the project's public GitHub page. It needs a GitHub account, and anyone can read what you write there, so please don't post your result link, your medicine or anything about your health. Just say you want a result removed, and I will work out a private way to do it.",
+] as const;
+
+export const PRIVACY_LINKS = [
+  { label: "Anthropic: how long it keeps data", href: "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" },
+  { label: "Vercel's privacy notice", href: "https://vercel.com/legal/privacy-notice" },
+  { label: "Upstash's privacy policy", href: "https://upstash.com/trust/privacy.pdf" },
+] as const;

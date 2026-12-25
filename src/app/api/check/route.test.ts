@@ -1,21 +1,25 @@
-import { describe, expect, it, vi } from "vitest";
+import sharp from "sharp";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/server", () => ({ connection: async () => {} }));
-vi.mock("@/lib/rate-limit", () => ({
-  consumeCheckLimit: async () => ({ allowed: true, count: 1 }),
+const { consumeCheckLimit, consumePreparationLimit, readLabel } = vi.hoisted(() => ({
+  consumeCheckLimit: vi.fn(async (): Promise<unknown> => ({ allowed: true, count: 1 })),
+  consumePreparationLimit: vi.fn(async (): Promise<unknown> => ({ allowed: true, count: 1 })),
+  readLabel: vi.fn(),
 }));
+vi.mock("@/lib/rate-limit", () => ({ consumeCheckLimit, consumePreparationLimit }));
 vi.mock("@/lib/ai/client", () => ({
   AiUnavailableError: class AiUnavailableError extends Error {},
 }));
 vi.mock("@/lib/ai/readers", () => ({
-  readLabel: async () => ({
+  readLabel: readLabel.mockImplementation(async () => ({
     drugName: "Ibuprofen",
     strength: "200 mg",
     form: "tablet",
     ndc: "0113-0517",
     isPrescriptionLabel: true,
     confidence: { drugName: 1, strength: 1, ndc: 1, form: 1 },
-  }),
+  })),
   readPill: async () => ({
     imprintSides: ["I2"],
     imprintConfidence: 1,
@@ -64,11 +68,66 @@ vi.mock("@/lib/flip-store", () => ({
   saveFlip: async () => "11111111-1111-4111-8111-111111111111",
 }));
 
-const png =
-  "data:image/png;base64," +
-  Buffer.from(
-    "small image bytes that are long enough to pass the shape check",
-  ).toString("base64");
+const square = sharp({
+  create: { width: 24, height: 24, channels: 3, background: "white" },
+});
+const dataUrl = (bytes: Buffer, type = "image/png") =>
+  `data:${type};base64,${bytes.toString("base64")}`;
+const png = dataUrl(await square.clone().png().toBuffer());
+const send = async (body: unknown, headers: Record<string, string> = {}) => {
+  const { POST } = await import("./route");
+  return POST(
+    new Request("http://localhost/api/check", {
+      method: "POST",
+      body: typeof body === "string" ? body : JSON.stringify(body),
+      headers: { "content-type": "application/json", ...headers },
+    }),
+  );
+};
+const photos = (dataUrl: string) => ({
+  labelImage: { dataUrl },
+  pillImage: { dataUrl },
+});
+
+describe("what /api/check refuses before any paid reading", () => {
+  beforeEach(() => {
+    consumeCheckLimit.mockClear();
+    readLabel.mockClear();
+  });
+  const nothingSpent = () => {
+    expect(consumeCheckLimit).not.toHaveBeenCalled();
+    expect(readLabel).not.toHaveBeenCalled();
+  };
+  it("a body over 4 MB, without holding all of it", async () => {
+    expect((await send(`"${"a".repeat(4_100_000)}"`)).status).toBe(413);
+    nothingSpent();
+  });
+  it("a form another website could send without asking", async () => {
+    expect((await send(photos(png), { "content-type": "text/plain" })).status).toBe(415);
+    expect((await send(photos(png), { "sec-fetch-site": "cross-site" })).status).toBe(403);
+    nothingSpent();
+  });
+  it("a file that isn't the photo it says it is", async () => {
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>');
+    for (const bytes of [svg, Buffer.alloc(80, 7)])
+      expect((await send(photos(dataUrl(bytes)))).status).toBe(400);
+    nothingSpent();
+  });
+  it("anyone over the preparation limit, before reading the photos", async () => {
+    consumePreparationLimit.mockResolvedValueOnce({ allowed: false, message: "Wait" });
+    expect((await send("not json at all")).status).toBe(429);
+    nothingSpent();
+  });
+  it("sends a photo on without the place and phone it was taken with", async () => {
+    const tagged = await square.clone().jpeg().withExif({ IFD0: { Make: "SecretPhone" } }).toBuffer();
+    expect(tagged.includes("SecretPhone")).toBe(true);
+    const response = await send(photos(dataUrl(tagged, "image/png")));
+    await response.text();
+    const sent = readLabel.mock.calls[0][0] as { base64: string; mediaType: string };
+    expect(sent.mediaType).toBe("image/jpeg");
+    expect(Buffer.from(sent.base64, "base64").includes("SecretPhone")).toBe(false);
+  });
+});
 
 describe("POST /api/check", () => {
   it("rejects an expired continuation without starting a stream", async () => {
@@ -80,6 +139,7 @@ describe("POST /api/check", () => {
           continuationId: "11111111-1111-4111-8111-111111111111",
           skipFlip: true,
         }),
+        headers: { "content-type": "application/json" },
       }),
     );
     expect(response.status).toBe(410);
@@ -97,6 +157,7 @@ describe("POST /api/check", () => {
           continuationId: "11111111-1111-4111-8111-111111111111",
           skipFlip: true,
         }),
+        headers: { "content-type": "application/json" },
       }),
     );
     const events = (await response.text())

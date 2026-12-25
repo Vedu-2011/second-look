@@ -24,7 +24,7 @@ const CHECK_TIMEOUT_MS = 305_000;
 function reportFailure(failure: CheckFailure, extra: { attempt: number; elapsedMs: number; bytes: number; followUp: boolean; thrown?: unknown }) {
   try {
     const { thrown, ...rest } = extra;
-    const note = JSON.stringify({ ...rest, kind: failure.kind, why: failure.why, status: failure.status, name: thrown instanceof Error ? thrown.name : undefined, message: thrown instanceof Error ? thrown.message.slice(0, 160) : undefined, online: navigator.onLine });
+    const note = JSON.stringify({ ...rest, kind: failure.kind, why: failure.why, status: failure.status, name: thrown instanceof Error ? thrown.name : undefined, online: navigator.onLine });
     if (!navigator.sendBeacon?.("/api/client-error", new Blob([note], { type: "application/json" }))) void fetch("/api/client-error", { method: "POST", body: note, keepalive: true }).catch(() => {});
   } catch {}
 }
@@ -202,7 +202,7 @@ export function BottleFlow() {
       {phase === "label" && label && <LabelReadCard read={labelRead} shown={shownLabel} busy={labelBusy} note={labelNote} choices={choices} onChoose={(field, i) => setChoices((c) => ({ ...c, [field]: i }))}
         onAdd={labelRead && !labelBusy && labels.length < MAX_LABEL_PHOTOS ? () => { adding.current = true; camera.current?.click(); } : undefined} onUpload={() => { adding.current = true; upload.current?.click(); }} />}
       <div className="flex flex-col gap-3 sm:flex-row">{phase === "bottle" && (moreOf ? <Button variant="ghost" onClick={backFromMore}>Back to my result</Button> : <Button variant="ghost" onClick={() => setPhase("label")}>Back to label</Button>)}{phase === "again" && <Button variant="ghost" onClick={() => setPhase("result")}>Back to my result</Button>}{photo && <Button disabled={busyPhoto || (phase === "label" && !labelReady)} size="lg" className="text-lg" onClick={() => phase === "label" ? setPhase("bottle") : phase === "again" ? void check(shareId) : void check()}>{phase === "label" ? "Next: photo of the pills" : phase === "again" ? "Check again" : "Check my pills"}</Button>}</div>
-      <p className="text-lg text-ink-soft">{phase === "again" ? "We read the requested pills first. Earlier readings stay marked as history. Before a new green result, we read every pill again. If the layout changed, we start a full check." : "Photos stay in this check only. Shared results keep readings and positions, never photos. Every five pills count as one check (minimum one)."}</p>
+      <p className="text-lg text-ink-soft">{phase === "again" ? "We read the requested pills first. Earlier readings stay marked as history. Before a new green result, we read every pill again. If the layout changed, we start a full check." : "Photos go to Anthropic's AI to be read and aren't saved here. Cover the name on the label if you want it private. Results keep readings and positions for 7 days, never photos. Every five pills count as one check (minimum one)."}</p>
     </>}
     {phase === "coaching" && <section className="space-y-5 rounded-[var(--radius-card)] bg-foil p-5 sm:p-7" aria-label="Photo tips before reading">
       <ul className="space-y-3 text-xl font-semibold">{coaching.map(tip => <li key={tip}>{tip}</li>)}</ul>

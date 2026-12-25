@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Inter } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SITE } from "@/lib/page-meta";
 import "./globals.css";
 import "./home.css";
 
@@ -18,13 +19,13 @@ const atkinsonMono = Atkinson_Hyperlegible_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://getsecondlook.vercel.app"),
+  metadataBase: new URL(SITE),
   title: {
     default: "Second Look — is this the right pill?",
     template: "%s · Second Look",
   },
   description:
-    "Take a photo of your pharmacy label and one pill. Second Look checks the pill against the FDA record for your medicine.",
+    "Snap your label, pour out your pills, take one photo. Second Look checks each pill against the FDA record for your medicine.",
   openGraph: { title: "Second Look: is this the right pill?", description: "AI reads the photos. Code compares the pill with real FDA records.", type: "website", images: [{url:"/social-card.png", width:1200, height:630, alt:"Is this the right pill? An FDA-record pill drawing beside Second Look’s amber bottle mark."}] },
   twitter: { card:"summary_large_image", title:"Second Look: is this the right pill?", description:"AI reads. FDA records. Code decides.", images:["/social-card.png"] },
 };

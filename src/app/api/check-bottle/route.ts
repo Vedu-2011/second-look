@@ -1,13 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
 import { connection } from "next/server";
-import sharp from "sharp";
 import { AiUnavailableError, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { requestReadCache } from "@/lib/ai/read-cache";
 import { readLabel, readPill, readPillGroup } from "@/lib/ai/readers";
 import { BottleQuotaError, runBottleCheck, runBottleFollowUp } from "@/lib/bottle/check-bottle";
 import { captureCoaching } from "@/lib/bottle/coaching";
 import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
-import { MAX_BOTTLE_PIXELS } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
 import type { BottleEvent } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -15,6 +13,9 @@ import { friendlyFdaMessage } from "@/lib/fda/http";
 import { bottleCheckUnits, consumeCheckLimit, consumePreparationLimit, joinCheck } from "@/lib/rate-limit";
 import { MAX_PILL_PHOTOS } from "@/lib/bottle/combine";
 import { KEY_FIELDS, mergeLabelReadings, type LabelChoices } from "@/lib/bottle/label-merge";
+import { crossSite, errorKind } from "@/lib/request-guard";
+import { labelJpeg } from "@/lib/still-photo";
+import { visitorKey } from "@/lib/visitor";
 import type { LabelReading } from "@/lib/verdict-engine";
 import { canContinueBottle, canUseLabelSession, getBottleResult, getLabelSession, saveBottleResult, type StoredBottleResult } from "@/lib/result-store";
 
@@ -30,6 +31,11 @@ const TOO_LARGE = "Those photos are too large. Use a bottle photo under 3 MB and
 const boundedBottleForm = (request: Request) => boundedForm(request, MAX_BODY, TOO_LARGE, "Choose a label photo and a whole-bottle photo.");
 export async function POST(request: Request) {
   await connection();
+  const refused = crossSite(request);
+  if (refused) return refused;
+  // Counted before the photos are even received, so a refused visitor costs us nothing more.
+  const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
+  if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
   let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "";
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "";
   try {
@@ -52,10 +58,7 @@ export async function POST(request: Request) {
     if (!(bottleFile instanceof File) || !supported.has(bottleFile.type) || (!labelKnown && (!(labelFile instanceof File) || !supported.has(labelFile.type)))) throw new Error("Choose JPG, PNG, WebP, or GIF photographs for both steps.");
     if (bottleFile.size > BOTTLE_UPLOAD_BYTES || (labelFile instanceof File && labelFile.size > LABEL_UPLOAD_BYTES)) throw new Error("Use a label under 0.7 MB and a bottle photo under 3 MB.");
     if (!labelKnown && labelFile instanceof File) {
-      const decoded = sharp(Buffer.from(await labelFile.arrayBuffer()), { limitInputPixels: MAX_BOTTLE_PIXELS });
-      const meta = await decoded.metadata();
-      if ((meta.pages ?? 1) > 1) throw new Error("Choose a still label photograph.");
-      label = { mediaType: "image/jpeg", base64: (await decoded.rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()).toString("base64") };
+      label = await labelJpeg(Buffer.from(await labelFile.arrayBuffer()));
     }
     bottle = Buffer.from(await bottleFile.arrayBuffer());
   } catch {
@@ -86,9 +89,6 @@ export async function POST(request: Request) {
     if (photos.length >= MAX_PILL_PHOTOS) return Response.json({ error: `You can check up to ${MAX_PILL_PHOTOS} photos of pills from one bottle.` }, { status: 400, headers: { "cache-control": "no-store" } });
     declaredLabel = earlier.result.label;
   }
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
-  const preparation = await consumePreparationLimit(ip);
-  if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
   let prepared;
   try { prepared = await segmentBottle(bottle); }
   catch (error) {
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
   /** Reserve up to `units` for this request; in a shared check only units nobody has paid for are charged (atomically). */
   const reserveUnits = async (units: number) => {
     if (units <= reservedUnits) return null;
-    const reserved = shared ? await consumeCheckLimit(ip, units, photoHash) : await consumeCheckLimit(ip, units - reservedUnits);
+    const reserved = shared ? await consumeCheckLimit(visitor, units, photoHash) : await consumeCheckLimit(visitor, units - reservedUnits);
     if (!reserved.allowed) return reserved;
     reservedUnits = units;
     return null;
@@ -144,10 +144,8 @@ export async function POST(request: Request) {
             send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken), continuationToken });
           }
         } catch (error) {
-          // Keep the real exception, but never log request bodies, photos, label readings or SDK headers.
-          console.error("Bottle check failed", error instanceof Error
-            ? { name: error.name, message: error.message, stack: error.stack }
-            : { name: "UnknownError", message: "Non-Error thrown" });
+          // The kind of error only: its message could quote what was on the label.
+          console.error("Bottle check failed", errorKind(error));
           // Quota and "AI isn't set up" won't fix themselves; anything else on our side is worth one more try.
           const retryable = !(error instanceof BottleQuotaError) && !(error instanceof AiUnavailableError);
           send({ type: "error", retryable, message: error instanceof BottleQuotaError ? error.message : error instanceof AiUnavailableError ? "Photo reading is unavailable right now. Try one pill or a saved sample." : friendlyFdaMessage(error) });

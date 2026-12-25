@@ -9,7 +9,10 @@ import {
 import { runPhotoCheck, finishPhotoCheck } from "@/lib/photo-check";
 import { saveFlip, getFlip } from "@/lib/flip-store";
 import { friendlyFdaMessage } from "@/lib/fda/http";
-import { consumeCheckLimit } from "@/lib/rate-limit";
+import { consumeCheckLimit, consumePreparationLimit } from "@/lib/rate-limit";
+import { BodyError, boundedJson, crossSite } from "@/lib/request-guard";
+import { cleanStill } from "@/lib/still-photo";
+import { visitorKey } from "@/lib/visitor";
 import { saveResult } from "@/lib/result-store";
 
 const encoder = new TextEncoder();
@@ -17,23 +20,32 @@ const line = (event: CheckEvent) =>
   encoder.encode(`${JSON.stringify(event)}\n`);
 export const maxDuration = 60;
 
-function clientIp(request: Request) {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
-  );
-}
 
 export async function POST(request: Request) {
   await connection();
+  const refused = crossSite(request);
+  if (refused) return refused;
+  // Counted before the photos are even received, so a refused visitor costs us nothing more.
+  const visitor = visitorKey(request);
+  const preparation = await consumePreparationLimit(visitor);
+  if (!preparation.allowed)
+    return Response.json(
+      { error: preparation.message },
+      { status: 429, headers: { "cache-control": "no-store" } },
+    );
   let raw: unknown;
   try {
-    raw = await request.json();
-  } catch {
+    raw = await boundedJson(request, CHECK_BODY_MAX);
+  } catch (error) {
+    const status = error instanceof BodyError ? error.status : 400;
     return Response.json(
-      { error: "We couldn't read those photos. Please choose them again." },
-      { status: 400 },
+      {
+        error:
+          status === 413
+            ? "Those photos are too large together. Please retake them or choose smaller files."
+            : "We couldn't read those photos. Please choose them again.",
+      },
+      { status },
     );
   }
   const parsed = checkRequestSchema.safeParse(raw);
@@ -43,14 +55,6 @@ export async function POST(request: Request) {
         error: "Please choose one clear label photo and one clear pill photo.",
       },
       { status: 400 },
-    );
-  if (JSON.stringify(parsed.data).length > CHECK_BODY_MAX)
-    return Response.json(
-      {
-        error:
-          "Those photos are too large together. Please retake them or choose smaller files.",
-      },
-      { status: 413 },
     );
 
   let labelImage: ReturnType<typeof parseImageDataUrl>;
@@ -85,7 +89,23 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  const limit = await consumeCheckLimit(clientIp(request));
+  try {
+    // What the file really is decides, not what it says it is; its hidden details (place, phone, time) are dropped.
+    if (otherImage) otherImage = await cleanStill(otherImage.base64);
+    if (!previous) {
+      labelImage = await cleanStill(labelImage!.base64);
+      pillImage = await cleanStill(pillImage!.base64);
+    }
+  } catch {
+    return Response.json(
+      {
+        error:
+          "We couldn't open those photos. Choose a still JPG, PNG, GIF, or WebP photo.",
+      },
+      { status: 400 },
+    );
+  }
+  const limit = await consumeCheckLimit(visitor);
   if (!limit.allowed)
     return Response.json(
       { error: limit.message },
