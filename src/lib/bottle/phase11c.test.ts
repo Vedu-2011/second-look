@@ -80,7 +80,7 @@ describe("6. red mode is about the wrong pill only", () => {
   it("other pills dim, and one line sums them up", () => {
     const pills = [pill(1), pill(2), pill(3, "UNSURE"), pill(4, "MISMATCH")];
     expect(markerState(pills[0], true)).toBe("dimMatch"); expect(markerState(pills[2], true)).toBe("dim"); expect(markerState(pills[3], true)).toBe("mismatch");
-    expect(otherPillsLine(pills)).toBe("The other 3 pills: 2 match, 1 not fully checked — it doesn't matter now, this bottle has a wrong pill.");
+    expect(otherPillsLine(pills)).toBe("The other 3 pills: 2 match, 1 not fully checked. It doesn't matter now, this bottle has a wrong pill.");
   });
   it("only the unidentified wrong pill is asked about", () => {
     const pills = [pill(1, "UNSURE"), pill(2, "MISMATCH")];

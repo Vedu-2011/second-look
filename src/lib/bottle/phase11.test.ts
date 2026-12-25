@@ -62,7 +62,7 @@ it.each([['bottle/pills.jpg',10,0],['extra/user-test-ibuprofen-tylenol.jpg',6,4]
 },20000);
 describe('phase 11b: a wrong pill leads with its print',()=>{
  const wrong=(sides:string[],identified:string|null)=>{const p=pill(5);p.result.verdict='MISMATCH';p.result.pill=reading(sides[0]??'',.9);p.result.pill.imprintSides=sides;p.result.label={...p.result.label,drugName:'Metformin HCl',strength:'1,000 mg'};p.result.identifiedAs=identified?{...p.result.identifiedAs!,title:identified}:null;return p;};
- it('names the medicine when both sides were read',async()=>{const {mismatchLead}=await import('./display');expect(mismatchLead(wrong(['93','2263'],'Amoxicillin 500 mg'))).toBe("Its print says 93 / 2263 — that's Amoxicillin 500 mg, not your Metformin.");});
- it('says what it is not when one side was read',async()=>{const {mismatchLead}=await import('./display');expect(mismatchLead(wrong(['93'],null))).toBe("Its print says 93 — that's not on any metformin 1,000 mg.");});
+ it('names the medicine when both sides were read',async()=>{const {mismatchLead}=await import('./display');expect(mismatchLead(wrong(['93','2263'],'Amoxicillin 500 mg'))).toBe("Its print says 93 / 2263. That's Amoxicillin 500 mg, not your Metformin.");});
+ it('says what it is not when one side was read',async()=>{const {mismatchLead}=await import('./display');expect(mismatchLead(wrong(['93'],null))).toBe("Its print says 93. That's not on any metformin 1,000 mg.");});
  it('leaves other verdicts alone',async()=>{const {mismatchLead}=await import('./display');expect(mismatchLead(pill(1,true,'G 12'))).toBeNull();});
 });

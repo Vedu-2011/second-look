@@ -2,7 +2,7 @@
 import { chromium } from "playwright-core";
 const [base, out, ...pages] = process.argv.slice(2);
 const list = pages.map((p) => p.split("="));
-const browser = await chromium.launch({ headless: true, args: ["--mute-audio"] });
+const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ["--mute-audio"] });
 try {
   await Promise.all([[375, 812], [1280, 760]].map(async ([width, height]) => {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
