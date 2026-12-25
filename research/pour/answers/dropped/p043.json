@@ -1,0 +1,287 @@
+{
+ "id": "p043",
+ "sha256": "f8e7a78ebfb0d8a3b4ea83efdd926fb0bd9cf8df454131ca7fa32c25f77506bc",
+ "seconds": 14.326,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 1467,
+   "output": 334
+  },
+  {
+   "input": 1467,
+   "output": 338
+  },
+  {
+   "input": 1467,
+   "output": 338
+  },
+  {
+   "input": 1459,
+   "output": 350
+  }
+ ],
+ "failures": [
+  "The AI reading was not valid after one retry: Connection error.",
+  "The AI reading was not valid after one retry: Connection error.",
+  "The AI reading was not valid after one retry: Connection error.",
+  "The AI reading was not valid after one retry: Connection error.",
+  "The AI reading was not valid after one retry: Connection error."
+ ],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.31812169312169314,
+    "y": 0.1353615520282187,
+    "width": 0.07043650793650794,
+    "height": 0.09832451499118165
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "S 9 2 (partially legible, scored line ac"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says S 9 2 (partially legible, scored line ac)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.164021164021164,
+    "y": 0.23853615520282187,
+    "width": 0.06944444444444445,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0,
+   "colors": [],
+   "shape": "unknown",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We need clear photos of one pill to compare it."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.07738095238095238,
+    "y": 0.3333333333333333,
+    "width": 0.06779100529100529,
+    "height": 0.10008818342151675
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "5"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 5)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.8015873015873016,
+    "y": 0.3985890652557319,
+    "width": 0.07539682539682539,
+    "height": 0.08950617283950617
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "61 / 61"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say 61 61 V, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 61 / 61)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.37896825396825395,
+    "y": 0.43871252204585537,
+    "width": 0.07043650793650794,
+    "height": 0.0992063492063492
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "2 / 5"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 2 / 5)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.24735449735449735,
+    "y": 0.5564373897707231,
+    "width": 0.07539682539682539,
+    "height": 0.09259259259259259
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0,
+   "colors": [],
+   "shape": "unknown",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We need clear photos of one pill to compare it."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.875,
+    "y": 0.5432098765432098,
+    "width": 0.0667989417989418,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0,
+   "colors": [],
+   "shape": "unknown",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We need clear photos of one pill to compare it."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.7222222222222222,
+    "y": 0.607583774250441,
+    "width": 0.06712962962962964,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0,
+   "colors": [],
+   "shape": "unknown",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We need clear photos of one pill to compare it."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.38492063492063494,
+    "y": 0.7429453262786596,
+    "width": 0.10615079365079365,
+    "height": 0.0974426807760141
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0,
+   "colors": [],
+   "shape": "unknown",
+   "expected": "61;61;V",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We need clear photos of one pill to compare it."
+   ],
+   "odd": "a different shape",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

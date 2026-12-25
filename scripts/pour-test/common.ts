@@ -59,6 +59,6 @@ export class SpendLog {
     appendFileSync(this.file, `${JSON.stringify({ id, pour, input, output, usd })}\n`);
   }
 }
-/** Account and rate-limit trouble is ours, not an answer: the pour is not saved, and a rerun picks it up. */
+/** A dropped connection, account or rate-limit trouble is ours, not an answer: the pour is not saved, and a rerun picks it up. */
 export const isAccountTrouble = (error: unknown): boolean =>
-  error instanceof CapError || /\b(401|403|429|529)\b|credit balance|rate.?limit|overloaded|authentication/i.test(error instanceof Error ? error.message : String(error));
+  error instanceof CapError || /\b(401|403|429|529)\b|credit balance|rate.?limit|overloaded|authentication|connection error/i.test(error instanceof Error ? error.message : String(error));

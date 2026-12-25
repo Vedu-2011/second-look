@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { usdOf, type KeyPour } from "./common";
+import { isAccountTrouble, usdOf, type KeyPour } from "./common";
 import { byPour, pairPoints, percentile, scoreApp, scorePlain, table, wilson, type AppPill } from "./score-lib";
 
 const size = { width: 1000, height: 1000 };
@@ -64,5 +64,13 @@ describe("ranges and table", () => {
     const rows = Object.fromEntries(table([pour, clean], scored, 1).map((r) => [r.name, `${r.range.k}/${r.range.n}`]));
     expect(rows).toMatchObject({ "Wrong pill ringed red": "0/1", "Wrong pill called fine": "1/1", "Right pills falsely ringed red": "1/5", "Right pills \"can't tell\"": "1/5",
       "Right pills never read or found": "1/5", "Pours with the right pill count": "1/2", "Clean pour: at least one red mark (false alarm)": "1/1", "Wrong pour: at least one red mark anywhere": "0/1" });
+  });
+});
+describe("what is not an answer", () => {
+  test("a dropped connection stops the run, a bad or slow reading counts", () => {
+    expect(isAccountTrouble(new Error("The AI reading was not valid after one retry: Connection error."))).toBe(true);
+    expect(isAccountTrouble(new Error("The AI reading was not valid after one retry: 429 rate_limit_error"))).toBe(true);
+    expect(isAccountTrouble(new Error("The AI reading was not valid after one retry: Request timed out."))).toBe(false);
+    expect(isAccountTrouble(new Error("The AI reading was not valid after one retry: no tool call"))).toBe(false);
   });
 });

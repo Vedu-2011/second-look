@@ -1,0 +1,340 @@
+{
+ "id": "p018",
+ "sha256": "c0cc7dee3a77ab28f28cf9816cd8b32ed03b180f9812e3778a321475166233ea",
+ "seconds": 9.524,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 1423,
+   "output": 335
+  },
+  {
+   "input": 1419,
+   "output": 336
+  },
+  {
+   "input": 1423,
+   "output": 362
+  },
+  {
+   "input": 1420,
+   "output": 333
+  },
+  {
+   "input": 1423,
+   "output": 336
+  },
+  {
+   "input": 1419,
+   "output": 366
+  },
+  {
+   "input": 1486,
+   "output": 361
+  },
+  {
+   "input": 1419,
+   "output": 333
+  },
+  {
+   "input": 1419,
+   "output": 721
+  },
+  {
+   "input": 1420,
+   "output": 333
+  },
+  {
+   "input": 1491,
+   "output": 364
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.533068783068783,
+    "y": 0.19444444444444445,
+    "width": 0.05291005291005291,
+    "height": 0.0445326278659612
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LASIX"
+   ],
+   "printConfidence": 0.45,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says LASIX)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.3872354497354497,
+    "y": 0.2707231040564374,
+    "width": 0.056216931216931214,
+    "height": 0.04188712522045855
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "LASIX",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "white round vs white oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.48313492063492064,
+    "y": 0.31216931216931215,
+    "width": 0.037037037037037035,
+    "height": 0.06701940035273368
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.8673941798941799,
+    "y": 0.28880070546737213,
+    "width": 0.04365079365079365,
+    "height": 0.06040564373897707
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.5572089947089947,
+    "y": 0.5154320987654321,
+    "width": 0.03207671957671958,
+    "height": 0.07495590828924162
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "LASIX ®"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": "Furosemide 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lasix (furosemide 20 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "LASIX ®"
+    ],
+    "secondImprint": [
+     "LASIX (logo)"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.7291666666666666,
+    "y": 0.5529100529100529,
+    "width": 0.05191798941798942,
+    "height": 0.046296296296296294
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "LASIX ∩"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": "Furosemide 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lasix (furosemide 20 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "LASIX ∩"
+    ],
+    "secondImprint": [
+     "LASIX (logo)"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.8647486772486772,
+    "y": 0.5476190476190477,
+    "width": 0.056216931216931214,
+    "height": 0.04056437389770723
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.4113756613756614,
+    "y": 0.576278659611993,
+    "width": 0.03141534391534392,
+    "height": 0.0718694885361552
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.19808201058201058,
+    "y": 0.7962962962962963,
+    "width": 0.046296296296296294,
+    "height": 0.0582010582010582
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "LASIX",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

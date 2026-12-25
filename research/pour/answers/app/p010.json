@@ -1,0 +1,339 @@
+{
+ "id": "p010",
+ "sha256": "f853880f57ccad82c2c1a5b85e44c89df8789e0dce0b3b2cfa7b94d913d65f47",
+ "seconds": 14.169,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 1476,
+   "output": 370
+  },
+  {
+   "input": 1467,
+   "output": 367
+  },
+  {
+   "input": 1535,
+   "output": 343
+  },
+  {
+   "input": 1467,
+   "output": 363
+  },
+  {
+   "input": 1467,
+   "output": 370
+  },
+  {
+   "input": 1467,
+   "output": 370
+  },
+  {
+   "input": 1467,
+   "output": 363
+  },
+  {
+   "input": 1467,
+   "output": 370
+  },
+  {
+   "input": 1467,
+   "output": 370
+  },
+  {
+   "input": 1683,
+   "output": 363
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.4546957671957672,
+    "y": 0.09435626102292768,
+    "width": 0.07142857142857142,
+    "height": 0.10361552028218694
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Zantac (ranitidine 150 mg), but the shape doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "orange pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.09986772486772487,
+    "y": 0.1609347442680776,
+    "width": 0.08531746031746032,
+    "height": 0.1626984126984127
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "7372 / TEVA"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white",
+    "pink"
+   ],
+   "shape": "capsule",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Zantac (ranitidine 150 mg) the FDA lists has \"7372 / TEVA\" on it. We checked 3 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records."
+   ],
+   "odd": "a different shape and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.2857142857142857,
+    "y": 0.17989417989417988,
+    "width": 0.07771164021164022,
+    "height": 0.09700176366843033
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Zantac (ranitidine 150 mg), but the shape doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "orange pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.390542328042328,
+    "y": 0.25308641975308643,
+    "width": 0.07473544973544974,
+    "height": 0.10714285714285714
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZATTAC 150"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "orange"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says ZATTAC 150)."
+   ],
+   "odd": null,
+   "warning": "orange pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6974206349206349,
+    "y": 0.3655202821869489,
+    "width": 0.08267195767195767,
+    "height": 0.09567901234567901
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange",
+    "beige"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Zantac (ranitidine 150 mg), but the color and shape doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "orange / beige pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.8558201058201058,
+    "y": 0.5198412698412699,
+    "width": 0.06944444444444445,
+    "height": 0.0992063492063492
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Zantac (ranitidine 150 mg), but the color and shape doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5231481481481481,
+    "y": 0.5776014109347443,
+    "width": 0.07275132275132275,
+    "height": 0.10802469135802469
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Zantac (ranitidine 150 mg), but the color and shape doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.7956349206349206,
+    "y": 0.6419753086419753,
+    "width": 0.07275132275132275,
+    "height": 0.10714285714285714
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Zantac (ranitidine 150 mg), but the color and shape doesn't. That can mean a mix-up, or just a hard photo."
+   ],
+   "odd": null,
+   "warning": "beige pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.06812169312169312,
+    "y": 0.8108465608465608,
+    "width": 0.08300264550264551,
+    "height": 0.09391534391534391
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZANTAC 150"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange"
+   ],
+   "shape": "pentagon",
+   "expected": "ZANTAC;150;Glaxo",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says ZANTAC 150).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": "orange pentagon vs orange freeform",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "ZANTAC 150"
+    ],
+    "secondImprint": [
+     "ZANTAC 150"
+    ],
+    "partial": true
+   }
+  }
+ ]
+}

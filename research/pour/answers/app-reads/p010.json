@@ -1,0 +1,211 @@
+{
+ "sl:read:b3dc549e19adf618c67882fe489be9b81fba829ef90d1ae7c7ac9099c4f60a3c:0": {
+  "imprintSides": [
+   "ZATTAC 150"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "pentagon",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac (ranitidine)",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:500d8df583f292fec7d3ee2f4c1a8d6c59ca5fae1b1ccd4146261f83e420881f:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "orange",
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "pentagon",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:4ab7e8bb842c517f9d56fa24e9b441191c0b86a1204a47b788184f5688c50321:0": {
+  "imprintSides": [
+   "7372 / TEVA"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white",
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:20418f3e7b18299fa222a710a2b1f6bde549aabb9f424c6ba985559838da1823:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "pentagon",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:51ccca1f216320f66c432443b13e4fb3c67b6be3e38ceb2d43d77a37c40bec8a:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "pentagon",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac (ranitidine)",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:4b61be74ec8dfa077ce8a36685bff8810616d49a8833a06d2610546e2715b008:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "pentagon",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac (ranitidine)",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:1104ad083255200e752264aa36804f7902adb274274ade6b88f22cfd94e41315:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "pentagon",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:c7629b1fe3cb8c0b1bf1c6364270098226009fc6bb474bbc2c00517b9ae78d24:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "pentagon",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac (ranitidine)",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:7fc5856794ba7df9623f0582ae1c3cba8bc77016c75c9dc4a8b8e971113c5264:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "pentagon",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac (ranitidine)",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:8a0810bb11f8508fabb57ac4b74fe717b05cb5d28525b8cd44324916a7dd41f6:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "pentagon",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac",
+   "strength": "150 mg"
+  }
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "sl:read:9d9ab1f3621e737db7a321363a1439529d5724cfa5a6d59cdba47d5ecb6b7865:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": null
+ },
+ "sl:read:6d720bf6897fc5cab5ff13e4648a48fe47513890aefff7f7a9100a9c23b23423:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": null
+ },
+ "sl:read:6523de32e107f66483b361cd15c23ce74ee3c2b0598dab6bedfda8dac75a9ab9:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:057c8fe70ca08918a3ac08210e3b62d9a4d34e78c4fe37de4bc3971814d2fe60:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:179b1e3f204217ccaf883590720e9391cc88198a5c6b705e7ba862e739be4c1e:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.55,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin (clindamycin)",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:3aa9e0852de387c439b9254c2d84e4adc02f61661af4df233444ad814ba7fee0:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:8c4c0721c2017d86b147fdcdd9a5c736e42c430c4346e1967999b1f8ac714563:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:03b9334b2648c03f60620063b068a42e373346e88c5197f855cd593ab395f9dd:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin (clindamycin)",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:ef82b39d3e062b5d9d64ba0c8403027febdaaea29d166602760eb5fd1c27ea1f:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:a008177efe9d00aeceb305b7a85d4f4471cb254369c0eace060d3e29f2dce0df:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin (clindamycin)",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:f22d7d4a953ae8ff9604e886ed36f24a53023e1ebcfd6502afb6b6ef22675d94:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": {
+   "drugName": "Cleocin",
+   "strength": "75 mg"
+  }
+ },
+ "sl:read:38a8bd4b0519fb51cc25b58a0e69ee587427431b5356fa5267a9100e7ff8e71b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:4d8c0f23be199c3be709fddfef4e0a86edac21861080ebb5c8465801e981b71e:0": {
+  "imprintSides": [
+   "CLEOCIN 75 mg",
+   "CLEOCIN 75 mg"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Cleocin (clindamycin hydrochloride)",
+   "strength": "75 mg"
+  }
+ }
+}

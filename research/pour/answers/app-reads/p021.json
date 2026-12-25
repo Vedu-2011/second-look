@@ -1,0 +1,159 @@
+{
+ "sl:read:97423fc30805525b8d4ceb694130ed2bc88c98155014d22d9b02088faa27447a:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b1dc6c3656b5de294106538f9747d942e044c92fdaed5fbaecf4256f3542d3f8:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:5a75c822c4db2bc32aa6729a5f9f80ccdf3a27bad598fd1a73dfbc324ec1b504:0": {
+  "imprintSides": [
+   "West-ward on cap; 3141 on body"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d733e96c49710db42892bbd3463a87ce649f777eb42084abb238ccee6a52277f:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": null
+ },
+ "sl:read:d10ed82160598bb2ad1ed5f896f97ef0a2736d933b43d07357b16a4bcfece4d3:0": {
+  "imprintSides": [
+   "3141 west-ward"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ca3079ecb826463f36a1f29982108128be6fdc0b9a646bd32eccbb94594e367c:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:7f137ef7c31454bab98964e4ab97aa7abdfbb0f2a07efd6b4ea014d16971b71e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:12f6686ba9e60b6459717b261b59f8eef3d205872f1600ec0895bb2763661b2f:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": null
+ },
+ "sl:read:db6e1c88d0a95f9baa1786c5e5a8b882e4e2c48c82b97e9db809f7c47d8822ee:0": {
+  "imprintSides": [
+   "3141 West-ward"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "turquoise",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

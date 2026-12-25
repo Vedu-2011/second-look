@@ -1,0 +1,213 @@
+{
+ "sl:read:a509d4b3981918d773890f34c1580026e99a286439b32e06481c4588af604e97:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:e39f77aadd1506fafc1c5da2951f89e2f29da7bae4bd9d41dda1b32a34b4d039:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far",
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:6d250a291c3326e400643b7237cfbd92a6ce8169065a910eb8efdcfa7ab15271:0": {
+  "imprintSides": [
+   "LASIX ®"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": {
+   "drugName": "Lasix (furosemide)"
+  }
+ },
+ "sl:read:3e51ce854552fc357b18e724175d6a5f0f315d25e01e096a1d10db3d76b43b69:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:c35a6715afc0594c1239d2ec6568392e440a0b3051915dcf1bb6ae7d1aa41dcf:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:5ac75269139339e0b8f838e961ba49f8539dce48cd5ae9f728a7e204be3720f7:0": {
+  "imprintSides": [
+   "LASIX ∩"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Lasix (furosemide)"
+  }
+ },
+ "sl:read:13c92ff38086917118f0d79134f8db17e9043ca056c74fb7edb8af7a9f5c9258:0": {
+  "imprintSides": [
+   "LASIX (logo)"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": {
+   "drugName": "Lasix (furosemide)"
+  }
+ },
+ "sl:read:3f77c253e0ef223880c19d73a1b46df2066118be79f3d4470e9b0b18b82a2c91:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:edfa3aae0f9fdb3d92b717b3ac8cdcb9ec041d01b5d937984a572e431daf6592:0": {
+  "imprintSides": [
+   "LASIX"
+  ],
+  "imprintConfidence": 0.45,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Lasix (furosemide)"
+  }
+ },
+ "sl:read:a6484155093c0785b07b68e337bbaab876fd22ddd22e54b2306b2895113c34ca:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:aedbaec46786acf3a1118d7c55059961d045a5fa7c98ede110581353dd23bfe5:0": {
+  "imprintSides": [
+   "LASIX (logo)"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": {
+   "drugName": "Lasix (furosemide)"
+  }
+ }
+}

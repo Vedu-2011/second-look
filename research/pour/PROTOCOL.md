@@ -74,3 +74,14 @@ Each pill in the key gets one result.
 - Ranges are 95%. Rows about pours use Wilson. Rows about right pills redraw whole pours 10,000 times (seed 20261225), because
   pills in one pour share a photo; if something never or always happened, Wilson on the number of pours is used instead.
 - Seconds and cost: middle and 95th percentile (nearest rank). Cost is tokens at $2 in and $10 out per million.
+
+## Changes after the freeze
+
+Dec 25, 2026, 2:50 PM PT, before any verdict was looked at or scored. No pour, key, prompt, app code or scoring rule changed.
+
+1. **Dropped connection.** My network dropped during the app's run. The rule above says a dropped connection is not an answer,
+   but the script did not know the words "Connection error", so it saved 7 pours with missing readings: p040, p043, p046, p047,
+   p048, p050, p051. The script now stops on that error, as the rule says. I found the 7 only by that error text. They are kept in
+   `answers/dropped/` and are not scored. They are picked up again, and readings already paid for are reused.
+2. **70 pours, not 80.** 73 dropped requests never reported their cost. If each one was billed at the highest price seen, 80 pours
+   could pass the $8 cap and 70 could not. So both columns use p001 to p070 (21 look-alike, 21 different, 28 clean). Decided by money only.
