@@ -36,4 +36,4 @@ was, to save money. So the right-pill rows are a mix of old and new close-ups.
 ## Time and money
 
 Ten known pours run from the start, four at a time: middle 12.4 seconds and about $0.09 a pour. Old app: 15.7 seconds and $0.075.
-Tuning spend: $4.95.
+Tuning spend: $4.95 settled. 47 dropped requests never reported a cost.

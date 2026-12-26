@@ -29,7 +29,10 @@ so compare it with care.
 | Cost per pour, middle / 95% | $0.075 / $0.102 | $0.101 / $0.180 | $0.018 / $0.022 |
 
 In 6 pours plain AI rang the wrong pill and the new app did not. It never happened the other way round.
-The new app has fewer false red marks in the table, but the ranges overlap, so that is not a proven difference.
+The new app has fewer false red marks in the table, but the ranges overlap, so that is not a proven difference. All 14 of plain AI's
+false reds are in four pours: p072 (4), p077 (4), p080 (5) and p097 (1).
+
+"Look-alike" means the FDA record gives the same color, a close shape and a close size. Some of these pairs are easy to tell apart by eye.
 
 ## The second look I planned before the run
 
@@ -41,17 +44,18 @@ The app also has a softer mark, "Looks different". In the main table it counts a
 | Right pills | 37 of 588 = 6.3% (3.9 to 9.0) | 9 of 252 = 3.6% (0.8 to 7.1) |
 | Clean pours with any such mark | 8 of 28 = 28.6% | 2 of 12 = 16.7% (4.7 to 44.8) |
 
-So the new app put some mark on every wrong pill. "Looks different" is not "this is the wrong pill", so it does not change who won.
+So the new app put some mark on every wrong pill. That is probably too good for real life: the right pills in a made pour are
+copies of one or two photos, so the odd one stands out. And "Looks different" is not "this is the wrong pill", so it does not change who won.
 
 ## Three pours it got wrong, and why
 
 1. **p072, a blank face.** The label is metformin and the wrong pill is a white spironolactone tablet, lying with its blank side up.
-   There is no print to read, so the app said "Looks different" and would not say "doesn't match". Plain AI marked it.
+   There is no print to read, so the app said "Looks different" and would not say "doesn't match". Plain AI marked it, but also marked 4 right pills in the same pour.
    ([photo](examples/p072.jpg))
 2. **p099, a blank face with a score line.** The label is diltiazem and the wrong pill is a yellow bethanechol tablet. Same story: no print on the
    side that shows. Plain AI marked it. ([photo](examples/p099.jpg))
 3. **p077, a false alarm on a right pill.** No wrong pill here. A lamotrigine tablet stamped "688" lies upside down. The app read "889" and
-   ringed it red. ([photo](examples/p077.jpg))
+   ringed it red. Plain AI falsely marked 4 right pills in this pour. ([photo](examples/p077.jpg))
 
 **All 7 wrong pills it missed show a face with no print.** The app only says "doesn't match" when it can read a print that
 isn't in the FDA record. Plain AI marked 6 of those 7 with no print to go on.
@@ -69,25 +73,36 @@ FDA record splits the print into "7;5".
 - The label was typed in, so reading the label is not in the app's time, cost or errors.
 - My network dropped during the app's run. 10 of the 30 app pours were picked up again, as the rules allow. Readings already paid for were
   reused, and those pours' times are left out.
-- The new pours come from the same builder and the same photo set as the old ones. They are new pills, not a new kind of photo.
+- **Five readings were lost inside finished pours.** In p074 (2), p076 (1) and p086 (2), extra looks at a pill seem to have been cut off by
+  the network, and the app went on without them. I scored those pours as they came out. No wrong pill is affected, because all three are clean
+  pours, but up to 5 right pills might have come out differently. Leaving p076 and p086 out of the timing as well gives 10.9 / 44.1 seconds (18 pours).
+- One plain AI request (p074) was also dropped and asked again.
+- **Good numbers on known pours did not carry over.** On p001 to p070, where I tuned, false reds went from 22 to 0 of 588. On these new pours there were
+  4 of 252. The "0 wrong pills called fine" on p001 to p070 is also partly from replayed readings: the final code never had a full fresh run there.
+- The new pours come from the same builder and the same photo set as the old ones. No product repeats, but three medicines at the same
+  strength do (hydrochlorothiazide with triamterene, ibuprofen 400 mg, hyoscyamine 0.125 mg). The hyoscyamine tablet has the same print in p065 and p081.
 - This is not medical advice and not proof that either one is safe.
 
-## Next idea, not tested
+## A mistake I found after the freeze
 
-Two of the four false reds are numbers read upside down. The app could check if a print matches the FDA record when turned
-around before it says "doesn't match". I changed nothing after the freeze, so this needs new pours.
+All four false reds were close to the FDA print. The app has a rule for that: a close print may only go red when both looks are
+sure. But when the close-up is sure and the whole-photo look is not, the code skips the rule (`settle` in `src/lib/bottle/check-bottle.ts`).
+I did not fix it here, because nothing may change after the freeze. The fix needs new pours to prove it.
 
 ## Rebuild every number for $0
 
 ```
-npx tsx scripts/pour-test/6-score.mts research/pour/key.json research/pour-2/answers p071-p100 research/pour-2/score.json
+npx tsx scripts/pour-test/6-score.mts research/pour/key.json research/pour-2/answers 71-100 research/pour-2/score.json
 ```
 
 It reads the saved answers in `answers/`, uses no AI and no network, and writes `score.json`.
 
-AUDITLINE
+A fresh reviewer that did not write the code (a separate Claude agent) wrote its own scorer from the rules and got the same counts and
+the same wrong-pill ranges (`python3 research/pour-2/audit/second-scorer.py research/pour-2/answers 71 100`). It checked every photo's hash, looked at 14
+of the 30 pours, and found no tuning after the freeze. It also found mistakes in my first draft of this page, corrected here. In `score.json`, the "red or Looks different" count sits under
+`after`, a label left from the first test. This time it was planned.
 
 ## Spend
 
-$9.04 settled: $4.95 for tuning on old pours and $4.09 for this run. 29 dropped requests never reported a cost. If each was
-billed like the dearest finished one, the total is $9.75. The cap was $10.
+$9.04 settled: $4.95 for tuning on old pours and $4.09 for this run. 76 dropped requests (47 in tuning, 29 in the run) never reported a cost. I think most
+cost nothing, but I can't see the bill. If each was billed like the dearest finished one in its log, the total would be about $10.78, which is over the $10 cap.
