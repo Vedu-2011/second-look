@@ -1,0 +1,325 @@
+{
+ "id": "p164",
+ "sha256": "ccee952d5d81992343679c236a8e9c7ed193235aec74193d32651685f807fdd3",
+ "seconds": 7.771,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 993,
+   "output": 330,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 368,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 330,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 330,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 330,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.7982804232804233,
+    "y": 0.19753086419753085,
+    "width": 0.06944444444444445,
+    "height": 0.12257495590828923
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oblong",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Warfarin sodium 2.5 mg the FDA lists has \"93\" on it. We checked 30 products from every maker.",
+    "\"93\" is only part of this pill's imprint, and many medicines share part of an imprint. Turn the pill over and check the other side so we can tell what it is.",
+    "The two readings differ in a character, but neither is on any version of your medicine."
+   ],
+   "odd": "a different size and color",
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.29993386243386244,
+    "y": 0.23765432098765432,
+    "width": 0.07341269841269842,
+    "height": 0.06128747795414462
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.19973544973544974,
+    "y": 0.2641093474426808,
+    "width": 0.0763888888888889,
+    "height": 0.0582010582010582
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "WAR | 2 1/2"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo the number on this pill had another mark in it than the FDA record says, so we can't be sure of it.",
+    "We read \"WAR | 2 1/2\", and the FDA record says \"WAR / 2 / 1 / 2\". Those look alike, but another medicine can have the other print. Ask your pharmacist."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.531415343915344,
+    "y": 0.32848324514991184,
+    "width": 0.04794973544973545,
+    "height": 0.0974426807760141
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.32242063492063494,
+    "y": 0.3977072310405644,
+    "width": 0.05026455026455026,
+    "height": 0.09567901234567901
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "WAR | 2 1/2"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo the number on this pill had another mark in it than the FDA record says, so we can't be sure of it.",
+    "We read \"WAR | 2 1/2\", and the FDA record says \"WAR / 2 / 1 / 2\". Those look alike, but another medicine can have the other print. Ask your pharmacist."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.77744708994709,
+    "y": 0.3787477954144621,
+    "width": 0.041005291005291,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.503968253968254,
+    "y": 0.48853615520282184,
+    "width": 0.07043650793650794,
+    "height": 0.06966490299823633
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.6332671957671958,
+    "y": 0.49074074074074076,
+    "width": 0.06183862433862434,
+    "height": 0.08068783068783068
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.3306878306878307,
+    "y": 0.689594356261023,
+    "width": 0.041005291005291,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "WAR;2;1;2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

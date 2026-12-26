@@ -1,0 +1,334 @@
+{
+ "sl:read:0d87378dec527f539daa3d39c29318b7a9b30bb9c4a7d28143e63237ded2b340:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e695111264280f1b00f00b2fda05d00cab7842d388d6197f3cc45b97d2a375de:0": {
+  "imprintSides": [
+   "WAR | 2 1/2"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Warfarin sodium",
+   "strength": "2.5 mg"
+  }
+ },
+ "sl:read:2d3bd6d1ce1312a7d18eb10add0f97f0cff70f9fc9821250562c57bc9c8bb3c6:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d8d254cf6f137f1cec6c5a7df033dc22ce45966e69e2731068e24af30e6b63a1:0": {
+  "imprintSides": [
+   "93"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:5cf2ae32d16ca8cb315afb150e7af30424af1fdac507c2c0f424b79a92ca0263:0": {
+  "pills": [
+   {
+    "x": 0.238,
+    "y": 0.372,
+    "imprintSides": [
+     "WAR 2½"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.337,
+    "y": 0.348,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.347,
+    "y": 0.571,
+    "imprintSides": [
+     "WAR 2½"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.553,
+    "y": 0.481,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.805,
+    "y": 0.548,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.538,
+    "y": 0.663,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.664,
+    "y": 0.678,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.348,
+    "y": 0.945,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "green"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.865,
+    "y": 0.33,
+    "imprintSides": [
+     "93"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "capsule",
+    "shapeConfidence": 0.8
+   }
+  ]
+ },
+ "sl:read:30dbf96994562a68772d248c8075fa45e3d409e0712418f87311f65a52760b14:0": {
+  "pills": [
+   {
+    "x": 0.238,
+    "y": 0.291,
+    "print": "WAR 2½",
+    "answer": "matches"
+   },
+   {
+    "x": 0.337,
+    "y": 0.271,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.557,
+    "y": 0.378,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.346,
+    "y": 0.445,
+    "print": "WAR 2½",
+    "answer": "matches"
+   },
+   {
+    "x": 0.8,
+    "y": 0.429,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.538,
+    "y": 0.512,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.664,
+    "y": 0.53,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.349,
+    "y": 0.74,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.832,
+    "y": 0.259,
+    "print": "93",
+    "answer": "does_not_match"
+   }
+  ]
+ },
+ "sl:read:6d3294e0f20cb04fb4a511fe06aa2d851594761fd5c9f27d2b62d7c70155d100:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d7e4be318f0d20bd0400311e5cd557e720f257a04941ea38c80ac12f2db42782:0": {
+  "imprintSides": [
+   "WAR | 2 1/2"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Warfarin sodium",
+   "strength": "2.5 mg"
+  }
+ },
+ "sl:read:601622a4011169537e0f34e676ecc212f7dd6b875fce261b8a782f972456583f:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:4faff57e895c165104d73a977d25a5c9fcbfed57b91373e175b3356a0b018a49:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:35034594fd6942440c4b2ebbee6ad7bc2aecdf76af72bfffbd666ffe2f4abcf6:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

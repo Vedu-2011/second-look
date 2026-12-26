@@ -1,0 +1,367 @@
+{
+ "sl:read:bf726ab4147a86ca93a9bc03d1f3c25a411d58cef46d44da599457613e7ee7aa:0": {
+  "imprintSides": [
+   "CIP 250"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Ciprofloxacin",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:6e9f42d8eb45a7f3c2310cbe153c0b7ec58ac5f74758a0f8bfa44ece8275aa09:0": {
+  "imprintSides": [
+   "CIP 250"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Ciprofloxacin",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:b689efd336fded9632455407e75418ba02873ed904750329608f76fc98e88f39:0": {
+  "imprintSides": [
+   "CIP 250"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Ciprofloxacin",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:693c97bdfe6408bc41cdd45ca1934035ebcbb361a29385a2adee30d417f3220d:0": {
+  "imprintSides": [
+   "APO"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ca4e4808b96c7ad484f843fd32b0a4750753144709973279095c1549f2ec533b:0": {
+  "imprintSides": [
+   "CIP 250"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Ciprofloxacin",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:e7ffa05f897fe480eff75be37497e9895e47c41d7b757c42777a486c31ead4d6:0": {
+  "pills": [
+   {
+    "x": 0.308,
+    "y": 0.122,
+    "print": "CIP 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.679,
+    "y": 0.196,
+    "print": "CIP 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.817,
+    "y": 0.149,
+    "print": "CIP 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.882,
+    "y": 0.509,
+    "print": "CIP 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.268,
+    "y": 0.668,
+    "print": "APO",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.824,
+    "y": 0.695,
+    "print": "APO",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.582,
+    "y": 0.798,
+    "print": "APO",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.264,
+    "y": 0.841,
+    "print": "CIP 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.665,
+    "y": 0.875,
+    "print": "APO",
+    "answer": "does_not_match"
+   }
+  ]
+ },
+ "sl:read:d4f721adfa9b49ab6eba5c50e69d91e17feb5d14b65067c7825df895895da5b3:0": {
+  "pills": [
+   {
+    "x": 0.308,
+    "y": 0.122,
+    "imprintSides": [
+     "CIP 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.679,
+    "y": 0.196,
+    "imprintSides": [
+     "CIP 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.825,
+    "y": 0.149,
+    "imprintSides": [
+     "CIP 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.88,
+    "y": 0.509,
+    "imprintSides": [
+     "CIP 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.269,
+    "y": 0.668,
+    "imprintSides": [
+     "APO"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.822,
+    "y": 0.695,
+    "imprintSides": [
+     "APO"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.582,
+    "y": 0.798,
+    "imprintSides": [
+     "APO"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.264,
+    "y": 0.842,
+    "imprintSides": [
+     "CIP 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.664,
+    "y": 0.875,
+    "imprintSides": [
+     "APO"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:f446c885763845e218df945df168e7b064a39a24bcf1e410b152eafbed6314ce:0": {
+  "imprintSides": [
+   "CIP 250"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Ciprofloxacin",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:ee33e708ae9347b2af5b5573372c28aff84df591983bcb94672494c9071a1a03:0": {
+  "imprintSides": [
+   "APO"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:98cedd3371a190f5e1ae9d2e8d59b21f7f85a125e939eace08c46392fc457357:0": {
+  "imprintSides": [
+   "APO"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:aa8314df22a5367d4be11b7cfafa8227ae81c36a1b6d487b8d9daf9744006372:0": {
+  "imprintSides": [
+   "APO"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

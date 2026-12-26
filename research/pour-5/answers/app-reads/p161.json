@@ -1,0 +1,332 @@
+{
+ "sl:read:38b7e78794a12351ac6686e4dc93eab503b55b8c2397ddc658ee994daee1c802:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:3b3182d4d97bc096810e371c2bd067029382b13fece08e879974a2e1bea9111c:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:5664108e7ed26e0a36a02e3897cec6a5f4a2c852085f8328178ff632b45a38fe:0": {
+  "imprintSides": [
+   "WPI 845"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d6a68b4401c9ae183ef6d2daee1b47d31747bb40520b0ef92a5498c945d9179e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d9a2135765faf7f266eec503e003d435d54d83cb3bc8aa1da2b255a47978e65a:0": {
+  "imprintSides": [
+   "MP 118"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Methylprednisolone"
+  }
+ },
+ "sl:read:c8f83a681e64a442bb03346ee36f7ad293e95377b008993b81fdb43cee3c97cf:0": {
+  "pills": [
+   {
+    "x": 0.092,
+    "y": 0.286,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.731,
+    "y": 0.299,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.878,
+    "y": 0.411,
+    "imprintSides": [
+     "MP 118"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.173,
+    "y": 0.452,
+    "imprintSides": [
+     "WPI 845"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.406,
+    "y": 0.562,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.494,
+    "y": 0.551,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.907,
+    "y": 0.693,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.829,
+    "y": 0.731,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.231,
+    "y": 0.861,
+    "imprintSides": [
+     "WPI 845"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   }
+  ]
+ },
+ "sl:read:7755fde1976dd2c8abc9d7e78ad40f19d0a2561e3ce840e5fba7b6381118fa23:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a650bf03528e3ebb1f8d97fdec20d67afb56e0f521d63a219bf44d2b2313661a:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f43ea4dac0fa43e155c7ee477a32d894a85da04589cb064e369717bae5403014:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e8a1eb7ddf4b85acadbf7d1ba4fe5f98771c42f5674d5f3254c505477cea11fa:0": {
+  "pills": [
+   {
+    "x": 0.092,
+    "y": 0.286,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.731,
+    "y": 0.3,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.877,
+    "y": 0.412,
+    "print": "MP 118",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.173,
+    "y": 0.452,
+    "print": "WPI 845",
+    "answer": "matches"
+   },
+   {
+    "x": 0.405,
+    "y": 0.561,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.494,
+    "y": 0.55,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.907,
+    "y": 0.691,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.829,
+    "y": 0.731,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.231,
+    "y": 0.861,
+    "print": "WPI 845",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:a7fbac8591d76ccface019ad943e4925f05440dd4c18f73249d9b28aa2afa37d:0": {
+  "imprintSides": [
+   "WPI 845"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

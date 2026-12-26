@@ -1,0 +1,373 @@
+{
+ "sl:read:f165b805aebb5988bd74f14236b1da0ede203df69f4242dde27f9e2a4969520a:0": {
+  "imprintSides": [
+   "5771"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:dbe77260687a1369548ea22b535486937d707f40ec94f0512db99fe77ac8bebe:0": {
+  "imprintSides": [
+   "5771"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.93,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:58672ff2394931121cfbda57a41e18a1c6ad27ce7b079a64e4e773d9bba5367e:0": {
+  "imprintSides": [
+   "TEVA"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:9851550d664dfde70dfaea427ec4e71f285327e85e8564f3bf6f5a80d4426f43:0": {
+  "imprintSides": [
+   "5771"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0d6a8ce899f09ff09f09e3c5bb14944d9651058b12e9da62322b54da741ad5a9:0": {
+  "imprintSides": [
+   "TEVA"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Emtricitabine and Tenofovir Disoproxil Fumarate",
+   "strength": "200 mg/300 mg"
+  }
+ },
+ "sl:read:edca841031963ef7fc5b6d0c0c9de00624801a9569dbe714fb9b19da8ed43c9e:0": {
+  "pills": [
+   {
+    "x": 0.221,
+    "y": 0.221,
+    "imprintSides": [
+     "TEVA"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.903,
+    "y": 0.326,
+    "imprintSides": [
+     "5771"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.598,
+    "y": 0.42,
+    "imprintSides": [
+     "5771"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.446,
+    "y": 0.484,
+    "imprintSides": [
+     "TEVA"
+    ],
+    "imprintConfidence": 0.88,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.657,
+    "y": 0.573,
+    "imprintSides": [
+     "5771"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.395,
+    "y": 0.713,
+    "imprintSides": [
+     "TEVA"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.832,
+    "y": 0.701,
+    "imprintSides": [
+     "TEVA"
+    ],
+    "imprintConfidence": 0.88,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.489,
+    "y": 0.77,
+    "imprintSides": [
+     "5666"
+    ],
+    "imprintConfidence": 0.45,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.69,
+    "y": 0.81,
+    "imprintSides": [
+     "TEVA"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   }
+  ]
+ },
+ "sl:read:15b9c29017d96d711ac307a93bc50a97e6b35e791894b7422890c3361821f5ea:0": {
+  "pills": [
+   {
+    "x": 0.22,
+    "y": 0.22,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.902,
+    "y": 0.326,
+    "print": "5771",
+    "answer": "matches"
+   },
+   {
+    "x": 0.601,
+    "y": 0.421,
+    "print": "5771",
+    "answer": "matches"
+   },
+   {
+    "x": 0.446,
+    "y": 0.483,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.656,
+    "y": 0.573,
+    "print": "5771",
+    "answer": "matches"
+   },
+   {
+    "x": 0.395,
+    "y": 0.711,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.834,
+    "y": 0.699,
+    "print": "TEVA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.488,
+    "y": 0.769,
+    "print": "5696",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.69,
+    "y": 0.808,
+    "print": "TEVA",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:9c2bae866120a251df950d51b3d92c52a4850d60e97556e5650eeed6a040bc63:0": {
+  "imprintSides": [
+   "TEVA"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:6b8ffe24a1f341a4e9ab75d66cebad09ac40da7b6c3bf51a63db80ad887fa7ce:0": {
+  "imprintSides": [
+   "TEVA"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e277e7abdb80afb53b8462f4ed3708bd4f35f99fbe506ba63b2522924a927dfd:0": {
+  "imprintSides": [
+   "TEVA"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:9a93b9fcaaa6a5e3198be93c7d40904f559065799fd6e67f81ef490dd437c530:0": {
+  "imprintSides": [
+   "5686"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ae76e8aded54ff8705db509398ded2ecab490c7fba087bdcb64db6fdba7e9389:0": {
+  "imprintSides": [
+   "5686"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

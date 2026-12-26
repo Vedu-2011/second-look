@@ -1,0 +1,332 @@
+{
+ "sl:read:2ed2ca3e22a44e3644afca6920c9820048f68d06ddee857742dfb546590d4ad2:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0d8c891174379b199ecd3490925aec56e365639e952c2cd974b33373be73bc91:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:4f4f481c01fecd49ac180d675558d3e2a20e27cdc0a4cfcc8a85ece2daab5efd:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b1095bc686a306b54309ef8d562f258ab98719ea3295ae62f143b42db4ce9f29:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b54b1a71a38ce6d37a4e4e3ffe8059550212badd282283b6f49cac422ad58029:0": {
+  "imprintSides": [
+   "MP 81"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Hydrocodone bitartrate and acetaminophen"
+  }
+ },
+ "sl:read:a17512c1e05dae9033546e8f9fbf8e9a8103ae9ee5789a1c02f65ec69c1f60dc:0": {
+  "pills": [
+   {
+    "x": 0.528,
+    "y": 0.121,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.289,
+    "y": 0.196,
+    "imprintSides": [
+     "MP 81"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.848,
+    "y": 0.286,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.145,
+    "y": 0.492,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.339,
+    "y": 0.581,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.432,
+    "y": 0.586,
+    "imprintSides": [
+     "DAN DAN"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.832,
+    "y": 0.568,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.527,
+    "y": 0.82,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.781,
+    "y": 0.866,
+    "imprintSides": [
+     "MP 81"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:f7532614a059e0171e52e0fc3e06f2dbdfad691fab12507ebc584b944f82daed:0": {
+  "imprintSides": [
+   "DAN DAN"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:fa55177c723bc13818fc0c1d0e37cc68208af96c0672b24970fda66de918a2ec:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e20bd4fb478f94485c04be67c8cd5bd1399ad4932a5f17c587159b47fe424a45:0": {
+  "pills": [
+   {
+    "x": 0.528,
+    "y": 0.121,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.289,
+    "y": 0.196,
+    "print": "MP 81",
+    "answer": "matches"
+   },
+   {
+    "x": 0.86,
+    "y": 0.287,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.145,
+    "y": 0.492,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.339,
+    "y": 0.582,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.433,
+    "y": 0.589,
+    "print": "DAN DAN",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.832,
+    "y": 0.568,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.527,
+    "y": 0.82,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.766,
+    "y": 0.866,
+    "print": "MP 81",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:7352de1c1494af660efcba1b59f5ffc4e0702798c60f1a8d1daffbd4505681ea:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ac82b3a32c2bcbb8140ec8ce8852be6a1541663ac8c4e695b3367c8d8f429a50:0": {
+  "imprintSides": [
+   "MP 81"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Hydrocodone bitartrate and acetaminophen"
+  }
+ }
+}

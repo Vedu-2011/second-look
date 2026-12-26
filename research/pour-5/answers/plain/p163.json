@@ -1,0 +1,71 @@
+{
+ "id": "p163",
+ "sha256": "39ead6a223c594912d54ac1570208bb3022cb2a1c318ed78fe9fce25bce95ead",
+ "seconds": 7.572,
+ "usage": [
+  {
+   "input": 5406,
+   "output": 819
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.458,
+    "y": 0.136,
+    "print": "SANKYO",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.541,
+    "y": 0.252,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.491,
+    "y": 0.375,
+    "print": "C 5",
+    "answer": "matches"
+   },
+   {
+    "x": 0.66,
+    "y": 0.359,
+    "print": "C 5",
+    "answer": "matches"
+   },
+   {
+    "x": 0.179,
+    "y": 0.62,
+    "print": "C 5",
+    "answer": "matches"
+   },
+   {
+    "x": 0.422,
+    "y": 0.67,
+    "print": "C 5",
+    "answer": "matches"
+   },
+   {
+    "x": 0.352,
+    "y": 0.73,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.862,
+    "y": 0.7,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.813,
+    "y": 0.87,
+    "print": "C 5",
+    "answer": "matches"
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "p173",
+ "sha256": "da8cd343aa0e205aa0fe385edcbc35b3eebae6f073599b70c05ca75e41c7f4d3",
+ "seconds": 6.018,
+ "usage": [
+  {
+   "input": 5409,
+   "output": 690
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.212,
+    "y": 0.215,
+    "print": "barr 513",
+    "answer": "matches"
+   },
+   {
+    "x": 0.428,
+    "y": 0.269,
+    "print": "barr 513",
+    "answer": "matches"
+   },
+   {
+    "x": 0.648,
+    "y": 0.216,
+    "print": "",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.797,
+    "y": 0.25,
+    "print": "barr 513",
+    "answer": "matches"
+   },
+   {
+    "x": 0.284,
+    "y": 0.45,
+    "print": "barr 513",
+    "answer": "matches"
+   },
+   {
+    "x": 0.695,
+    "y": 0.555,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.158,
+    "y": 0.601,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.457,
+    "y": 0.637,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.793,
+    "y": 0.807,
+    "print": "barr 513",
+    "answer": "matches"
+   }
+  ]
+ }
+}

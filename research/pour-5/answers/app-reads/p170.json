@@ -1,0 +1,360 @@
+{
+ "sl:read:7847818721255619306babaf92ffdbc9558e2ee021ddeaf940263e380a3feb7a:0": {
+  "imprintSides": [
+   "RDY"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "beige",
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:86c46ff466f9dacab572cc524d37462ed970db84a4b11ffac7b4ca898f4bc4ee:0": {
+  "imprintSides": [
+   "3 20"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "orange",
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:2726671db3ea4155f6c640ede7c5924d0ac0cf8cfa76a39e4a022201e23affa0:0": {
+  "imprintSides": [
+   "3 | 20"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:90847230f9b004d15cf2bb7bec0a5b8b4e3377ec54143f561342fc19f4daf584:0": {
+  "imprintSides": [
+   "3|20"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Carvedilol"
+  }
+ },
+ "sl:read:767d5545f092ed199ba6cdfbf74a2b4ece7ce573bf006b0a0dec955726dd271b:0": {
+  "imprintSides": [
+   "403"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:05f1f55d88d7cd39060f2982c6f46d473bd8430c92e094a9d4a4e8135468cd8f:0": {
+  "pills": [
+   {
+    "x": 0.107,
+    "y": 0.22,
+    "imprintSides": [
+     "403"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.199,
+    "y": 0.188,
+    "imprintSides": [
+     "RDY"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.678,
+    "y": 0.153,
+    "imprintSides": [
+     "3 20"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.916,
+    "y": 0.143,
+    "imprintSides": [
+     "3 20"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.281,
+    "y": 0.412,
+    "imprintSides": [
+     "3 20"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.386,
+    "y": 0.572,
+    "imprintSides": [
+     "3 20"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.677,
+    "y": 0.81,
+    "imprintSides": [
+     "RDY"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.75,
+    "y": 0.832,
+    "imprintSides": [
+     "RDY"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.131,
+    "y": 0.87,
+    "imprintSides": [
+     "3 20"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   }
+  ]
+ },
+ "sl:read:cd5597eb60c225fe84b14105ab863c2f54a9ec9ec03784fa89f682bd20d80070:0": {
+  "pills": [
+   {
+    "x": 0.107,
+    "y": 0.221,
+    "print": "403",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.199,
+    "y": 0.187,
+    "print": "RDY",
+    "answer": "matches"
+   },
+   {
+    "x": 0.678,
+    "y": 0.153,
+    "print": "3 20",
+    "answer": "matches"
+   },
+   {
+    "x": 0.916,
+    "y": 0.142,
+    "print": "3 20",
+    "answer": "matches"
+   },
+   {
+    "x": 0.281,
+    "y": 0.412,
+    "print": "3 20",
+    "answer": "matches"
+   },
+   {
+    "x": 0.386,
+    "y": 0.571,
+    "print": "3 20",
+    "answer": "matches"
+   },
+   {
+    "x": 0.677,
+    "y": 0.809,
+    "print": "RDY",
+    "answer": "matches"
+   },
+   {
+    "x": 0.749,
+    "y": 0.831,
+    "print": "RDY",
+    "answer": "matches"
+   },
+   {
+    "x": 0.131,
+    "y": 0.87,
+    "print": "3 20",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:f9b6910965ba32a67972a7ee8c0bb2349f994c8d9c868c918c470ecd734fb012:0": {
+  "imprintSides": [
+   "RDY"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "beige",
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:39cb6afe131f7d64fe34926114a45eb21957e9da14cb8e1da9c628f032bdcad2:0": {
+  "imprintSides": [
+   "RDY"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "beige",
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ab2e09183168fb71ba2d92d7f3bf999438b2456d3e1edf910232d38d53feb9db:0": {
+  "imprintSides": [
+   "3 20"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:95917ff844920ddb26e9878c2efe2ecaa7b2107e567d1e87a2e2d3df5acf61e1:0": {
+  "imprintSides": [
+   "3 | 20"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Candesartan cilexetil"
+  }
+ }
+}
