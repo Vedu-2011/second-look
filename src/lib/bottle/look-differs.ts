@@ -4,6 +4,7 @@ import { compareFdaColors, normalizeColor, type ColorWord } from "@/lib/match/co
 import { compareShapes, normalizeShape, shapeFromCode } from "@/lib/match/shape";
 import type { Product } from "@/lib/fda/types";
 import { COLOR_MIN_CONFIDENCE, SHAPE_MIN_CONFIDENCE, type PillReading } from "@/lib/verdict-engine";
+import { hasOtherMark } from "./print-proof";
 import type { BottlePill } from "./types";
 
 export type AppearanceDifference = { color: boolean; shape: boolean };
@@ -38,9 +39,18 @@ export function withPeerDoubt(pills: readonly BottlePill[], looks: readonly (Pil
     return { ...p, openPrint: true, result: { ...p.result, reasons: [PEER_DOUBT, ...p.result.reasons] } };
   });
 }
-/** A pill that the whole-photo look saw in another color or shape is "can't tell", never a match and never "looks the same". */
+const MARK_DOUBT = "In the whole photo the number on this pill had another mark in it than the FDA record says, so we can't be sure of it.";
+/** A look below this is a guess, and a guess can't argue. */
+const CAN_ARGUE = 0.4;
+/** Why the look at the whole photo speaks against this record, or null. */
+function doubtFrom(look: PillReading, product: Product): string | null {
+  if (looksUnlike(look, [product])) return DOUBT;
+  return look.imprintConfidence >= CAN_ARGUE && hasOtherMark(product.imprintRaw ?? "", product.title ?? "", look.imprintSides) ? MARK_DOUBT : null;
+}
+/** A pill that the whole-photo look saw in another color or shape, or with another number, is "can't tell", never a match and never "looks the same". */
 export function withLookDoubt(pill: BottlePill, look: PillReading | null | undefined): BottlePill {
   const { result } = pill, product = result.matchedProduct ?? result.labelProduct;
-  if (!look || !product || result.verdict === "MISMATCH" || !looksUnlike(look, [product])) return pill;
-  return { ...pill, openPrint: true, result: { ...result, verdict: "UNSURE", matchedProduct: null, matchingListings: null, identifiedAs: null, reasons: [DOUBT, ...result.reasons] } };
+  const doubt = look && product && result.verdict !== "MISMATCH" ? doubtFrom(look, product) : null;
+  if (!doubt) return pill;
+  return { ...pill, openPrint: true, result: { ...result, verdict: "UNSURE", matchedProduct: null, matchingListings: null, identifiedAs: null, reasons: [doubt, ...result.reasons] } };
 }

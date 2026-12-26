@@ -19,25 +19,38 @@ function listsDecimal(raw: string, decimal: string): boolean {
 /** "12;5" and "2;5" are how the FDA often writes 12.5 and 2.5. */
 const splitDecimals = (raw: string): string[] => tokenizeImprint(raw).flatMap((token, i, tokens) => (/^\d{1,2}$/.test(token) && /^\d{1,2}$/.test(tokens[i + 1] ?? "") ? [`${token}.${tokens[i + 1]}`] : []));
 
+/** Anything but a letter, a digit or a plain space between two digits. A plain 2.5 has its own rule below. */
+const MARKED_NUMBER = /\d+(?:(?:[^\p{L}\p{N}]|\band\b)+\d+)+/giu;
+const markedNumbers = (side: string): string[] => (side.match(MARKED_NUMBER) ?? []).filter((d) => !/^[\d\s]+$/.test(d) && !/^\d+\.\d+$/.test(d));
 /** "1,2" or "1/2" read where the record has 12, or ".12": the pieces mean something else than the number they'd join to. */
 function markInNumber(raw: string, sides: readonly string[]): boolean {
   const listed = tokenizeImprint(raw), joins = (text: string): boolean => listed.includes(text.replace(/\D/g, ""));
   return sides.some((side) => (side.match(/(?<!\d)\.\d+/g) ?? []).some((d) => !raw.includes(d) && joins(d))
-    || (side.match(/\d+(?:\s*[,/:·•'’-]\s*\d+)+/g) ?? []).some((d) => joins(d) && !d.split(/\D+/).every((piece) => listed.includes(piece))));
+    || markedNumbers(side).some((d) => joins(d) && !d.split(/\D+/).every((piece) => listed.includes(piece))));
 }
 
 /** A half ("12½") or a letter of another alphabet that the record doesn't have: more was stamped than the record says. */
 export const hasStrangeMark = (raw: string, sides: readonly string[]): boolean =>
   sides.some((side) => (side.match(/[^\p{ASCII}\P{L}]|\p{No}/gu) ?? []).some((mark) => !raw.includes(mark)));
 
+const withPointsClosed = (sides: readonly string[]): string[] => sides.map((side) => side.replace(/(\d)\s*\.\s*(?=\d)/g, "$1."));
+const listedWithoutPoints = (raw: string): string[] => tokenizeImprint(raw.replace(DECIMAL, " "));
+/** "2.5" was read where the record says 25. */
+const pointOnlyOnPill = (raw: string, title: string, read: string): boolean =>
+  decimalsIn(read).some((d) => !listsDecimal(raw, d) && !decimalsIn(title).includes(d) && listedWithoutPoints(raw).some((token) => token.endsWith(withoutPoint(d))));
+
+/** The pill was seen with a point or another mark that the record doesn't have. A far look can miss a mark, so one that is missing doesn't count here. */
+export function hasOtherMark(raw: string, title: string, asRead: readonly string[]): boolean {
+  const sides = withPointsClosed(asRead);
+  return pointOnlyOnPill(raw, title, sides.join(" ; ")) || markInNumber(raw, sides) || hasStrangeMark(raw, sides);
+}
+
 /** One of the two says 2.5 where the other says 25: ten times the strength. */
 export function pointDiffers(raw: string, title: string, asRead: readonly string[]): boolean {
-  const sides = asRead.map((side) => side.replace(/(\d)\s*\.\s*(?=\d)/g, "$1."));
-  const read = sides.join(" ; "), listed = tokenizeImprint(raw.replace(DECIMAL, " ")), seen = tokenizeImprint(sides), strengths = decimalsIn(title);
-  const pointOnlyOnPill = decimalsIn(read).some((d) => !listsDecimal(raw, d) && !strengths.includes(d) && listed.some((token) => token.endsWith(withoutPoint(d))));
+  const sides = withPointsClosed(asRead), read = sides.join(" ; "), listed = listedWithoutPoints(raw), seen = tokenizeImprint(sides), strengths = decimalsIn(title);
   const pointOnlyInRecord = [...new Set([...decimalsIn(raw), ...splitDecimals(raw), ...strengths])].some((d) =>
     listsDecimal(raw, d) && !listsDecimal(read, d) && !listed.includes(withoutPoint(d)) && seen.some((token) => token.endsWith(withoutPoint(d))));
-  return pointOnlyOnPill || pointOnlyInRecord || markInNumber(raw, sides);
+  return pointOnlyOnPill(raw, title, read) || pointOnlyInRecord || markInNumber(raw, sides);
 }
 
 /** The print fits the record only when look-alike characters may stand in for each other. */

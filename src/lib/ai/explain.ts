@@ -1,10 +1,10 @@
 import { explainWithFacts } from "@/lib/ai/client";
-import { guardExplanation, templateExplanation, type Explanation } from "@/lib/ai/guard";
+import { guardExplanation, hasFixedWords, templateExplanation, type Explanation } from "@/lib/ai/guard";
 import type { EngineResult } from "@/lib/verdict-engine";
 
 export async function explain(result: EngineResult): Promise<Explanation> {
   const fallback = templateExplanation(result);
-  if (!process.env.ANTHROPIC_API_KEY || result.verdict === "UNSURE") return fallback; // The guard would throw the answer away.
+  if (!process.env.ANTHROPIC_API_KEY || hasFixedWords(result)) return fallback; // The guard would throw the answer away.
   try {
     const raw = await explainWithFacts({
       verdict: result.verdict,

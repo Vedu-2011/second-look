@@ -19,7 +19,7 @@ const OTHER_STRENGTH = "We couldn't find a record for the exact strength on your
 const FILLER: ReadonlySet<string> = new Set("tablet tablets tab tabs caplet caplets capsule capsules cap caps softgel softgels oral film coated generic for usp mg mcg g ml and release acting".split(" "));
 /** The slow kind of a medicine, the kind that opens late, and the kinds to chew or melt are other products than the plain kind. */
 const KINDS = [
-  { onLabel: new Set(["er", "xr", "xl", "sr", "cr", "la", "cd", "xt", "extended", "sustained", "controlled", "prolonged", "modified", "long"]), inRecord: /extended release|\b\d+ HR\b/i },
+  { onLabel: new Set(["er", "xr", "xl", "sr", "sa", "cr", "la", "cd", "xt", "extended", "sustained", "controlled", "prolonged", "modified", "long"]), inRecord: /extended release|\b\d+ HR\b/i },
   { onLabel: new Set(["dr", "ec", "delayed", "enteric"]), inRecord: /delayed release|enteric/i },
   { onLabel: new Set(["chewable", "chewables", "chew"]), inRecord: /chewable/i },
   { onLabel: new Set(["odt", "disintegrating"]), inRecord: /disintegrating/i },
@@ -33,7 +33,11 @@ const UNITS: Readonly<Record<string, readonly [kind: string, factor: number]>> =
   mg: ["mg", 1], g: ["mg", 1000], gm: ["mg", 1000], mcg: ["mg", 0.001], ug: ["mg", 0.001], unit: ["unit", 1], unt: ["unit", 1], iu: ["unit", 1], meq: ["meq", 1],
 };
 const AMOUNT = /(\d+(?:\.\d+)?|\.\d+)\s*(?:(mg|mcg|ug|gm|g|ml|hr|hour|unit|unt|iu|meq|%)s?)?(?![a-z\d])/gi;
+/** "500 24HR" is 500 mg for 24 hours: the hours are no unit for the number before them. */
+const HOURS = /^(?:hr|hour)$/i;
 const DIGITS_KEPT = 9;
+/** A number in a unit we can't compare, or half of something, is not a strength we know. */
+const UNKNOWN_AMOUNT = /\d\s*(?:ng|u|m?mol|kg|oz|gr|grains?|drops?)\b|\bhalf\b/i;
 const HAS_AMOUNT = /\d|\b(?:mg|mcg|g|gm|units?|iu|meq)\b/i;
 /** Wide letters, the micro sign and units in full, all written the short way. */
 const plain = (text: string): string => text.normalize("NFKC").replace(/\u03bcg/gi, "mcg").replace(/\bmilligrams?\b/gi, "mg").replace(/\bmicrograms?\b/gi, "mcg").replace(/\bgrams?\b/gi, "g");
@@ -44,7 +48,7 @@ const wordsOf = (text: string): string[] => text.normalize("NFKD").replace(/\p{M
 /** "5-325 mg" is 5 mg and 325 mg: a number without a unit has the next one's. Hours and mL are not amounts we can compare. */
 function amountsIn(text: string, bareIsMilligrams = false): string[] {
   const found = [...text.replace(/(\d),(?=\d{3}\b)/g, "$1").matchAll(AMOUNT)];
-  const unitAt = (i: number): string | undefined => found.slice(i).find((m) => m[2])?.[2].toLowerCase() ?? (bareIsMilligrams ? "mg" : undefined);
+  const unitAt = (i: number): string | undefined => (found[i][2] ?? found.slice(i).find((m) => m[2] && !HOURS.test(m[2]))?.[2])?.toLowerCase() ?? (bareIsMilligrams ? "mg" : undefined);
   return found.flatMap((m, i) => { const unit = UNITS[unitAt(i) ?? ""]; return unit ? [`${Number((Number(m[1]) * unit[1]).toPrecision(DIGITS_KEPT))} ${unit[0]}`] : []; });
 }
 
@@ -65,7 +69,7 @@ function readFrom(label: LabelReading): OnLabel {
     amounts: [...inStrength, ...amountsIn(drugName, true)],
     kinds: [...all, ...wordsOf(form), ...wordsOf(strength)].filter((w) => known.includes(w)),
     forms: FORMS.filter((one) => one.test(`${drugName} ${form}`)),
-    strengthLost: HAS_AMOUNT.test(strength) && !inStrength.length,
+    strengthLost: UNKNOWN_AMOUNT.test(strength) || (HAS_AMOUNT.test(strength) && !inStrength.length),
   };
 }
 

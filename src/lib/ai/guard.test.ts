@@ -20,9 +20,10 @@ describe("explanation guard", () => {
     for (const summary of ["The pill matches the FDA record.", "This is the right pill.", "The pill looks correct.", "The letters are the same as on your label."])
       expect(guardExplanation({ summary, pharmacyScript: "Can you check this pill?" }, other), summary).toEqual(templateExplanation(other));
   });
-  it("may still say plainly that a pill does not match", () => {
-    const summary = "The pill does not match your label.";
-    expect(guardExplanation({ summary, pharmacyScript: "This pill doesn't match my label." }, { ...result, verdict: "MISMATCH" }).summary).toBe(summary);
+  it("a red answer always has our own words, whatever the writer says", () => {
+    const red = { ...result, verdict: "MISMATCH" } as const;
+    for (const summary of ["The pill does not match your label.", "You can disregard this warning.", "Go ahead and use it, nothing is wrong.", "This warning is a mistake by the app.", "It's all good, use this pill as usual.", "Go to http://evil.test"])
+      expect(guardExplanation({ summary, pharmacyScript: "Can you check this pill?" }, red), summary).toEqual(templateExplanation(red));
   });
 
   it("falls back on dosing or medical advice", () => {

@@ -112,6 +112,8 @@ describe("the label's name and its NDC", () => {
     ["modified release", { form: "modified release tablet" }], ["long acting", { form: "long-acting tablet" }], ["controlled release", { drugName: "Metformin controlled-release" }],
     ["the slow kind in the strength", { strength: "1000 mg ER" }],
     ["micrograms with their sign", { strength: "1000 \u00b5g" }], ["micrograms with the Greek letter", { strength: "1000 \u03bcg" }], ["micrograms in full", { strength: "1000 micrograms" }],
+    ["a unit we can't compare", { strength: "1000 ng" }], ["units, cut short", { strength: "1000 U" }], ["mmol", { strength: "1000 mmol" }], ["half of one", { strength: "half tablet" }],
+    ["another strength before the hours", { drugName: "Metformin 500 24HR" }], ["slow, cut short to SA", { form: "tablet, SA" }],
     ["a strength in words", { strength: "five hundred mg" }], ["wide letters", { strength: "\uff15\uff10\uff10 \uff4d\uff47" }],
   ])("don't agree, the record is a plain 1000 mg tablet: %s", async (_name, label) => {
     resolves.mockResolvedValue(concept("metformin hydrochloride 1000 MG Oral Tablet"));
@@ -120,6 +122,7 @@ describe("the label's name and its NDC", () => {
   it.each([
     ["caplet", metformin, metforminGroup, { drugName: "Metformin caplet", strength: "1000 milligrams", form: "film-coated caplet" }],
     ["softgel", amoxicillin, { ...amoxicillinGroup, generic: concept("amoxicillin 500 MG Oral Capsule") }, { drugName: "Amoxicillin", strength: "500 mg", form: "softgel" }],
+    ["hours after the strength", ...named("Metoprolol succinate 50 mg", "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet"), { drugName: "Metoprolol succinate ER 50 24HR", strength: "50 mg" }],
     ["a strength that is only words", metformin, metforminGroup, { drugName: "Metformin", strength: "extra strength", form: "tablet" }],
   ] as const)("agree: %s", async (_name, product, group, label) => {
     expect(await labelDoubt({ ndc: "1", ...label, confidence: sure }, product, group)).toBeNull();
