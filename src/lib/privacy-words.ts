@@ -28,7 +28,7 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
     "What you type goes to this site's server to be compared with the records. No AI is used, and I don't save your result.",
   ] },
   { id: "records", title: "Looking up the FDA records", points: [
-    "The server asks two public services of the National Library of Medicine, RxNav and DailyMed, about the medicine. They get the medicine's name, strength and form, or its code. If the AI thinks a pill is a different medicine, that medicine's name can go to them too. The question comes from the server, so they don't get your internet address or your photos.",
+    "The server asks two public services of the National Library of Medicine, RxNav and DailyMed, about the medicine. They get the medicine's name, strength and form, its code, or both. If a pill looks like a different medicine, that medicine's name can go to them too. The question comes from the server, so they don't get your internet address or your photos.",
     "Their answers are kept for up to 2 days to make the next check faster. The medicine that was looked up is kept with the answer, but not who asked.",
   ] },
   { id: "limits", title: "Your internet address, and keeping the site fair", points: [

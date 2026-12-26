@@ -47,7 +47,7 @@ export default function SourcesPage() {
       <h1 className="text-4xl font-bold tracking-[-0.025em] text-ink">Where our data comes from</h1>
       <p className="mt-4 text-lg text-pretty text-ink-soft">
         Second Look doesn&apos;t guess what a pill should look like. It checks the public records the FDA and the
-        National Library of Medicine keep for every medicine sold in the US. All of it is free and open.
+        National Library of Medicine keep on medicines sold in the US. All of it is free and open.
       </p>
       <Suspense fallback={<p className="mt-7 rounded-[var(--radius-photo)] bg-foil p-5 text-lg">Loading FDA record counts…</p>}><LiveCounts /></Suspense>
       <Link href="/research" className="mt-5 inline-flex min-h-12 items-center rounded-full text-base font-semibold underline decoration-amber decoration-2 underline-offset-4">See our NIH photo benchmark →</Link>
