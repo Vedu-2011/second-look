@@ -10,7 +10,7 @@ import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { leftOpen, withEarlierPhoto } from "./earlier-photo";
 import { withoutMakerOnlyMatches } from "./maker-mark";
-import { pilePills } from "./pile";
+import { pileCropBox, pilePills } from "./pile";
 import { segmentBottle } from "./segment";
 import { layout } from "./test-scenes";
 import type { BottleClump, BottleDecision, BottlePill, BottleResult } from "./types";
@@ -42,9 +42,9 @@ const with4 = (odd: PillReading): PillReading[] => FIRST.map((_, i) => (i === 3 
 const asPhoto = (reading: PillReading, x: number, y: number): AiPhotoReading["pills"][number] => ({ x, y, imprintSides: reading.imprintSides, imprintConfidence: reading.imprintConfidence,
   colors: reading.colors as AiPhotoReading["pills"][number]["colors"], colorConfidence: reading.colorConfidence, shape: reading.shape ?? "", shapeConfidence: reading.shapeConfidence });
 
-async function snap(spots: readonly Spot[], close: readonly PillReading[], previous?: BottleResult, options: { photo?: readonly PillReading[]; stray?: Stray } = {}): Promise<BottleResult> {
+async function snap(spots: readonly Spot[], close: readonly PillReading[], previous?: BottleResult, options: { photo?: readonly PillReading[]; stray?: Stray; third?: PillReading } = {}): Promise<BottleResult> {
   const image = await layout(spots.map((s) => ({ ...s, rx: 60, ry: 33 })), { gradient: true }), { width = 1, height = 1 } = await sharp(image).metadata();
-  const prepared = await segmentBottle(image), { photo = close, stray } = options;
+  const prepared = await segmentBottle(image), { photo = close, stray, third } = options;
   const nearest = (b: { x: number; y: number; width: number; height: number }): number => {
     const far = spots.map((s) => Math.hypot(s.cx - (b.x + b.width / 2) * width, s.cy - (b.y + b.height / 2) * height));
     return far.indexOf(Math.min(...far));
@@ -53,6 +53,7 @@ async function snap(spots: readonly Spot[], close: readonly PillReading[], previ
   const whose = new Map(prepared.crops.map((crop, i) => [crop.toString("base64"), nearest(prepared.boxes[i])]));
   const readPill = async (crop: { base64: string }, given: ReadOptions): Promise<PillReading> => {
     const i = whose.get(crop.base64);
+    if (given.maxRetries === 0 && third) return structuredClone(third);
     if (given.maxRetries === 0 || i === undefined) throw new Error("The extra look failed");
     return structuredClone(close[i]);
   };
@@ -96,6 +97,13 @@ describe("a second photo of the same bottle", () => {
     expect(first.pills[3].result.verdict).toBe("UNSURE");
     expect(FINE).not.toContain((await snap(MOVED, with4(now), first)).decision.verdict);
   });
+  it.each([["blank", BLANK, BLANK], ["a poor 2263", says(0.4, "2263"), says(0.4, "93")]])("does not forget what the whole-photo look read when the close-ups showed %s", async (_name, close, third) => {
+    // The third reading takes the photo's place in the stored evidence, so the photo's print has to be kept by itself.
+    const first = await snap(FIRST, with4(close), undefined, { photo: with4(WRONG), third });
+    expect(first.pills[3].result.verdict).toBe("UNSURE");
+    expect(FINE).not.toContain((await snap(MOVED, with4(SHARED), first)).decision.verdict);
+    expect(leftOpen(first, ["93;2263"])?.question).toBe(true);
+  });
 });
 
 describe("what an earlier photo left open", () => {
@@ -129,6 +137,42 @@ describe("piles", () => {
     const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared, readPill: async () => structuredClone(GOOD), readPhoto });
     expect(result?.pills ?? []).toHaveLength(pills);
     if (!pills) expect(FINE).not.toContain(result?.decision.verdict);
+  });
+});
+
+describe("a foreign print seen on or beside touching pills", () => {
+  const entry = (reading: PillReading, x: number): AiPillGroupReading["pills"][number] => ({ center: { x, y: 0.5 }, box: { x: x - 0.05, y: 0.4, width: 0.1, height: 0.2 }, partlyHidden: false, form: "tablet", imprintSides: reading.imprintSides, imprintConfidence: reading.imprintConfidence,
+    colors: reading.colors, colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9, photoProblems: [] } as unknown as AiPillGroupReading["pills"][number]);
+  /** Between the two rows, close enough that its padded crop shows the bottom edge of pill 2. */
+  const PILE = { x: 0.4, y: 0.36, width: 0.3, height: 0.22 };
+  /** Six separate pills and one touching region with two pills in it. */
+  async function withPile(options: { look?: PillReading; group?: AiPillGroupReading["pills"] }): Promise<BottleResult> {
+    const image = await layout(FIRST.map((s) => ({ ...s, rx: 60, ry: 33 })), { gradient: true }), base = await segmentBottle(image), box = PILE;
+    const prepared = { ...base, clumps: [{ kind: "touching", box, relativeArea: 2 } as BottleClump], clumpCrops: [base.crops[0]], clumpOutlines: [null] };
+    const { width, height } = base.image, looks = [...FIRST.map((s) => asPhoto(GOOD, s.cx / width, s.cy / height)), ...(options.look ? [asPhoto(options.look, box.x + box.width / 2, box.y + box.height / 2)] : [])];
+    const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared, readPill: async () => structuredClone(GOOD), readPhoto: async () => ({ pills: looks }),
+      readPillGroup: async () => ({ pills: options.group ?? [entry(GOOD, 0.4), entry(GOOD, 0.6)], pileCount: 2, countConfidence: 0.95, somePillsMayBeHidden: false }) });
+    if (!result) throw new Error("No result");
+    return result;
+  }
+  it("a clean pile can still look right", async () => {
+    expect((await withPile({})).decision.verdict).toBe("LOOKS_RIGHT");
+  });
+  it("the whole-photo look reads another medicine in the pile", async () => {
+    const result = await withPile({ look: WRONG });
+    expect(result.strayPrint).toBe(true);
+    expect(FINE).not.toContain(result.decision.verdict);
+  });
+  it("the pile reader reads another medicine on a pill that already has a number", async () => {
+    // The padded crop reaches a neighbour, so this reading is about a pill the close-ups called fine.
+    const crop = pileCropBox(PILE), onPill2 = { x: (0.41 - crop.x) / crop.width, y: (0.33 - crop.y) / crop.height };
+    const result = await withPile({ group: [entry(GOOD, 0.4), entry(GOOD, 0.6), { ...entry(WRONG, onPill2.x), center: onPill2 }] });
+    expect(FINE).not.toContain(result.decision.verdict);
+  });
+  it("hands back every reading it does not number", () => {
+    const { pills, dropped } = pilePills({ pills: [entry(GOOD, 0.4), entry(WRONG, 0.4)], pileCount: 2, countConfidence: 0.9, somePillsMayBeHidden: false } as AiPillGroupReading, 0, { x: 0.2, y: 0.2, width: 0.4, height: 0.4 }, []);
+    expect(pills).toHaveLength(1);
+    expect(dropped.map((p) => p.imprintSides)).toEqual([["G", "12"]]);
   });
 });
 

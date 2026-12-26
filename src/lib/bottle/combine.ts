@@ -7,7 +7,15 @@ const RANK: Record<BottleDecision["verdict"], number> = { MATCH: 0, LOOKS_RIGHT:
 
 export type CombinedBottle = { verdict: BottleDecision["verdict"]; title: string; instruction: string; photo: number | null; pills: number };
 
-export function combineBottle(results: readonly BottleResult[]): CombinedBottle {
+const GREEN: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
+
+/** `missing`: photos of this bottle whose result is gone. What they showed is unknown, so the bottle can't be called fine. */
+export function combineBottle(results: readonly BottleResult[], missing = 0): CombinedBottle {
+  const known: CombinedBottle = results.length ? combineKnown(results) : { verdict: "UNSURE", title: "", instruction: "", photo: null, pills: 0 };
+  if (!missing || (results.length && !GREEN.has(known.verdict))) return known;
+  return { verdict: "UNSURE", title: "We can't say for the whole bottle.", instruction: "An earlier photo's result is gone, so we don't know what it showed. Check all the pills again.", photo: null, pills: known.pills };
+}
+function combineKnown(results: readonly BottleResult[]): CombinedBottle {
   const pills = results.reduce((n, r) => n + r.pills.length, 0);
   if (results.length === 1) return { ...results[0].decision, photo: 1, pills };
   // The first photo with the weakest answer speaks for the bottle (a mismatch anywhere outranks everything).

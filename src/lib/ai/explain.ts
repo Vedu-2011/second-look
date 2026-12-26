@@ -4,7 +4,7 @@ import type { EngineResult } from "@/lib/verdict-engine";
 
 export async function explain(result: EngineResult): Promise<Explanation> {
   const fallback = templateExplanation(result);
-  if (!process.env.ANTHROPIC_API_KEY) return fallback;
+  if (!process.env.ANTHROPIC_API_KEY || result.verdict === "UNSURE") return fallback; // The guard would throw the answer away.
   try {
     const raw = await explainWithFacts({
       verdict: result.verdict,

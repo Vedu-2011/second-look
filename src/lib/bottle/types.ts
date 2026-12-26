@@ -35,6 +35,8 @@ export type BottlePill = {
   boxGuessed?: boolean;
   /** Unlike the main group in this photo, e.g. "a different shape and size". */
   odd?: string;
+  /** Some look at this pill read a print that is on no version of the label's medicine, and the pill ended up unsure. */
+  openPrint?: true;
   /** Blank face up, label medicine has writing, and it looks like the imprint-confirmed pills. Not confirmed. */
   faceDown?: boolean;
   /** Re-read after "Flip and snap again". */

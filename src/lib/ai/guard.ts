@@ -18,9 +18,15 @@ function factWords(result: EngineResult) {
   return values.filter(Boolean).map((v) => clean(String(v)).toLowerCase()).filter((v) => v.length > 1);
 }
 
+const CLAIMS_FINE = /\b(?:match(?:es|ed|ing)?|right|correct|fine|ok|okay|same|expected)\b/i;
+const NEGATED = /\b(?:not|no|never|cannot|isn['’]?t|aren['’]?t|doesn['’]?t|don['’]?t|didn['’]?t|can['’]?t|couldn['’]?t|wasn['’]?t)\b/i;
+/** True when some part of the text says the pill is fine without a "not" in that same part. */
+const saysFine = (text: string): boolean => text.split(/[.,;:!?]|\b(?:but|and|so|yet|though)\b/i).some((part) => CLAIMS_FINE.test(part) && !NEGATED.test(part));
+
 export function guardExplanation(raw: unknown, result: EngineResult): Explanation {
   const fallback = templateExplanation(result);
-  if (!raw || typeof raw !== "object") return fallback;
+  // Nothing was confirmed, so there is nothing for the writer to add; its words could only sound surer than the answer.
+  if (result.verdict === "UNSURE" || !raw || typeof raw !== "object") return fallback;
   const candidate = raw as { summary?: unknown; pharmacyScript?: unknown };
   if (typeof candidate.summary !== "string" || typeof candidate.pharmacyScript !== "string") return fallback;
   const summary = clean(candidate.summary);
@@ -28,6 +34,7 @@ export function guardExplanation(raw: unknown, result: EngineResult): Explanatio
   if (!summary || !pharmacyScript || summary.length > 500 || pharmacyScript.length > 500) return fallback;
   const rawCombined = `${summary} ${pharmacyScript}`;
   const combined = rawCombined.toLowerCase();
+  if (result.verdict === "MISMATCH" && saysFine(rawCombined)) return fallback;
   const facts = factWords(result);
   const forbidden = [/\b(?:take|taking|dose|dosage|mg|ml|tablet|capsule)\b.*\b(?:daily|twice|once|every|hours?)\b/i, /\b(?:diagnos|prescri|treat|safe|unsafe)\w*\b/i];
   if (forbidden.some((pattern) => pattern.test(combined))) return fallback;

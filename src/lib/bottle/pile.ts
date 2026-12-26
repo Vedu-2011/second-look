@@ -59,15 +59,18 @@ export async function pileCrop(photo: Buffer, box: NormalizedBox): Promise<Image
 const inside = (p: { x: number; y: number }, b: NormalizedBox) => p.x >= b.x && p.x <= b.x + b.width && p.y >= b.y && p.y <= b.y + b.height;
 /**
  * Maps one pile reading back onto the photo. Drops pills whose center lands on a pill the segmenter already numbered
- * (the padded crop can include a neighbour) or on a pill an earlier pile already reported.
+ * (the padded crop can include a neighbour) or on a pill an earlier pile already reported. `dropped` hands their readings
+ * back: a print the label doesn't have was still seen, and must not vanish.
  */
-export function pilePills(group: AiPillGroupReading, clump: number, clumpBox: NormalizedBox, taken: readonly NormalizedBox[]): { pills: PilePill[]; pile: BottlePile } {
-  const crop = pileCropBox(clumpBox), seen = [...taken], pills: PilePill[] = [];
+export function pilePills(group: AiPillGroupReading, clump: number, clumpBox: NormalizedBox, taken: readonly NormalizedBox[]): { pills: PilePill[]; pile: BottlePile; dropped: PillReading[] } {
+  const crop = pileCropBox(clumpBox), seen = [...taken], pills: PilePill[] = [], dropped: PillReading[] = [];
   let listed = 0;
   for (const p of group.pills) {
     const center = { x: crop.x + p.center.x * crop.width, y: crop.y + p.center.y * crop.height };
     if (!taken.some((b) => inside(center, b))) listed++;
-    if (seen.some((b) => inside(center, b))) continue;
+    const reading: PillReading = { imprintSides: p.imprintSides, imprintConfidence: p.imprintConfidence, colors: p.colors, colorConfidence: p.colorConfidence, shape: p.shape, shapeConfidence: p.shapeConfidence,
+      form: p.form, pillVisible: true, multiplePills: false, photoProblems: p.photoProblems, guess: null };
+    if (seen.some((b) => inside(center, b))) { dropped.push(reading); continue; }
     const x = clamp(crop.x + p.box.x * crop.width), y = clamp(crop.y + p.box.y * crop.height);
     let box = { x, y, width: clamp(crop.x + (p.box.x + p.box.width) * crop.width) - x, height: clamp(crop.y + (p.box.y + p.box.height) * crop.height) - y };
     // A box that misses its own center is unusable; fall back to a small box around the center (marked as guessed:
@@ -75,14 +78,9 @@ export function pilePills(group: AiPillGroupReading, clump: number, clumpBox: No
     const guessed = !inside(center, box) || box.width <= 0 || box.height <= 0;
     if (guessed) { const s = Math.min(crop.width, crop.height) * 0.12; box = { x: clamp(center.x - s / 2), y: clamp(center.y - s / 2), width: s, height: s }; }
     seen.push(box);
-    pills.push({ box, partlyHidden: p.partlyHidden, clump, ...(guessed ? { guessed: true } : {}), reading: {
-      imprintSides: p.imprintSides,
-      imprintConfidence: p.partlyHidden ? Math.min(p.imprintConfidence, PARTLY_HIDDEN_CONFIDENCE_CAP) : p.imprintConfidence,
-      colors: p.colors, colorConfidence: p.colorConfidence, shape: p.shape, shapeConfidence: p.shapeConfidence, form: p.form,
-      pillVisible: true, multiplePills: false, photoProblems: p.photoProblems, guess: null,
-    } });
+    pills.push({ box, partlyHidden: p.partlyHidden, clump, ...(guessed ? { guessed: true } : {}), reading: p.partlyHidden ? { ...reading, imprintConfidence: Math.min(p.imprintConfidence, PARTLY_HIDDEN_CONFIDENCE_CAP) } : reading });
   }
-  return { pills, pile: { read: pills.length, count: Math.max(group.pileCount, listed), countConfidence: group.countConfidence, mayBeHidden: group.somePillsMayBeHidden } };
+  return { pills, pile: { read: pills.length, count: Math.max(group.pileCount, listed), countConfidence: group.countConfidence, mayBeHidden: group.somePillsMayBeHidden }, dropped };
 }
 /** Pills in pile order: top to bottom, then left to right, so numbers read naturally after the separate pills. */
 export const readingOrder = (a: { box: NormalizedBox }, b: { box: NormalizedBox }) => {

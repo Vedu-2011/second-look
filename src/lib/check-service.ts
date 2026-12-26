@@ -6,6 +6,7 @@ import { decide, type EngineData, type EngineResult, type LabelReading, type Pil
 
 import { listingEvidence, type ListingEvidence } from './listing-evidence';
 import { recordedLead } from './recorded-lead';
+import { requireWholePrint } from './whole-print';
 
 export type CheckResult = EngineResult & {
   matchingListings?: ListingEvidence | null;
@@ -111,9 +112,10 @@ export async function runResolvedCheck(label: LabelReading, pill: PillReading, r
   };
 }
 
+/** One pill by itself ("Check one pill", and typed). Nothing else backs it up, so half of its print is never a match here. */
 export async function runCheck(label: LabelReading, pill: PillReading): Promise<CheckResult> {
   const start = performance.now();
-  const result = await runResolvedCheck(label, pill, await resolveLabelData(label));
+  const result = requireWholePrint(await runResolvedCheck(label, pill, await resolveLabelData(label)));
   result.timings.total = ms(start);
   return result;
 }

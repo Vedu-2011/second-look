@@ -15,6 +15,16 @@ describe("explanation guard", () => {
     expect(guardExplanation({ summary: "this may be tylenol", pharmacyScript: "ask the pharmacy" }, result)).toEqual(templateExplanation(result));
   });
 
+  it.each(["UNSURE", "MISMATCH"] as const)("never says a pill is fine when the answer is %s", (verdict) => {
+    const other = { ...result, verdict };
+    for (const summary of ["The pill matches the FDA record.", "This is the right pill.", "The pill looks correct.", "The letters are the same as on your label."])
+      expect(guardExplanation({ summary, pharmacyScript: "Can you check this pill?" }, other), summary).toEqual(templateExplanation(other));
+  });
+  it("may still say plainly that a pill does not match", () => {
+    const summary = "The pill does not match your label.";
+    expect(guardExplanation({ summary, pharmacyScript: "This pill doesn't match my label." }, { ...result, verdict: "MISMATCH" }).summary).toBe(summary);
+  });
+
   it("falls back on dosing or medical advice", () => {
     expect(guardExplanation({ summary: "Take this tablet twice daily.", pharmacyScript: "This is safe to take." }, result)).toEqual(templateExplanation(result));
   });

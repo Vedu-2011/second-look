@@ -7,17 +7,21 @@ import type { BottleDecision } from "./types";
 
 const GREEN: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
 
+/** A fair look at a print that is on no version of the label's medicine. */
+export const strayReading = (reading: PillReading, versions: readonly string[]): boolean =>
+  hasPrint(reading) && reading.imprintConfidence >= MATCH_LOOK && !listed(reading, versions);
+
 /** A fair look at a print that is on no numbered pill and on no version of the label's medicine. */
 export function hasStrayPrint(look: AiPhotoReading | null, placed: ReadonlySet<number>, versions: readonly string[]): boolean {
   return (look?.pills ?? []).some(({ x: _x, y: _y, ...rest }, i) => {
     void _x; void _y;
     const reading: PillReading = { ...rest, pillVisible: true };
-    return !placed.has(i) && hasPrint(reading) && reading.imprintConfidence >= MATCH_LOOK && !listed(reading, versions);
+    return !placed.has(i) && strayReading(reading, versions);
   });
 }
 
 export function withStrayPrint(decision: BottleDecision, stray: boolean): BottleDecision {
   if (!stray || !GREEN.has(decision.verdict)) return decision;
   return { ...decision, verdict: "UNSURE", title: "We may have missed a pill.",
-    instruction: "We saw a print in the photo that isn't on any numbered pill or on your label's medicine. Look for a pill without a number, spread them out, and snap again.", asks: [], next: "pour_again" };
+    instruction: "We saw a print in the photo that isn't on your label's medicine, and we couldn't tie it to a numbered pill. Look for a pill without a number, spread them out, and snap again.", asks: [], next: "pour_again" };
 }

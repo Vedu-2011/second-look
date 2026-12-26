@@ -63,6 +63,11 @@ describe("one answer for several photos of pills", () => {
     expect(combineBottle([photo("MATCH"), photo("LOOKS_RIGHT")]).verdict).toBe("LOOKS_RIGHT");
     expect(combineBottle([photo("MATCH"), photo("FACE_DOWN"), photo("MATCH")])).toMatchObject({ verdict: "FACE_DOWN", photo: 2, title: "Photo 2: FACE_DOWN title" });
   });
+  it.each(["MATCH", "LOOKS_RIGHT"] as const)("a photo whose result is gone keeps the bottle from being %s", (verdict) => {
+    for (const known of [[photo(verdict)], [photo(verdict), photo("MATCH")]]) expect(combineBottle(known, 1)).toMatchObject({ verdict: "UNSURE", photo: null });
+    expect(combineBottle([photo("MATCH"), photo("MISMATCH")], 1).verdict).toBe("MISMATCH");
+    expect(combineBottle([], 2).verdict).toBe("UNSURE");
+  });
   it("a wrong pill in any photo makes the bottle red", () => {
     const red = combineBottle([photo("MATCH"), photo("MISMATCH", 5, "Pill 4 doesn't match your label."), photo("WARNING")]);
     expect(red).toMatchObject({ verdict: "MISMATCH", photo: 2, title: "Photo 2: Pill 4 doesn't match your label.", instruction: "Don't take any pills from this bottle; call your pharmacy." });

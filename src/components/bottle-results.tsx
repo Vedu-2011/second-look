@@ -17,7 +17,7 @@ export function BottleResults({ entries, shareId, onNext, onRetake, onMore }: { 
   // A new photo always opens on itself.
   const selected = picked.count === entries.length ? Math.min(picked.index, last) : last;
   const known = entries.flatMap((e) => (e.result ? [e.result] : []));
-  const combined = combineBottle(known);
+  const combined = combineBottle(known, entries.length - known.length);
   // Checking more pills makes no sense once a pill doesn't match: don't take any from this bottle.
   const more = onMore && entries.length < MAX_PILL_PHOTOS && combined.verdict !== "MISMATCH" ? onMore : undefined;
   const current = entries[selected];

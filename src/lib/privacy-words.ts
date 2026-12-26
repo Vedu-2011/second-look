@@ -34,7 +34,7 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
   { id: "limits", title: "Your internet address, and keeping the site fair", points: [
     "The site runs on Vercel, a hosting company. Vercel gets your internet (IP) address, the page you open, the time and what kind of browser you use. Any web host gets these.",
     "To stop one visitor from using up everyone's checks, I turn your internet address into a scrambled code and count checks under it. The code changes every day, and each count is deleted within about 2 days. The address itself is not saved in my database.",
-    "If a whole-bottle check fails, your browser sends a short note: what kind of failure, which try it was, how long it took, how big the photos were, and whether you were online. The server adds whether it was an iPhone, an Android phone or something else. It never has photos or what was read.",
+    "If a whole-bottle check fails, your browser sends a short note: what kind of failure, which try it was, how long it took, how big the photos were, whether it was a second photo, the error's name and web error number, and whether you were online. The server adds whether it was an iPhone, an Android phone or something else. It never has photos or what was read.",
     "When a label read or a bottle check fails, the server also logs the kind of error and where in the code it happened. Nothing about you or your photo is in that line.",
     "The server also writes down which AI model ran and how much text it used, with nothing about who asked. These notes sit in Vercel's records, and Vercel's own rules say how long.",
   ] },

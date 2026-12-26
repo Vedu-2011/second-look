@@ -12,6 +12,7 @@ const wasRed = (p: BottlePill): boolean => p.result.verdict === "MISMATCH" || p.
 /** Somebody read a print on this pill that is on no version of the label's medicine, and nothing settled it. */
 function hasOpenPrint(pill: BottlePill, versions: readonly string[]): boolean {
   if (pill.result.verdict !== "UNSURE") return false;
+  if (pill.openPrint) return true;
   const prints = [pill.result.pill.imprintSides, pill.doubleRead?.firstImprint, pill.doubleRead?.secondImprint].flatMap((sides) => (sides ? [sides] : []));
   return prints.some((imprintSides) => {
     const reading: PillReading = { ...pill.result.pill, imprintSides, pillVisible: true, multiplePills: false };
