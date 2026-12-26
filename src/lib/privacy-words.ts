@@ -13,7 +13,7 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
   { id: "photos", title: "When you check a photo", points: [
     "Your label photo and pill photo go through this site's server to Anthropic, the company that makes the Claude AI. The AI reads the words on the label and what the pill looks like.",
     "On “Check my pills”, the label photo is sent as soon as you pick it. On “Check one pill”, nothing is sent until you start the check. After that check, the medicine's name and what matched can go to Anthropic once more, to write the short explanation.",
-    "The whole label photo goes, so anything printed on it goes too, like a name, address or prescription number. The AI is told not to repeat the patient's name, and I don't ask it for an address or prescription number. To keep those private, cover them before you take the photo.",
+    "The whole label photo and the whole pill photo go, so anything else in them goes too, like a name, address or prescription number. The AI is told not to repeat the patient's name, and I don't ask it for an address or prescription number. To keep those private, cover them before you take the photo.",
     "I don't save your photos. Hidden details in the photo file, like where it was taken, are removed before it goes to Anthropic.",
     "Anthropic says it deletes what it gets this way within 30 days, with some exceptions. Its safety systems can flag something and keep it for up to 2 years, and the law can make it keep things longer.",
   ] },
@@ -28,7 +28,7 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
     "What you type goes to this site's server to be compared with the records. No AI is used, and I don't save your result.",
   ] },
   { id: "records", title: "Looking up the FDA records", points: [
-    "The server asks two public services of the National Library of Medicine, RxNav and DailyMed, about the medicine. They get the medicine's name, strength and form, or its code. The question comes from the server, so they don't get your internet address or your photos.",
+    "The server asks two public services of the National Library of Medicine, RxNav and DailyMed, about the medicine. They get the medicine's name, strength and form, or its code. If the AI thinks a pill is a different medicine, that medicine's name can go to them too. The question comes from the server, so they don't get your internet address or your photos.",
     "Their answers are kept for up to 2 days to make the next check faster. The medicine that was looked up is kept with the answer, but not who asked.",
   ] },
   { id: "limits", title: "Your internet address, and keeping the site fair", points: [
