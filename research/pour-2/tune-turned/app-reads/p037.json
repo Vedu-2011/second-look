@@ -1,0 +1,209 @@
+{
+ "sl:read:6eaf159ab0793fb0f70c1a2cd6c73bcf7eecad4289a4c3a98b9884ef042ec407:0": {
+  "imprintSides": [
+   "L"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:f282530bc36232f011db08c2b8d691d35cb6d9a2f63c2174294fae14bf55b71b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oblong",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:acb40e4fa575345f1c89f5ec786771fc7ce70ef71ae51324319bc9637697b34e:0": {
+  "imprintSides": [
+   "WARFARIN TARO"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": {
+   "drugName": "Warfarin sodium"
+  }
+ },
+ "sl:read:8c997f546c2920e4407a4576100e8c2b16d0dde70b4b55fa8ec36f22d4905f53:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:10a095373fbef07fa83a4f03562481ea80ba167ce4b2af3f486c3d23e7576634:0": {
+  "imprintSides": [
+   "4 7"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:ad366670a73f3b82699634664470756bd8d3092b5dd9395ea668cae8e8f4db65:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oblong",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:f57caf09ca787d4615214962b5cac20ad27aa30ea66a8b0384dcafd80ef14e60:0": {
+  "imprintSides": [
+   "WARFARIN TARO"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": {
+   "drugName": "Warfarin sodium"
+  }
+ },
+ "sl:read:a14ce40d6e04892e7228d3481f6b91d420de60fcc0bc7a8f002cd2cde9a212a1:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur",
+   "too far"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:cc972db70159fd7e222ba7d1b046d6cf9196992cc167fcb23e1ab0bcd8f3e5b0:0": {
+  "imprintSides": [
+   "WARFARIN TARO"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": {
+   "drugName": "Warfarin sodium"
+  }
+ },
+ "sl:read:f1c18d20dad42c56075af49b44d588906b7789a6fadd902b0202c2af45af8857:0": {
+  "imprintSides": [
+   "WARFARIN TARO"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": {
+   "drugName": "Warfarin sodium"
+  }
+ },
+ "sl:read:06ebbf3039e419219793ddfaaeb11ebe497340b0a8b718641b51f741fae0e2d4:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

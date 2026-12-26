@@ -1,0 +1,234 @@
+{
+ "sl:read:a4f71418b92b4aefb91658b83fcc80d08b3fbc89bf15fd60a7b4d8b46e2d5728:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:054cd49d574b48c435ad7699ef0b5b5ef7853d6866bd94143b8748ac4876a8de:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:85655b0c8b72f9ea5096a1374eccd3ea7ac9462499aebeca15934c46bf675be7:0": {
+  "imprintSides": [
+   "TAP"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:fd379d4bf8963195878c6a3435679bdee0a5373fda1db03df1c44dd2f8e2c257:0": {
+  "imprintSides": [
+   "TAP"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:edad2c64d473aa913f738dddb21752c7219f8b367b882becec078f3f1a35ef0e:0": {
+  "imprintSides": [
+   "TAP",
+   "NOVA"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:06023d618f11733c1a93c09b8675a69d474c2a389151d83153ef6e245c1874dc:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "capsule",
+  "shapeConfidence": 0.8,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:c7ce6196df4fd18a02a9384922fc0418bb5cf63f4c21d53e27ba683465dffef7:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:22d58f2b4f983e9602def16033598ba5578568d0a320c30251ef7010163c1366:0": {
+  "imprintSides": [
+   "TAP"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Prevacid"
+  }
+ },
+ "sl:read:2c35870b1d1dea59333781d4c980fcb594dd0e04877ba7f67774ee7164703f95:0": {
+  "imprintSides": [
+   "RA logo; NIAC"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "Niacin"
+  }
+ },
+ "sl:read:d31bca2da6957cb7240e13aa9915e54b79ec1efab962025e808b56b473cf9dbc:0": {
+  "imprintSides": [
+   "TR"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "pink",
+   "black"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:455e4812be247375132a35efbc34609e50c5bbafce6d4a73af768e7323eb731d:0": {
+  "imprintSides": [
+   "TAP"
+  ],
+  "imprintConfidence": 0.55,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:63ba5ad6480712f5e4f98203d44eac423aa5dd1f2d34ec4ca46ffde0c18d27bc:0": {
+  "imprintSides": [
+   "RJ"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ }
+}

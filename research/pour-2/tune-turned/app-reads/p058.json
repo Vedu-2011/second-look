@@ -1,0 +1,260 @@
+{
+ "sl:read:30cf7b8ce567d8948882baf9a649d41d0aa932a7ed370a7e1cbf8d1e16b8d5f2:0": {
+  "imprintSides": [
+   "ZE 65"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Lorazepam"
+  }
+ },
+ "sl:read:af7219562c1655292830ffd080b78ca7c6a9ae5fb99c527f4a657d5f26d600dd:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ba59d97a15663628527bd52068a58d56824307b6f6c38f51194da27b47ee29b7:0": {
+  "imprintSides": [
+   "ZE 65"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Zestril"
+  }
+ },
+ "sl:read:d0add7cf056b8ca2dc3efef179b9007da7c4b35a55642e2a53c2715d8d63846b:0": {
+  "imprintSides": [
+   "OZ 20"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:75096535e6d3af2c53e46751bf3e23cf3aaffe67fa7a8158d4951594babbbd34:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a2b3dda80b549164f6e5d879b88c59a53d0bdbb1945c61cfc6222749c981dd7b:0": {
+  "imprintSides": [
+   "ZE 65"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:79ae5c3f6a2b22fa7e78e4ad5f9426167b15ee5d7a69aca184d8928cb22ec824:0": {
+  "imprintSides": [
+   "ZE 65"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:790b7f491cdffcc0394b42026815d0879ed1f628a0950ec2d82424431592ca8c:0": {
+  "imprintSides": [
+   "ZE 59"
+  ],
+  "imprintConfidence": 0.45,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:771668bf13fdb5f60ba2d23facdf5ede6a27318cbee2a355478540d1a5a39884:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b42098457e28f7f9a8b4a11257998b4d7402daacf56755864ebf676cb92bbf03:0": {
+  "imprintSides": [
+   "20"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:762d2f15cd9c48952dd916d822e7d57617881df83ade2b0eb5f9ea403d0a8a2d:0": {
+  "imprintSides": [
+   "ZE 65"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:968730f629e86251ce938b852e4886c20b40afff039eeca1839eea255d1925c7:0": {
+  "imprintSides": [
+   "S9 65 / 3Z"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:220bfbf5623f6138ab4ef9ea15409443496a1031ac4ac085435c26c3689e99c8:0": {
+  "imprintSides": [
+   "EZ 59"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:efc6ab8ab65e6d7339b9cb94a9660099c9842482f8dbc477983d220582fce053:0": {
+  "imprintSides": [
+   "20"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

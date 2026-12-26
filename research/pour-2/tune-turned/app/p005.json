@@ -1,0 +1,351 @@
+{
+ "id": "p005",
+ "sha256": "bf16af3b0ca27e7cb0367cec0a5c85b731f6fc74d255e5eb9591f921887ad591",
+ "seconds": 12.321,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 339
+  },
+  {
+   "input": 2370,
+   "output": 339
+  },
+  {
+   "input": 2370,
+   "output": 367
+  },
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 339
+  },
+  {
+   "input": 2370,
+   "output": 342
+  },
+  {
+   "input": 2370,
+   "output": 342
+  },
+  {
+   "input": 2370,
+   "output": 341
+  },
+  {
+   "input": 2370,
+   "output": 338
+  },
+  {
+   "input": 2370,
+   "output": 341
+  },
+  {
+   "input": 2370,
+   "output": 342
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.0916005291005291,
+    "y": 0.13403880070546736,
+    "width": 0.04861111111111111,
+    "height": 0.10185185185185185
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.7440476190476191,
+    "y": 0.09656084656084656,
+    "width": 0.06944444444444445,
+    "height": 0.09700176366843033
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.42063492063492064,
+    "y": 0.17857142857142858,
+    "width": 0.07374338624338625,
+    "height": 0.10185185185185185
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "ZOVIRAX"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "pentagon",
+   "expected": "Z;2407",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Tetracycline hydrochloride 500 mg the FDA lists has \"ZOVIRAX\" on it. We checked 16 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.5988756613756614,
+    "y": 0.2222222222222222,
+    "width": 0.050595238095238096,
+    "height": 0.10229276895943562
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.33895502645502645,
+    "y": 0.3531746031746032,
+    "width": 0.05952380952380952,
+    "height": 0.10361552028218694
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.6491402116402116,
+    "y": 0.5242504409171076,
+    "width": 0.07275132275132275,
+    "height": 0.08818342151675485
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "logo 2407"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": "Tetracycline hydrochloride 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Tetracycline hydrochloride 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "logo 2407"
+    ],
+    "secondImprint": [
+     "logo 2407"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3773148148148148,
+    "y": 0.6763668430335097,
+    "width": 0.0496031746031746,
+    "height": 0.10052910052910052
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "logo 2407"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": "Tetracycline hydrochloride 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Tetracycline hydrochloride 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.20833333333333334,
+    "y": 0.7764550264550265,
+    "width": 0.06084656084656084,
+    "height": 0.10361552028218694
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "logo 2407"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": "Tetracycline hydrochloride 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Tetracycline hydrochloride 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "logo 2407"
+    ],
+    "secondImprint": [
+     "logo 2407"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.8098544973544973,
+    "y": 0.7341269841269841,
+    "width": 0.06514550264550265,
+    "height": 0.10185185185185185
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "shape": "capsule",
+   "expected": "Z;2407",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

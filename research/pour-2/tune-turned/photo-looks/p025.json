@@ -1,0 +1,135 @@
+{
+ "id": "p025",
+ "seconds": 4.919,
+ "usage": {
+  "input": 6007,
+  "output": 780
+ },
+ "pills": [
+  {
+   "x": 0.221,
+   "y": 0.225,
+   "imprintSides": [
+    "△100"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.324,
+   "y": 0.204,
+   "imprintSides": [
+    "△100"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.277,
+   "y": 0.322,
+   "imprintSides": [
+    "△100"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.795,
+   "y": 0.17,
+   "imprintSides": [
+    "△100"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.551,
+   "y": 0.468,
+   "imprintSides": [],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "orange",
+    "beige"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "capsule",
+   "shapeConfidence": 0.7
+  },
+  {
+   "x": 0.249,
+   "y": 0.525,
+   "imprintSides": [
+    "5411"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.51,
+   "y": 0.585,
+   "imprintSides": [
+    "5411"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.672,
+   "y": 0.579,
+   "imprintSides": [
+    "△100"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.356,
+   "y": 0.72,
+   "imprintSides": [
+    "△100"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  }
+ ]
+}

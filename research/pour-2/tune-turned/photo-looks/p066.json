@@ -1,0 +1,136 @@
+{
+ "id": "p066",
+ "seconds": 4.976,
+ "usage": {
+  "input": 6007,
+  "output": 795
+ },
+ "pills": [
+  {
+   "x": 0.849,
+   "y": 0.129,
+   "imprintSides": [
+    "W945"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.17,
+   "y": 0.225,
+   "imprintSides": [
+    "W945"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.226,
+   "y": 0.417,
+   "imprintSides": [
+    "W945"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.393,
+   "y": 0.418,
+   "imprintSides": [
+    "W945"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.788,
+   "y": 0.418,
+   "imprintSides": [
+    "945"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.331,
+   "y": 0.557,
+   "imprintSides": [
+    "W945"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.513,
+   "y": 0.78,
+   "imprintSides": [
+    "945"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.684,
+   "y": 0.8,
+   "imprintSides": [
+    "W945"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.125,
+   "y": 0.89,
+   "imprintSides": [
+    "W945"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

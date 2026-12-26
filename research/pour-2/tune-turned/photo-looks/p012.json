@@ -1,0 +1,128 @@
+{
+ "id": "p012",
+ "seconds": 4.98,
+ "usage": {
+  "input": 6007,
+  "output": 789
+ },
+ "pills": [
+  {
+   "x": 0.285,
+   "y": 0.268,
+   "imprintSides": [
+    "1 85"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.795,
+   "y": 0.282,
+   "imprintSides": [],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.489,
+   "y": 0.43,
+   "imprintSides": [],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.65,
+   "y": 0.43,
+   "imprintSides": [
+    "1 85"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.137,
+   "y": 0.5,
+   "imprintSides": [],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.797,
+   "y": 0.55,
+   "imprintSides": [
+    "1 85"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.644,
+   "y": 0.755,
+   "imprintSides": [
+    "1 85"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.129,
+   "y": 0.83,
+   "imprintSides": [],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.887,
+   "y": 0.793,
+   "imprintSides": [
+    "IP 254"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule-shaped oval",
+   "shapeConfidence": 0.7
+  }
+ ]
+}

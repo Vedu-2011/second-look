@@ -1,0 +1,136 @@
+{
+ "id": "p059",
+ "seconds": 5.064,
+ "usage": {
+  "input": 6007,
+  "output": 812
+ },
+ "pills": [
+  {
+   "x": 0.142,
+   "y": 0.396,
+   "imprintSides": [
+    "Pfizer"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.365,
+   "y": 0.368,
+   "imprintSides": [
+    "Pfizer"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.468,
+   "y": 0.41,
+   "imprintSides": [
+    "Pfizer"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.64,
+   "y": 0.559,
+   "imprintSides": [
+    "Pfizer"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.251,
+   "y": 0.636,
+   "imprintSides": [
+    "VGR50"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.383,
+   "y": 0.659,
+   "imprintSides": [
+    "VGR50"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.772,
+   "y": 0.644,
+   "imprintSides": [
+    "Pfizer"
+   ],
+   "imprintConfidence": 0.75,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.152,
+   "y": 0.939,
+   "imprintSides": [
+    "Pfizer"
+   ],
+   "imprintConfidence": 0.75,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.292,
+   "y": 0.933,
+   "imprintSides": [
+    "VGR50"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "diamond",
+   "shapeConfidence": 0.85
+  }
+ ]
+}

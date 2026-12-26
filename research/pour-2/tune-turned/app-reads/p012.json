@@ -1,0 +1,158 @@
+{
+ "sl:read:90e5cfa57c4dc2f737ee429f635b99be5b411eafe0e07e0dbdc7d2191e6ff5b7:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:bfc121209c9d08d79a7d736ccf20bc6c1f5b4045c3ccb94ed2cd015da698289b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:1158182404e2d2b481cd761fde315f14c9e5b9fedef78c8555bc5a4feb9d8c32:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:989a29cb4d4e565c029815e611bb2e65ceeb529fb20d1c1f7c3993e9c44bfd96:0": {
+  "imprintSides": [
+   "1 85"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:1a04ebf8ccf07930ff29a09dd946a8dc801fb32398e07b315bebfec34dcf0a95:0": {
+  "imprintSides": [
+   "1 85"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:bb0355ea2f02596c634fa9d2aa331c3fe2f06dcae033c965c7d15e12b783cf6c:0": {
+  "imprintSides": [
+   "1 85"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:a7f8f91cba58276ba37e83e3238dd03abd57bc6e3f6b2732a4db3ad1620bc32e:0": {
+  "imprintSides": [
+   "IP 254"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Acetaminophen and Codeine"
+  }
+ },
+ "sl:read:709c48a3c0d4a6e9112e0d9b0a48e719c4e510bd4d11b889705890f2b7d59396:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:10084cdf92866ff741aa93f2d701f2ae4c41e7b69315926acae2b3a697f53988:0": {
+  "imprintSides": [
+   "1 | 85"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ }
+}

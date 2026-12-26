@@ -1,0 +1,393 @@
+{
+ "id": "p002",
+ "sha256": "4ac95ea35f7e11ff2265fe334fc3e5f151561796a480637e68ad47661f4a6b50",
+ "seconds": 6.978,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 332
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.12301587301587301,
+    "y": 0.10758377425044091,
+    "width": 0.08366402116402116,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7253"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "7253"
+    ],
+    "secondImprint": [
+     "7253"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5033068783068783,
+    "y": 0.1388888888888889,
+    "width": 0.08267195767195767,
+    "height": 0.0992063492063492
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7253"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "7253"
+    ],
+    "secondImprint": [
+     "7253"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8465608465608465,
+    "y": 0.1455026455026455,
+    "width": 0.0744047619047619,
+    "height": 0.11022927689594356
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7253"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.88,
+    "firstImprint": [
+     "7253"
+    ],
+    "secondImprint": [
+     "7253"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.061507936507936505,
+    "y": 0.23853615520282187,
+    "width": 0.08366402116402116,
+    "height": 0.10185185185185185
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7253"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.88,
+    "firstImprint": [
+     "7253"
+    ],
+    "secondImprint": [
+     "7253"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.7298280423280423,
+    "y": 0.2566137566137566,
+    "width": 0.05853174603174603,
+    "height": 0.08245149911816578
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "MYLAN L 32"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "orange"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Fexofenadine hydrochloride 180 mg the FDA lists has \"MYLAN L 32\" on it. We checked 212 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "The two readings differ in a character, but neither is on any version of your medicine."
+   ],
+   "odd": "a different size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "MYLAN L 32"
+    ],
+    "secondImprint": [
+     "MYLAN",
+     "L 2 3"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.7516534391534392,
+    "y": 0.3765432098765432,
+    "width": 0.08167989417989419,
+    "height": 0.10141093474426807
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6421957671957672,
+    "y": 0.46296296296296297,
+    "width": 0.07705026455026455,
+    "height": 0.1027336860670194
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.88,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.12731481481481483,
+    "y": 0.5251322751322751,
+    "width": 0.082010582010582,
+    "height": 0.09964726631393298
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7253"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.88,
+    "firstImprint": [
+     "7253"
+    ],
+    "secondImprint": [
+     "7253"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.11904761904761904,
+    "y": 0.6596119929453262,
+    "width": 0.082010582010582,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "93;7253",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Fexofenadine hydrochloride 180 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "beige round vs orange round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  }
+ ]
+}

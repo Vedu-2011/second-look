@@ -1,0 +1,170 @@
+{
+ "sl:read:149418f8ed69dd3ef3c843f6b1cf03abacb7d387c87e28271a440c53a304333b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:90c1d0ec2f7cb163a89cc0f41bd05277c92c8e88cd5898d5ddb315685b98a34e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f1d311c64ecdba51eb7cbdfd37b70e31347353539a125301d12246e1d087cde5:0": {
+  "imprintSides": [
+   "SV 5"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "simvastatin",
+   "strength": "5 mg"
+  }
+ },
+ "sl:read:adde850b7259d8f94548d723c186a7bea4c26b44c8cc06adb9bd7496d46f8aab:0": {
+  "imprintSides": [
+   "5 AS"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white",
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:cb933664e62bef9e35b4049e286b5e56494a392c07c1eb2d94ac20a7552a20c5:0": {
+  "imprintSides": [
+   "SV 5"
+  ],
+  "imprintConfidence": 0.35,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:83dd68c8df5a66f0bbd474564a4769251f52289028a077775f792ed0351c0af6:0": {
+  "imprintSides": [
+   "T1"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0cb7a85d24316cbf0e25c47d844515e34d8debb155752cd7df015f7f8233c788:0": {
+  "imprintSides": [
+   "5 SV"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:06247ec517c00f1ab7cfff58455a25c86908d67a7b1cdf8af7cc07887d3b4dcb:0": {
+  "imprintSides": [
+   "SV 5"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:88b28f531d4ce24c04e74c00b400344c3485f7bc702b3410aeec6b68bc47f3b6:0": {
+  "imprintSides": [
+   "SV 5"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

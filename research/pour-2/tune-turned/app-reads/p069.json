@@ -1,0 +1,175 @@
+{
+ "sl:read:22581737e975f32653c3b14eb47b23b71b00cc78a98f3457bee83b75e32e5243:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:1be5c4c826a6fcc9c80b91d5232b5bb6e9196dbe8a27cf90dc2a9c6f4e26c1af:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d2db3325105583fb8bfbc432ef13631a4dfdb04f15e115a32901fe232d48ea38:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:18120a39728b69fb0d7f5a993c02c7033c8d5db5aa1977f508822a5b23900d8f:0": {
+  "imprintSides": [
+   "TOP 15 mg"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Topiramate",
+   "strength": "15 mg"
+  }
+ },
+ "sl:read:407e7eec4dfa88ed68bd9d5bd257567ec0c90848469a901e7b8727b9cc46089c:0": {
+  "imprintSides": [
+   "15 mg TOP"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Topiramate",
+   "strength": "15 mg"
+  }
+ },
+ "sl:read:5af6751198235f28bb17e223e0cd556106fe7208331fa4c898455319e75dff72:0": {
+  "imprintSides": [
+   "TOP 15 mg"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": {
+   "drugName": "Topiramate",
+   "strength": "15 mg"
+  }
+ },
+ "sl:read:d5950c6f94d202bdfb0df6c49aea07a40fd78aca1a0a1477c03621d130ef363f:0": {
+  "imprintSides": [
+   "TOP 15 mg"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Topiramate",
+   "strength": "15 mg"
+  }
+ },
+ "sl:read:d6c54b98fb8b3f3a8482a14a154131b292cff63066da0940653b2c598c24f18d:0": {
+  "imprintSides": [
+   "TOP 15 mg"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Topiramate",
+   "strength": "15 mg"
+  }
+ },
+ "sl:read:d0d6f2a16aa982ff56be5519da30f9c0c2ef97bfaefede26d48d4513046477fb:0": {
+  "imprintSides": [
+   "FHI"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

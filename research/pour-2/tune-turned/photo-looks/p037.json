@@ -1,0 +1,124 @@
+{
+ "id": "p037",
+ "seconds": 4.937,
+ "usage": {
+  "input": 6007,
+  "output": 772
+ },
+ "pills": [
+  {
+   "x": 0.436,
+   "y": 0.238,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.392,
+   "y": 0.358,
+   "imprintSides": [],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.813,
+   "y": 0.337,
+   "imprintSides": [
+    "WARFARIN",
+    "TARO"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.244,
+   "y": 0.436,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.327,
+   "y": 0.602,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.184,
+   "y": 0.65,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.699,
+   "y": 0.617,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.804,
+   "y": 0.627,
+   "imprintSides": [
+    "WARFARIN",
+    "TARO"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  },
+  {
+   "x": 0.714,
+   "y": 0.857,
+   "imprintSides": [],
+   "imprintConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "oval",
+   "shapeConfidence": 0.85
+  }
+ ]
+}

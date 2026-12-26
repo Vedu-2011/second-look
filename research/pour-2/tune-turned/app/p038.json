@@ -1,0 +1,370 @@
+{
+ "id": "p038",
+ "sha256": "32510177009d3508159638552e1b8971c240c03a653991ef1b07537521a22295",
+ "seconds": 4.82,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 335
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.4599867724867725,
+    "y": 0.082010582010582,
+    "width": 0.06944444444444445,
+    "height": 0.09391534391534391
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "GG 738"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": "Diclofenac sodium 50 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Diclofenac sodium 50 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "GG 738"
+    ],
+    "secondImprint": [
+     "GG 738"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.08234126984126984,
+    "y": 0.4620811287477954,
+    "width": 0.08267195767195767,
+    "height": 0.10141093474426807
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "712"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "brown",
+    "red"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Diclofenac sodium 50 mg the FDA lists has \"712\" on it. We checked 64 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "712"
+    ],
+    "secondImprint": [
+     "712"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.46395502645502645,
+    "y": 0.533068783068783,
+    "width": 0.07043650793650794,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "GG 738"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": "Diclofenac sodium 50 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Diclofenac sodium 50 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.88,
+    "firstImprint": [
+     "GG 738"
+    ],
+    "secondImprint": [
+     "GG 738"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7840608465608465,
+    "y": 0.5365961199294532,
+    "width": 0.0701058201058201,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "GG 738"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": "Diclofenac sodium 50 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Diclofenac sodium 50 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "GG 738"
+    ],
+    "secondImprint": [
+     "GG 738"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.23974867724867724,
+    "y": 0.6296296296296297,
+    "width": 0.07043650793650794,
+    "height": 0.09391534391534391
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "GG 738"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": "Diclofenac sodium 50 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Diclofenac sodium 50 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "GG 738"
+    ],
+    "secondImprint": [
+     "GG 738"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.7599206349206349,
+    "y": 0.6851851851851852,
+    "width": 0.0701058201058201,
+    "height": 0.09391534391534391
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6765873015873016,
+    "y": 0.7698412698412699,
+    "width": 0.0701058201058201,
+    "height": 0.09391534391534391
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "GG 738"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": "Diclofenac sodium 50 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Diclofenac sodium 50 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "GG 738"
+    ],
+    "secondImprint": [
+     "GG 738"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.34325396825396826,
+    "y": 0.8196649029982364,
+    "width": 0.06944444444444445,
+    "height": 0.09391534391534391
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.8366402116402116,
+    "y": 0.8064373897707231,
+    "width": 0.0701058201058201,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "GG 738"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange"
+   ],
+   "shape": "round",
+   "expected": "GG738",
+   "matched": "Diclofenac sodium 50 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Diclofenac sodium 50 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "GG 738"
+    ],
+    "secondImprint": [
+     "GG 738"
+    ]
+   }
+  }
+ ]
+}

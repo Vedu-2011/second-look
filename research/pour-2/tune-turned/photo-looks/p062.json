@@ -1,0 +1,128 @@
+{
+ "id": "p062",
+ "seconds": 4.724,
+ "usage": {
+  "input": 6007,
+  "output": 765
+ },
+ "pills": [
+  {
+   "x": 0.133,
+   "y": 0.152,
+   "imprintSides": [
+    "C53"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.259,
+   "y": 0.19,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.588,
+   "y": 0.116,
+   "imprintSides": [
+    "cor"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.811,
+   "y": 0.129,
+   "imprintSides": [
+    "C53"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.5,
+   "y": 0.346,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.196,
+   "y": 0.467,
+   "imprintSides": [
+    "C53"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.692,
+   "y": 0.509,
+   "imprintSides": [
+    "C53"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.785,
+   "y": 0.686,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.209,
+   "y": 0.869,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  }
+ ]
+}

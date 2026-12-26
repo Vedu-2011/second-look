@@ -1,0 +1,335 @@
+{
+ "id": "p023",
+ "sha256": "bfa53e9847eede452dbecf6a022d48799ada855c9af0452547ded4ef1d95a756",
+ "seconds": 1.864,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "LOOKS_RIGHT",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.4556878306878307,
+    "y": 0.1710758377425044,
+    "width": 0.06514550264550265,
+    "height": 0.09126984126984126
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OS 303"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": "24 HR venlafaxine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 150 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "OS 303"
+    ],
+    "secondImprint": [
+     "OS 303"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.2166005291005291,
+    "y": 0.24735449735449735,
+    "width": 0.06117724867724868,
+    "height": 0.09303350970017636
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OS 303"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": "24 HR venlafaxine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 150 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "OS 303"
+    ],
+    "secondImprint": [
+     "OS 303"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6415343915343915,
+    "y": 0.2552910052910053,
+    "width": 0.06514550264550265,
+    "height": 0.09171075837742504
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.29728835978835977,
+    "y": 0.4007936507936508,
+    "width": 0.06613756613756613,
+    "height": 0.09171075837742504
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OS 303"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": "24 HR venlafaxine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 150 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "OS 303"
+    ],
+    "secondImprint": [
+     "OS 303"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.5522486772486772,
+    "y": 0.40299823633156967,
+    "width": 0.06117724867724868,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OS 303"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": "24 HR venlafaxine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 150 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "OS 303"
+    ],
+    "secondImprint": [
+     "OS 303"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.22387566137566137,
+    "y": 0.6340388007054674,
+    "width": 0.06878306878306878,
+    "height": 0.08509700176366843
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3548280423280423,
+    "y": 0.6410934744268078,
+    "width": 0.06547619047619048,
+    "height": 0.09126984126984126
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.703042328042328,
+    "y": 0.6265432098765432,
+    "width": 0.06977513227513228,
+    "height": 0.08245149911816578
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.09391534391534391,
+    "y": 0.6754850088183422,
+    "width": 0.06944444444444445,
+    "height": 0.08156966490299823
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OS 303"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "OS303",
+   "matched": "24 HR venlafaxine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 150 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "OS 303"
+    ],
+    "secondImprint": [
+     "OS 303"
+    ]
+   }
+  }
+ ]
+}

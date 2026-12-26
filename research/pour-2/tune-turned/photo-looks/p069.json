@@ -1,0 +1,130 @@
+{
+ "id": "p069",
+ "seconds": 5.582,
+ "usage": {
+  "input": 6007,
+  "output": 818
+ },
+ "pills": [
+  {
+   "x": 0.672,
+   "y": 0.162,
+   "imprintSides": [
+    "TOP 15 mg"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.813,
+   "y": 0.178,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.869,
+   "y": 0.385,
+   "imprintSides": [
+    "FH1"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.75,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.456,
+   "y": 0.418,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.347,
+   "y": 0.537,
+   "imprintSides": [
+    "TOP 15 mg"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.589,
+   "y": 0.571,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.152,
+   "y": 0.713,
+   "imprintSides": [
+    "TOP 15 mg"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.738,
+   "y": 0.697,
+   "imprintSides": [
+    "TOP 15 mg"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.618,
+   "y": 0.795,
+   "imprintSides": [
+    "TOP 15 mg"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

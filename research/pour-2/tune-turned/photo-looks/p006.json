@@ -1,0 +1,133 @@
+{
+ "id": "p006",
+ "seconds": 5.642,
+ "usage": {
+  "input": 6007,
+  "output": 817
+ },
+ "pills": [
+  {
+   "x": 0.141,
+   "y": 0.183,
+   "imprintSides": [
+    "CLEOCIN",
+    "150 mg"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.558,
+   "y": 0.312,
+   "imprintSides": [],
+   "imprintConfidence": 0.2,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.76,
+   "y": 0.328,
+   "imprintSides": [
+    "CLEOCIN",
+    "150 mg"
+   ],
+   "imprintConfidence": 0.45,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.126,
+   "y": 0.437,
+   "imprintSides": [
+    "CLEOCIN",
+    "150 mg"
+   ],
+   "imprintConfidence": 0.45,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.652,
+   "y": 0.434,
+   "imprintSides": [],
+   "imprintConfidence": 0.2,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.479,
+   "y": 0.532,
+   "imprintSides": [
+    "CLEOCIN",
+    "150 mg"
+   ],
+   "imprintConfidence": 0.45,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.814,
+   "y": 0.518,
+   "imprintSides": [
+    "CLEOCIN",
+    "150 mg"
+   ],
+   "imprintConfidence": 0.45,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.828,
+   "y": 0.708,
+   "imprintSides": [],
+   "imprintConfidence": 0.2,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.492,
+   "y": 0.839,
+   "imprintSides": [],
+   "imprintConfidence": 0.2,
+   "colors": [
+    "green"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  }
+ ]
+}

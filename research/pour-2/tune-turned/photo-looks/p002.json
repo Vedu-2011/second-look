@@ -1,0 +1,137 @@
+{
+ "id": "p002",
+ "seconds": 5.512,
+ "usage": {
+  "input": 6007,
+  "output": 777
+ },
+ "pills": [
+  {
+   "x": 0.165,
+   "y": 0.163,
+   "imprintSides": [
+    "7253"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.545,
+   "y": 0.194,
+   "imprintSides": [
+    "7253"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.882,
+   "y": 0.2,
+   "imprintSides": [
+    "7253"
+   ],
+   "imprintConfidence": 0.88,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.103,
+   "y": 0.283,
+   "imprintSides": [
+    "7253"
+   ],
+   "imprintConfidence": 0.88,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.762,
+   "y": 0.295,
+   "imprintSides": [
+    "MYLAN",
+    "L 2 3"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "yellow"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.795,
+   "y": 0.43,
+   "imprintSides": [
+    "93"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.678,
+   "y": 0.512,
+   "imprintSides": [
+    "93"
+   ],
+   "imprintConfidence": 0.88,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.168,
+   "y": 0.57,
+   "imprintSides": [
+    "7253"
+   ],
+   "imprintConfidence": 0.88,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.16,
+   "y": 0.714,
+   "imprintSides": [
+    "93"
+   ],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.85,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

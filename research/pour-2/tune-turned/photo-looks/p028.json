@@ -1,0 +1,126 @@
+{
+ "id": "p028",
+ "seconds": 4.643,
+ "usage": {
+  "input": 6007,
+  "output": 755
+ },
+ "pills": [
+  {
+   "x": 0.333,
+   "y": 0.108,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "gray"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.619,
+   "y": 0.143,
+   "imprintSides": [
+    "C74"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.847,
+   "y": 0.248,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.093,
+   "y": 0.263,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.175,
+   "y": 0.456,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.163,
+   "y": 0.659,
+   "imprintSides": [],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.881,
+   "y": 0.71,
+   "imprintSides": [
+    "C74"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.237,
+   "y": 0.809,
+   "imprintSides": [
+    "C74"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.741,
+   "y": 0.88,
+   "imprintSides": [
+    "C74"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

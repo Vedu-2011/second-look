@@ -1,0 +1,136 @@
+{
+ "id": "p045",
+ "seconds": 5.32,
+ "usage": {
+  "input": 6007,
+  "output": 789
+ },
+ "pills": [
+  {
+   "x": 0.46,
+   "y": 0.238,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.2,
+   "y": 0.529,
+   "imprintSides": [
+    "10"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.365,
+   "y": 0.58,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.095,
+   "y": 0.604,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.885,
+   "y": 0.602,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.685,
+   "y": 0.659,
+   "imprintSides": [
+    "CR 250"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.815,
+   "y": 0.717,
+   "imprintSides": [
+    "10"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.12,
+   "y": 0.803,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.666,
+   "y": 0.859,
+   "imprintSides": [
+    "LUPIN"
+   ],
+   "imprintConfidence": 0.7,
+   "colors": [
+    "pink"
+   ],
+   "colorConfidence": 0.6,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

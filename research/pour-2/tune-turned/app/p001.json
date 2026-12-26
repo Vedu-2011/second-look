@@ -1,0 +1,407 @@
+{
+ "id": "p001",
+ "sha256": "627dffe666a49621514b8aeec5ca3a0ca3973a5434f3639e7dc916227b2a4ef5",
+ "seconds": 25.603,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 332
+  },
+  {
+   "input": 2370,
+   "output": 511
+  },
+  {
+   "input": 2370,
+   "output": 663
+  },
+  {
+   "input": 2370,
+   "output": 332
+  },
+  {
+   "input": 2370,
+   "output": 622
+  },
+  {
+   "input": 2370,
+   "output": 772
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 695
+  },
+  {
+   "input": 2370,
+   "output": 869
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 704
+  },
+  {
+   "input": 2370,
+   "output": 987
+  },
+  {
+   "input": 2370,
+   "output": 989
+  }
+ ],
+ "failures": [
+  "One independent second read only"
+ ],
+ "tips": [],
+ "decision": "UNSURE",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.09226190476190477,
+    "y": 0.17768959435626103,
+    "width": 0.046957671957671955,
+    "height": 0.06040564373897707
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "S/A 25"
+   ],
+   "printConfidence": 0.45,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says S/A 25).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.45,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "S/A 25"
+    ],
+    "secondImprint": [
+     "25"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4298941798941799,
+    "y": 0.19091710758377425,
+    "width": 0.045965608465608467,
+    "height": 0.06261022927689594
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "S/ 25"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say SA 25, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says S/ 25).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "S/ 25"
+    ],
+    "secondImprint": [
+     "25"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.33564814814814814,
+    "y": 0.2619047619047619,
+    "width": 0.046957671957671955,
+    "height": 0.06172839506172839
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "logo"
+   ],
+   "printConfidence": 0.2,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.6064814814814815,
+    "y": 0.47883597883597884,
+    "width": 0.045304232804232805,
+    "height": 0.06261022927689594
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "S/A 25"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says S/A 25).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "S/A 25"
+    ],
+    "secondImprint": [
+     "25"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6749338624338624,
+    "y": 0.49867724867724866,
+    "width": 0.045965608465608467,
+    "height": 0.06261022927689594
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "S/ 25"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say SA 25, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says S/ 25).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.4,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "S/ 25"
+    ],
+    "secondImprint": [
+     "5/ 25"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.3915343915343915,
+    "y": 0.6618165784832452,
+    "width": 0.046957671957671955,
+    "height": 0.06172839506172839
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "logo"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7863756613756614,
+    "y": 0.6741622574955908,
+    "width": 0.046296296296296294,
+    "height": 0.06172839506172839
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "9/ 25"
+   ],
+   "printConfidence": 0.45,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say SA 25, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 9/ 25).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.45,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "9/ 25"
+    ],
+    "secondImprint": [
+     "S/V 25"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.8948412698412699,
+    "y": 0.6851851851851852,
+    "width": 0.046296296296296294,
+    "height": 0.06261022927689594
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "G"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says G)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.4540343915343915,
+    "y": 0.8196649029982364,
+    "width": 0.045965608465608467,
+    "height": 0.06172839506172839
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "25"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "SA;25",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 25).",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "25"
+    ],
+    "secondImprint": [
+     "25"
+    ]
+   }
+  }
+ ]
+}

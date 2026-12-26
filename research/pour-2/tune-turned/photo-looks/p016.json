@@ -1,0 +1,128 @@
+{
+ "id": "p016",
+ "seconds": 5.713,
+ "usage": {
+  "input": 6007,
+  "output": 786
+ },
+ "pills": [
+  {
+   "x": 0.763,
+   "y": 0.162,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.325,
+   "y": 0.311,
+   "imprintSides": [
+    "2 MG"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.651,
+   "y": 0.288,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.857,
+   "y": 0.291,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.657,
+   "y": 0.476,
+   "imprintSides": [
+    "2 MG"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.888,
+   "y": 0.489,
+   "imprintSides": [
+    "2 MG"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.157,
+   "y": 0.676,
+   "imprintSides": [
+    "2 MG"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.404,
+   "y": 0.774,
+   "imprintSides": [
+    "2 MG"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.682,
+   "y": 0.771,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.95
+  }
+ ]
+}

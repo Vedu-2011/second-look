@@ -16,6 +16,7 @@ import { oneRegionsToRead, pileCrop, pilePills, pilesToRead, PILE_READ_UNITS, re
 import { oddOnesOut } from "./lookalike";
 import { lookAtPhoto, pairPhotoReadings, type PhotoReader } from "./photo-look";
 import { neighbourSupport } from "./neighbours";
+import { withoutMakerOnlyMatches } from "./maker-mark";
 import { disagrees, hasPrint, settleThree, settleTwo, standing, withUncertainPrint } from "./two-readings";
 import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottle } from "./segment";
 import type { BottleClump, BottleEvent, BottlePill, BottleResult } from "./types";
@@ -99,7 +100,7 @@ export async function runBottleCheck(
   const separate = await readAndCheck(label, segmented, segmented.crops.map((_, i) => i), new Map(), resolved, send, dependencies, onUsage, budget, look);
   const regions = await readOneRegions(label, segmented, separate.length, resolved, dependencies, onUsage, budget, look);
   const piled = await readPiles(bottleImage, label, regions.segmented, separate.length + regions.pills.length, resolved, dependencies, onUsage, budget);
-  const pills = applyConsensus(annotatePills([...separate, ...regions.pills, ...piled.pills]), piled.clumps);
+  const pills = applyConsensus(annotatePills(withoutMakerOnlyMatches([...separate, ...regions.pills, ...piled.pills])), piled.clumps);
   return { kind: "bottle", label, pills, clumps: piled.clumps, decision: decideBottle(pills, piled.clumps), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage };
 }
 
@@ -385,6 +386,7 @@ export async function runBottleFollowUp(
     pills = annotatePills(verified.map((p, i) => kept.get(i) ?? { ...p, reread: true }));
     read.push(...carriedIndices);
   }
+  pills = annotatePills(withoutMakerOnlyMatches(pills));
   // Pills found again keep their first-photo numbers; the list reads in number order.
   const numbering = keepNumbers(previous, { image: segmented.image, boxes: pills.map((p) => p.box) });
   pills = applyConsensus(pills.map((p, i) => ({ ...p, number: numbering.numbers[i] })).sort((a, b) => a.number - b.number), clumps, unresolvedRegions);

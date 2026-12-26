@@ -1,0 +1,231 @@
+{
+ "sl:read:5158095b8b379df1f42179a0793c245a74e66101a2110b0ffa5d54574baa68cc:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.6,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:c01fc4cbc3cfd6b9581ed583ef008944edebd41f1af65daed41e63d7baf672e4:0": {
+  "imprintSides": [
+   "K13"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:25a593800c792e29f60630eaa766dfc55befddfa280fb4590ad554786b7e6f10:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare",
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:61d10df1088f74c62c92924fa99392479996a73f515c7eba7fd91664d41951c7:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "guess": null
+ },
+ "sl:read:cb6ccf39fdb7094685dd524e64380062ea2799c1988bcc15db90e902d5499db6:0": {
+  "imprintSides": [
+   "CW"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare",
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:46a78153b5ccbd29d92f6908e15d0341d2923d1d4a7c6da9a8089b355bb4d322:0": {
+  "imprintSides": [
+   "A3"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b55e017200b2abd349bb1f8be1bfd66f075fc1bc1ca661adfa6972ab45d9d2ce:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "guess": null
+ },
+ "sl:read:c7498dce8818e1748beb25441c743675b092d6b636f35cb0cc3bd1bd703b3605:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare",
+   "blur"
+  ],
+  "guess": null
+ },
+ "sl:read:1d26fae1dd861ad0a58fec786084c453ce045c23354cf43668f465a9f17c6dac:0": {
+  "imprintSides": [
+   "CIA"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:478f5e6a92dc3365dbf0ef27e69c586074eed2e39e1f61584fdf44de36599f75:0": {
+  "imprintSides": [
+   "A13"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:29f89187afccc13075f87b23ff23a411102c8cf696b9adb3bec3c91540666b68:0": {
+  "imprintSides": [
+   "A13"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "softgel",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "glare"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:12fb061c9076c31725b7e5e9b82744a6d10a9a0a7323b12c8f7dfe3c01d829a0:0": {
+  "imprintSides": [
+   "5 5 5"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Buspirone hydrochloride",
+   "strength": "5 mg"
+  }
+ }
+}

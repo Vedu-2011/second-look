@@ -1,0 +1,136 @@
+{
+ "id": "p021",
+ "seconds": 7.599,
+ "usage": {
+  "input": 6007,
+  "output": 1179
+ },
+ "pills": [
+  {
+   "x": 0.27,
+   "y": 0.16,
+   "imprintSides": [
+    "West-ward",
+    "3141"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.662,
+   "y": 0.211,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.868,
+   "y": 0.218,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.523,
+   "y": 0.319,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.565,
+   "y": 0.508,
+   "imprintSides": [
+    "West-ward",
+    "3141"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.338,
+   "y": 0.533,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.627,
+   "y": 0.716,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.482,
+   "y": 0.746,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.814,
+   "y": 0.838,
+   "imprintSides": [
+    "West-ward",
+    "3141"
+   ],
+   "imprintConfidence": 0.85,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "colorConfidence": 0.9,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  }
+ ]
+}

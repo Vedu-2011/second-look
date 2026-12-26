@@ -1,0 +1,126 @@
+{
+ "id": "p003",
+ "seconds": 5.512,
+ "usage": {
+  "input": 6007,
+  "output": 755
+ },
+ "pills": [
+  {
+   "x": 0.307,
+   "y": 0.157,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.794,
+   "y": 0.166,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.621,
+   "y": 0.215,
+   "imprintSides": [
+    "C51"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.204,
+   "y": 0.241,
+   "imprintSides": [
+    "C51"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.422,
+   "y": 0.434,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.62,
+   "y": 0.635,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.311,
+   "y": 0.724,
+   "imprintSides": [
+    "C51"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.092,
+   "y": 0.752,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  },
+  {
+   "x": 0.245,
+   "y": 0.79,
+   "imprintSides": [
+    "C51"
+   ],
+   "imprintConfidence": 0.8,
+   "colors": [
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.9
+  }
+ ]
+}

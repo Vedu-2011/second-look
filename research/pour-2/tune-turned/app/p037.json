@@ -1,0 +1,307 @@
+{
+ "id": "p037",
+ "sha256": "cdb895771e088a7341092ff537069d9b6fe4fa4066726243b2b7d6a338295a5b",
+ "seconds": 4.243,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 329
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.40906084656084657,
+    "y": 0.19091710758377425,
+    "width": 0.054563492063492064,
+    "height": 0.09391534391534391
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.36144179894179895,
+    "y": 0.3165784832451499,
+    "width": 0.05886243386243386,
+    "height": 0.08245149911816578
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different shape and color",
+   "warning": "white round vs blue oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.7681878306878307,
+    "y": 0.2985008818342152,
+    "width": 0.07275132275132275,
+    "height": 0.07054673721340388
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "WARFARIN TARO"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say 4 WARFARIN TARO, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says WARFARIN TARO).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": "a different shape",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "WARFARIN TARO"
+    ],
+    "secondImprint": [
+     "WARFARIN",
+     "TARO"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.20634920634920634,
+    "y": 0.4021164021164021,
+    "width": 0.07043650793650794,
+    "height": 0.06922398589065255
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.2906746031746032,
+    "y": 0.5608465608465608,
+    "width": 0.06878306878306878,
+    "height": 0.08156966490299823
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "L"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "These short or partial letters only look alike. We need an exact imprint to confirm this pill. Ask your pharmacist."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.15575396825396826,
+    "y": 0.599647266313933,
+    "width": 0.056216931216931214,
+    "height": 0.09259259259259259
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "4 7"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say 4 WARFARIN TARO, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 4 7)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6630291005291006,
+    "y": 0.5709876543209876,
+    "width": 0.06812169312169312,
+    "height": 0.08465608465608465
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.7847222222222222,
+    "y": 0.576278659611993,
+    "width": 0.04298941798941799,
+    "height": 0.10185185185185185
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "WARFARIN TARO"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say 4 WARFARIN TARO, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says WARFARIN TARO).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": "a different shape",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "WARFARIN TARO"
+    ],
+    "secondImprint": [
+     "WARFARIN",
+     "TARO"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6822089947089947,
+    "y": 0.8108465608465608,
+    "width": 0.062169312169312166,
+    "height": 0.09038800705467372
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "4;WARFARIN;TARO",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

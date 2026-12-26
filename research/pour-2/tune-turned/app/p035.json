@@ -1,0 +1,391 @@
+{
+ "id": "p035",
+ "sha256": "95aba7f4f62a4aead553a7a6859d9ae4ce7abc577903774e354e8f4a0333b9e4",
+ "seconds": 2.196,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "UNSURE",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.6941137566137566,
+    "y": 0.08774250440917107,
+    "width": 0.11011904761904762,
+    "height": 0.15476190476190477
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "P126"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "P126"
+    ],
+    "secondImprint": [
+     "P126"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.45072751322751325,
+    "y": 0.17989417989417988,
+    "width": 0.12103174603174603,
+    "height": 0.13800705467372135
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "500"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "500"
+    ],
+    "secondImprint": [
+     "500"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.19146825396825398,
+    "y": 0.25308641975308643,
+    "width": 0.13690476190476192,
+    "height": 0.09479717813051146
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "500"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "500"
+    ],
+    "secondImprint": [
+     "500"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7440476190476191,
+    "y": 0.31746031746031744,
+    "width": 0.06613756613756613,
+    "height": 0.18253968253968253
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "P126"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "P126"
+    ],
+    "secondImprint": [
+     "P126"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.1974206349206349,
+    "y": 0.5022045855379189,
+    "width": 0.13690476190476192,
+    "height": 0.09126984126984126
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "500"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "500"
+    ],
+    "secondImprint": [
+     "500"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.6458333333333334,
+    "y": 0.4964726631393298,
+    "width": 0.09358465608465609,
+    "height": 0.1728395061728395
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "500"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "500"
+    ],
+    "secondImprint": [
+     "500"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7890211640211641,
+    "y": 0.5264550264550265,
+    "width": 0.1259920634920635,
+    "height": 0.1283068783068783
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "P126"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "P126"
+    ],
+    "secondImprint": [
+     "P126"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.09325396825396826,
+    "y": 0.7341269841269841,
+    "width": 0.06944444444444445,
+    "height": 0.18253968253968253
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "505"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say P 126 500, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 505).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "505"
+    ],
+    "secondImprint": [
+     "005"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.5363756613756614,
+    "y": 0.6688712522045855,
+    "width": 0.10714285714285714,
+    "height": 0.1591710758377425
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "P126"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oblong",
+   "expected": "P126;500",
+   "matched": "Cefuroxime 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefuroxime 500 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "P126"
+    ],
+    "secondImprint": [
+     "P126"
+    ]
+   }
+  }
+ ]
+}

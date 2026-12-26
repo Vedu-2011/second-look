@@ -1,0 +1,139 @@
+{
+ "id": "p046",
+ "seconds": 5.646,
+ "usage": {
+  "input": 6007,
+  "output": 840
+ },
+ "pills": [
+  {
+   "x": 0.182,
+   "y": 0.172,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.517,
+   "y": 0.15,
+   "imprintSides": [
+    "Lilly 3238",
+    "18 mg"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.246,
+   "y": 0.307,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.402,
+   "y": 0.31,
+   "imprintSides": [
+    "Lilly 3238",
+    "18 mg"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.2,
+   "y": 0.612,
+   "imprintSides": [
+    "Lilly 3238",
+    "18 mg"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.639,
+   "y": 0.621,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.4,
+   "y": 0.7,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.693,
+   "y": 0.77,
+   "imprintSides": [
+    "Lilly 3238",
+    "18 mg"
+   ],
+   "imprintConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  },
+  {
+   "x": 0.562,
+   "y": 0.829,
+   "imprintSides": [],
+   "imprintConfidence": 0.9,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "colorConfidence": 0.95,
+   "shape": "capsule",
+   "shapeConfidence": 0.97
+  }
+ ]
+}

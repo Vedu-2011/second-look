@@ -1,0 +1,207 @@
+{
+ "sl:read:e09f91934f7cb6d1159cd157d02b6602956d76858bf618e05b1a08e9222e09a0:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:81558baf3a5c0b3c496f6354f0ca526acb28512e3e72e141eac70e35abe77961:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:f43515ddb2cf96a50f5cfe324700375d1cb6a2662a4909563fa2e7f1221b4f5b:0": {
+  "imprintSides": [
+   "ZOVIRAX"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "pentagon",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zovirax (acyclovir)"
+  }
+ },
+ "sl:read:1bf5d7474ba365a4ac6e7fc67ada1b0cb95778ce54c7dd69b72806d9197c8808:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:2a1e7f75b5c8163407b1c5a8631376c613bcfdf86609de79e4d0b7ac8b1ce76c:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "capsule",
+  "shapeConfidence": 0.9,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:9531af054c45f562d34c7ecb467a539fe87198116322c5cc50dcc0ddb454ad1e:0": {
+  "imprintSides": [
+   "logo 2407"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:dff693ee4e6ed11e27665eeb09f3d8b24f6471b88885611f5edf99b31ba911a2:0": {
+  "imprintSides": [
+   "logo 2407"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:9877ee4cd3f6ffd4417c0afdfb3bdca9f4c22c52a4699a2b6d24eec9f9d3cebd:0": {
+  "imprintSides": [
+   "logo 2407"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ce6b421310b300fa47e72bca239864b1b95e8be4b5bfd9dfcfb1aeff3a476057:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.85,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "guess": null
+ },
+ "sl:read:ed990a6bde8ba22b2b6f117c6328ae6a88861cddab5a6de6ce1f12ab199a9c95:0": {
+  "imprintSides": [
+   "logo 2407"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:569ad94cc8533a50de002a8c9515811b27dfe25563b28cccf9d28cf96bb0b7d0:0": {
+  "imprintSides": [
+   "logo 2407"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "black"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

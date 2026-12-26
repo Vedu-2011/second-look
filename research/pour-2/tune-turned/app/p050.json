@@ -1,0 +1,325 @@
+{
+ "id": "p050",
+ "sha256": "7999573e7dc4a27841b3cef2be22db3570b53b6c8c01e43e328b714219394481",
+ "seconds": 4.909,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 365
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.3333333333333333,
+    "y": 0.1763668430335097,
+    "width": 0.06613756613756613,
+    "height": 0.10846560846560846
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5347222222222222,
+    "y": 0.19444444444444445,
+    "width": 0.06547619047619048,
+    "height": 0.10890652557319223
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.4441137566137566,
+    "y": 0.4210758377425044,
+    "width": 0.06349206349206349,
+    "height": 0.10934744268077601
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "K13"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says K13).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "K13"
+    ],
+    "secondImprint": [
+     "A13"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7966269841269841,
+    "y": 0.4775132275132275,
+    "width": 0.07175925925925926,
+    "height": 0.09832451499118165
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.5625,
+    "y": 0.5529100529100529,
+    "width": 0.09689153439153439,
+    "height": 0.09391534391534391
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "5 5 5"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Ergocalciferol 1.25 mg the FDA lists has \"5 5 5\" on it. We checked 53 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "5 5 5"
+    ],
+    "secondImprint": [
+     "5",
+     "5",
+     "5"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.19246031746031747,
+    "y": 0.6199294532627866,
+    "width": 0.0710978835978836,
+    "height": 0.09567901234567901
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "CW"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says CW).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.3,
+    "firstImprint": [
+     "CW"
+    ],
+    "secondImprint": [
+     "CIA"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3382936507936508,
+    "y": 0.6287477954144621,
+    "width": 0.07506613756613757,
+    "height": 0.09259259259259259
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "A3"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says A3).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.4,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "A3"
+    ],
+    "secondImprint": [
+     "A13"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.8191137566137566,
+    "y": 0.6252204585537919,
+    "width": 0.0667989417989418,
+    "height": 0.1027336860670194
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.48743386243386244,
+    "y": 0.7063492063492064,
+    "width": 0.082010582010582,
+    "height": 0.08597883597883597
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "green"
+   ],
+   "shape": "oval",
+   "expected": "A3",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}
