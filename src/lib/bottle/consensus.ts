@@ -17,7 +17,9 @@ export function applyConsensus(input: readonly BottlePill[], clumps: readonly Bo
   const references = new Set(confirmed.map(p => canonical(imprintOf(p))));
   if (references.size !== 1 || ![...references][0]) return pills;
   const tokens = tokenizeImprint(imprintOf(confirmed[0]));
-  const targets = [...tokens, tokens.join(''), [...tokens].reverse().join('')];
+  // Two numbers glued the other way round ("226393" for "93;2263") may be another print, so only a side with letters may come first.
+  const turnedRound = tokens.filter(t => /\d/.test(t)).length < 2 ? [[...tokens].reverse().join('')] : [];
+  const targets = [...tokens, tokens.join(''), ...turnedRound];
   // Literal contiguous fragments only, with NO look-alike-character folding. IB1 cannot support IB200.
   const consistent = (p: BottlePill) => p.result.pill.imprintSides.map(normalizeToken).filter(Boolean).every(s => targets.some(t => t.includes(s)));
   if (pills.some(p => p.doubleRead?.agreed === false || !consistent(p))) return pills;

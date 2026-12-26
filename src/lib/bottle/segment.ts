@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { stillFormat } from "@/lib/still-photo";
-import { isOneBigPill, isOneFaintPill } from "./lone-pill";
+import { isFlatBlock, isOneBigPill, isOneFaintPill } from "./lone-pill";
 import type { BottleClump, NormalizedBox, PillFeatures, PillOutline } from "./types";
 
 export const MAX_BOTTLE_PILLS = 20;
@@ -67,12 +67,24 @@ function morph(src: Uint8Array, w: number, h: number, dilate: boolean) {
   return out;
 }
 type Point = [number, number];
-function hullArea(points: Point[]) {
+function hullOf(points: Point[]): Point[] {
   points.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const cross = (a: Point, b: Point, c: Point) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
   const half = (ps: Point[]) => { const out: Point[] = []; for (const p of ps) { while (out.length > 1 && cross(out.at(-2)!, out.at(-1)!, p) <= 0) out.pop(); out.push(p); } return out; };
   const top = half(points), bottom = half([...points].reverse()); top.pop(); bottom.pop();
-  const hull = [...top, ...bottom];
+  return [...top, ...bottom];
+}
+/** How much of its tightest rectangle, turned any way, a silhouette fills (1 = a perfect rectangle). */
+function rectangleFill(hull: readonly Point[], area: number): number {
+  const sizes = Array.from({ length: 90 }, (_, degrees) => {
+    const cos = Math.cos(degrees * Math.PI / 180), sin = Math.sin(degrees * Math.PI / 180);
+    const across = hull.map(([x, y]) => x * cos + y * sin), along = hull.map(([x, y]) => y * cos - x * sin);
+    // A pixel is one wide, so a run from 0 to 9 is ten long.
+    return (Math.max(...across) - Math.min(...across) + 1) * (Math.max(...along) - Math.min(...along) + 1);
+  });
+  return area / Math.max(1, Math.min(...sizes));
+}
+function polygonArea(hull: readonly Point[]): number {
   return Math.abs(hull.reduce((s, p, i) => { const q = hull[(i + 1) % hull.length]; return s + p[0] * q[1] - p[1] * q[0]; }, 0)) / 2;
 }
 function fillHoles(mask: Uint8Array, w: number, h: number) {
@@ -186,7 +198,7 @@ function measure(pixels: Int32Array, w: number, labs: Float32Array, n: number): 
   const length = 4 * Math.sqrt(major), width = 4 * Math.sqrt(minor);
   return { length, width, aspect: length / width, area: c / n, lab: ch.map((v) => Math.round(median(v) * 10) / 10) as [number, number, number] };
 }
-type Component = { x: number; y: number; width: number; height: number; area: number; solidity: number; neck: boolean; edge: boolean; pixels: Int32Array };
+type Component = { x: number; y: number; width: number; height: number; area: number; solidity: number; rectFill: number; neck: boolean; edge: boolean; pixels: Int32Array };
 const CROP_MARGIN = 0.08, FAINT_CROP_MARGIN = 0.35;
 const toBox = (p: Component, w: number, h: number, image: { width: number; height: number }, margin = CROP_MARGIN) => {
   const pad = Math.max(4, Math.round(Math.max(p.width, p.height) * margin));
@@ -243,8 +255,8 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
       for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < n && mask[j] && !seen[j]) { seen[j] = 1; queue[tail++] = j; }
     }
     if (tail < minArea) continue;
-    const hull = hullArea([...rows].flatMap(([y, [a, b]]) => [[a, y], [b, y]] as Point[]));
-    components.push({ x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1, area: tail, solidity: tail / Math.max(1, hull), neck: hasNeck(queue, tail, w), edge: minX <= edge || minY <= edge || maxX >= w - edge || maxY >= h - edge, pixels: queue.slice(0, tail) });
+    const hull = hullOf([...rows].flatMap(([y, [a, b]]) => [[a, y], [b, y]] as Point[]));
+    components.push({ x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1, area: tail, solidity: tail / Math.max(1, polygonArea(hull)), rectFill: rectangleFill(hull, tail), neck: hasNeck(queue, tail, w), edge: minX <= edge || minY <= edge || maxX >= w - edge || maxY >= h - edge, pixels: queue.slice(0, tail) });
   }
   // Another surface along a side of the photo (the table past the towel, a plate rim) runs along that side.
   // It is background, not a pill; but if such surfaces cover much of the photo, the background is too busy.
@@ -263,7 +275,7 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
   const inside = objects.filter((c) => !c.edge);
   // Only part of a faint pill stood out, so its crop gets a wider margin to hold the whole pill.
   const faint = inside.filter((c) => !thin(c) && isOneFaintPill(c, components, typical));
-  const touching = inside.filter((c) => !faint.includes(c) && (c.neck || (c.area > typical * 2.2 && !isOneBigPill(c)) || c.solidity < 0.91 || thin(c)));
+  const touching = inside.filter((c) => !faint.includes(c) && (c.neck || (c.area > typical * 2.2 && !isOneBigPill(c)) || c.solidity < 0.91 || thin(c) || isFlatBlock(c, typical)));
   const pills = inside.filter((c) => !touching.includes(c));
   options.diagnostics?.({ threshold, typical, pills, touching, cutoffs, surfaces: surfaces.length, ignoredAtEdge: objects.filter((c) => c.edge && !cutoffs.includes(c)).length });
   if (!pills.length && !touching.length && !cutoffs.length) throw new SegmentationError("none", "We couldn't find any separate pills.");

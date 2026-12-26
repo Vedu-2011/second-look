@@ -81,10 +81,7 @@ function covers(fda: string[], pill: string[]) {
 
 function sameJoined(fda: string[], pill: string[]) {
   // "I 2" read as two tokens vs FDA "I2" (or the other way round).
-  const a = fda.join("");
-  const b = pill.join("");
-  const sort = (xs: string[]) => [...xs].sort().join("");
-  return a === b || sort(fda) === sort(pill);
+  return fda.join("") === pill.join("");
 }
 
 function tokensMatch(fda: string[], pill: string[]) {
@@ -113,20 +110,32 @@ function readingVariants(pillRaw: string | readonly string[] | null | undefined)
 
 /** Pieces this short say nothing about which side came first, so they are never glued together out of order. */
 const MIN_GLUED_PIECE = 2;
+/** A piece of the FDA print, with its place in the record. */
+type Piece = { text: string; at: number };
+/**
+ * Whole pieces glued into one word in another order than the FDA's. "TV7152" for "7152;TV" can only be those two sides.
+ * But when two pieces hold a number the glued word may be another print altogether ("1193" is not "93;11"), so that is never exact.
+ */
+const orderUnclear = (used: readonly Piece[]): boolean =>
+  used.some((piece, i) => i > 0 && piece.at !== used[i - 1].at + 1) && used.filter((piece) => /\d/.test(piece.text)).length > 1;
 /** What is left of the FDA pieces after `word` is spelled from whole pieces, in any order. One answer per way. */
-function spelledFrom(word: string, fda: readonly string[]): string[][] {
-  if (!word) return [[...fda]];
-  return fda.flatMap((piece, i) => piece.length >= MIN_GLUED_PIECE && word.startsWith(piece) ? spelledFrom(word.slice(piece.length), fda.filter((_, k) => k !== i)) : []);
+function spelledFrom(word: string, fda: readonly Piece[], unclear: boolean, used: readonly Piece[] = []): Piece[][] {
+  if (!word) return unclear || !orderUnclear(used) ? [[...fda]] : [];
+  return fda.flatMap((piece, i) => piece.text.length >= MIN_GLUED_PIECE && word.startsWith(piece.text) ? spelledFrom(word.slice(piece.text.length), fda.filter((_, k) => k !== i), unclear, [...used, piece]) : []);
 }
-/** True when the reading is made only of whole FDA pieces, each used once: "TV7152" or "7152 T V" for "7152;TV". */
-function assembles(fda: readonly string[], pill: readonly string[]): boolean {
+function assemblesFrom(fda: readonly Piece[], pill: readonly string[], unclear: boolean): boolean {
   if (!pill.length) return true;
   const joined = pill.some((_, n) => {
-    const at = fda.indexOf(pill.slice(0, n + 1).join(""));
-    return at >= 0 && assembles(fda.filter((_f, k) => k !== at), pill.slice(n + 1));
+    const at = fda.findIndex((piece) => piece.text === pill.slice(0, n + 1).join(""));
+    return at >= 0 && assemblesFrom(fda.filter((_f, k) => k !== at), pill.slice(n + 1), unclear);
   });
-  return joined || spelledFrom(pill[0], fda).some((rest) => assembles(rest, pill.slice(1)));
+  return joined || spelledFrom(pill[0], fda, unclear).some((rest) => assemblesFrom(rest, pill.slice(1), unclear));
 }
+/**
+ * True when the reading is made only of whole FDA pieces, each used once: "TV7152" or "7152 T V" for "7152;TV".
+ * `unclear` also takes numbers glued in another order, which is never enough for a pass.
+ */
+const assembles = (fda: readonly string[], pill: readonly string[], unclear = false): boolean => assemblesFrom(fda.map((text, at) => ({ text, at })), pill, unclear);
 
 /** Compare what we read on the pill with an FDA imprint. Side order and separators don't matter. */
 export function compareImprint(
@@ -142,6 +151,8 @@ export function compareImprint(
   if (tokensMatch(fda, pill)) return { result: "exact", partial };
   const same = readingVariants(pillRaw).find((v) => v.length > 0 && (tokensMatch(fda, v) || assembles(fda, v)));
   if (same) return { result: "exact", partial: same.join("").length < fda.join("").length };
+  const glued = readingVariants(pillRaw).find((v) => v.length > 0 && assembles(fda, v, true));
+  if (glued) return { result: "close", partial: glued.join("").length < fda.join("").length, requiresExact: true };
   if (!fold) return { result: "none", partial: false };
   const foldAll = (tokens: readonly string[]): string[] => tokens.map(foldConfusables);
   if (tokensMatch(foldAll(fda), foldAll(pill))) {
@@ -154,7 +165,7 @@ export function compareImprint(
     return { result: "close", partial };
   }
   // Look-alike characters AND another order: two loose steps at once, so it is never enough for a pass.
-  const alike = readingVariants(pillRaw).find((v) => v.length > 0 && assembles(foldAll(fda), foldAll(v)));
+  const alike = readingVariants(pillRaw).find((v) => v.length > 0 && assembles(foldAll(fda), foldAll(v), true));
   if (alike) return { result: "close", partial: alike.join("").length < fda.join("").length, requiresExact: true };
   return { result: "none", partial: false };
 }

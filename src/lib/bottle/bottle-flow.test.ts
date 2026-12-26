@@ -114,11 +114,13 @@ describe("fresh review regressions", () => {
     readings[FACE_DOWN] = { ...(recorded.g12 as PillReading), imprintSides: [], imprintConfidence: 0 };
     const first = await check(await spread({ 4: { color: FACE_DOWN } }));
     reads.mockClear();
-    // Pill 2 replaced by an indistinguishable silhouette, but its actual imprint differs.
-    reads.mockImplementationOnce(async () => structuredClone(recorded.g12 as PillReading))
-      .mockImplementationOnce(async () => structuredClone(recorded.amoxicillin93 as PillReading));
+    // Pill 2 replaced by an indistinguishable silhouette, but its actual imprint differs, in the close-up and in the extra look at it.
+    const replaced = structuredClone(recorded.amoxicillin93 as PillReading), normal = reads.getMockImplementation()!;
+    reads.mockImplementationOnce(async () => structuredClone(recorded.g12 as PillReading)).mockImplementationOnce(async () => replaced);
+    for (let pill = 3; pill <= 10; pill++) reads.mockImplementationOnce(normal);
+    reads.mockImplementationOnce(async () => replaced);
     const second = await runBottleFollowUp(first, await spread(), async () => {}, () => {}, deps());
-    expect(reads).toHaveBeenCalledTimes(10);
+    expect(reads).toHaveBeenCalledTimes(11); // Ten pills, and one more look at the 93: one maker's print is close to it.
     expect(second!.decision.verdict).toBe("MISMATCH");
     expect(second!.pills[1].result.verdict).toBe("MISMATCH");
   });
@@ -139,7 +141,8 @@ describe("fresh review regressions", () => {
     reads.mockClear();
     readings[AMOXICILLIN] = { ...(recorded.amoxicillin93 as PillReading), imprintSides: ["2263"], imprintConfidence: .9 };
     const second = await runBottleFollowUp(first, photo, async () => {}, () => {}, deps());
-    expect(reads).toHaveBeenCalledTimes(1); expect(second!.followUp?.reread).toEqual([5]);
+    expect(reads).toHaveBeenCalledTimes(2); // The 2263 is close to one maker's print, so it gets one more look.
+    expect(second!.followUp?.reread).toEqual([5]);
     expect(second!.pills[4].result.pill.imprintSides).toEqual(["93", "2263"]);
     expect(second!.pills[4].result.identifiedAs?.title).toContain("Amoxicillin");
     expect(second!.decision.verdict).toBe("MISMATCH");

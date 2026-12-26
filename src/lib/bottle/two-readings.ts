@@ -92,7 +92,8 @@ const makerOnly = (p: PillReading, versions: readonly string[]): boolean => stan
 
 /** Two readings that differ in a character, yet both say plainly that this is not the label's print. */
 function bothForeign(a: PillReading, b: PillReading, versions: readonly string[]): boolean {
-  if (Math.min(a.imprintConfidence, b.imprintConfidence) < CAN_DISAGREE || [a, b].some((p) => standing(p, versions) !== "foreign")) return false;
+  // Two bad looks that differ are not proof: together they must be as sure as two looks that agree on a foreign print.
+  if (Math.min(a.imprintConfidence, b.imprintConfidence) < CAN_DISAGREE || a.imprintConfidence + b.imprintConfidence < FLOOR.foreign.sum - ROUNDING || [a, b].some((p) => standing(p, versions) !== "foreign")) return false;
   const [x, y] = [joined(a.imprintSides), joined(b.imprintSides)];
   return Math.min(x.length, y.length) >= 2 && (x.includes(y) || y.includes(x) || editDistance(x, y) * 3 <= Math.max(x.length, y.length));
 }
@@ -117,10 +118,25 @@ export function settleTwo(close: PillReading, photo: PillReading, versions: read
   return null;
 }
 
-/** With a third, independent reading: two that agree win, unless the one left out was itself sure of something else. */
+/** What was read fits a listed version, so agreeing on it leads towards green. */
+const listed = (p: PillReading, versions: readonly string[]): boolean => ["whole", "side"].includes(standing(p, versions));
+/** `more` holds every piece of `less`, so nothing in `less` argues with it. */
+const holds = (more: PillReading, less: PillReading): boolean => compareImprint(more.imprintSides, less.imprintSides, false).result === "exact";
+/**
+ * The reading left out speaks against the pair that agrees. Towards red it must itself be sure. Towards green much less is
+ * enough: a print the pair doesn't have, read about as well as the weaker of the two, keeps the pill at "can't tell".
+ */
+function speaksAgainst(out: PillReading, a: PillReading, b: PillReading, versions: readonly string[]): boolean {
+  if (!hasPrint(out) || sameReading(a, out)) return false;
+  if (!listed(a, versions)) return out.imprintConfidence >= IMPRINT_MIN_CONFIDENCE;
+  if (holds(a, out) || (holds(out, a) && listed(out, versions))) return false;
+  return out.imprintConfidence >= Math.min(CAN_DISAGREE, a.imprintConfidence, b.imprintConfidence);
+}
+
+/** With a third, independent reading: two that agree win, unless the one left out speaks against them. */
 export function settleThree(close: PillReading, photo: PillReading, third: PillReading, versions: readonly string[], odd = false): Settled {
   const all = [{ a: close, b: photo, out: third }, { a: close, b: third, out: photo }, { a: photo, b: third, out: close }];
-  const pair = all.find(({ a, b, out }) => sameReading(a, b) && !makerOnly(a, versions) && sureTogether(a, b, versions, odd) && !(hasPrint(out) && out.imprintConfidence >= IMPRINT_MIN_CONFIDENCE && !sameReading(a, out)));
+  const pair = all.find(({ a, b, out }) => sameReading(a, b) && !makerOnly(a, versions) && sureTogether(a, b, versions, odd) && !speaksAgainst(out, a, b, versions));
   if (pair) return agreedOn(pair.a, close, pair.a, pair.b);
   const foreign = hasPrint(third) && [photo, close].find((p) => hasPrint(p) && bothForeign(p, third, versions));
   // A red from readings that differ needs all three to be off the label, or nothing readable in the one left out.
@@ -129,12 +145,22 @@ export function settleThree(close: PillReading, photo: PillReading, third: PillR
   return uncertain(close, third, false);
 }
 
-/** The photo reading speaks clearly against the close-up, so the close-up can't settle it alone. */
+/**
+ * The photo reading speaks clearly against the close-up, so the close-up can't settle it alone. Seeing less of the same print
+ * is no argument ("TAP" beside "TAP, PREVACID 30"). Seeing MORE is one, unless all of it is on one listed version.
+ */
 export const disagrees = (close: PillReading, photo: PillReading | null, versions: readonly string[]): boolean =>
-  hasPrint(close) && hasPrint(photo) && photo.imprintConfidence >= CAN_DISAGREE && !sameReading(close, photo) && !contains(close, photo) &&
+  hasPrint(close) && hasPrint(photo) && photo.imprintConfidence >= CAN_DISAGREE && !sameReading(close, photo) &&
+  !holds(close, photo) && !(holds(photo, close) && listed(photo, versions)) &&
   !(standing(close, versions) === "foreign" && standing(photo, versions) === "foreign");
-/** One reading is a whole part of the other ("TAP" and "TAP, PREVACID 30"): less was seen, nothing different. */
-const contains = (a: PillReading, b: PillReading): boolean => [[a, b], [b, a]].some(([x, y]) => compareImprint(x.imprintSides, y.imprintSides, false).result === "exact");
 
-export const withUncertainPrint = (close: PillReading, photo: PillReading): Settled => uncertain(close, photo, sameReading(close, photo));
+/** A print one slip from a listed version and on none of them: red on one look alone would often be our own misreading. */
+export const needsSecondLook = (p: PillReading, versions: readonly string[]): boolean =>
+  hasPrint(p) && standing(p, versions) === "nearMiss" && versions.every((raw) => compareImprint(raw, p.imprintSides).result === "none");
+
+/** `failed`: one more look was asked for and never came back, so nothing else may stand in for it. */
+export const withUncertainPrint = (close: PillReading, photo: PillReading, failed = false): Settled => {
+  const settled = uncertain(close, photo, sameReading(close, photo));
+  return failed ? { ...settled, evidence: { ...settled.evidence, agreed: false, failed: true } } : settled;
+};
 export const printKey = (p: PillReading): string => tokenizeImprint(p.imprintSides).sort().join("|");

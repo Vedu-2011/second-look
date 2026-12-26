@@ -17,7 +17,7 @@ import { oddOnesOut } from "./lookalike";
 import { lookAtPhoto, pairPhotoReadings, type PhotoReader } from "./photo-look";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
-import { disagrees, hasPrint, settleThree, settleTwo, standing, withUncertainPrint } from "./two-readings";
+import { disagrees, hasPrint, needsSecondLook, settleThree, settleTwo, standing, withUncertainPrint } from "./two-readings";
 import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottle } from "./segment";
 import type { BottleClump, BottleEvent, BottlePill, BottleResult } from "./types";
 
@@ -171,6 +171,9 @@ type OneSettled = { reading: PillReading; evidence?: DoubleRead; note?: string }
  */
 async function settle(close: PillReading, photo: PillReading | null, crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, resolved: ResolvedLabelData, onUsage: ReadOptions["onUsage"], odd = false): Promise<OneSettled> {
   const versions = printsOf(resolved), onePill = close.pillVisible !== false && !close.multiplePills;
+  // A sure look at a print one slip from the label is still one look: red needs a second sure one that says the same.
+  const nearMiss = onePill && close.imprintConfidence >= IMPRINT_MIN_CONFIDENCE && needsSecondLook(close, versions);
+  if (nearMiss && !hasPrint(photo)) return confirmPrint(close, crop, reader, budget, versions, onUsage, odd);
   if (!hasPrint(photo) || (!hasPrint(close) && photo.imprintConfidence < WORTH_ANOTHER_LOOK)) {
     const second = await secondRead(close, crop, reader, budget, resolved, onUsage);
     return second ?? { reading: close };
@@ -178,16 +181,22 @@ async function settle(close: PillReading, photo: PillReading | null, crop: Buffe
   if (!hasPrint(close)) {
     // Only the whole photo shows a print. Read the close-up again; until a close-up shows it too, nothing is settled.
     const third = onePill ? await readAgain(crop, reader, budget, onUsage) : null;
-    if (hasPrint(third)) return settleThree(close, photo, third, versions, odd);
+    if (third !== "failed" && hasPrint(third)) return settleThree(close, photo, third, versions, odd);
     return ["whole", "side"].includes(standing(photo, versions)) ? { reading: close } : withUncertainPrint(close, photo);
   }
   const two = settleTwo(close, photo, versions, odd);
   if (two) return two;
   const against = disagrees(close, photo, versions);
-  if (!against && close.imprintConfidence >= IMPRINT_MIN_CONFIDENCE) return { reading: close };
+  if (!against && !nearMiss && close.imprintConfidence >= IMPRINT_MIN_CONFIDENCE) return { reading: close };
   if (Math.max(close.imprintConfidence, photo.imprintConfidence) < WORTH_ANOTHER_LOOK) return withUncertainPrint(close, photo);
   const third = await readAgain(crop, reader, budget, onUsage);
-  return third ? settleThree(close, photo, third, versions, odd) : withUncertainPrint(close, photo);
+  return third && third !== "failed" ? settleThree(close, photo, third, versions, odd) : withUncertainPrint(close, photo, third === "failed");
+}
+/** The photo shows no print, so the enlarged close-up is the only second look a near miss can get. */
+async function confirmPrint(close: PillReading, crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, versions: readonly string[], onUsage: ReadOptions["onUsage"], odd: boolean): Promise<OneSettled> {
+  const again = await readAgain(crop, reader, budget, onUsage);
+  if (!again || again === "failed") return withUncertainPrint(close, unreadablePill(), again === "failed");
+  return settleTwo(close, again, versions, odd) ?? withUncertainPrint(close, again);
 }
 /** An independent reading of the same close-up, enlarged. One attempt only. */
 async function enlargedRead(crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, onUsage: ReadOptions["onUsage"]): Promise<PillReading> {
@@ -195,13 +204,13 @@ async function enlargedRead(crop: Buffer, reader: NonNullable<BottleDependencies
   const transformed = await secondReadImage(crop);
   return reader({ mediaType: "image/png", base64: transformed.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, turns: "between", beforeAttempt: async () => { if (++attempt > 1) throw new Error("One independent second read only"); } });
 }
-/** A third reading, when the close-up and the whole photo leave a print open. Null when there is none to have. */
-async function readAgain(crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, onUsage: ReadOptions["onUsage"]): Promise<PillReading | null> {
+/** A third reading, when the close-up and the whole photo leave a print open. Null when the extra looks are used up. */
+async function readAgain(crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, onUsage: ReadOptions["onUsage"]): Promise<PillReading | "failed" | null> {
   if (budget.extras >= MAX_EXTRA_READS) return null;
   budget.extras++;
   await budget.reserve(budget.planned + budget.extras);
   try { return await enlargedRead(crop, reader, onUsage); }
-  catch (error) { if (stops(error)) throw error; return null; }
+  catch (error) { if (stops(error)) throw error; return "failed"; }
 }
 /** One independent second reading of a borderline crop (2x upscale), within the per-request extra-read cap. */
 async function secondRead(reading: PillReading, crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, resolved: ResolvedLabelData, onUsage: ReadOptions["onUsage"]): Promise<{ reading: PillReading; evidence: DoubleRead } | null> {

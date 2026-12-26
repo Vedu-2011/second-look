@@ -7,6 +7,7 @@ import type { ImageInput } from "@/lib/ai/client";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
+import { secondReadImage } from "./double-read";
 import { keepNumbers } from "./match-positions";
 import { segmentBottle } from "./segment";
 import { layout, type ScenePill } from "./test-scenes";
@@ -35,6 +36,8 @@ describe("Vedhanth's real metformin bottle (pills.jpg → pills-flipped.jpg)", (
   const learn = async (photo: Buffer) => {
     const s = await segmentBottle(photo), yellowest = s.features.reduce((best, f, i) => (f.lab[2] > s.features[best].lab[2] ? i : best), 0);
     s.crops.forEach((c, i) => byCrop.set(c.toString("base64"), i === yellowest ? NINETY_THREE : G12));
+    // The extra look at the 93 gets the same crop, enlarged. It reads the same.
+    byCrop.set((await secondReadImage(s.crops[yellowest])).toString("base64"), NINETY_THREE);
     return yellowest;
   };
   const reads = vi.fn(async (image: ImageInput) => { const r = byCrop.get(image.base64); if (!r) throw new Error("Unknown crop"); return structuredClone(r); });
