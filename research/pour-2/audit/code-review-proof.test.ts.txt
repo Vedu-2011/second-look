@@ -1,0 +1,97 @@
+import { expect, it, vi } from "vitest";
+import { appendFileSync } from "node:fs"; const log = (...a: any[]) => appendFileSync(process.env.OUT!, a.map((x) => typeof x === "string" ? x : JSON.stringify(x)).join(" ") + "\n");
+import recorded from "@/lib/bottle/__fixtures__/real-readings.json";
+import { layout } from "@/lib/bottle/test-scenes";
+vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
+vi.mock("@/lib/fda/rxnav", async (original) => {
+  const real = (await import("@/lib/fda/__fixtures__/real-demo.json")).default as any;
+  return { ...(await original<any>()), lookupNdc: async (ndc: string) => ({ product: real.products[ndc] ?? null, ambiguous: false }),
+    drugGroup: async (rxcui: string) => Object.values(real.groups).find((g: any) => g.generic.rxcui === rxcui || g.members.some((m: any) => m.rxcui === rxcui)) ?? null, approximateTerm: async () => null };
+});
+const { runBottleCheck } = await import("@/lib/bottle/check-bottle");
+const { compareImprint } = await import("@/lib/match/imprint");
+const { segmentBottle } = await import("@/lib/bottle/segment");
+const real = (await import("@/lib/fda/__fixtures__/real-demo.json")).default as any;
+const ndcOf = (p: string) => Object.keys(real.products).find((k) => real.products[k]?.imprintRaw === p)!;
+const G12 = { ndc: ndcOf("G;12"), drugName: "Metformin HCl", strength: "1,000 mg", form: "tablet" };
+const AMOX = { ndc: ndcOf("93;2263"), drugName: "Amoxicillin", strength: "500 mg", form: "tablet" };
+const base = recorded.g12 as any;
+const says = (p: string[], c: number, extra: any = {}) => ({ ...structuredClone(base), imprintSides: p, imprintConfidence: c, ...extra });
+const spot = (i: number) => ({ cx: 160 + (i % 3) * 330, cy: 300 + Math.floor(i / 3) * 360 });
+async function run(name: string, label: any, good: any, close: any, photo: any, third?: any) {
+  const image = await layout(Array.from({ length: 6 }, (_, i) => ({ ...spot(i), rx: 60, ry: 33 })), { gradient: true });
+  const { width = 0, height = 0 } = await (await import("sharp")).default(image).metadata();
+  let asked = 0, extra = 0;
+  const r = await (runBottleCheck as any)({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label, checkAnyway: true,
+    readPill: async (_: any, o: any) => { if (o.maxRetries === 0) { extra++; if (!third) throw new Error("x"); return structuredClone(third); } return structuredClone(++asked === 4 ? close : good); },
+    readPhoto: async () => ({ pills: Array.from({ length: 6 }, (_, i) => { const p = i === 3 ? photo : good; return { x: spot(i).cx / width, y: spot(i).cy / height, imprintSides: p.imprintSides, imprintConfidence: p.imprintConfidence, colors: p.colors, colorConfidence: p.colorConfidence, shape: p.shape ?? "", shapeConfidence: p.shapeConfidence }; }) }) });
+  const p = r.pills[3];
+  log(`${name}\n   pill: ${p.result.verdict} conf ${p.result.pill.imprintConfidence} consensus ${!!p.consensus} | bottle: ${r.decision.verdict} | extra reads ${extra} | others ${r.pills.map((q: any) => q.result.verdict).join(",")}\n   ${p.result.reasons.join(" / ").slice(0, 400)}`);
+  return p;
+}
+const amox = says(["93", "2263"], 0.9);
+it("A", async () => {
+  await run("A1 amox close 93 .8, photo 93/1174 .95", AMOX, amox, says(["93"], .8), says(["93", "1174"], .95));
+  await run("A2 metf close 12 .8, photo 12/XYZ 999 .95", G12, says(["G", "12"], .9), says(["12"], .8), says(["12", "XYZ 999"], .95));
+  await run("A3 amox close 93 .8, photo 1174 .95 (control)", AMOX, amox, says(["93"], .8), says(["1174"], .95));
+});
+it("B", async () => {
+  const g = says(["G", "12"], .9);
+  await run("B1 close G 13 .65, photo G 12 .36, third G 12 .6", G12, g, says(["G", "13"], .65), says(["G", "12"], .36), says(["G", "12"], .6));
+  await run("B2 close FH1 .69, photo G 12 .36, third G 12 .6", G12, g, says(["FH1"], .69), says(["G", "12"], .36), says(["G", "12"], .6));
+  await run("B3 close FH1 .69, photo G 12 .5, third G 12 .5", G12, g, says(["FH1"], .69), says(["G", "12"], .5), says(["G", "12"], .5));
+  await run("B4 close G12 .5, photo TYLENOL .69, third G 12 .5", G12, g, says(["G", "12"], .5), says(["TYLENOL 500"], .69), says(["G", "12"], .5));
+});
+it("C", async () => {
+  for (const [a, b] of [["30;A2", ["A230"]], ["93;11", ["1193"]], ["93;2263", ["226393"]], ["54;27", ["2754"]], ["10;325", ["32510"]]] as const) log("C", a, b, JSON.stringify(compareImprint(a, b as any)));
+  await run("C1 amox all fine but pill 4 2263 93 glued reversed", AMOX, amox, says(["226393"], .9), says(["226393"], .9));
+});
+it("D", async () => {
+  const g = says(["G", "12"], .9), blank = says([], .9);
+  await run("D1 close G12 .5, photo blank .9, second fails", G12, g, says(["G", "12"], .5), blank);
+  await run("D2 close G12 .5, photo blank, second blank", G12, g, says(["G", "12"], .5), blank, says([], .2));
+  await run("D3 close 12 .5, photo blank, second fails", G12, g, says(["12"], .5), blank);
+  await run("D4 close G12 .55, photo G12 .1", G12, g, says(["G", "12"], .55), says(["G","12"], .1), says(["FH1"], .45));
+});
+it("F foreign", async () => {
+  const g = says(["G", "12"], .9);
+  await run("R1 close 21 9 .5 photo 219 .. right pill", G12, g, says(["C12"], .5), says(["CJ2"], .5));
+  await run("R2 close 'ZI D' .5 / 'ZID' .5 (G12 upside down)", G12, g, says(["ZIG"], .5), says(["ZI5"], .5));
+});
+it("E", async () => {
+  const rects = (n: number, w: number, h: number) => layout([...Array.from({ length: 6 }, (_, i) => ({ cx: 160 + (i % 3) * 330, cy: 150 + Math.floor(i / 3) * 200, rx: w, ry: h, rect: true })), { cx: 500, cy: 720, rx: w, ry: h * n, rect: true }]);
+  // n flush bars drawn as separate shapes with tiny corner radius
+  const sharp = (await import("sharp")).default;
+  const flush = async (n: number, r: number, vert = true) => { const W = 120, H = 60; let s = ""; for (let i = 0; i < 6; i++) s += `<rect x="${100 + (i % 3) * 330}" y="${120 + Math.floor(i / 3) * 200}" width="${W}" height="${H}" rx="${r}" fill="#f2f0ea"/>`;
+    for (let k = 0; k < n; k++) s += vert ? `<rect x="440" y="${600 + k * H}" width="${W}" height="${H}" rx="${r}" fill="#f2f0ea"/>` : `<rect x="${300 + k * W}" y="650" width="${W}" height="${H}" rx="${r}" fill="#f2f0ea"/>`;
+    return sharp(Buffer.from(`<svg width="1200" height="1000"><rect width="100%" height="100%" fill="#2f2f33"/>${s}</svg>`)).png().toBuffer(); };
+  for (const n of [2, 3, 4]) for (const r of [2, 5, 8, 12]) { const s = await segmentBottle(await flush(n, r)); log(`E n=${n} r=${r}: numbered ${s.boxes.length}, clumps ${s.clumps.map((c: any) => c.kind + ":" + c.relativeArea)}, areas ${s.features.map((f: any) => f.relativeArea.toFixed(2))}`); }
+});
+it("E2E", async () => {
+  const sharp = (await import("sharp")).default; const W = 120, H = 60; let s = "";
+  for (let i = 0; i < 6; i++) s += `<rect x="${100 + (i % 3) * 330}" y="${120 + Math.floor(i / 3) * 200}" width="${W}" height="${H}" rx="5" fill="#f2f0ea"/>`;
+  for (let k = 0; k < 3; k++) s += `<rect x="440" y="${600 + k * H}" width="${W}" height="${H}" rx="5" fill="#f2f0ea"/>`;
+  const image = await sharp(Buffer.from(`<svg width="1200" height="1000"><rect width="100%" height="100%" fill="#2f2f33"/>${s}</svg>`)).png().toBuffer();
+  const g = says(["G", "12"], .9);
+  for (const multi of [false, true]) { let piles = 0; const r = await (runBottleCheck as any)({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: G12, checkAnyway: true, n: 0, readPill: async (im: any) => { const m = await sharp(Buffer.from(im.base64, "base64")).metadata(); return { ...structuredClone(g), multiplePills: multi && m.height! > m.width! }; }, readPhoto: async () => ({ pills: [] }), readPillGroup: async () => { piles++; throw new Error("pile"); } });
+  log(`E2E multi=${multi}: pills ${r.pills.map((p: any) => p.result.verdict + (p.odd ? "*odd" : "") + (p.appearanceWarning ? "*warn" : ""))} clumps ${r.clumps.length} pileReads ${piles} bottle ${r.decision.verdict} | ${r.pills.at(-1).odd} ${JSON.stringify(r.pills.at(-1).appearanceWarning)}`); }
+});
+it("RIGHT", async () => {
+  const c = says([], .2);
+  await run("RP1 amox close 9226 .5 photo 922 .5", AMOX, amox, says(["9226"], .5), says(["922"], .5), says(["93", "2263"], .6));
+  await run("RP2 amox close E922 .55 photo E9Z2 .55", AMOX, amox, says(["E922"], .55), says(["E9Z2"], .55), says(["93", "2263"], .6));
+  await run("RP3 amox close 93 7263 / photo 93 2283", AMOX, amox, says(["98", "2253"], .55), says(["98", "2255"], .55), says(["93", "2263"], .6));
+  await run("G1 metf photo GI2 1 score", G12, says(["G", "12"], .9), says(["G", "I", "I2"], .5), says(["GII2"], .5));
+});
+it("LAST", async () => {
+  await run("L1 amox close 93/1174 .65, photo 93 .5, third 93 .7", AMOX, amox, says(["93", "1174"], .65), says(["93"], .5), says(["93"], .7));
+  await run("L2 metf close G12 .6 photo G12 .35", G12, says(["G", "12"], .9), says(["G", "12"], .6), says(["G", "12"], .35), says(["FH1"], .6));
+  await run("L3 metf close 93 7212 .65/photo G12 .. order", G12, says(["G", "12"], .9), says(["12"], .75), says(["12", "93"], .69));
+  let photoCalls = 0;
+  const image = await layout(Array.from({ length: 6 }, (_, i) => ({ ...spot(i), rx: 60, ry: 33 })), { gradient: true });
+  const first = await (runBottleCheck as any)({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: G12, checkAnyway: true, readPill: async () => structuredClone(says(["G", "12"], .9)), readPhoto: async () => { photoCalls++; return { pills: [] }; } });
+  const { runBottleFollowUp } = await import("@/lib/bottle/check-bottle");
+  const seen: number[] = []; let pillCalls = 0;
+  const again = await (runBottleFollowUp as any)({ ...first, unresolvedRegions: 1 }, image, async (n: number) => { seen.push(n); }, () => {}, { checkAnyway: true, readPill: async () => { pillCalls++; return structuredClone(says(["G", "12"], .9)); }, readPhoto: async () => { photoCalls++; return { pills: [] }; } });
+  log(`FOLLOW photoCalls total ${photoCalls}, follow-up pill reads ${pillCalls}, reserved ${seen}, mode ${again.followUp.mode} ${again.decision.verdict}`);
+});

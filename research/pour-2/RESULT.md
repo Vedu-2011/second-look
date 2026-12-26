@@ -4,6 +4,10 @@
 The new Second Look ringed it red in 11. **Safety: neither one called a wrong pill fine** (0 of 18 each, which still allows up to 17.6%).
 Run once, Dec 25, 2026.
 
+**The new code is not ready for release.** After the run, a fresh code reviewer fed it made-up readings and found cases where a wrong pill
+would come out green when the older code says "can't tell". None happened on the 30 new pours or in the saved tuning answers on the old
+ones, but they must be closed first. See "Mistakes found after the freeze".
+
 The new app rings the wrong pill in 61% of pours. The old app did in 40%, but on other pours, and the ranges overlap. So this test does not prove the change helped.
 
 Both new columns use the same model (`claude-sonnet-5-5`), the same 30 photos and the same typed label. The rules, the code and every photo's
@@ -84,11 +88,21 @@ FDA record splits the print into "7;5".
   strength do (hydrochlorothiazide with triamterene, ibuprofen 400 mg, hyoscyamine 0.125 mg). The hyoscyamine tablet has the same print in p065 and p081.
 - This is not medical advice and not proof that either one is safe.
 
-## A mistake I found after the freeze
+## Mistakes found after the freeze
 
-All four false reds were close to the FDA print. The app has a rule for that: a close print may only go red when both looks are
-sure. But when the close-up is sure and the whole-photo look is not, the code skips the rule (`settle` in `src/lib/bottle/check-bottle.ts`).
-I did not fix it here, because nothing may change after the freeze. The fix needs new pours to prove it.
+I fixed none of these here, because nothing may change after the freeze. The fixes need new pours to prove them.
+
+**Ways a wrong pill could come out green** (made-up readings, [proof script](audit/code-review-proof.test.ts.txt)):
+
+1. Two weak looks that agree on the label's print beat a close-up that was almost sure it saw something else. Example: label "G;12", close-up
+   "FH1" at 0.69, the other two "G 12" at 0.36 and 0.6. The app says match. The older code says "can't tell".
+2. The same can happen with half a print. Label "93;2263", close-up "93 / 1174" at 0.65, the other two only "93". "93" is just the maker's code.
+3. Same-looking pills can stand in for a second look that failed, even when the whole-photo look saw no print on that pill.
+4. When the close-up reads "93" and the whole-photo look reads "93 / 1174", the extra number is ignored and the app says match. The older
+   code also says match here, but it never had the second look.
+
+**Why right pills went red:** all four false reds were close to the FDA print. The app has a rule for that: a close print may only go red when both
+looks are sure. But when the close-up is sure and the whole-photo look is not, the code skips the rule (`settle` in `src/lib/bottle/check-bottle.ts`).
 
 ## Rebuild every number for $0
 
