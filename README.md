@@ -73,7 +73,9 @@ The builder applies orientation, resizes to 1600px, strips EXIF, runs the same l
 
 `/check` opens on **Check my pills**. Photograph the label, then pour the pills onto something dark, like a towel or plate, and spread them out. Code finds and numbers every pill (no AI), the Sonnet reader transcribes a close-up of each pill and takes one look at the whole photo (up to 5 unclear pills get one more look), and the deterministic FDA engine checks each one. If the looks disagree in a way that matters, the answer is "can't tell".
 
-- **Red** if any pill doesn't match, read from either side ("93" alone or "2263" alone is enough). Naming what the wrong pill is needs both sides.
+- **Red** if any pill doesn't match. One side is enough for that. Naming what the wrong pill is needs both sides.
+- **Can't tell** when the print could also be on another medicine: only the maker's name or number ("93" on its own), one or two characters, only a strength, or a print that is just nearly the label's ("850" for "B50", "25" for "2.5").
+- **We may have missed a pill**: the look at the whole photo read a print that is on no numbered pill and not on the label's medicine. The bottle is never called fine then.
 - **Looks different**: code compares each pill's size, shape and color with the other pills in the same photo. An odd one out is never green and is the first pill we ask about.
 - **Writing face-down**: a pill that looks like the confirmed ones but shows no writing isn't confirmed. We ask you to flip just that pill, at most 3 at a time.
 - **Touching pills** are read together as a pile, at most 3 piles, and a photo with a pile can say "Looks right" but never the full match. Pills cut off at the edge, or that nobody could read, are circled and never counted as checked.
