@@ -22,15 +22,18 @@ A change to how a pill is read, matched or decided after this test means RELEASE
   `scripts/pour-test/1-pick-products.mts` with seed 20261226, under the first test's rules (`research/pour/PROTOCOL.md`, "Pours").
   The list is `products.json`. Four of the medicines were also in an earlier pour, but from another maker, so the pill itself is new.
 - **Cutting and building.** Same code as the first test: `2b-cut-pills.py` and `3-build-pours.py`, building seed 20261226.
-  CUTNOTE
-- SHA-256 of `key.json`: `KEYSHA`. Every photo's SHA-256 is in `pours-sha256.txt`, and matches the key. The scripts refuse any
+  7 of the 96 cutouts were wrong (part of the pill lost, or shadow kept), seen by eye on a sheet of all 96, and were cut
+  again from hand-drawn boxes (`hand-boxes.json`). For two of them, both sides of one pill, the pill finder had cropped half the
+  pill away, so the crop was redrawn by hand too (`hand-crops.json`, `2c-crop-by-hand.py`). I did not look up which pour or role
+  those photos had. Then I looked at 10 of the 30 finished pours and found no cutout mistakes.
+- SHA-256 of `key.json`: `b124b0e324d1ca3d251899a5678a8d9dabf1887390baf29c8116eb270e21e134`. Every photo's SHA-256 is in `pours-sha256.txt`, and matches the key. The scripts refuse any
   other photo.
 
 ## The two columns
 
 Same model for both, `claude-sonnet-5-5`, and the same prompts as pour-2. Same typed label: medicine name, strength and NDC.
 
-1. **Second Look, final code**: `src/` at this commit (git tree `SRCTREE`), run by `scripts/pour-test/4-run-app.mts`.
+1. **Second Look, final code**: `src/` at this commit (git tree `0e53fbb7dc27132192434555fc89181326dd0713`), run by `scripts/pour-test/4-run-app.mts`.
 2. **Plain AI**: the same one question, word for word (`plain-prompt.ts`, SHA-256
    `54472303a4a873481c1456e1f538a1c7393eaff5767f516a54e20a92831938cc`).
 
