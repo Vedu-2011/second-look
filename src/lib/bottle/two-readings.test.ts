@@ -91,7 +91,7 @@ describe("pills that look and read the same", () => {
   const evidence = { agreed: true, firstConfidence: 0.7, secondConfidence: 0.7, firstImprint: ["607"], secondImprint: ["607"] };
   const sure = { reading: read(0.8, "607"), evidence, features: features(90), photo: read(0.8, "607") };
   const last = (pill: Parameters<typeof neighbourSupport>[0][number], n = 2): number => neighbourSupport([...Array.from({ length: n }, () => sure), pill], LABEL).at(-1)!.reading.imprintConfidence;
-  const own = { reading: read(0.55, "607"), features: features(90), photo: read(0.4, "607") };
+  const own = { reading: read(0.55, "607"), features: features(90), photo: read(0.5, "607") };
 
   it("two of them back a pill's own weaker print", () => expect(last(own)).toBe(0.7));
   it("one is not enough", () => expect(last(own, 1)).toBe(0.55));
@@ -105,6 +105,7 @@ describe("pills that look and read the same", () => {
   it("they never stand in for a second look that saw no print, only guessed at it, or failed", () => {
     expect(last({ ...own, photo: read(0.2) })).toBe(0.55);
     expect(last({ ...own, photo: read(0.1, "607") })).toBe(0.55);
+    expect(last({ ...own, photo: read(0.49, "607") })).toBe(0.55);
     expect(last({ ...own, evidence: { ...evidence, failed: true } })).toBe(0.55);
     expect(last({ ...own, evidence: { ...evidence, agreed: false, failed: true } })).toBe(0.55);
   });

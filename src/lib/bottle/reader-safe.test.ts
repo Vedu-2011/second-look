@@ -90,6 +90,14 @@ describe("a wrong pill never comes out as a match", () => {
     ["the photo read it weakly, the extra look fails", { close: says(0.55, "G", "12"), photo: says(0.36, "G", "12") }],
   ])("same-looking pills never stand in for a second look: %s", async (_name, looks) => expectCantTell(await metformin(looks)));
 
+  it.each<[string, Looks | undefined, Looks | undefined]>([
+    ["a poor close-up of the whole print", { close: says(0.35, "G", "12"), photo: says(0.6, "G", "12") }, undefined],
+    ["a poor whole-photo look at the whole print", { close: says(0.6, "G", "12"), photo: says(0.49, "G", "12") }, undefined],
+    ["a poor extra look", { close: says(0.6, "G", "12"), photo: BLANK, third: says(0.45, "G", "12") }, undefined],
+    ["a poor whole-photo look at one side", undefined, { close: says(0.69, "2263"), photo: says(0.45, "2263") }],
+    ["a poor close-up of one side", undefined, { close: says(0.4, "2263"), photo: says(0.9, "2263") }],
+  ])("a look under 0.5 is a guess, so it can't be half of a match: %s", async (_name, onMetformin, onAmoxicillin) => expectCantTell(onMetformin ? await metformin(onMetformin) : await amoxicillin(onAmoxicillin!)));
+
   it.each([["30;A2", "A230"], ["93;11", "1193"], ["93;2263", "226393"], ["54;27", "2754"], ["10;325", "32510"]])("two numbers of %s glued the other way round, %s, may be another print", (listed, read) =>
     expect(compareImprint(listed, [read])).toMatchObject({ result: "close", requiresExact: true }));
   it("so a pill that reads that way is not a match, and the pills around it don't vouch for it", async () =>
@@ -142,7 +150,7 @@ describe("what still works", () => {
     expect(got.pill.result.verdict).toBe("MISMATCH");
     expect(got.extra).toBe(0);
   });
-  it("two fair looks at the label's whole print are a match", async () => expect((await metformin({ close: says(0.6, "G", "12"), photo: says(0.36, "G", "12") })).pill.result.verdict).toBe("MATCH"));
+  it("two fair looks at the label's whole print are a match", async () => expect((await metformin({ close: says(0.5, "G", "12"), photo: says(0.5, "G", "12") })).pill.result.verdict).toBe("MATCH"));
   it("a poor look at something else doesn't undo two good ones", async () => expect((await metformin({ close: says(0.3, "FH1"), photo: says(0.6, "G", "12"), third: says(0.6, "G", "12") })).pill.result.verdict).toBe("MATCH"));
   it("the extra looks have a limit", () => expect(MAX_EXTRA_READS).toBe(5));
 });

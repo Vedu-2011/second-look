@@ -15,13 +15,15 @@ export type Settled = { reading: PillReading; evidence: Evidence; note?: string 
 const UNSURE_AT = 0.69;
 /** A reading below this is a guess. It can't argue with another reading. */
 const CAN_DISAGREE = 0.5;
+/** A look below this is a guess, so it can never be half of a match. */
+export const MATCH_LOOK = 0.5;
 /** Two readings of one print, neither of them sure. How sure they must be together, by what the print would prove. */
 const FLOOR = {
   /** The whole print of a listed version. Two looks landing on it by luck is unlikely. */
-  whole: { low: 0.35, sum: 0.95 },
+  whole: { low: MATCH_LOOK, sum: 2 * MATCH_LOOK },
   /** One side of a listed version, or a single character: one look must clear the engine's bar by itself. */
-  side: { low: 0.35, sum: 1.05, high: IMPRINT_MIN_CONFIDENCE },
-  oneCharacter: { low: 0.5, sum: 1.1, high: IMPRINT_MIN_CONFIDENCE },
+  side: { low: MATCH_LOOK, sum: 1.05, high: IMPRINT_MIN_CONFIDENCE },
+  oneCharacter: { low: MATCH_LOOK, sum: 1.1, high: IMPRINT_MIN_CONFIDENCE },
   /** On no version at all. This one leads to red. */
   foreign: { low: 0.4, sum: 1.1 },
   /** One slip away from a listed version (609 for 607). Both looks must be sure, or it may be our mistake. */
