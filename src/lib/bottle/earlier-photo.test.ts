@@ -2,7 +2,7 @@
 // check, with the pills moved between the photos (so nothing is kept by position). Readings are made up; FDA records are real.
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import type { AiPhotoReading, AiPillGroupReading } from "@/lib/ai/schemas";
+import type { AiFlags, AiPhotoReading, AiPillGroupReading } from "@/lib/ai/schemas";
 import type { ReadOptions } from "@/lib/ai/client";
 import type { DrugGroup } from "@/lib/fda/rxnav";
 import type { Product } from "@/lib/fda/types";
@@ -58,7 +58,9 @@ async function snap(spots: readonly Spot[], close: readonly PillReading[], previ
     return structuredClone(close[i]);
   };
   const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: [...spots.map((s, i) => asPhoto(photo[i], s.cx / width, s.cy / height)), ...(stray ? [asPhoto(stray.reading, stray.x, stray.y)] : [])] });
-  const dependencies = { label: LABEL, checkAnyway: true, prepared, readPill, readPhoto };
+  // The AI's own answer says nothing against any pill. Without an answer, no blank pill may be called the same as the rest.
+  const readFlags = async (): Promise<AiFlags> => ({ pills: spots.map((s) => ({ x: s.cx / width, y: s.cy / height, print: "", answer: "cant_tell" as const })) });
+  const dependencies = { label: LABEL, checkAnyway: true, prepared, readPill, readPhoto, readFlags };
   const result = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
     : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
   if (!result) throw new Error("No result");

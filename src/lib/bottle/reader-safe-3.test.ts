@@ -3,7 +3,7 @@
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReadOptions } from "@/lib/ai/client";
-import type { AiPhotoReading } from "@/lib/ai/schemas";
+import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import type { DrugGroup } from "@/lib/fda/rxnav";
 import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
@@ -50,7 +50,9 @@ async function check({ close, photo, stray, shift = 0, label = LABEL, previous }
     return { x, y, imprintSides, imprintConfidence, colors: colors as AiPhotoReading["pills"][number]["colors"], colorConfidence, shape: shape ?? "", shapeConfidence };
   };
   const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: [...photo.map((reading, i) => placed({ reading, x: spot(i).cx / width, y: spot(i).cy / height + shift })), ...(stray ? [placed(stray)] : [])] });
-  const dependencies = { label, checkAnyway: true, readPill, readPhoto };
+  // The AI's own answer says nothing against any pill. Without an answer, no blank pill may be called the same as the rest.
+  const readFlags = async (): Promise<AiFlags> => ({ pills: Array.from({ length: PILLS }, (_, i) => ({ x: spot(i).cx / width, y: spot(i).cy / height, print: "", answer: "cant_tell" as const })) });
+  const dependencies = { label, checkAnyway: true, readPill, readPhoto, readFlags };
   const result: Known = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
     : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
   if (!result) throw new Error("No result");

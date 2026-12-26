@@ -3,6 +3,7 @@
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AiBudgetError, type ImageInput } from "@/lib/ai/client";
+import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { layout, type ScenePill } from "./test-scenes";
@@ -23,8 +24,16 @@ const LABEL = { ndc: "70010-065", drugName: "Metformin HCl", strength: "1,000 mg
 const WHITE = "#f2f0ea", FACE_DOWN = "#eeeeee", AMOXICILLIN = "#efe2b8";
 const spot = (i: number) => ({ cx: 160 + (i % 5) * 220, cy: 300 + Math.floor(i / 5) * 360 });
 /** Ten pills in two rows; `change` restyles some of them. Colors tell the stand-in reader which reading to return. */
-const spread = (change: Record<number, Partial<ScenePill>> = {}, move: (p: ScenePill) => ScenePill = (p) => p) =>
-  layout(Array.from({ length: 10 }, (_, i) => move({ ...spot(i), rx: 60, ry: 33, color: WHITE, ...change[i + 1] })), { gradient: true });
+const spread = async (change: Record<number, Partial<ScenePill>> = {}, move: (p: ScenePill) => ScenePill = (p) => p) => {
+  const pills = Array.from({ length: 10 }, (_, i) => move({ ...spot(i), rx: 60, ry: 33, color: WHITE, ...change[i + 1] })), photo = await layout(pills, { gradient: true });
+  const { width = 1, height = 1 } = await sharp(photo).metadata();
+  drawn = pills.map((p) => ({ x: p.cx / width, y: p.cy / height }));
+  return photo;
+};
+/** Where the last drawn photo's pills are. Both looks at the whole photo answer for every one of them, and say nothing for or against it. */
+let drawn: { x: number; y: number }[] = [];
+const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: drawn.map((at) => ({ ...at, imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0 })) });
+const readFlags = async (): Promise<AiFlags> => ({ pills: drawn.map((at) => ({ ...at, print: "", answer: "cant_tell" as const })) });
 
 let readings: Record<string, PillReading> = {};
 const standIn = async (image: ImageInput): Promise<PillReading> => {
@@ -36,9 +45,9 @@ const standIn = async (image: ImageInput): Promise<PillReading> => {
 };
 const reads = vi.fn(standIn);
 // No recorded pile readings: a pile read fails here, so that region stays "Not read".
-const deps = () => ({ label: LABEL, readPill: reads, readPillGroup: async () => { throw new Error("no recorded pile reading"); } });
+const deps = () => ({ label: LABEL, readPhoto, readFlags, readPill: reads, readPillGroup: async () => { throw new Error("no recorded pile reading"); } });
 const check = async (photo: Buffer) => (await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, photo, async () => {}, () => {}, deps()))!;
-beforeEach(() => { reads.mockClear(); readings = { [WHITE]: recorded.g12 as PillReading }; });
+beforeEach(() => { drawn = []; reads.mockClear(); readings = { [WHITE]: recorded.g12 as PillReading }; });
 
 describe("a wrong pill is caught from either side (recorded readings)", () => {
   it('"93" face up among G 12 metformin: the bottle is red', async () => {
