@@ -9,8 +9,9 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { CacheTokens, ImageInput, ReadOptions } from "../../src/lib/ai/client";
 import { requestReadCache } from "../../src/lib/ai/read-cache";
+import { FLAG_MAX_TOKENS } from "../../src/lib/ai/prompts/flag-pills";
 import type { AiPhotoReading } from "../../src/lib/ai/schemas";
-import { readPhoto, readPill, readPillGroup } from "../../src/lib/ai/readers";
+import { readFlags, readPhoto, readPill, readPillGroup } from "../../src/lib/ai/readers";
 import { runBottleCheck } from "../../src/lib/bottle/check-bottle";
 import { captureCoaching } from "../../src/lib/bottle/coaching";
 import { bottleDisplayState } from "../../src/lib/bottle/display";
@@ -56,6 +57,7 @@ async function check(pour: KeyPour): Promise<void> {
     prepared, checkAnyway: true, label: { ndc: pour.labelNdc, drugName: pour.labelName },
     readPill: cache("pill", metered(readPill, 1200)), readPillGroup: cache("group", metered(readPillGroup, 4000)),
     readPhoto: existsSync(lookFile) ? async () => readJson<AiPhotoReading>(lookFile) : cache("photo", metered(readPhoto, 4000)),
+    readFlags: (image, options, about) => cache(`flags:${JSON.stringify(about)}`, metered((i, o) => readFlags(i, o, about), FLAG_MAX_TOKENS))(image, options),
   });
   if (trouble) throw trouble;
   if (!result) { save({ retake: events.find((e) => e.type === "retake")?.code ?? "no result" }); return; }
@@ -63,7 +65,7 @@ async function check(pour: KeyPour): Promise<void> {
     tips, decision: result.decision.verdict, clumps: result.clumps ?? [],
     pills: result.pills.map((p) => ({ number: p.number, box: p.box, state: bottleDisplayState(p), verdict: p.result.verdict, print: p.result.pill.imprintSides, printConfidence: p.result.pill.imprintConfidence,
       colors: p.result.pill.colors, shape: p.result.pill.shape, expected: p.result.expected?.imprintRaw ?? null, matched: p.result.matchedProduct?.title ?? null, saidToBe: p.result.identifiedAs?.title ?? null,
-      reasons: p.result.reasons, odd: p.odd ?? null, warning: p.appearanceWarning ?? null, fromRegion: p.fromRegion ?? false, fromPile: p.fromPile ?? false, doubleRead: p.doubleRead ?? null })),
+      reasons: p.result.reasons, odd: p.odd ?? null, aiFlag: p.aiFlag ?? false, warning: p.appearanceWarning ?? null, fromRegion: p.fromRegion ?? false, fromPile: p.fromPile ?? false, doubleRead: p.doubleRead ?? null })),
   });
 }
 const pours = pickPours(readJson<Key>(keyFile).pours, count).filter((_, i) => i % Number(parts) === Number(part));

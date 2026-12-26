@@ -17,3 +17,11 @@ A reading that was never saved counts as a failed read (7, 16 and 9 of them).
 Plain AI on the same pours: 40 of 42, 17 of 18 and 18 of 18 wrong pills red, and 36 of 588, 14 of 252 and 0 of 252 right pills falsely red.
 
 Version 1 was kept as written. I made no second try: every line was past the bar, and more changes would only fit these photos better.
+
+## The new question asked for real, on ten old pours
+
+| Try | What | Pours | Wrong pill called fine | Wrong pills red | Right pills falsely red | Cost |
+|---|---|---|---|---|---|---|
+| 2 | version 1, saved readings, the new question asked live | p101 to p110 | 0 of 6 | 5 of 6 | 1 of 84 | $0.23 |
+
+This was to see that the new question works in the app's own path, not to change the rule. Every pill came out the same as in try 1. Nothing was changed after it.

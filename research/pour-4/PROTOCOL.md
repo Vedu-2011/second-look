@@ -38,3 +38,39 @@ On fresh pours: wrong pill called fine = 0. Wrong pills red at least 8 of 18. Ri
 ## Practice
 
 Only pours p001 to p130. Every try goes in `TRIES.md`, passes and failures, with its cost.
+
+## The scored run: rules, written and committed before either AI saw these pours
+
+**READY YES only if all three lines of the bar are true.** Only the red answer "Doesn't match" counts as red. If fewer than 30 pours can be
+used, the same shares rule: 8 of 18, and 9 of 252. A change to how a pill is read, matched or decided after this run means READY NO,
+unless it can only move a pill away from "matches" or "looks the same".
+
+**Pours**
+
+- **p131 to p160**: 30 new pours. 9 hold a look-alike wrong pill, 9 a different-looking one, 12 are clean.
+- **Pills.** 48 products that no earlier pour used (p001 to p130), and none of their photos either. Picked by `scripts/pour-test/19-pick-fresh-4.mts` with seed
+  20261227, same rules as test 3. 82 were left to pick from. 6 of the medicines were also in an earlier pour, from another maker, so the pill itself is new.
+- **Cutting and building.** Same code as before, building seed 20261227. 8 of the 96 cutouts were wrong (part of the pill lost, or
+  shadow kept), seen by eye on a sheet of all 96, and were cut again from hand-drawn boxes (`hand-boxes.json`). For two of them, both
+  sides of one pill, the crop was redrawn by hand too (`hand-crops.json`). I did not look up which pour or role those photos had. Then I looked at 9
+  of the 30 finished pours and found no cutout mistakes.
+- SHA-256 of `key.json`: `4df6f9a83a24880683bf295e4b3b167180f773e88aa96829e1c9a2c33811404f`. Every photo's SHA-256 is in `pours-sha256.txt`, and matches the key. The scripts refuse any other photo.
+
+**Two columns**, same model (`claude-sonnet-5-5`), same typed label (medicine name, strength, NDC):
+
+1. **Second Look, rule version 1**: `src/` at this commit, git tree `a278af0ddab3d9a35a9574e2523ddec759573fea`, run by `scripts/pour-test/4-run-app.mts`.
+   It asks its own copy of the flag question. It does not see the plain column's answers.
+2. **Plain AI**: the same one question, word for word (`plain-prompt.ts`, SHA-256 `54472303a4a873481c1456e1f538a1c7393eaff5767f516a54e20a92831938cc`).
+
+**Caching, in this test only.** The app column keeps its instructions in Anthropic's five-minute cache. Words, model and settings are the same. The
+live app does not do this. The flag question and plain AI are under the 512 tokens a cache needs, so they are left alone.
+
+**One run.** One scored run per column, four app pours at a time. A saved answer is never asked again. A dropped connection, a rate limit or an
+account problem is not an answer: that pour is picked up again, and readings already paid for are reused. Every other answer counts, bad ones too.
+
+**Money.** $0.23 is spent on practice. This run may spend at most $5.20 for the app and $0.80 for plain AI, dropped requests counted as if billed. If
+money runs out, both columns use only the first 10 or first 20 pours, the most that both finished. If neither finished 10, it is READY NO.
+
+**Scoring.** The first test's code, not changed: `score-lib.ts`, SHA-256 `62b898223dd02969da398dd25ed8c4b19346996db88386addef96541e3f0ca9b`.
+Safety row: wrong pill called fine. Main row: wrong pill ringed red. If plain AI rings more of the 18, the result says so first.
+18 wrong pills is a small number, so the 95% ranges will be wide. Even 0 of 18 called fine still fits a true rate as high as about 18%.
