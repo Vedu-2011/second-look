@@ -1,12 +1,12 @@
 // Step 6: every number in research/pour/RESULT.md, rebuilt from saved answers. No AI, no network, $0.
-// Usage: npx tsx scripts/pour-test/6-score.mts [key.json] [answers dir] [count] [out.json]
+// Usage: npx tsx scripts/pour-test/6-score.mts [key.json] [answers dir] [count or range] [out.json]
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { readJson, saveJson, usdOf, type Key } from "./common";
+import { pickPours, readJson, saveJson, usdOf, type Key } from "./common";
 import { percentile, scoreApp, scorePlain, table, type AppRow, type PlainRow, type Row, type Scored } from "./score-lib";
 
 const [keyFile = "research/pour/key.json", dir = "research/pour/answers", count, out = "research/pour/score.json"] = process.argv.slice(2);
-const key = readJson<Key>(keyFile), pours = key.pours.slice(0, count ? Number(count) : readdirSync(path.join(dir, "app")).filter((f) => f.endsWith(".json")).length);
+const key = readJson<Key>(keyFile), pours = pickPours(key.pours, count ?? String(readdirSync(path.join(dir, "app")).filter((f) => f.endsWith(".json")).length));
 const load = <T extends { sha256: string }>(kind: string): T[] => pours.map((p) => {
   const row = readJson<T>(path.join(dir, kind, `${p.id}.json`));
   if (row.sha256 !== p.sha256) throw new Error(`${kind} ${p.id}: answer is for another photo`);

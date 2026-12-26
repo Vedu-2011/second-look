@@ -1,10 +1,10 @@
 // Step 5: plain AI on the same pours. Same model as the app, the whole photo and the label name, one try each.
-// Usage: tsx 5-run-plain.mts <key.json> <pour dir> <out dir> <cap usd> <count> [at once]
+// Usage: tsx 5-run-plain.mts <key.json> <pour dir> <out dir> <cap usd> <count or range, like 71-100> [at once]
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { getAnthropic } from "../../src/lib/ai/client";
-import { isAccountTrouble, MODEL, prepareEnv, readJson, saveJson, SpendLog, type Key, type KeyPour } from "./common";
+import { isAccountTrouble, MODEL, pickPours, prepareEnv, readJson, saveJson, SpendLog, type Key, type KeyPour } from "./common";
 import { PLAIN_MAX_TOKENS, plainAnswerSchema, plainPrompt, plainTool } from "./plain-prompt";
 
 const [keyFile, pourDir, outDir, cap, count, atOnce = "3"] = process.argv.slice(2);
@@ -31,7 +31,7 @@ async function ask(pour: KeyPour): Promise<void> {
   saveJson(out, { id: pour.id, sha256: pour.sha256, seconds, usage: [{ input: response.usage.input_tokens, output: response.usage.output_tokens }], stop: response.stop_reason, text, answer: parsed.success ? parsed.data : null });
   console.log(new Date().toLocaleTimeString("en-US"), pour.id, "saved, committed $" + log.committed().toFixed(3));
 }
-const todo = readJson<Key>(keyFile).pours.slice(0, Number(count));
+const todo = pickPours(readJson<Key>(keyFile).pours, count);
 let next = 0, trouble: unknown;
 await Promise.all(Array.from({ length: Number(atOnce) }, async () => {
   while (next < todo.length && !trouble) {

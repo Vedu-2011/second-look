@@ -14,6 +14,13 @@ export type KeyPour = { id: string; kind: "alike" | "different" | "none"; labelN
 export type Key = { seed: number; width: number; height: number; pxPerMm: number; pours: KeyPour[] };
 export type PickedProduct = { ndc: string; title: string; imprint: string; colorCodes: Product["colorCodes"]; shape: string | null; sizeMm: number };
 
+/** Which pours to use: "70" is the first 70, "71-100" is p071 to p100. */
+export function pickPours(pours: readonly KeyPour[], which: string): KeyPour[] {
+  const [from, to] = which.includes("-") ? which.split("-").map(Number) : [1, Number(which)];
+  if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to < from) throw new Error(`"${which}" is not a count or a range of pours`);
+  return pours.slice(from - 1, to);
+}
+
 export const readJson = <T,>(file: string): T => JSON.parse(readFileSync(file, "utf8")) as T;
 export function saveJson(file: string, value: unknown): void {
   mkdirSync(path.dirname(file), { recursive: true });

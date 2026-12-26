@@ -1,19 +1,21 @@
 // Step 4: the live app's own path on each pour. Find the pills, read each one, check it against FDA records.
 // The same calls as src/app/api/check-bottle/route.ts, with an in-memory/file store in place of Redis. src/ is not changed.
-// Usage: tsx 4-run-app.mts <key.json> <pour dir> <out dir> <cap usd> <count> [part] [parts]
+// Usage: tsx 4-run-app.mts <key.json> <pour dir> <out dir> <cap usd> <count or range, like 71-100> [part] [parts]
+// A whole-photo look saved in <out dir>/photo-looks is used instead of paying for that pour's look again.
 // Resumable: finished pours are skipped, and readings already paid for in an unfinished pour are reused.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { ImageInput, ReadOptions } from "../../src/lib/ai/client";
 import { requestReadCache } from "../../src/lib/ai/read-cache";
-import { readPill, readPillGroup } from "../../src/lib/ai/readers";
+import type { AiPhotoReading } from "../../src/lib/ai/schemas";
+import { readPhoto, readPill, readPillGroup } from "../../src/lib/ai/readers";
 import { runBottleCheck } from "../../src/lib/bottle/check-bottle";
 import { captureCoaching } from "../../src/lib/bottle/coaching";
 import { bottleDisplayState } from "../../src/lib/bottle/display";
 import { segmentBottle, SegmentationError } from "../../src/lib/bottle/segment";
 import type { BottleEvent } from "../../src/lib/bottle/types";
-import { isAccountTrouble, prepareEnv, readJson, saveJson, SpendLog, type Key, type KeyPour } from "./common";
+import { isAccountTrouble, pickPours, prepareEnv, readJson, saveJson, SpendLog, type Key, type KeyPour } from "./common";
 
 const [keyFile, pourDir, outDir, cap, count, part = "0", parts = "1"] = process.argv.slice(2);
 const READ_DEADLINE_MS = 262_000; // the live route's
@@ -22,7 +24,7 @@ const log = new SpendLog(path.join(outDir, `spend-app-${part}.jsonl`), Number(ca
 type Reader<T> = (image: ImageInput, options: ReadOptions) => Promise<T>;
 
 async function check(pour: KeyPour): Promise<void> {
-  const out = path.join(outDir, "app", `${pour.id}.json`), readsFile = path.join(outDir, "app-reads", `${pour.id}.json`);
+  const out = path.join(outDir, "app", `${pour.id}.json`), readsFile = path.join(outDir, "app-reads", `${pour.id}.json`), lookFile = path.join(outDir, "photo-looks", `${pour.id}.json`);
   if (existsSync(out)) return;
   const photo = readFileSync(path.join(pourDir, `${pour.id}.jpg`));
   if (createHash("sha256").update(photo).digest("hex") !== pour.sha256) throw new Error(`${pour.id}: the photo is not the one in the key`);
@@ -52,6 +54,7 @@ async function check(pour: KeyPour): Promise<void> {
   const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, photo, async () => {}, (e) => events.push(e), {
     prepared, checkAnyway: true, label: { ndc: pour.labelNdc, drugName: pour.labelName },
     readPill: cache("pill", metered(readPill, 1200)), readPillGroup: cache("group", metered(readPillGroup, 4000)),
+    readPhoto: existsSync(lookFile) ? async () => readJson<AiPhotoReading>(lookFile) : cache("photo", metered(readPhoto, 4000)),
   });
   if (trouble) throw trouble;
   if (!result) { save({ retake: events.find((e) => e.type === "retake")?.code ?? "no result" }); return; }
@@ -62,7 +65,7 @@ async function check(pour: KeyPour): Promise<void> {
       reasons: p.result.reasons, odd: p.odd ?? null, warning: p.appearanceWarning ?? null, fromRegion: p.fromRegion ?? false, fromPile: p.fromPile ?? false, doubleRead: p.doubleRead ?? null })),
   });
 }
-const pours = readJson<Key>(keyFile).pours.slice(0, Number(count)).filter((_, i) => i % Number(parts) === Number(part));
+const pours = pickPours(readJson<Key>(keyFile).pours, count).filter((_, i) => i % Number(parts) === Number(part));
 for (const pour of pours) {
   await check(pour);
   console.log(new Date().toLocaleTimeString("en-US"), pour.id, "saved, committed $" + log.committed().toFixed(3));
