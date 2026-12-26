@@ -10,6 +10,7 @@ vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})
 const { runResolvedCheck } = await import("@/lib/check-service");
 const { runBottleCheck } = await import("./check-bottle");
 const { segmentBottle, ONE_PILL_REGION, oneSizedRegion } = await import("./segment");
+const { PHOTO_READ_UNITS } = await import("./photo-look");
 const { oneRegionsToRead, pilesToRead } = await import("./pile");
 const { planFollowUp } = await import("./match-positions");
 const { applyConsensus } = await import("./consensus");
@@ -38,7 +39,7 @@ async function run(regions: { relativeArea: number }[], single: (n: number) => P
 describe("one-pill 'touching' regions", () => {
   it("are read as one pill (1 unit), numbered after the separate pills, and can make the bottle green", async () => {
     const { result, readPillGroup, reserved } = await run([{ relativeArea: 1.1 }], () => read());
-    expect(reserved[0]).toBe(3 + 1); expect(readPillGroup).not.toHaveBeenCalled();
+    expect(reserved[0]).toBe(3 + 1 + PHOTO_READ_UNITS); expect(readPillGroup).not.toHaveBeenCalled();
     expect(result.pills).toHaveLength(4); expect(result.pills[3]).toMatchObject({ number: 4, fromRegion: true });
     expect(result.clumps![0].readAsOne).toBe(true);
     expect(result.decision.verdict).toBe("MATCH");
@@ -55,7 +56,7 @@ describe("one-pill 'touching' regions", () => {
     expect(pilesToRead(clumps)).toEqual([4, 2, 3]);
     expect(pilesToRead(clumps.filter((c) => c.relativeArea! !== 4 && c.relativeArea! !== 3))).toEqual([2, 0]);
     const { readPillGroup, reserved } = await run([{ relativeArea: 2 }, { relativeArea: 1.2 }], () => read());
-    expect(readPillGroup).toHaveBeenCalledTimes(1); expect(reserved[0]).toBe(3 + 1 + 5);
+    expect(readPillGroup).toHaveBeenCalledTimes(1); expect(reserved[0]).toBe(3 + 1 + 5 + PHOTO_READ_UNITS);
   });
   it("the segmenter measures every touching region and crops only the one-pill-sized ones (real user-test pour)", async () => {
     const r = await segmentBottle(await readFile("test-images/real/extra/user-test-ibuprofen-tylenol.jpg"));

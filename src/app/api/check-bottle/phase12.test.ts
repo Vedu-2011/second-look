@@ -11,7 +11,7 @@ vi.mock("@/lib/rate-limit", async (original) => {
   const real = await original<typeof import("@/lib/rate-limit")>();
   return { ...real, consumePreparationLimit: vi.fn(async () => ({ allowed: true, count: 1 })) };
 });
-vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn() }));
+vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(async () => ({ pills: [] })) }));
 vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})), runResolvedCheck: vi.fn() }));
 
 const { POST } = await import("./route");
@@ -129,7 +129,7 @@ describe("more pills from the same bottle", () => {
     expect(readLabel).not.toHaveBeenCalled();
     expect(second.result.photos).toEqual([first.shareId]);
     expect(second.result.pills.map((p: { number: number }) => p.number)).toEqual([1, 2, 3, 4, 5, 6]); // numbers restart per photo
-    expect(hourlyUsedForTests("unknown") - before).toBe(2); // 6 pills = 2 units, like any check
+    expect(hourlyUsedForTests("unknown") - before).toBe(3); // 6 pills and the whole-photo look (5) = 3 units, like any check
     const third = (await events(await POST(checkRequest({ morePillsOf: second.shareId, continuationToken: second.continuationToken }, more)))).at(-1);
     expect(third.result.photos).toEqual([first.shareId, second.shareId]);
     expect((await POST(checkRequest({ morePillsOf: third.shareId, continuationToken: third.continuationToken }, more))).status).toBe(400); // 3 photos at most

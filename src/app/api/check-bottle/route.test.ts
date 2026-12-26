@@ -7,7 +7,7 @@ import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 vi.mock("next/server", () => ({ connection: async () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
 vi.mock("@/lib/rate-limit", async (original) => ({ ...(await original<typeof import("@/lib/rate-limit")>()), consumePreparationLimit: vi.fn(async () => ({ allowed: true, count: 1 })), consumeCheckLimit: vi.fn(async () => ({ allowed: true, count: 1 })) }));
-vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn() }));
+vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(async () => ({ pills: [] })) }));
 vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})), runResolvedCheck: vi.fn() }));
 
 const { POST } = await import("./route");
@@ -48,7 +48,7 @@ describe("POST /api/check-bottle", () => {
     expect(output.filter((e) => e.type === "progress").map((e) => e.completed)).toEqual([0,1,2,3,4,5,6,7,8,9]);
     expect(readLabel).toHaveBeenCalledTimes(1); expect(readPill).toHaveBeenCalledTimes(9); expect(peak).toBe(5); expect(resolveLabelData).toHaveBeenCalledTimes(1);
     expect(vi.mocked(readPill).mock.calls.every((c) => c[1]?.model === "claude-sonnet-5-5")).toBe(true);
-    expect(consumeCheckLimit).toHaveBeenNthCalledWith(1, "unknown", 1); expect(consumeCheckLimit).toHaveBeenNthCalledWith(2, "unknown", 1);
+    expect(consumeCheckLimit).toHaveBeenNthCalledWith(1, "unknown", 1); expect(consumeCheckLimit).toHaveBeenNthCalledWith(2, "unknown", 2); // 9 pills + the whole-photo look (5) = 3 units in all
     const terminal = output.at(-1); expect(terminal.type).toBe("result"); expect(terminal.result.usage).toHaveLength(9);
     const stored = await getBottleResult(terminal.shareId); expect(stored?.result.pills).toHaveLength(9);
     const serialized = JSON.stringify(stored); for (const forbidden of ["base64", "dataUrl", "crops", "bottleImage", "labelImage"]) expect(serialized).not.toContain(forbidden);
@@ -75,8 +75,8 @@ describe("POST /api/check-bottle", () => {
     expect(terminal.result.clumps).toEqual([expect.objectContaining({ kind: "touching", pile: { read: 2, count: 2, countConfidence: 0.9, mayBeHidden: false } })]);
     expect(terminal.result.decision).toMatchObject({ verdict: "LOOKS_RIGHT", title: "The 9 pills we read match your label." });
     expect(terminal.result.decision.instruction).toContain("We read 2 in the pile; a pill hidden under another can't be seen.");
-    // 7 pill reads + 5 for the pile = 12 → 3 check units, reserved before reading.
-    expect(vi.mocked(consumeCheckLimit).mock.calls.at(-1)?.[1]).toBe(2);
+    // 7 pill reads + 5 for the pile + 5 for the whole-photo look = 17 → 4 check units, reserved before reading.
+    expect(vi.mocked(consumeCheckLimit).mock.calls.at(-1)?.[1]).toBe(3);
     expect((await getBottleResult(terminal.shareId))?.result.clumps?.[0].pile).toEqual({ read: 2, count: 2, countConfidence: 0.9, mayBeHidden: false });
   });
   it("a failed pile read leaves the region circled and unread, never green", async () => {
@@ -142,8 +142,8 @@ describe("POST /api/check-bottle", () => {
       expect(terminal.type).toBe("result");
       expect(readLabel).not.toHaveBeenCalled(); expect(readPill).toHaveBeenCalledTimes(9);
       expect(terminal.result.followUp).toMatchObject({ mode: "reread", reread: [1,2,3,4,5,6,7,8,9], reused: 0 });
-      expect(consumeCheckLimit).toHaveBeenCalledTimes(2);
-      expect(consumeCheckLimit).toHaveBeenNthCalledWith(2, "unknown", 1);
+      // Pill 3 and the look = 2 units, then the other 8 pills make it 14 reads = 3 units.
+      expect(vi.mocked(consumeCheckLimit).mock.calls).toEqual([["unknown", 1], ["unknown", 1], ["unknown", 1]]);
       expect((await getBottleResult(terminal.shareId))?.result.followUp?.reread).toEqual([1,2,3,4,5,6,7,8,9]);
     });
     it("a public share ID or a different check's private token cannot authorize continuation", async () => {
@@ -159,7 +159,7 @@ describe("POST /api/check-bottle", () => {
       const first = (await events(await POST(await request()))).at(-1);
       (await getBottleResult(first.shareId))!.result.decision.asks = [3];
       vi.clearAllMocks();
-      vi.mocked(consumeCheckLimit).mockResolvedValueOnce({ allowed: true, count: 1 }).mockResolvedValueOnce({ allowed: false, count: 30, message: "Hourly limit" });
+      vi.mocked(consumeCheckLimit).mockResolvedValueOnce({ allowed: true, count: 1 }).mockResolvedValueOnce({ allowed: true, count: 2 }).mockResolvedValueOnce({ allowed: false, count: 30, message: "Hourly limit" });
       const out = await events(await POST(await again(first.shareId, 9, first.continuationToken)));
       expect(readPill).toHaveBeenCalledTimes(1); expect(out.at(-1)).toEqual({ type: "error", message: "Hourly limit", retryable: false });
       expect(out.some(e => e.type === "result")).toBe(false);
@@ -169,7 +169,7 @@ describe("POST /api/check-bottle", () => {
       vi.clearAllMocks(); vi.mocked(consumeCheckLimit).mockResolvedValue({ allowed: true, count: 1 });
       const terminal = (await events(await POST(await again(first.shareId, 11, first.continuationToken)))).at(-1);
       expect(terminal.result.followUp.mode).toBe("fresh"); expect(readPill).toHaveBeenCalledTimes(11);
-      expect(consumeCheckLimit).toHaveBeenNthCalledWith(2, "unknown", 2); // ceil(11 / 5) = 3 checks in all
+      expect(consumeCheckLimit).toHaveBeenNthCalledWith(2, "unknown", 3); // ceil((11 + 5) / 5) = 4 units in all
     });
   });
 });
@@ -180,7 +180,7 @@ it('charges all five independent retries and never starts a sixth', async () => 
   const r = out.at(-1).result;
   expect(readPill).toHaveBeenCalledTimes(15);
   expect(r.pills.filter((p: { doubleRead?: unknown }) => p.doubleRead)).toHaveLength(5);
-  expect(vi.mocked(consumeCheckLimit).mock.calls.reduce((n,args)=>n+(args[1]??1),0)).toBe(3);
+  expect(vi.mocked(consumeCheckLimit).mock.calls.reduce((n,args)=>n+(args[1]??1),0)).toBe(4); // 10 pills + 5 again + the look (5)
   expect(r.pills.filter((p: { doubleRead?: { agreed: boolean } }) => p.doubleRead?.agreed)).toHaveLength(5);
 });
 it('extra-read quota denial starts no secondary readers and emits no success', async () => {

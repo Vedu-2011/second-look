@@ -178,6 +178,6 @@ it('the five-extra-read cap is shared across both follow-up reading rounds',asyn
  const result=await runBottleFollowUp(previous,await spread(),async n=>{reservations.push(n);},()=>{},{label:LABEL,readPill:reader});
  expect(reader).toHaveBeenCalledTimes(15);
  expect(result!.pills.filter(p=>p.doubleRead)).toHaveLength(5);
- expect(Math.max(...reservations)).toBe(15);
+ expect(Math.max(...reservations)).toBe(20); // 10 pills, 5 extra looks, one whole-photo look (5)
  expect(result!.decision.verdict).not.toBe('MATCH');
 });

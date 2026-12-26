@@ -1,7 +1,7 @@
 // The whole-photo look: one reader sees every pill at once. Here we only turn its answer into "a second reading of
 // pill 4", by position. It is never told the label's medicine, and nothing in this file decides a verdict.
 import sharp from "sharp";
-import { DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
+import { AiUnavailableError, DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import type { AiPhotoReading } from "@/lib/ai/schemas";
 import type { PillReading } from "@/lib/verdict-engine";
 import type { NormalizedBox } from "./types";
@@ -11,6 +11,8 @@ export type PhotoReader = (image: ImageInput, options: ReadOptions) => Promise<A
 const MAX_PHOTO_EDGE = 2576;
 /** The second look may never hold up a check: past this it is dropped, and the check goes on without it. */
 const PHOTO_LOOK_MS = 60_000;
+/** What one look counts for against the limits, in single-pill reads: the same as a pile, the other big answer. */
+export const PHOTO_READ_UNITS = 5;
 /** A reading belongs to a pill only if its point is this close to the pill's middle, in half-lengths of the pill's box. */
 const NEAR = 0.8;
 
@@ -18,6 +20,16 @@ export async function photoImage(photo: Buffer): Promise<ImageInput> {
   const jpeg = await sharp(photo).rotate().resize({ width: MAX_PHOTO_EDGE, height: MAX_PHOTO_EDGE, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer();
   return { mediaType: "image/jpeg", base64: jpeg.toString("base64") };
 }
+
+const SAW_NOTHING: AiPhotoReading = { pills: [] };
+/**
+ * A look that failed may have been billed all the same. As an answer with no pills in it, it can be kept like any other,
+ * so a retry of the check does not ask (and pay) again. A used-up limit still fails: that one never reached the reader.
+ */
+export const keepFailedLook = (reader: PhotoReader): PhotoReader => async (image, options) => {
+  try { return await reader(image, options); }
+  catch (error) { if (error instanceof AiUnavailableError) throw error; return SAW_NOTHING; }
+};
 
 /** Null when the look failed for any reason: every pill then stands on its own crop reading, as before. */
 export async function lookAtPhoto(photo: Buffer, reader: PhotoReader, onUsage: ReadOptions["onUsage"]): Promise<AiPhotoReading | null> {

@@ -2,9 +2,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { connection } from "next/server";
 import { AiUnavailableError, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { requestReadCache } from "@/lib/ai/read-cache";
-import { readLabel, readPill, readPillGroup } from "@/lib/ai/readers";
+import { readLabel, readPhoto, readPill, readPillGroup } from "@/lib/ai/readers";
 import { BottleQuotaError, runBottleCheck, runBottleFollowUp } from "@/lib/bottle/check-bottle";
 import { captureCoaching } from "@/lib/bottle/coaching";
+import { keepFailedLook } from "@/lib/bottle/photo-look";
 import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
 import type { BottleEvent } from "@/lib/bottle/types";
@@ -117,8 +118,9 @@ export async function POST(request: Request) {
   // Readings (never photos) are cached by image hash, so a retry of the same photos doesn't pay for them again.
   const cache = requestReadCache(photoHash);
   const deadline = Date.now() + READ_DEADLINE_MS;
-  const timed = <T,>(reader: (image: ImageInput, options: ReadOptions) => Promise<T>) => (image: ImageInput, options: ReadOptions = {}) => reader(image, { ...options, deadline });
-  const readers = { readLabel: cache("label", timed(readLabel)), readPill: cache("pill", timed(readPill)), readPillGroup: cache("group", timed(readPillGroup)) };
+  // No read may outlast the check; a reader with a shorter limit of its own (the whole-photo look) keeps it.
+  const timed = <T,>(reader: (image: ImageInput, options: ReadOptions) => Promise<T>) => (image: ImageInput, options: ReadOptions = {}) => reader(image, { ...options, deadline: Math.min(options.deadline ?? deadline, deadline) });
+  const readers = { readLabel: cache("label", timed(readLabel)), readPill: cache("pill", timed(readPill)), readPillGroup: cache("group", timed(readPillGroup)), readPhoto: cache("photo", keepFailedLook(timed(readPhoto))) };
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
       const send = (event: BottleEvent) => { if (!canceled) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`)); };
@@ -130,7 +132,7 @@ export async function POST(request: Request) {
       }, Number(process.env.BOTTLE_WATCHDOG_MS) || WATCHDOG_MS);
       void (async () => {
         try {
-          // A re-snap counts like a check of the pills it re-reads: max(1, ceil(rereads / 5)).
+          // A re-snap counts like a check of what it reads again: max(1, ceil(reads / 5)), the whole-photo look counting as 5.
           const reserve = async (count: number) => {
             if (canceled || request.signal.aborted) throw new BottleQuotaError("The check was canceled. Please start again.");
             const denied = await reserveUnits(bottleCheckUnits(count));

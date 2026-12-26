@@ -40,7 +40,7 @@ async function check(pour: KeyPour): Promise<void> {
   const metered = <T,>(reader: Reader<T>, maxOutput: number): Reader<T> => async (image, options) => {
     let id = -1;
     try {
-      return await reader(image, { ...options, deadline,
+      return await reader(image, { ...options, deadline: Math.min(options.deadline ?? deadline, deadline),
         beforeAttempt: async () => { if (trouble) throw trouble; await options.beforeAttempt?.(); id = log.reserve(pour.id, maxOutput); },
         onUsage: (model, input, output) => { log.settle(id, pour.id, input, output); usage.push({ input, output }); options.onUsage?.(model, input, output); } });
     } catch (error) { if (isAccountTrouble(error)) trouble = error; failures.push(error instanceof Error ? error.message.slice(0, 300) : "unknown"); throw error; }

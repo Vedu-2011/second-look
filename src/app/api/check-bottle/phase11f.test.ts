@@ -13,7 +13,7 @@ vi.mock('@/lib/bottle/segment', async original => {
   const real=await original<typeof import('@/lib/bottle/segment')>();
   return {...real,segmentBottle:vi.fn(real.segmentBottle)};
 });
-vi.mock('@/lib/ai/readers', () => ({readLabel:vi.fn(),readPill:vi.fn(),readPillGroup:vi.fn()}));
+vi.mock('@/lib/ai/readers', () => ({readLabel:vi.fn(),readPill:vi.fn(),readPillGroup: vi.fn(), readPhoto: vi.fn(async () => ({ pills: [] })) }));
 vi.mock('@/lib/check-service', () => ({resolveLabelData:vi.fn(),runResolvedCheck:vi.fn()}));
 const {POST}=await import('./route');
 const {segmentBottle}=await import('@/lib/bottle/segment');
@@ -38,7 +38,7 @@ it('reserves a synthetic 11-separate +3-pile bottle with real quota validation, 
  prepared.clumps=[0,1,2].map(i=>({kind:'touching',relativeArea:2,box:{x:.1+i*.3,y:.7,width:.15,height:.15}}));
  vi.mocked(segmentBottle).mockResolvedValueOnce(prepared);
  const output=await events(await POST(await input()));
- expect(consumeCheckLimit).toHaveBeenNthCalledWith(2,'unknown',5); // ceil((11+3*5)/5)-1
+ expect(consumeCheckLimit).toHaveBeenNthCalledWith(2,'unknown',6); // ceil((11+3*5+5)/5)-1, the last 5 for the whole-photo look
  expect(output.at(-1).type).toBe('result');
  expect(resolveLabelData).toHaveBeenCalledTimes(1);
  expect(readPill).toHaveBeenCalledTimes(11);

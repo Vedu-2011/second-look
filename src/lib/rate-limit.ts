@@ -8,6 +8,8 @@ const hourMessage = "You have reached the hourly limit. Please try again later."
 const visitorDayMessage = "You have reached today's limit. Please try again tomorrow.";
 const dayMessage = "The checking service has reached today's limit. Please try again tomorrow.";
 
+/** The most one bottle check can reserve. */
+const MAX_CHECK_UNITS = 9;
 /** Units one visitor can use in a day, so nobody can use up everyone's. */
 export const VISITOR_DAY_UNITS = 60;
 /**
@@ -48,9 +50,9 @@ return {1,h,0}
  * far, and only units no request of that check has paid for yet are charged, atomically with the limits.
  */
 export async function consumeCheckLimit(visitor: string, units = 1, check?: string): Promise<LimitResult> {
-  // A bottle can reserve 20 single reads + three 5-unit piles + five second reads = 8 check units.
+  // A bottle can reserve 20 single reads + three piles and one whole-photo look (5 each) + five second reads = 45 = 9 check units.
   // The previous four-unit guard predated pile reads and threw before the shared counters were checked.
-  if (!Number.isInteger(units) || units < 1 || units > 8) throw new Error("Invalid check reservation");
+  if (!Number.isInteger(units) || units < 1 || units > MAX_CHECK_UNITS) throw new Error("Invalid check reservation");
   const now = Date.now(), hour = Math.floor(now / 3_600_000), daily = new Date(now).toISOString().slice(0, 10);
   if (uncounted()) return UNCOUNTED;
   const cap = Number(process.env.DAILY_CHECK_CAP || 500);
