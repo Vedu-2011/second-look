@@ -2,12 +2,16 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
+import type { CacheTokens } from "../../src/lib/ai/client";
 import type { Product } from "../../src/lib/fda/types";
 
 export const MODEL = "claude-sonnet-5-5", IN_USD_PER_M = 2, OUT_USD_PER_M = 10;
+/** Cached tokens are billed apart from input tokens, as a share of the input price. */
+const CACHE_WRITE = 1.25, CACHE_READ = 0.05, NO_CACHE: CacheTokens = { write: 0, read: 0 };
 /** Set aside before each request: more input than any request here has, plus every output token it may use. */
 export const INPUT_BOUND = 9_000;
-export const usdOf = (input: number, output: number): number => (input * IN_USD_PER_M + output * OUT_USD_PER_M) / 1e6;
+export const usdOf = (input: number, output: number, cache: CacheTokens = NO_CACHE): number =>
+  ((input + cache.write * CACHE_WRITE + cache.read * CACHE_READ) * IN_USD_PER_M + output * OUT_USD_PER_M) / 1e6;
 
 export type KeyPill = { role: "right" | "wrong"; ndc: string; side: number; turn: number; box: [number, number, number, number] };
 export type KeyPour = { id: string; kind: "alike" | "different" | "none"; labelNdc: string; labelName: string; sha256: string; bytes: number; pills: KeyPill[] };
@@ -59,11 +63,11 @@ export class SpendLog {
     appendFileSync(this.file, `${JSON.stringify({ id, pour, reserved })}\n`);
     return id;
   }
-  settle(id: number, pour: string, input: number, output: number): void {
-    const usd = usdOf(input, output);
+  settle(id: number, pour: string, input: number, output: number, cache?: CacheTokens): void {
+    const usd = usdOf(input, output, cache);
     this.open.delete(id);
     this.total += usd;
-    appendFileSync(this.file, `${JSON.stringify({ id, pour, input, output, usd })}\n`);
+    appendFileSync(this.file, `${JSON.stringify({ id, pour, input, output, ...(cache ? { cacheWrite: cache.write, cacheRead: cache.read } : {}), usd })}\n`);
   }
 }
 /** A dropped connection, account or rate-limit trouble is ours, not an answer: the pour is not saved, and a rerun picks it up. */

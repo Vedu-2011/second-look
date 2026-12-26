@@ -42,7 +42,10 @@ export function textModel() {
 
 export type ImageInput = { base64: string; mediaType: "image/jpeg" | "image/png" | "image/gif" | "image/webp" };
 
-export type UsageObserver = (model: string, inputTokens: number, outputTokens: number) => void;
+/** Billed apart from input tokens: a write costs 1.25 times the input price, a read 0.05 times. */
+export type CacheTokens = { write: number; read: number };
+/** `cache` is only passed when the request asked for caching. */
+export type UsageObserver = (model: string, inputTokens: number, outputTokens: number, cache?: CacheTokens) => void;
 let usageObserver: UsageObserver | undefined;
 
 /** Optional process-local observer for the live smoke script; never records image data. */
@@ -50,9 +53,10 @@ export function setAiUsageObserver(observer?: UsageObserver) {
   usageObserver = observer;
 }
 
-function recordUsage(model: string, usage: Anthropic.Message["usage"], observer?: UsageObserver) {
-  observer?.(model, usage.input_tokens, usage.output_tokens);
-  usageObserver?.(model, usage.input_tokens, usage.output_tokens);
+function recordUsage(model: string, usage: Anthropic.Message["usage"], observer?: UsageObserver, cached = false) {
+  const cache: [] | [CacheTokens] = cached ? [{ write: usage.cache_creation_input_tokens ?? 0, read: usage.cache_read_input_tokens ?? 0 }] : [];
+  observer?.(model, usage.input_tokens, usage.output_tokens, ...cache);
+  usageObserver?.(model, usage.input_tokens, usage.output_tokens, ...cache);
   // Model and token counts only; never log transcriptions, prompts or images.
   if (process.env.VERCEL_ENV === "production") {
     console.info("second-look.ai.usage", JSON.stringify({
@@ -78,6 +82,8 @@ export type ReadOptions = {
   deadline?: number;
   /** Pour mode: show a pill close-up four ways up in one picture (see turned-sheet.ts). Only readPill uses it. */
   turns?: Turns;
+  /** Pour test scripts only: keep the tool and system text in Anthropic's five-minute cache. Off by default; the live app never sets it. */
+  cacheSystem?: boolean;
 };
 
 export async function toolRead<T>({
@@ -91,6 +97,7 @@ export async function toolRead<T>({
   maxRetries,
   maxTokens = 1200,
   deadline,
+  cacheSystem = false,
 }: {
   image: ImageInput;
   system: string;
@@ -110,7 +117,7 @@ export async function toolRead<T>({
       const response = await client.messages.create({
         model,
         max_tokens: maxTokens,
-        system,
+        system: cacheSystem ? [{ type: "text", text: system, cache_control: { type: "ephemeral" } }] : system,
         tools: [tool as Anthropic.Tool],
         tool_choice: { type: "auto" },
         messages: [{
@@ -121,7 +128,7 @@ export async function toolRead<T>({
           ],
         }],
       }, { timeout: Math.min(timeout, left) });
-      recordUsage(model, response.usage, onUsage);
+      recordUsage(model, response.usage, onUsage, cacheSystem);
       const block = response.content.find((item) => item.type === "tool_use");
       if (!block || block.type !== "tool_use") throw new Error("Claude did not return the reading tool.");
       return validate(block.input);
