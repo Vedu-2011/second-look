@@ -1,0 +1,366 @@
+{
+ "id": "p095",
+ "sha256": "7f61b605238b748d1f2bee37c2985b4860ff010f16838a7b9658d21506e19f00",
+ "seconds": 9.625,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 330
+  },
+  {
+   "input": 2370,
+   "output": 330
+  },
+  {
+   "input": 2370,
+   "output": 335
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 438
+  },
+  {
+   "input": 2370,
+   "output": 330
+  },
+  {
+   "input": 2370,
+   "output": 330
+  },
+  {
+   "input": 2370,
+   "output": 330
+  },
+  {
+   "input": 2370,
+   "output": 432
+  },
+  {
+   "input": 6007,
+   "output": 1124
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "LOOKS_RIGHT",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.08895502645502645,
+    "y": 0.059964726631393295,
+    "width": 0.082010582010582,
+    "height": 0.1746031746031746
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C | 474"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": "Metformin hydrochloride 1000 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Metformin hydrochloride 1000 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C | 474"
+    ],
+    "secondImprint": [
+     "C",
+     "474"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5466269841269841,
+    "y": 0.15520282186948853,
+    "width": 0.10284391534391535,
+    "height": 0.15961199294532627
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.25066137566137564,
+    "y": 0.31084656084656087,
+    "width": 0.13128306878306878,
+    "height": 0.10714285714285714
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C 474"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": "Metformin hydrochloride 1000 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Metformin hydrochloride 1000 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C 474"
+    ],
+    "secondImprint": [
+     "474",
+     "C"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.5539021164021164,
+    "y": 0.38315696649029984,
+    "width": 0.09722222222222222,
+    "height": 0.16358024691358025
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.7347883597883598,
+    "y": 0.31437389770723106,
+    "width": 0.09623015873015874,
+    "height": 0.16490299823633156
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C 474"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": "Metformin hydrochloride 1000 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Metformin hydrochloride 1000 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C 474"
+    ],
+    "secondImprint": [
+     "C",
+     "474"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.4031084656084656,
+    "y": 0.4876543209876543,
+    "width": 0.11871693121693122,
+    "height": 0.13800705467372135
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7380952380952381,
+    "y": 0.6274250440917107,
+    "width": 0.09953703703703703,
+    "height": 0.16049382716049382
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.19576719576719576,
+    "y": 0.6931216931216931,
+    "width": 0.12367724867724868,
+    "height": 0.12610229276895943
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C | 474"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": "Metformin hydrochloride 1000 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Metformin hydrochloride 1000 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C | 474"
+    ],
+    "secondImprint": [
+     "474",
+     "C"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.44576719576719576,
+    "y": 0.7341269841269841,
+    "width": 0.11607142857142858,
+    "height": 0.14285714285714285
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "C;474",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

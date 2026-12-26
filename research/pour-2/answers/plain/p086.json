@@ -1,0 +1,71 @@
+{
+ "id": "p086",
+ "sha256": "474a419eefa5562b63532e5104e09c3bab4005a0bcc320807a3b20cddac3df8b",
+ "seconds": 9.552,
+ "usage": [
+  {
+   "input": 5409,
+   "output": 989
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.52,
+    "y": 0.195,
+    "print": "80",
+    "answer": "matches"
+   },
+   {
+    "x": 0.47,
+    "y": 0.418,
+    "print": "80",
+    "answer": "matches"
+   },
+   {
+    "x": 0.39,
+    "y": 0.542,
+    "print": "80",
+    "answer": "matches"
+   },
+   {
+    "x": 0.255,
+    "y": 0.621,
+    "print": "80",
+    "answer": "matches"
+   },
+   {
+    "x": 0.356,
+    "y": 0.699,
+    "print": "80",
+    "answer": "matches"
+   },
+   {
+    "x": 0.675,
+    "y": 0.655,
+    "print": "80",
+    "answer": "matches"
+   },
+   {
+    "x": 0.191,
+    "y": 0.781,
+    "print": "LESCOL XL",
+    "answer": "matches"
+   },
+   {
+    "x": 0.824,
+    "y": 0.797,
+    "print": "LESCOL XL",
+    "answer": "matches"
+   },
+   {
+    "x": 0.702,
+    "y": 0.869,
+    "print": "80",
+    "answer": "matches"
+   }
+  ]
+ }
+}

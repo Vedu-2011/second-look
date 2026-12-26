@@ -1,0 +1,381 @@
+{
+ "id": "p083",
+ "sha256": "9dbe4b7fbedb952e432e7f29af62c6ae8d6fe2ba5bfb6920eab543148107b682",
+ "seconds": 11.183,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 374
+  },
+  {
+   "input": 2370,
+   "output": 375
+  },
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 335
+  },
+  {
+   "input": 2370,
+   "output": 374
+  },
+  {
+   "input": 6007,
+   "output": 834
+  },
+  {
+   "input": 2370,
+   "output": 369
+  },
+  {
+   "input": 2370,
+   "output": 335
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.503968253968254,
+    "y": 0.12742504409171077,
+    "width": 0.09457671957671958,
+    "height": 0.1574074074074074
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "pfizer",
+    "PGN 225"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": "Pregabalin 225 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lyrica (pregabalin 225 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4722222222222222,
+    "y": 0.4166666666666667,
+    "width": 0.09027777777777778,
+    "height": 0.1591710758377425
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.8,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.656415343915344,
+    "y": 0.37213403880070545,
+    "width": 0.09722222222222222,
+    "height": 0.15476190476190477
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "pfizer PGN 225"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": "Pregabalin 225 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lyrica (pregabalin 225 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "pfizer PGN 225"
+    ],
+    "secondImprint": [
+     "Pfizer",
+     "PGN 225"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.8148148148148148,
+    "y": 0.3487654320987654,
+    "width": 0.07374338624338625,
+    "height": 0.17239858906525574
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "Pfizer PGN 225"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": "Pregabalin 225 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lyrica (pregabalin 225 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "Pfizer PGN 225"
+    ],
+    "secondImprint": [
+     "Pfizer",
+     "PGN 225"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.050595238095238096,
+    "y": 0.4175485008818342,
+    "width": 0.06944444444444445,
+    "height": 0.09611992945326278
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "1MG"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "Pfizer;PGN;225",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Lyrica (pregabalin 225 mg) the FDA lists has \"1MG\" on it. We checked 63 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.23148148148148148,
+    "y": 0.5608465608465608,
+    "width": 0.13128306878306878,
+    "height": 0.07716049382716049
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "Pfizer PGN 225"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": "Pregabalin 225 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lyrica (pregabalin 225 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.95,
+    "firstImprint": [
+     "Pfizer PGN 225"
+    ],
+    "secondImprint": [
+     "Pfizer",
+     "PGN 225"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.07572751322751323,
+    "y": 0.7588183421516755,
+    "width": 0.1001984126984127,
+    "height": 0.14814814814814814
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.42394179894179895,
+    "y": 0.6975308641975309,
+    "width": 0.06613756613756613,
+    "height": 0.17372134038800705
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "Pfizer / PGN 225"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": "Pregabalin 225 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lyrica (pregabalin 225 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "Pfizer / PGN 225"
+    ],
+    "secondImprint": [
+     "Pfizer",
+     "PGN 225"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.5998677248677249,
+    "y": 0.7574955908289241,
+    "width": 0.06183862433862434,
+    "height": 0.17504409171075838
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "Pfizer;PGN;225",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

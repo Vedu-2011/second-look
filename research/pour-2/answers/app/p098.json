@@ -1,0 +1,432 @@
+{
+ "id": "p098",
+ "sha256": "1edb09f670e9b35f9fd8e7eddb24c4d50f92e93be7b9f1c254926ca21a322249",
+ "seconds": 9.522,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 337
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 6007,
+   "output": 793
+  },
+  {
+   "input": 2370,
+   "output": 335
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 571
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.271494708994709,
+    "y": 0.08333333333333333,
+    "width": 0.09292328042328042,
+    "height": 0.1437389770723104
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "L2 L2"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "TV;TV;L2;L2",
+   "matched": "Lamivudine 150 mg / zidovudine 300 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lamivudine 150 mg / zidovudine 300 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "L2 L2"
+    ],
+    "secondImprint": [
+     "L2 L2"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.46064814814814814,
+    "y": 0.12301587301587301,
+    "width": 0.08366402116402116,
+    "height": 0.14947089947089948
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "L2 L2"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "TV;TV;L2;L2",
+   "matched": "Lamivudine 150 mg / zidovudine 300 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lamivudine 150 mg / zidovudine 300 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "L2 L2"
+    ],
+    "secondImprint": [
+     "L2 L2"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6316137566137566,
+    "y": 0.09876543209876543,
+    "width": 0.1001984126984127,
+    "height": 0.13051146384479717
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "TV | TV"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "TV;TV;L2;L2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says TV | TV).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "TV | TV"
+    ],
+    "secondImprint": [
+     "TV TV"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.06911375661375661,
+    "y": 0.4673721340388007,
+    "width": 0.11011904761904762,
+    "height": 0.11728395061728394
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "L2 L2"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "TV;TV;L2;L2",
+   "matched": "Lamivudine 150 mg / zidovudine 300 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lamivudine 150 mg / zidovudine 300 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "L2 L2"
+    ],
+    "secondImprint": [
+     "L2 L2"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.33994708994708994,
+    "y": 0.5476190476190477,
+    "width": 0.09259259259259259,
+    "height": 0.1626984126984127
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "A511"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "TV;TV;L2;L2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Lamivudine 150 mg / zidovudine 300 mg the FDA lists has \"A511\" on it. We checked 18 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "A511"
+    ],
+    "secondImprint": [
+     "A511"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.8290343915343915,
+    "y": 0.5229276895943563,
+    "width": 0.09027777777777778,
+    "height": 0.14506172839506173
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "TV TV"
+   ],
+   "printConfidence": 0.75,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "TV;TV;L2;L2",
+   "matched": "Lamivudine 150 mg / zidovudine 300 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lamivudine 150 mg / zidovudine 300 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.75,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "TV TV"
+    ],
+    "secondImprint": [
+     "TV TV"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5056216931216931,
+    "y": 0.5842151675485009,
+    "width": 0.105489417989418,
+    "height": 0.12698412698412698
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "TV TV"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "TV;TV;L2;L2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says TV TV).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "TV TV"
+    ],
+    "secondImprint": [
+     "TV TV"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.3296957671957672,
+    "y": 0.7821869488536155,
+    "width": 0.09887566137566138,
+    "height": 0.13227513227513227
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "L2 L2"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "TV;TV;L2;L2",
+   "matched": "Lamivudine 150 mg / zidovudine 300 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lamivudine 150 mg / zidovudine 300 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "L2 L2"
+    ],
+    "secondImprint": [
+     "L2 L2"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.5456349206349206,
+    "y": 0.767636684303351,
+    "width": 0.10119047619047619,
+    "height": 0.12918871252204586
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "L2 L2"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "TV;TV;L2;L2",
+   "matched": "Lamivudine 150 mg / zidovudine 300 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Lamivudine 150 mg / zidovudine 300 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "L2 L2"
+    ],
+    "secondImprint": [
+     "L2 L2"
+    ]
+   }
+  }
+ ]
+}

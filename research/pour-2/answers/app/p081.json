@@ -1,0 +1,321 @@
+{
+ "id": "p081",
+ "sha256": "ce6a7b070716804a0eb680eb5aa1af65ba0416cba69f055e33b10b8c267485fa",
+ "seconds": 5.999,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 329
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.06580687830687831,
+    "y": 0.17989417989417988,
+    "width": 0.06845238095238096,
+    "height": 0.0890652557319224
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.15641534391534392,
+    "y": 0.31216931216931215,
+    "width": 0.06779100529100529,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "logo 524"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": "Hydrocodone bitartrate 7.5 mg / ibuprofen 200 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Hydrocodone bitartrate 7.5 mg / ibuprofen 200 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "logo 524"
+    ],
+    "secondImprint": [
+     "524"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.3673941798941799,
+    "y": 0.30423280423280424,
+    "width": 0.06779100529100529,
+    "height": 0.09171075837742504
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "524"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": "Hydrocodone bitartrate 7.5 mg / ibuprofen 200 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Hydrocodone bitartrate 7.5 mg / ibuprofen 200 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.7,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "524"
+    ],
+    "secondImprint": [
+     "524"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.05324074074074074,
+    "y": 0.4876543209876543,
+    "width": 0.06845238095238096,
+    "height": 0.0890652557319224
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.5380291005291006,
+    "y": 0.5110229276895943,
+    "width": 0.06878306878306878,
+    "height": 0.09038800705467372
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "524 with triangle logo"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The FDA lists 524 for your medicine. This pill shows that and more letters, so we can't confirm it or rule it out. Ask your pharmacist.",
+    "No Hydrocodone bitartrate 7.5 mg / ibuprofen 200 mg the FDA lists has \"524 with triangle logo\" on it. We checked 7 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.708994708994709,
+    "y": 0.5855379188712522,
+    "width": 0.08531746031746032,
+    "height": 0.11904761904761904
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "PAD"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Hydrocodone bitartrate 7.5 mg / ibuprofen 200 mg the FDA lists has \"PAD\" on it. We checked 7 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "PAD"
+    ],
+    "secondImprint": [
+     "PAD"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.40906084656084657,
+    "y": 0.7932098765432098,
+    "width": 0.06779100529100529,
+    "height": 0.09126984126984126
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "A 524"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say 524, but we couldn't read it clearly. Check it with your pharmacist.",
+    "The FDA lists 524 for your medicine. This pill shows that and more letters, so we can't confirm it or rule it out. Ask your pharmacist.",
+    "No Hydrocodone bitartrate 7.5 mg / ibuprofen 200 mg the FDA lists has \"A 524\" on it. We checked 7 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.685515873015873,
+    "y": 0.7852733686067019,
+    "width": 0.06878306878306878,
+    "height": 0.08950617283950617
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.8521825396825397,
+    "y": 0.8121693121693122,
+    "width": 0.06646825396825397,
+    "height": 0.09259259259259259
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "524",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

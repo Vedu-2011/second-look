@@ -1,0 +1,302 @@
+{
+ "sl:read:52c891970de0459ab1ae8ed2000e399164598feb17f75fda709c0c93fdf65d35:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:992d32336602c883c33f36ba15ee621cd79fca440a1c5b9ecca1b6d50f7fe404:0": {
+  "imprintSides": [
+   "XR 150"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.93,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ce6258ddaa345d415e30a6dbe0ab5b30883f2c95c34a14f2a6291678d2ffe917:0": {
+  "imprintSides": [
+   "XR 150"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Bupropion hydrochloride extended-release",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:4f498bc571c53ef7875644d96a01243ead6044ebf14be44cb1f0495bd3fb9292:0": {
+  "imprintSides": [
+   "XR 150"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Bupropion hydrochloride extended-release",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:3c329367a46d8758324a53d09164c8e713c07cd64f8f2abc8476c495bee1f4c3:0": {
+  "imprintSides": [
+   "1312"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d4f033af5fe0279d1c05f060ff291705d870cd4d7faec623924341a20a18e53f:0": {
+  "pills": [
+   {
+    "x": 0.591,
+    "y": 0.141,
+    "imprintSides": [
+     "1313"
+    ],
+    "imprintConfidence": 0.5,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.723,
+    "y": 0.153,
+    "imprintSides": [
+     "XR 150"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.485,
+    "y": 0.303,
+    "imprintSides": [
+     "XR 150"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.656,
+    "y": 0.351,
+    "imprintSides": [
+     "XR 150"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.602,
+    "y": 0.652,
+    "imprintSides": [
+     "XR 150"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.177,
+    "y": 0.684,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.264,
+    "y": 0.795,
+    "imprintSides": [
+     "XR 150"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.477,
+    "y": 0.819,
+    "imprintSides": [
+     "XR 150"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.842,
+    "y": 0.774,
+    "imprintSides": [
+     "XR 150"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "oval",
+    "shapeConfidence": 0.85
+   }
+  ]
+ },
+ "sl:read:6bc6ccd7ee2af8c1bb25b430e1527b11a18b2482d02f02b9f0f4999b0a186cca:0": {
+  "imprintSides": [
+   "XR 150"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Bupropion hydrochloride extended-release",
+   "strength": "150 mg"
+  }
+ },
+ "sl:read:7d7aa10f6e91b4659c30839adb8a297e5060e8a658a2605ed87751c763f67cfe:0": {
+  "imprintSides": [
+   "XR 150"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:7e98bb8107c9ecd3b0ad7bf5ae8132d45059ec5a8987b7935847e339b5c9e22a:0": {
+  "imprintSides": [
+   "XR 150"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:199045e1d75535f922fba324fc9d83053275940bc27a074cfc45be43ccf0c5ae:0": {
+  "imprintSides": [
+   "XR 150"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Bupropion hydrochloride extended-release",
+   "strength": "150 mg"
+  }
+ }
+}

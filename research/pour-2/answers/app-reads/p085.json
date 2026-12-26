@@ -1,0 +1,310 @@
+{
+ "sl:read:3b7dfc1af78bab7811c93764fb7fe5ce38e3a3443800ef21d6ed12088b0ae50c:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c96bb5c29c505800618aa8dda27d760d4c98a1968fb6aa1acb40aa565b67e3fd:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c68de80437b6b3cc5bafd00b5ed32fab4e0dfc9fad9a00aa0a283fd68c39c539:0": {
+  "imprintSides": [
+   "CTI 111 / 200"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Pacritinib",
+   "strength": "100 mg"
+  }
+ },
+ "sl:read:2f0580525acc166833a2ea83e5ed3f5f3fff86a7767bded1bbecb2653a19592c:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:2379d43711fa0d6edc48642967c3cf4e5a9a82ec6e3e99cf7494ed4a59111abc:0": {
+  "pills": [
+   {
+    "x": 0.24,
+    "y": 0.222,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.478,
+    "y": 0.335,
+    "imprintSides": [
+     "CTI 111",
+     "200"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.731,
+    "y": 0.373,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.223,
+    "y": 0.405,
+    "imprintSides": [
+     "CTI 111",
+     "200"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.49,
+    "y": 0.561,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.594,
+    "y": 0.57,
+    "imprintSides": [
+     "CTI 111",
+     "200"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.779,
+    "y": 0.686,
+    "imprintSides": [
+     "CTI 111",
+     "200"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.352,
+    "y": 0.72,
+    "imprintSides": [
+     "CTI 111",
+     "200"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.241,
+    "y": 0.82,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:6eeb9335d4315bdf667019baa42dcfc4dc292b97f78839944b5f57959ea71502:0": {
+  "imprintSides": [
+   "CTI 111 200"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Pacritinib",
+   "strength": "100 mg"
+  }
+ },
+ "sl:read:247cf208621f82302f96ab31fa75f3f03688e91aa73c7875af52d268361da6b3:0": {
+  "imprintSides": [
+   "200 / CTI 111"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Pacritinib",
+   "strength": "100 mg"
+  }
+ },
+ "sl:read:c30da921975abb5327cb755954a1e16df94882b2efd6e69d42825c08e5dd33a2:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:115bf9bf9cdc12c4c6b02e2656b9010fa305c9383808fa99c40418d748d61491:0": {
+  "imprintSides": [
+   "CTI 111 200"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:520479931b756834482934b10ad5f2049bf316a8be3989a1223cb1b0e7295a85:0": {
+  "imprintSides": [
+   "CTI 111 200"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "id": "p082",
+ "sha256": "87df7784def87bb49635d7b303537885340a06afd1e509e15ec8e2929e78a730",
+ "seconds": 6.062,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 329
+  },
+  {
+   "input": 2370,
+   "output": 329
+  },
+  {
+   "input": 2370,
+   "output": 329
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.6421957671957672,
+    "y": 0.10317460317460317,
+    "width": 0.062169312169312166,
+    "height": 0.07804232804232804
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "330"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Atenolol 100 mg / chlorthalidone 25 mg the FDA lists has \"330\" on it. We checked 13 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "330"
+    ],
+    "secondImprint": [
+     "330"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.23148148148148148,
+    "y": 0.25,
+    "width": 0.06944444444444445,
+    "height": 0.08686067019400352
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "DAN 5783"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": "Atenolol 100 mg / chlorthalidone 25 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Atenolol 100 mg / chlorthalidone 25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "DAN 5783"
+    ],
+    "secondImprint": [
+     "DAN 5783"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8224206349206349,
+    "y": 0.2641093474426808,
+    "width": 0.06944444444444445,
+    "height": 0.08597883597883597
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "DAN 5783"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": "Atenolol 100 mg / chlorthalidone 25 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Atenolol 100 mg / chlorthalidone 25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "DAN 5783"
+    ],
+    "secondImprint": [
+     "DAN 5783"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.4738756613756614,
+    "y": 0.44312169312169314,
+    "width": 0.06977513227513228,
+    "height": 0.08818342151675485
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6732804232804233,
+    "y": 0.48192239858906527,
+    "width": 0.06845238095238096,
+    "height": 0.08818342151675485
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "DAN 5783"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": "Atenolol 100 mg / chlorthalidone 25 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Atenolol 100 mg / chlorthalidone 25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "DAN 5783"
+    ],
+    "secondImprint": [
+     "DAN 5783"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.0916005291005291,
+    "y": 0.5352733686067019,
+    "width": 0.06448412698412699,
+    "height": 0.09391534391534391
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "DAN 5783"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": "Atenolol 100 mg / chlorthalidone 25 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Atenolol 100 mg / chlorthalidone 25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "DAN 5783"
+    ],
+    "secondImprint": [
+     "DAN 5783"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6256613756613757,
+    "y": 0.6084656084656085,
+    "width": 0.06779100529100529,
+    "height": 0.09082892416225749
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.0625,
+    "y": 0.7319223985890653,
+    "width": 0.06944444444444445,
+    "height": 0.08950617283950617
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6180555555555556,
+    "y": 0.8430335097001763,
+    "width": 0.06613756613756613,
+    "height": 0.09259259259259259
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "DAN;5783",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

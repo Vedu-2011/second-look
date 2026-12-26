@@ -1,0 +1,317 @@
+{
+ "sl:read:105aac0fb16b23f8bde32b3b0f90314e27495e4765276e186ddbe3a8bdad37f8:0": {
+  "imprintSides": [
+   "pfizer PGN 225"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lyrica (pregabalin)",
+   "strength": "225 mg"
+  }
+ },
+ "sl:read:da1dff8546f2c14526f497158a0ef7e2bfd9974cfdcec116157d91970c2baa1c:0": {
+  "imprintSides": [
+   "Pfizer PGN 225"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lyrica (pregabalin)",
+   "strength": "225 mg"
+  }
+ },
+ "sl:read:246edf9da171c208ba6f2c473760eb0a8787b2cdcdb30c835dc8ddb8b5406be9:0": {
+  "imprintSides": [
+   "1MG"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:15692916bb46a9182a26a1e8ea180f862802c113de868ea7935b11545a9f698e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f8dc7adcc14e7edf59d57eed8f70cf53c16f763a2050cd776681e5cdf1533761:0": {
+  "imprintSides": [
+   "pfizer",
+   "PGN 225"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.93,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lyrica (pregabalin)",
+   "strength": "225 mg"
+  }
+ },
+ "sl:read:0b0af8dcff711658a90a3068fe1687510b9380c0386e80aa3239197849f8dd77:0": {
+  "pills": [
+   {
+    "x": 0.98,
+    "y": 0.205,
+    "imprintSides": [
+     "Pfizer",
+     "PGN 225"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.5,
+    "y": 0.205,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.703,
+    "y": 0.452,
+    "imprintSides": [
+     "Pfizer",
+     "PGN 225"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.847,
+    "y": 0.435,
+    "imprintSides": [
+     "Pfizer",
+     "PGN 225"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.516,
+    "y": 0.497,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.297,
+    "y": 0.603,
+    "imprintSides": [
+     "Pfizer",
+     "PGN 225"
+    ],
+    "imprintConfidence": 0.95,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.455,
+    "y": 0.78,
+    "imprintSides": [
+     "Pfizer",
+     "PGN 225"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.126,
+    "y": 0.85,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.633,
+    "y": 0.84,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "orange",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   }
+  ]
+ },
+ "sl:read:39c2f399ebc1afe74230f836d492d28241e52239b6acf931ced3fb914d188c8f:0": {
+  "imprintSides": [
+   "Pfizer PGN 225"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Pregabalin",
+   "strength": "225 mg"
+  }
+ },
+ "sl:read:0bf5ad2923602b2fa49c3987a1392813c71b0e88542fada04c7a1544346af021:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:3dfa9706118a44eda8a0213f003f0ae99cdff8e2111d962fd2042034da41f8bb:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:31706b7ff977f9e765dc271af636941a46197bb711e59c3d9814c1413803b032:0": {
+  "imprintSides": [
+   "Pfizer / PGN 225"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lyrica (pregabalin)",
+   "strength": "225 mg"
+  }
+ }
+}

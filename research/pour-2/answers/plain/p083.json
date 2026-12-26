@@ -1,0 +1,71 @@
+{
+ "id": "p083",
+ "sha256": "9dbe4b7fbedb952e432e7f29af62c6ae8d6fe2ba5bfb6920eab543148107b682",
+ "seconds": 3.29,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 364
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.549,
+    "y": 0.205,
+    "print": "Pfizer PGN 225",
+    "answer": "matches"
+   },
+   {
+    "x": 0.085,
+    "y": 0.468,
+    "print": "5MG",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.644,
+    "y": 0.465,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.68,
+    "y": 0.449,
+    "print": "Pfizer PGN 225",
+    "answer": "matches"
+   },
+   {
+    "x": 0.849,
+    "y": 0.435,
+    "print": "Pfizer PGN 225",
+    "answer": "matches"
+   },
+   {
+    "x": 0.297,
+    "y": 0.6,
+    "print": "Pfizer PGN 225",
+    "answer": "matches"
+   },
+   {
+    "x": 0.453,
+    "y": 0.787,
+    "print": "Pfizer PGN 225",
+    "answer": "matches"
+   },
+   {
+    "x": 0.126,
+    "y": 0.832,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.633,
+    "y": 0.857,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

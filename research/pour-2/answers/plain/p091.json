@@ -1,0 +1,71 @@
+{
+ "id": "p091",
+ "sha256": "5dbe6c3b0bd47f06816edec2fada9038682ad1e61d45bb3497d3e1171638c9a2",
+ "seconds": 6.205,
+ "usage": [
+  {
+   "input": 5408,
+   "output": 705
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.594,
+    "y": 0.14,
+    "print": "1313",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.725,
+    "y": 0.153,
+    "print": "XR 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.485,
+    "y": 0.303,
+    "print": "XR 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.658,
+    "y": 0.351,
+    "print": "XR 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.602,
+    "y": 0.655,
+    "print": "XR 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.177,
+    "y": 0.682,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.264,
+    "y": 0.804,
+    "print": "XR 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.477,
+    "y": 0.834,
+    "print": "XR 150",
+    "answer": "matches"
+   },
+   {
+    "x": 0.853,
+    "y": 0.778,
+    "print": "XR 150",
+    "answer": "matches"
+   }
+  ]
+ }
+}

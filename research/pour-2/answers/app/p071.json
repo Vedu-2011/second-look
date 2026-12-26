@@ -1,0 +1,351 @@
+{
+ "id": "p071",
+ "sha256": "a35cba2d6de8208329c375912aa2c81d0001709f5c6d2cc9376af5beee6b0e83",
+ "seconds": 9.307,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 338
+  },
+  {
+   "input": 2370,
+   "output": 338
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 338
+  },
+  {
+   "input": 6007,
+   "output": 776
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 331
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.6388888888888888,
+    "y": 0.10405643738977072,
+    "width": 0.08961640211640212,
+    "height": 0.10626102292768959
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WATSON 540"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": "Acetaminophen 500 mg / hydrocodone bitartrate 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Acetaminophen 500 mg / hydrocodone bitartrate 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.48578042328042326,
+    "y": 0.2808641975308642,
+    "width": 0.0744047619047619,
+    "height": 0.1283068783068783
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WATSON 540"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": "Acetaminophen 500 mg / hydrocodone bitartrate 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Acetaminophen 500 mg / hydrocodone bitartrate 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "WATSON 540"
+    ],
+    "secondImprint": [
+     "WATSON 540"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6015211640211641,
+    "y": 0.26322751322751325,
+    "width": 0.10119047619047619,
+    "height": 0.08465608465608465
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WATSON 540"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": "Acetaminophen 500 mg / hydrocodone bitartrate 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Acetaminophen 500 mg / hydrocodone bitartrate 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "WATSON 540"
+    ],
+    "secondImprint": [
+     "WATSON 540"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7238756613756614,
+    "y": 0.25749559082892415,
+    "width": 0.10218253968253968,
+    "height": 0.07716049382716049
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.38227513227513227,
+    "y": 0.43209876543209874,
+    "width": 0.0710978835978836,
+    "height": 0.13139329805996472
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.8247354497354498,
+    "y": 0.4166666666666667,
+    "width": 0.05886243386243386,
+    "height": 0.1388888888888889
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.2708333333333333,
+    "y": 0.5798059964726632,
+    "width": 0.06183862433862434,
+    "height": 0.13580246913580246
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.71494708994709,
+    "y": 0.7429453262786596,
+    "width": 0.11011904761904762,
+    "height": 0.10405643738977072
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "1087"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Acetaminophen 500 mg / hydrocodone bitartrate 10 mg the FDA lists has \"1087\" on it. We checked 1 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "1087"
+    ],
+    "secondImprint": [
+     "1087"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.48908730158730157,
+    "y": 0.7751322751322751,
+    "width": 0.10449735449735449,
+    "height": 0.08068783068783068
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "oval",
+   "expected": "WATSON;540",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "id": "p100",
+ "sha256": "5b8a35653e139abd725cb1e0dd427b75f6c7f586acd44c16d8cfe1f9e4a85ea3",
+ "seconds": 7.807,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 338
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 6007,
+   "output": 780
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 333
+  },
+  {
+   "input": 2370,
+   "output": 333
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.2490079365079365,
+    "y": 0.10405643738977072,
+    "width": 0.12367724867724868,
+    "height": 0.10493827160493827
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "93 7227"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": "Ribavirin 200 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ribavirin 200 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "93 7227"
+    ],
+    "secondImprint": [
+     "93 7227",
+     "93 7227"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.7863756613756614,
+    "y": 0.14770723104056438,
+    "width": 0.1302910052910053,
+    "height": 0.08686067019400352
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.5208333333333334,
+    "y": 0.21296296296296297,
+    "width": 0.13095238095238096,
+    "height": 0.08068783068783068
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.8039021164021164,
+    "y": 0.3487654320987654,
+    "width": 0.07374338624338625,
+    "height": 0.16710758377425045
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6021825396825397,
+    "y": 0.4263668430335097,
+    "width": 0.05720899470899471,
+    "height": 0.17504409171075838
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.2123015873015873,
+    "y": 0.48853615520282184,
+    "width": 0.056878306878306875,
+    "height": 0.07407407407407407
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different shape and size",
+   "warning": "off-white round vs white capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7099867724867724,
+    "y": 0.541005291005291,
+    "width": 0.12433862433862433,
+    "height": 0.10141093474426807
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.30886243386243384,
+    "y": 0.6966490299823633,
+    "width": 0.1306216931216931,
+    "height": 0.09126984126984126
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.5390211640211641,
+    "y": 0.736331569664903,
+    "width": 0.1302910052910053,
+    "height": 0.07936507936507936
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7227;93;7227",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

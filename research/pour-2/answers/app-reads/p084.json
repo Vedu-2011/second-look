@@ -1,0 +1,309 @@
+{
+ "sl:read:0f0062e3f5b4079d7a4a38c2f41678b670d8fbe82b154356d2aebd61f8970d20:0": {
+  "imprintSides": [
+   "LCE 100"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lacosamide",
+   "strength": "100 mg"
+  }
+ },
+ "sl:read:0f5c95fee01bb0311c8445953cb77210c2b6b3b894bae01fca87726cef4b325b:0": {
+  "pills": [
+   {
+    "x": 0.164,
+    "y": 0.3,
+    "imprintSides": [
+     "LCE 100"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.368,
+    "y": 0.286,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.591,
+    "y": 0.237,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "brown",
+     "orange"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.822,
+    "y": 0.163,
+    "imprintSides": [
+     "LCE 100"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.291,
+    "y": 0.472,
+    "imprintSides": [
+     "LCE 100"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.469,
+    "y": 0.567,
+    "imprintSides": [
+     "LCE 100"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.822,
+    "y": 0.53,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.607,
+    "y": 0.79,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.233,
+    "y": 0.855,
+    "imprintSides": [
+     "LCE 100"
+    ],
+    "imprintConfidence": 0.55,
+    "colors": [
+     "red",
+     "brown"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   }
+  ]
+ },
+ "sl:read:9bd50f6549b968ab55d9f61c65a03c088d1ee013119d7374e9003c17a0b27a48:0": {
+  "imprintSides": [
+   "LCE 100"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "brown",
+   "red"
+  ],
+  "colorConfidence": 0.55,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "lacosamide",
+   "strength": "100 mg"
+  }
+ },
+ "sl:read:ef82822298c4ca8f14ced42ba0b5b76e691593655932ce3e791ca59a7f27c5c3:0": {
+  "imprintSides": [
+   "LCE 100"
+  ],
+  "imprintConfidence": 0.7,
+  "colors": [
+   "brown",
+   "red"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lacosamide",
+   "strength": "100 mg"
+  }
+ },
+ "sl:read:b5cc77384b151e510d2354501b5560601148b722deb3770da9508b082c9fb25a:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "brown"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:878c49148c8e3f09c8c33e3e8ade6ef6489d7867c8a35e43fd7028b508264623:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "brown"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e91a496436cba293602de8e1593153632b39c3402b9d12442163b93e413f8871:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "brown",
+   "red"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ba30ea682e6830332fd5eeeaaccd2ce7c5d7f7c265f0d3a1a08f2a5d94826e6d:0": {
+  "imprintSides": [
+   "LCE 100"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "red",
+   "brown"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lacosamide",
+   "strength": "100 mg"
+  }
+ },
+ "sl:read:a1ed0cd3238e9ddec691c8817b030325e2ee1c2cc866fe1a60ae17c859e78a03:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "brown",
+   "red"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:8912a0fd6ab3d2a311b6f4560cc9eb673e12eec3964a05f1fc37fd3dc6fe4c2d:0": {
+  "imprintSides": [
+   "LCE 100"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange",
+   "brown"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lacosamide",
+   "strength": "100 mg"
+  }
+ }
+}

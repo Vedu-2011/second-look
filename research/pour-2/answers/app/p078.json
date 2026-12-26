@@ -1,0 +1,341 @@
+{
+ "id": "p078",
+ "sha256": "ac8b1247a4ed4f5c923acf7de0855b3ae762ef77e4aa31f7c9e3612545ea5388",
+ "seconds": 8.458,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 366
+  },
+  {
+   "input": 2370,
+   "output": 604
+  },
+  {
+   "input": 2370,
+   "output": 631
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.05324074074074074,
+    "y": 0.12522045855379188,
+    "width": 0.08862433862433862,
+    "height": 0.11067019400352733
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 464"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": "Ibuprofen 400 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ibuprofen 400 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "IP 464"
+    ],
+    "secondImprint": [
+     "IP 464"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.23313492063492064,
+    "y": 0.12742504409171077,
+    "width": 0.08862433862433862,
+    "height": 0.10934744268077601
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.5224867724867724,
+    "y": 0.2310405643738977,
+    "width": 0.08862433862433862,
+    "height": 0.11022927689594356
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "yellow / off-white round vs white round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7407407407407407,
+    "y": 0.1865079365079365,
+    "width": 0.08928571428571429,
+    "height": 0.11243386243386243
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "yellow / off-white round vs white round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.11144179894179894,
+    "y": 0.3064373897707231,
+    "width": 0.08961640211640212,
+    "height": 0.10714285714285714
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.36243386243386244,
+    "y": 0.4329805996472663,
+    "width": 0.08267195767195767,
+    "height": 0.11948853615520282
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 464"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": "Ibuprofen 400 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ibuprofen 400 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "IP 464"
+    ],
+    "secondImprint": [
+     "IP 464"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3773148148148148,
+    "y": 0.5930335097001763,
+    "width": 0.08961640211640212,
+    "height": 0.11067019400352733
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 464"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": "Ibuprofen 400 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ibuprofen 400 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "IP 464"
+    ],
+    "secondImprint": [
+     "IP 464"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.052248677248677246,
+    "y": 0.8077601410934744,
+    "width": 0.08300264550264551,
+    "height": 0.11816578483245149
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "yellow / off-white round vs white round",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.7255291005291006,
+    "y": 0.7786596119929453,
+    "width": 0.08796296296296297,
+    "height": 0.1128747795414462
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 464"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "IP;464",
+   "matched": "Ibuprofen 400 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ibuprofen 400 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "IP 464"
+    ],
+    "secondImprint": [
+     "IP 464"
+    ]
+   }
+  }
+ ]
+}

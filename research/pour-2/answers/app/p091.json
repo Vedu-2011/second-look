@@ -1,0 +1,418 @@
+{
+ "id": "p091",
+ "sha256": "5dbe6c3b0bd47f06816edec2fada9038682ad1e61d45bb3497d3e1171638c9a2",
+ "seconds": 10.352,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 368
+  },
+  {
+   "input": 2370,
+   "output": 369
+  },
+  {
+   "input": 2370,
+   "output": 332
+  },
+  {
+   "input": 6007,
+   "output": 782
+  },
+  {
+   "input": 2370,
+   "output": 368
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 336
+  },
+  {
+   "input": 2370,
+   "output": 368
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.5625,
+    "y": 0.09876543209876543,
+    "width": 0.06084656084656084,
+    "height": 0.07495590828924162
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "1312"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "XR;150",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Seroquel (24 HR quetiapine 150 mg) the FDA lists has \"1312\" on it. We checked 26 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "The two readings differ in a character, but neither is on any version of your medicine."
+   ],
+   "odd": "a different shape and size",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "1312"
+    ],
+    "secondImprint": [
+     "1313"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6782407407407407,
+    "y": 0.08862433862433862,
+    "width": 0.09457671957671958,
+    "height": 0.12918871252204586
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "XR 150"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": "24 HR quetiapine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Seroquel (24 HR quetiapine 150 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "XR 150"
+    ],
+    "secondImprint": [
+     "XR 150"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.4289021164021164,
+    "y": 0.25440917107583777,
+    "width": 0.1111111111111111,
+    "height": 0.0992063492063492
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "XR 150"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": "24 HR quetiapine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Seroquel (24 HR quetiapine 150 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "XR 150"
+    ],
+    "secondImprint": [
+     "XR 150"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.607473544973545,
+    "y": 0.291005291005291,
+    "width": 0.10085978835978836,
+    "height": 0.11816578483245149
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "XR 150"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": "24 HR quetiapine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Seroquel (24 HR quetiapine 150 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "XR 150"
+    ],
+    "secondImprint": [
+     "XR 150"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.13392857142857142,
+    "y": 0.6111111111111112,
+    "width": 0.08630952380952381,
+    "height": 0.14153439153439154
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.5482804232804233,
+    "y": 0.6009700176366843,
+    "width": 0.10846560846560846,
+    "height": 0.10934744268077601
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "XR 150"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": "24 HR quetiapine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Seroquel (24 HR quetiapine 150 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "XR 150"
+    ],
+    "secondImprint": [
+     "XR 150"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.23313492063492064,
+    "y": 0.7266313932980599,
+    "width": 0.060515873015873016,
+    "height": 0.15564373897707232
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "XR 150"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": "24 HR quetiapine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Seroquel (24 HR quetiapine 150 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "XR 150"
+    ],
+    "secondImprint": [
+     "XR 150"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.4480820105820106,
+    "y": 0.7552910052910053,
+    "width": 0.05555555555555555,
+    "height": 0.15696649029982362
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "XR 150"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": "24 HR quetiapine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Seroquel (24 HR quetiapine 150 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "XR 150"
+    ],
+    "secondImprint": [
+     "XR 150"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.8115079365079365,
+    "y": 0.7063492063492064,
+    "width": 0.08432539682539683,
+    "height": 0.14285714285714285
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "XR 150"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "XR;150",
+   "matched": "24 HR quetiapine 150 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Seroquel (24 HR quetiapine 150 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "XR 150"
+    ],
+    "secondImprint": [
+     "XR 150"
+    ]
+   }
+  }
+ ]
+}

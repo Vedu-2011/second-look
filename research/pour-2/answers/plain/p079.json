@@ -1,0 +1,71 @@
+{
+ "id": "p079",
+ "sha256": "749ce325c2f33ef320a0d1a14ac88b4ff3dda7e51242c65ce1276d2af20be505",
+ "seconds": 6.928,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 718
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.165,
+    "y": 0.183,
+    "print": "Abbott logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.532,
+    "y": 0.254,
+    "print": "Abbott logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.323,
+    "y": 0.365,
+    "print": "Abbott logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.137,
+    "y": 0.394,
+    "print": "Abbott logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.475,
+    "y": 0.463,
+    "print": "EA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.796,
+    "y": 0.316,
+    "print": "",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.223,
+    "y": 0.659,
+    "print": "EA",
+    "answer": "matches"
+   },
+   {
+    "x": 0.554,
+    "y": 0.69,
+    "print": "Abbott logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.746,
+    "y": 0.747,
+    "print": "Abbott logo",
+    "answer": "matches"
+   }
+  ]
+ }
+}

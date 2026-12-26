@@ -1,0 +1,282 @@
+{
+ "sl:read:3c117c12063900494345f9d50032b325393d223227e6367f7e43addf9f83126b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:cb16043041c2fdcc590ea6a51d28f04f79a5ef489a7985ed972eeaa024a065bf:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:10faf2557d3de8231f17374e346b514ad014d1981e972e0f9931127112330653:0": {
+  "imprintSides": [
+   "IP 464"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Tramadol hydrochloride",
+   "strength": "50 mg"
+  }
+ },
+ "sl:read:60385a2f8d4ae2465092be561bc3eb8f524486891476ea76b994d20045cb6f47:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c214a63e07b88a6f97f51637cf074210dbb3cfc7203bcde9fddf5482d4d7dfe1:0": {
+  "pills": [
+   {
+    "x": 0.097,
+    "y": 0.183,
+    "imprintSides": [
+     "IP 464"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.277,
+    "y": 0.179,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.567,
+    "y": 0.283,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.785,
+    "y": 0.245,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.157,
+    "y": 0.355,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.402,
+    "y": 0.493,
+    "imprintSides": [
+     "IP 464"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.422,
+    "y": 0.645,
+    "imprintSides": [
+     "IP 464"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.772,
+    "y": 0.832,
+    "imprintSides": [
+     "IP 464"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.096,
+    "y": 0.867,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:7056bfdd5bb5964801e45c792620b9f237ee61d7bc638a267f111b651ffd59e1:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c0db552e4c994f24534a8b530374d9ea0e211fbf81c2902f43d7c3eb4a5d1302:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ed0347cb25042bb178d42c27e9876c4ef7549e169f6c9341cec8c22a0b0365ef:0": {
+  "imprintSides": [
+   "IP 464"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Tramadol hydrochloride and acetaminophen"
+  }
+ },
+ "sl:read:3acef876ad9cfc9a2a54f51f8c7956ebdc3a923a673f0c4c7a2763edff919e75:0": {
+  "imprintSides": [
+   "IP 464"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:37785ede4f79b664e8162e43c893d622162347059fbe359cffa98b2cd484bd8b:0": {
+  "imprintSides": [
+   "IP 464"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

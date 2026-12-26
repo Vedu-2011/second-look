@@ -1,0 +1,342 @@
+{
+ "id": "p079",
+ "sha256": "749ce325c2f33ef320a0d1a14ac88b4ff3dda7e51242c65ce1276d2af20be505",
+ "seconds": 7.887,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 332
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 347
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 338
+  },
+  {
+   "input": 6007,
+   "output": 763
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 338
+  },
+  {
+   "input": 2370,
+   "output": 338
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.12996031746031747,
+    "y": 0.1009700176366843,
+    "width": 0.08101851851851852,
+    "height": 0.1657848324514991
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "logo: rectangular bracket-like symbol"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says logo: rectangular bracket-like symbol)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4930555555555556,
+    "y": 0.1675485008818342,
+    "width": 0.06613756613756613,
+    "height": 0.17504409171075838
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [
+    "logo"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.07903439153439154,
+    "y": 0.3342151675485009,
+    "width": 0.11871693121693122,
+    "height": 0.12698412698412698
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "rectangle logo"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says rectangle logo)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.2698412698412698,
+    "y": 0.28880070546737213,
+    "width": 0.10185185185185185,
+    "height": 0.1490299823633157
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.7232142857142857,
+    "y": 0.26322751322751325,
+    "width": 0.14517195767195767,
+    "height": 0.09788359788359788
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oblong",
+   "expected": "EA",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.4408068783068783,
+    "y": 0.3765432098765432,
+    "width": 0.0744047619047619,
+    "height": 0.17372134038800705
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "EA"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": "Erythromycin 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Erythromycin 500 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "EA"
+    ],
+    "secondImprint": [
+     "EA"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.16732804232804233,
+    "y": 0.5864197530864198,
+    "width": 0.1087962962962963,
+    "height": 0.1437389770723104
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "EA"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": "Erythromycin 500 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Erythromycin 500 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "EA"
+    ],
+    "secondImprint": [
+     "EA"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.49636243386243384,
+    "y": 0.6265432098765432,
+    "width": 0.11805555555555555,
+    "height": 0.13139329805996472
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "rectangle logo"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says rectangle logo)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6848544973544973,
+    "y": 0.6843033509700176,
+    "width": 0.12202380952380952,
+    "height": 0.12125220458553791
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "rectangle logo"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "EA",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says rectangle logo)."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

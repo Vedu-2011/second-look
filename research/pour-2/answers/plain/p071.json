@@ -1,0 +1,71 @@
+{
+ "id": "p071",
+ "sha256": "a35cba2d6de8208329c375912aa2c81d0001709f5c6d2cc9376af5beee6b0e83",
+ "seconds": 8.729,
+ "usage": [
+  {
+   "input": 5422,
+   "output": 922
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.683,
+    "y": 0.161,
+    "print": "WATSON 540",
+    "answer": "matches"
+   },
+   {
+    "x": 0.652,
+    "y": 0.309,
+    "print": "WATSON 540",
+    "answer": "matches"
+   },
+   {
+    "x": 0.521,
+    "y": 0.345,
+    "print": "WATSON 540",
+    "answer": "matches"
+   },
+   {
+    "x": 0.775,
+    "y": 0.3,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.857,
+    "y": 0.485,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.416,
+    "y": 0.498,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.304,
+    "y": 0.647,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.541,
+    "y": 0.811,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.77,
+    "y": 0.794,
+    "print": "1087",
+    "answer": "does_not_match"
+   }
+  ]
+ }
+}

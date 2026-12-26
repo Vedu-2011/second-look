@@ -1,0 +1,71 @@
+{
+ "id": "p075",
+ "sha256": "dba641585aeda2a4701c3e12503e2f981f910a1f1e47c26eb9a6928e2e4e0e10",
+ "seconds": 8.808,
+ "usage": [
+  {
+   "input": 5421,
+   "output": 1023
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.848,
+    "y": 0.173,
+    "print": "MYLAN 2537",
+    "answer": "matches"
+   },
+   {
+    "x": 0.855,
+    "y": 0.332,
+    "print": "PAL 9",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.608,
+    "y": 0.335,
+    "print": "MYLAN 2537",
+    "answer": "matches"
+   },
+   {
+    "x": 0.642,
+    "y": 0.482,
+    "print": "MYLAN 2537",
+    "answer": "matches"
+   },
+   {
+    "x": 0.213,
+    "y": 0.65,
+    "print": "MYLAN 2537",
+    "answer": "matches"
+   },
+   {
+    "x": 0.439,
+    "y": 0.658,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.104,
+    "y": 0.28,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.189,
+    "y": 0.832,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.43,
+    "y": 0.856,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

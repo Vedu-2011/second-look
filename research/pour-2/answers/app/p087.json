@@ -1,0 +1,358 @@
+{
+ "id": "p087",
+ "sha256": "d7b13000998deed55b6bd1baf7c5b16bd4f673583ff30d3c68dfe798af0af9c7",
+ "seconds": 9.465,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 335
+  },
+  {
+   "input": 2370,
+   "output": 505
+  },
+  {
+   "input": 2370,
+   "output": 529
+  },
+  {
+   "input": 6007,
+   "output": 758
+  },
+  {
+   "input": 2370,
+   "output": 337
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 773
+  },
+  {
+   "input": 2370,
+   "output": 332
+  },
+  {
+   "input": 2370,
+   "output": 332
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "LOOKS_RIGHT",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.18551587301587302,
+    "y": 0.2310405643738977,
+    "width": 0.06812169312169312,
+    "height": 0.09038800705467372
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5171957671957672,
+    "y": 0.42328042328042326,
+    "width": 0.06812169312169312,
+    "height": 0.09038800705467372
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WP 5901"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": "Carisoprodol 250 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Carisoprodol 250 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "WP 5901"
+    ],
+    "secondImprint": [
+     "WP 5901"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.7447089947089947,
+    "y": 0.4417989417989418,
+    "width": 0.06613756613756613,
+    "height": 0.09171075837742504
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WP 5901"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": "Carisoprodol 250 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Carisoprodol 250 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "WP 5901"
+    ],
+    "secondImprint": [
+     "WP 5901"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.8723544973544973,
+    "y": 0.41534391534391535,
+    "width": 0.06448412698412699,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WP 5901"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": "Carisoprodol 250 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Carisoprodol 250 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "WP 5901"
+    ],
+    "secondImprint": [
+     "WP 5901"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.5165343915343915,
+    "y": 0.5652557319223986,
+    "width": 0.06613756613756613,
+    "height": 0.09171075837742504
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WP 5901"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": "Carisoprodol 250 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Carisoprodol 250 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.7,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "WP 5901"
+    ],
+    "secondImprint": [
+     "WP 5901"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.1207010582010582,
+    "y": 0.6164021164021164,
+    "width": 0.0667989417989418,
+    "height": 0.09171075837742504
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.1,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.29828042328042326,
+    "y": 0.7208994708994709,
+    "width": 0.06613756613756613,
+    "height": 0.09171075837742504
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.5515873015873016,
+    "y": 0.7231040564373897,
+    "width": 0.06779100529100529,
+    "height": 0.09038800705467372
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.22156084656084657,
+    "y": 0.7888007054673721,
+    "width": 0.06845238095238096,
+    "height": 0.08818342151675485
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "WP;5901",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

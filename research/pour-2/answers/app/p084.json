@@ -1,0 +1,367 @@
+{
+ "id": "p084",
+ "sha256": "ade78f9254b8e71589758eabd582b1f6b0a6c2cb3d4e166c647b4c99191929e1",
+ "seconds": 8.753,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 331
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 364
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 365
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.7857142857142857,
+    "y": 0.09082892416225749,
+    "width": 0.06845238095238096,
+    "height": 0.1437389770723104
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "LCE 100"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "brown",
+    "red"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": "Carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Stalevo (carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "LCE 100"
+    ],
+    "secondImprint": [
+     "LCE 100"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5340608465608465,
+    "y": 0.18738977072310406,
+    "width": 0.13194444444444445,
+    "height": 0.08818342151675485
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "brown"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.11904761904761904,
+    "y": 0.23985890652557318,
+    "width": 0.08928571428571429,
+    "height": 0.11904761904761904
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "LCE 100"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "brown",
+    "red"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": "Carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Stalevo (carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.7,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "LCE 100"
+    ],
+    "secondImprint": [
+     "LCE 100"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.31977513227513227,
+    "y": 0.22971781305114639,
+    "width": 0.09623015873015874,
+    "height": 0.1128747795414462
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "brown",
+    "red"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.23578042328042328,
+    "y": 0.40652557319223986,
+    "width": 0.11011904761904762,
+    "height": 0.07716049382716049
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "LCE 100"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": "Carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Stalevo (carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "LCE 100"
+    ],
+    "secondImprint": [
+     "LCE 100"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.4398148148148148,
+    "y": 0.46296296296296297,
+    "width": 0.06117724867724868,
+    "height": 0.14594356261022928
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "LCE 100"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "red",
+    "brown"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": "Carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Stalevo (carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "LCE 100"
+    ],
+    "secondImprint": [
+     "LCE 100"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7873677248677249,
+    "y": 0.41534391534391535,
+    "width": 0.06183862433862434,
+    "height": 0.14594356261022928
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "brown"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.5757275132275133,
+    "y": 0.7173721340388007,
+    "width": 0.06183862433862434,
+    "height": 0.14506172839506173
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "brown",
+    "red"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.17824074074074073,
+    "y": 0.8130511463844797,
+    "width": 0.10945767195767196,
+    "height": 0.08068783068783068
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "LCE 100"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "oval",
+   "expected": "LCE;100",
+   "matched": "Carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Stalevo (carbidopa 25 mg / entacapone 200 mg / levodopa 100 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.55,
+    "firstImprint": [
+     "LCE 100"
+    ],
+    "secondImprint": [
+     "LCE 100"
+    ]
+   }
+  }
+ ]
+}

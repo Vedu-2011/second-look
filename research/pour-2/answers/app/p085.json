@@ -1,0 +1,385 @@
+{
+ "id": "p085",
+ "sha256": "89ac636c86e41b36dac1023148d903e2099eb08da9ae314c00fa26e4070cfd6a",
+ "seconds": 10.713,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 2370,
+   "output": 335
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 2370,
+   "output": 368
+  },
+  {
+   "input": 2370,
+   "output": 334
+  },
+  {
+   "input": 6007,
+   "output": 819
+  },
+  {
+   "input": 2370,
+   "output": 365
+  },
+  {
+   "input": 2370,
+   "output": 368
+  },
+  {
+   "input": 2370,
+   "output": 335
+  },
+  {
+   "input": 2370,
+   "output": 654
+  },
+  {
+   "input": 2370,
+   "output": 675
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.21825396825396826,
+    "y": 0.17989417989417988,
+    "width": 0.045304232804232805,
+    "height": 0.08465608465608465
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.44742063492063494,
+    "y": 0.30864197530864196,
+    "width": 0.06117724867724868,
+    "height": 0.06613756613756613
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "CTI 111 200"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Acyclovir 200 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "CTI 111 200"
+    ],
+    "secondImprint": [
+     "CTI 111",
+     "200"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6974206349206349,
+    "y": 0.3443562610229277,
+    "width": 0.06779100529100529,
+    "height": 0.054673721340388004
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different color",
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.19246031746031747,
+    "y": 0.373015873015873,
+    "width": 0.06183862433862434,
+    "height": 0.06393298059964726
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "CTI 111 / 200"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Acyclovir 200 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "CTI 111 / 200"
+    ],
+    "secondImprint": [
+     "CTI 111",
+     "200"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.46726190476190477,
+    "y": 0.5154320987654321,
+    "width": 0.03968253968253968,
+    "height": 0.09038800705467372
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different color",
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.5598544973544973,
+    "y": 0.5454144620811288,
+    "width": 0.06878306878306878,
+    "height": 0.04585537918871252
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "CTI 111 200"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Acyclovir 200 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "CTI 111 200"
+    ],
+    "secondImprint": [
+     "CTI 111",
+     "200"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3306878306878307,
+    "y": 0.6754850088183422,
+    "width": 0.041005291005291,
+    "height": 0.08597883597883597
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "CTI 111 200"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Acyclovir 200 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "CTI 111 200"
+    ],
+    "secondImprint": [
+     "CTI 111",
+     "200"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.765542328042328,
+    "y": 0.6388888888888888,
+    "width": 0.03042328042328042,
+    "height": 0.09126984126984126
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "200 / CTI 111"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Acyclovir 200 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "200 / CTI 111"
+    ],
+    "secondImprint": [
+     "CTI 111",
+     "200"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.21164021164021163,
+    "y": 0.7799823633156967,
+    "width": 0.05919312169312169,
+    "height": 0.06790123456790123
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "200;CTI;111",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different color",
+   "warning": "blue / white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}
