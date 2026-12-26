@@ -113,6 +113,7 @@ describe("the label's name and its NDC", () => {
     ["the slow kind in the strength", { strength: "1000 mg ER" }],
     ["micrograms with their sign", { strength: "1000 \u00b5g" }], ["micrograms with the Greek letter", { strength: "1000 \u03bcg" }], ["micrograms in full", { strength: "1000 micrograms" }],
     ["a unit we can't compare", { strength: "1000 ng" }], ["units, cut short", { strength: "1000 U" }], ["mmol", { strength: "1000 mmol" }], ["half of one", { strength: "half tablet" }],
+    ["a liquid's strength", { strength: "1000 mg/5 mL", form: "tablet" }], ["millilitres", { strength: "1000 milliliters" }], ["another strength in the form box", { strength: undefined, form: "500 mg tablet" }],
     ["another strength before the hours", { drugName: "Metformin 500 24HR" }], ["slow, cut short to SA", { form: "tablet, SA" }],
     ["a strength in words", { strength: "five hundred mg" }], ["wide letters", { strength: "\uff15\uff10\uff10 \uff4d\uff47" }],
   ])("don't agree, the record is a plain 1000 mg tablet: %s", async (_name, label) => {

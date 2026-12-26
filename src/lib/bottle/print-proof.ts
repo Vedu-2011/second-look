@@ -24,7 +24,7 @@ const MARKED_NUMBER = /\d+(?:(?:[^\p{L}\p{N}]|\band\b)+\d+)+/giu;
 const markedNumbers = (side: string): string[] => (side.match(MARKED_NUMBER) ?? []).filter((d) => !/^[\d\s]+$/.test(d) && !/^\d+\.\d+$/.test(d));
 /** "1,2" or "1/2" read where the record has 12, or ".12": the pieces mean something else than the number they'd join to. */
 function markInNumber(raw: string, sides: readonly string[]): boolean {
-  const listed = tokenizeImprint(raw), joins = (text: string): boolean => listed.includes(text.replace(/\D/g, ""));
+  const listed = tokenizeImprint(raw), joins = (text: string): boolean => listed.some((token) => token.endsWith(text.replace(/\D/g, "")));
   return sides.some((side) => (side.match(/(?<!\d)\.\d+/g) ?? []).some((d) => !raw.includes(d) && joins(d))
     || markedNumbers(side).some((d) => joins(d) && !d.split(/\D+/).every((piece) => listed.includes(piece))));
 }

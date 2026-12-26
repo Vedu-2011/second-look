@@ -16,7 +16,9 @@ const says = (imprintConfidence: number, ...imprintSides: string[]): PillReading
 const metformin = Object.values((real as unknown as { products: Record<string, Product | null> }).products).find((p) => p?.title?.startsWith("Metformin"))!;
 
 describe("a mark between two digits is another print", () => {
-  it.each(MARKS)("1%s2 is not 12", (mark) => expect(pointDiffers(RAW, "", ["G", `1${mark}2`])).toBe(true));
+  it.each(MARKS)("1%s2 is not 12", (mark) => {
+    for (const raw of [RAW, "G12"]) expect(pointDiffers(raw, "", ["G", `1${mark}2`]), raw).toBe(true);
+  });
   it("the record's own print, its spacing and its own pieces are left alone", () => {
     expect(pointDiffers(RAW, "", ["G", "12"])).toBe(false);
     expect(pointDiffers(RAW, "", ["G", "1 2"])).toBe(false);

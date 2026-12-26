@@ -25,7 +25,8 @@ const KINDS = [
   { onLabel: new Set(["odt", "disintegrating"]), inRecord: /disintegrating/i },
 ] as const;
 /** What it comes as. A softgel is a capsule and a caplet is a tablet in the records too. */
-const FORMS = [/\b(?:tab(?:let)?s?|caplets?)\b/i, /\b(?:cap(?:sule)?s?|softgels?)\b/i, /\b(?:solution|suspension|syrup|elixir|liquid|drops|injection|cream|ointment)\b/i] as const;
+const LIQUID = /\b(?:solution|suspension|syrup|elixir|liquid|drops|injection|cream|ointment)\b/i;
+const FORMS: readonly RegExp[] = [/\b(?:tab(?:let)?s?|caplets?)\b/i, /\b(?:cap(?:sule)?s?|softgels?)\b/i, LIQUID];
 /** Labels cut long names short ("ACETAMIN"). Fewer letters than this could be the start of many medicines. */
 const MIN_CUT_SHORT = 4;
 /** Units we can compare: how many milligrams (or units, or mEq) one of them is. */
@@ -38,6 +39,8 @@ const HOURS = /^(?:hr|hour)$/i;
 const DIGITS_KEPT = 9;
 /** A number in a unit we can't compare, or half of something, is not a strength we know. */
 const UNKNOWN_AMOUNT = /\d\s*(?:ng|u|m?mol|kg|oz|gr|grains?|drops?)\b|\bhalf\b/i;
+/** "250 mg/5 mL" is how much is in a spoonful, so it is never a tablet's strength. */
+const PER_SPOON = /\d\s*(?:ml|millilit(?:er|re)s?)\b/i;
 const HAS_AMOUNT = /\d|\b(?:mg|mcg|g|gm|units?|iu|meq)\b/i;
 /** Wide letters, the micro sign and units in full, all written the short way. */
 const plain = (text: string): string => text.normalize("NFKC").replace(/\u03bcg/gi, "mcg").replace(/\bmilligrams?\b/gi, "mg").replace(/\bmicrograms?\b/gi, "mcg").replace(/\bgrams?\b/gi, "g");
@@ -59,16 +62,17 @@ function medicineOf(title: string): Medicine {
   return { ingredients: ingredients.filter((words) => words.length), amounts: amountsIn(title) };
 }
 
-type OnLabel = { words: string[]; amounts: string[]; kinds: string[]; forms: RegExp[]; strengthLost: boolean };
+type OnLabel = { words: string[]; amounts: string[]; kinds: string[]; forms: RegExp[]; liquid: boolean; strengthLost: boolean };
 /** Everything the label says counts, also what was hard to read: a smudged "500 mg" is no reason to believe in 1000. */
 function readFrom(label: LabelReading): OnLabel {
   const [drugName, strength, form] = [label.drugName, label.strength, label.form].map((text) => plain(text ?? ""));
   const inStrength = amountsIn(strength, true), all = wordsOf(drugName.replace(AMOUNT, " ")), known = KINDS.flatMap(({ onLabel }) => [...onLabel]);
   return {
     words: all.filter((w) => !FILLER.has(w) && !/^\d+$/.test(w) && !known.includes(w)),
-    amounts: [...inStrength, ...amountsIn(drugName, true)],
+    amounts: [...inStrength, ...amountsIn(drugName, true), ...amountsIn(form)],
     kinds: [...all, ...wordsOf(form), ...wordsOf(strength)].filter((w) => known.includes(w)),
     forms: FORMS.filter((one) => one.test(`${drugName} ${form}`)),
+    liquid: PER_SPOON.test(strength),
     strengthLost: UNKNOWN_AMOUNT.test(strength) || (HAS_AMOUNT.test(strength) && !inStrength.length),
   };
 }
@@ -95,8 +99,9 @@ function sameLookedUp({ amounts }: OnLabel, medicine: Medicine, found: DrugConce
 const sameAmounts = ({ amounts, strengthLost }: OnLabel, medicine: Medicine): boolean => !strengthLost && amounts.every((a) => medicine.amounts.includes(a));
 const sameKind = ({ kinds }: OnLabel, record: string): boolean => KINDS.every(({ onLabel, inRecord }) => !kinds.some((w) => onLabel.has(w)) || inRecord.test(record));
 /** A capsule on the label is no tablet in the record. Nothing to compare when either one names no form, or two. */
-function sameForm({ forms }: OnLabel, record: string): boolean {
+function sameForm({ forms, liquid }: OnLabel, record: string): boolean {
   const recorded = FORMS.filter((one) => one.test(record));
+  if (liquid && recorded.length === 1 && recorded[0] !== LIQUID) return false;
   return forms.length !== 1 || recorded.length !== 1 || forms[0] === recorded[0];
 }
 
