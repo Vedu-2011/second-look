@@ -67,6 +67,26 @@ const oneLetterOff = (a: string, b: string): boolean => turned(a) === turned(b) 
 /** One plain slip apart, whichever way up the pill lies, or a part of the listed piece. */
 const oneSlip = (read: string, piece: string): boolean => oneLetterOff(read, piece) || (read.length === piece.length && oneLetterOff(flipped(read), piece)) || (read.length >= PART_OF_A_WORD && piece.includes(read));
 
+/** The places where `read` differs from pieces of `known`, each piece used once: 0, 1, or 2 for more than one. */
+function slips(read: readonly string[], known: readonly string[]): number {
+  if (!read.length) return 0;
+  const [first, ...rest] = read;
+  return Math.min(2, ...known.map((piece, i) => {
+    const here = first === piece ? 0 : (first.length === 1 || piece.length === 1 ? turned(first) === turned(piece) : oneSlip(first, piece)) ? 1 : 2;
+    return here > 1 ? 2 : here + slips(rest, known.filter((_, k) => k !== i));
+  }));
+}
+/** Pieces longer than this are no print of a pill, and trying every order of them would take too long. */
+const MANY_PIECES = 6;
+/** One slip away from a listed version, and no more: "93 2283" for "93;2263", but not "83 2283". A piece written twice counts once. */
+export function oneSlipOff(reading: PillReading, versions: readonly string[]): boolean {
+  const tokens = [...new Set(tokenizeImprint(reading.imprintSides))], whole = joined(reading.imprintSides);
+  return versions.some((raw) => {
+    const known = tokenizeImprint(raw);
+    return (known.length > 1 && whole.length > 1 && pieces(raw).some((piece) => piece.length > 1 && oneSlip(whole, piece))) || (tokens.length <= Math.min(MANY_PIECES, known.length) && known.length <= 2 * MANY_PIECES && slips(tokens, known) <= 1);
+  });
+}
+
 type Standing = "whole" | "side" | "nearMiss" | "foreign";
 /** Where a reading stands against every listed version of the labelled medicine. */
 export function standing(reading: PillReading, versions: readonly string[]): Standing {

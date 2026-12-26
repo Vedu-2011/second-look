@@ -43,7 +43,7 @@ type Said = { answer: Answer; print?: string };
 type Entry = Record<string, unknown>;
 /** Changes the raw answer, as the AI would have sent it, before it is read. */
 type Spoil = (entries: Entry[]) => unknown[];
-type Looks = { spoilFlags?: Spoil; spoilPhoto?: Spoil; morePhoto?: AiPhotoReading["pills"]; onlyMore?: boolean; close: PillReading[]; photo?: PillReading[]; flags: Said[] | Error; extra?: AiFlags["pills"]; label?: typeof LABEL; previous?: BottleResult };
+type Looks = { again?: PillReading; spoilFlags?: Spoil; spoilPhoto?: Spoil; morePhoto?: AiPhotoReading["pills"]; onlyMore?: boolean; close: PillReading[]; photo?: PillReading[]; flags: Said[] | Error; extra?: AiFlags["pills"]; label?: typeof LABEL; previous?: BottleResult };
 const no: Said = { answer: "does_not_match" }, yes: Said = { answer: "matches" };
 const flagged = (...which: number[]): Said[] => Array.from({ length: PILLS }, (_, i) => (which.includes(i) ? no : yes));
 /** Every test looks at the same photo, so it is drawn, and its pills are found, only once. */
@@ -54,11 +54,12 @@ async function draw() {
   const { width = 1, height = 1 } = await sharp(image).metadata();
   return { image, prepared, at: (i: number) => ({ x: spot(i).cx / width, y: spot(i).cy / height }) };
 }
-async function check({ close, photo = close, flags, extra = [], label = LABEL, previous, spoilFlags = (e) => e, spoilPhoto = (e) => e, morePhoto = [], onlyMore = false }: Looks): Promise<BottleResult> {
+async function check({ close, photo = close, flags, extra = [], label = LABEL, previous, spoilFlags = (e) => e, spoilPhoto = (e) => e, morePhoto = [], onlyMore = false, again }: Looks): Promise<BottleResult> {
   const { image, prepared, at } = await scene();
   let next = 0;
   const readPill = async (_image: unknown, options: ReadOptions): Promise<PillReading> => {
     if (options.maxRetries !== 0) return structuredClone(close[next++ % close.length]);
+    if (again) return structuredClone(again);
     throw new Error("The extra look failed");
   };
   const seen = [...(onlyMore ? [] : photo.map((r, i) => ({ ...at(i), imprintSides: r.imprintSides, imprintConfidence: r.imprintConfidence, colors: r.colors, colorConfidence: r.colorConfidence, shape: r.shape ?? "", shapeConfidence: r.shapeConfidence }))), ...morePhoto];
@@ -153,6 +154,9 @@ describe("gap 3: one badly formed entry", () => {
   });
   it("a pill the AI left out of its answer is not called the same as the rest", async () => {
     notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagged(), spoilFlags: (e) => e.filter((_, i) => i !== ODD) }));
+  });
+  it("nor one the look at the whole photo gave no answer for", async () => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagged(), spoilPhoto: (e) => e.filter((_, i) => i !== ODD) }));
   });
   const other = oneOdd(GOOD, says(0.9, OTHER));
   it.each<[string, Spoil]>([
@@ -273,12 +277,47 @@ describe("words and marks around another medicine's print", () => {
       const result = await check({ close: oneOdd(says(0.95, "93", "2263"), says(0.95, side, "2263")), photo: all(says(0.95, "93", "2263")), flags: flagged() });
       expect(result.decision.verdict, side).toBe("MATCH");
     }
-    for (const print of ["b logo", "crescent logo", "93 2263 score line"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
+    for (const print of ["crescent logo", "93 logo", "93 2263 score line"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
   });
 });
 
 describe("a faint look at another medicine's print", () => {
   it.each([0, 0.2, 0.4])("in the whole photo, at sureness %d, keeps the pill at can't tell", async (sure) => {
     notFine(await check({ close: all(GOOD), photo: oneOdd(GOOD, says(sure, "IP", "465")), flags: flagged() }));
+  });
+});
+
+// Found by break-in round 2. Each failed first.
+describe("a mark that isn't a word or a number", () => {
+  it.each(["M logo", "M logo 93", "m symbol", "crescent logo", "logo: triangle with circle symbol", "★", "Ⓜ", "→", "♥ 93"])("'%s' in either look at the whole photo keeps a blank pill from being fine", async (print) => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagOn({ answer: "cant_tell", print }, ODD) }));
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagged(), spoilPhoto: on(ODD, withPrint(print)) }));
+  });
+  it.each(["M logo", "★", "♥"])("'%s' beside a pill we read ourselves is not let go either", async (print) => {
+    notFine(await check({ close: all(GOOD), flags: flagOn({ answer: "cant_tell", print }, ODD) }));
+  });
+  it.each([["★"], ["★", "93"], ["93 ♥"], ["Ⓜ"]])("%j in the close-up is not a blank side or part of the label's print", async (...sides) => {
+    for (const photo of [all(GOOD), oneOdd(GOOD, BLANK)]) notFine(await check({ close: oneOdd(GOOD, says(0.9, ...sides)), photo, flags: flagged() }));
+  });
+  it("a trade mark sign or a drawn line is no print", async () => {
+    for (const print of ["93 2263 ®", "93 │ 2263", "93™"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
+  });
+});
+
+describe("another medicine's print in the enlarged second close-up", () => {
+  it.each([{}, { multiplePills: true }, { pillVisible: false }])("counts, also with %j beside it", async (beside) => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), photo: all(GOOD), flags: flagged(), again: { ...says(0.95, "TEVA", "5728"), ...beside } }));
+  });
+});
+
+describe("a print that differs from the label's in more than one place, or in more than one look", () => {
+  it.each(["923 226", "13 263", "83 2283", "2263 2283"])("'%s' is no single slip, although we read the label's print ourselves", async (print) => {
+    notFine(await check({ close: all(GOOD), flags: flagOn({ answer: "cant_tell", print }, ODD) }));
+  });
+  it("the same slip in both looks is no slip", async () => {
+    notFine(await check({ close: all(GOOD), photo: oneOdd(GOOD, says(0.45, "93", "2283")), flags: flagOn({ answer: "matches", print: "93 2283" }, ODD) }));
+  });
+  it("one slip in one look still is", async () => {
+    for (const print of ["93 2283", "93 226", "98 2263", "932283", "E6 2263", "2263", "93 93 2263"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
   });
 });

@@ -260,7 +260,10 @@ async function settle(close: PillReading, photo: PillReading | null, crop: Buffe
   if (!hasPrint(close)) {
     // Only the whole photo shows a print. Read the close-up again; until a close-up shows it too, nothing is settled.
     const third = onePill ? await readAgain(crop, reader, budget, onUsage) : null;
+    // A print beside "several pills" or "no pill" is still something that was read, and it can speak against this pill.
+    const beside = third && third !== "failed" ? { ...third, pillVisible: true, multiplePills: false } : null;
     if (third !== "failed" && hasPrint(third)) return settleThree(close, photo, third, versions, odd);
+    if (beside && hasPrint(beside) && !listed(beside, versions)) return withUncertainPrint(close, beside);
     return listed(photo, versions) ? { reading: close } : withUncertainPrint(close, photo);
   }
   const two = settleTwo(close, photo, versions, odd);

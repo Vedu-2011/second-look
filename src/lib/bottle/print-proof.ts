@@ -29,9 +29,11 @@ function markInNumber(raw: string, sides: readonly string[]): boolean {
     || markedNumbers(side).some((d) => joins(d) && !d.split(/\D+/).every((piece) => listed.includes(piece))));
 }
 
-/** A half ("12½") or a letter of another alphabet that the record doesn't have: more was stamped than the record says. */
+/** A trade mark sign, a degree sign, and a line drawn for the score. */
+const NO_MARK = /[®©™°\u2500-\u257f\ufe0f]/g;
+/** A half ("12½"), a letter of another alphabet, or a symbol ("★") that the record doesn't have: more was stamped than the record says. */
 export const hasStrangeMark = (raw: string, sides: readonly string[]): boolean =>
-  sides.some((side) => (side.match(/[^\p{ASCII}\P{L}]|\p{No}/gu) ?? []).some((mark) => !raw.includes(mark)));
+  sides.some((side) => (side.replace(NO_MARK, "").match(/[^\p{ASCII}\P{L}]|\p{No}|\p{So}|[^\p{ASCII}\P{Sm}]/gu) ?? []).some((mark) => !raw.includes(mark)));
 
 const withPointsClosed = (sides: readonly string[]): string[] => sides.map((side) => side.replace(/(\d)\s*\.\s*(?=\d)/g, "$1."));
 const listedWithoutPoints = (raw: string): string[] => tokenizeImprint(raw.replace(DECIMAL, " "));

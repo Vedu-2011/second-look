@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { mergePillViews, flipReason } from "./pill-views";
 import { decide, type PillReading } from "./verdict-engine";
 import { RECORDED } from "./fda/recorded";
-import { cleanPillReading } from "./ai/clean-pill";
+import { cleanPillReading, SIDE_MAX } from "./ai/clean-pill";
 import { pillReadingSchema } from "./ai/schemas";
 import { safetyMetrics } from "./research-safety";
 import { normalizeShape } from "./match/shape";
@@ -113,7 +113,9 @@ describe("robust transcription cleanup", () => {
         form: "tablet ".repeat(20),
       }),
     );
-    expect(clean.imprintSides[0]).toHaveLength(40);
+    // Kept whole, because the end can be the part that speaks against the pill, but never without a limit.
+    expect(clean.imprintSides[0]).toHaveLength(100);
+    expect(() => pillReadingSchema.parse(cleanPillReading(reading("X".repeat(SIDE_MAX + 1))))).toThrow();
     expect(clean.imprintConfidence).toBeLessThan(0.7);
     expect(clean.shapeConfidence).toBeLessThan(0.5);
   });
