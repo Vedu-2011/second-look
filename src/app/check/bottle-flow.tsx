@@ -84,8 +84,8 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
   const heading = useRef<HTMLDivElement>(null), camera = useRef<HTMLInputElement>(null), upload = useRef<HTMLInputElement>(null);
   const urls = useRef<string[]>([]), controllerRef = useRef<AbortController | null>(null), running = useRef(false), adding = useRef(false), labelSeq = useRef(0);
   const lastCheck = useRef<{ previousId?: string; checkAnyway: boolean; checkId?: string }>({ checkAnyway: false });
-  // A link on this page ("Check one pill") changes the address; the red answer goes along.
-  useEffect(() => { if (redLink.current) keepRedInAddress(redLink.current); });
+  // A link on this page ("Check one pill") changes the address without telling anyone, so look again now and then.
+  useEffect(() => { const again = setInterval(() => { if (redLink.current) keepRedInAddress(redLink.current); }, 400); return () => clearInterval(again); }, []);
   useEffect(() => { heading.current?.focus(); }, [phase]);
   useEffect(() => () => { urls.current.forEach((url) => URL.revokeObjectURL(url)); controllerRef.current?.abort(); }, []);
   const coachingPhoto = coachingPrevious ? again : bottle;
