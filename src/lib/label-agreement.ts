@@ -1,0 +1,117 @@
+// A label names its medicine twice: in words, and with its NDC number. The check uses the NDC, so a number that was
+// misread (or belongs to another bottle) would quietly change which pill is "right". Here the two are compared. When they
+// don't name the same medicine and strength, nothing in the bottle can match. This can only ever take a match away.
+import type { BottleDecision } from "./bottle/types";
+import { CONFIDENT } from "./bottle/label-merge";
+import type { CheckResult } from "./check-service";
+import { describeConcept } from "./fda/concept";
+import { approximateTerm, drugTerm, type DrugGroup } from "./fda/rxnav";
+import type { DrugConcept, Product } from "./fda/types";
+import { isPositive, withoutMatch } from "./no-match";
+import type { LabelReading } from "./verdict-engine";
+
+const DISAGREE = "The medicine name on your label and its NDC number don't agree, so we can't be sure which pill should be in the bottle. Take a clearer photo of the label, or ask your pharmacist.";
+const UNREAD = "We couldn't read the NDC number on your label clearly enough to go by it. Take a clearer photo of the label, or ask your pharmacist.";
+const NO_STRENGTH = "We couldn't read the strength on your label clearly enough to go by it. Take a clearer photo of the label, or ask your pharmacist.";
+const OTHER_STRENGTH = "We couldn't find a record for the exact strength on your label. Check the strength, take a clearer photo of the label, or ask your pharmacist.";
+
+/** Words on a label that say nothing about which medicine it is. */
+const FILLER: ReadonlySet<string> = new Set("tablet tablets tab tabs capsule capsules cap caps oral film coated generic for usp mg mcg g ml and".split(" "));
+/** The slow kind of a medicine, and the kind that opens late, are other products than the plain kind. */
+const KINDS = [
+  { onLabel: new Set(["er", "xr", "xl", "sr", "cr", "la", "cd", "xt", "extended", "sustained"]), inRecord: /extended release|\b\d+ HR\b/i },
+  { onLabel: new Set(["dr", "ec", "delayed", "enteric"]), inRecord: /delayed release|enteric/i },
+] as const;
+/** Labels cut long names short ("ACETAMIN"). Fewer letters than this could be the start of many medicines. */
+const MIN_CUT_SHORT = 4;
+/** Units we can compare: how many milligrams (or units, or mEq) one of them is. */
+const UNITS: Readonly<Record<string, readonly [kind: string, factor: number]>> = {
+  mg: ["mg", 1], g: ["mg", 1000], gm: ["mg", 1000], mcg: ["mg", 0.001], ug: ["mg", 0.001], unit: ["unit", 1], unt: ["unit", 1], iu: ["unit", 1], meq: ["meq", 1],
+};
+const AMOUNT = /(\d+(?:\.\d+)?|\.\d+)\s*(?:(mg|mcg|ug|gm|g|ml|hr|hour|unit|unt|iu|meq|%)s?)?(?![a-z\d])/gi;
+const DIGITS_KEPT = 9;
+
+/** Letters of every alphabet count, so a name in another one is a name we don't know, not an empty one. */
+const wordsOf = (text: string): string[] => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/\bhcl\b/g, "hydrochloride").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/** "5-325 mg" is 5 mg and 325 mg: a number without a unit has the next one's. Hours and mL are not amounts we can compare. */
+function amountsIn(text: string, bareIsMilligrams = false): string[] {
+  const found = [...text.replace(/(\d),(?=\d{3}\b)/g, "$1").matchAll(AMOUNT)];
+  const unitAt = (i: number): string | undefined => found.slice(i).find((m) => m[2])?.[2].toLowerCase() ?? (bareIsMilligrams ? "mg" : undefined);
+  return found.flatMap((m, i) => { const unit = UNITS[unitAt(i) ?? ""]; return unit ? [`${Number((Number(m[1]) * unit[1]).toPrecision(DIGITS_KEPT))} ${unit[0]}`] : []; });
+}
+
+type Medicine = { ingredients: string[][]; amounts: string[] };
+/** "Hydrochlorothiazide 12.5 mg / lisinopril 20 mg" → its two names and its two strengths. */
+function medicineOf(title: string): Medicine {
+  const ingredients = title.split(" / ").map((part) => wordsOf(part.replace(/^(?:modified\s+)?(?:\d+\s*HR\s+)?/i, "").replace(AMOUNT, " ")));
+  return { ingredients: ingredients.filter((words) => words.length), amounts: amountsIn(title) };
+}
+
+type OnLabel = { words: string[]; amounts: string[]; kinds: string[]; strengthLost: boolean };
+/** Everything the label says counts, also what was hard to read: a smudged "500 mg" is no reason to believe in 1000. */
+function readFrom({ drugName = "", strength, form = "" }: LabelReading): OnLabel {
+  const inStrength = amountsIn(strength ?? "", true), all = wordsOf(drugName.replace(AMOUNT, " ")), known = KINDS.flatMap(({ onLabel }) => [...onLabel]);
+  return {
+    words: all.filter((w) => !FILLER.has(w) && !/^\d+$/.test(w) && w !== "release" && !known.includes(w)),
+    amounts: [...inStrength, ...amountsIn(drugName, true)],
+    kinds: [...all, ...wordsOf(form)].filter((w) => known.includes(w)),
+    strengthLost: /\d/.test(strength ?? "") && !inStrength.length,
+  };
+}
+
+const isShortFor = (word: string, whole: string): boolean => word === whole || (word.length >= MIN_CUT_SHORT && whole.startsWith(word));
+
+/** Every word on the label belongs to this medicine or a brand of it, and no ingredient is left out. */
+function sameInWords(words: readonly string[], medicine: Medicine, brands: readonly string[][]): boolean {
+  const known = [...medicine.ingredients, ...brands].flat();
+  const wholeBrand = brands.some((brand) => brand.length > 0 && brand.every((b) => words.includes(b)));
+  const allNamed = medicine.ingredients.every(([first]) => words.some((w) => isShortFor(w, first)));
+  return words.every((w) => known.some((k) => isShortFor(w, k))) && (wholeBrand || allNamed);
+}
+
+const names = ({ ingredients }: Medicine): string => ingredients.map((words) => words.join(" ")).sort().join("|");
+/** For short names ("HCTZ", "VK"): what RxNorm says the label's own words mean, compared with the NDC's medicine. */
+function sameLookedUp({ amounts }: OnLabel, medicine: Medicine, found: DrugConcept | null): boolean {
+  if (!found) return false;
+  const other = medicineOf(describeConcept(found.name).title ?? "");
+  if (names(other) !== names(medicine)) return false;
+  return !amounts.length || (other.amounts.length === medicine.amounts.length && other.amounts.every((a) => medicine.amounts.includes(a)));
+}
+/** No strength or kind on the label is another one than the record's. */
+const sameAmounts = ({ amounts, strengthLost }: OnLabel, medicine: Medicine): boolean => !strengthLost && amounts.every((a) => medicine.amounts.includes(a));
+const sameKind = ({ kinds }: OnLabel, record: string): boolean => KINDS.every(({ onLabel, inRecord }) => !kinds.some((w) => onLabel.has(w)) || inRecord.test(record));
+
+/** Without an NDC the record was looked up by the label's words, and the lookup answers with the nearest strength it knows. */
+function doubtWithoutNdc(label: LabelReading, group: DrugGroup | null): string | null {
+  if (!group) return null;
+  const read = readFrom(label), medicine = medicineOf(describeConcept(group.generic.name).title ?? "");
+  if (read.strengthLost || (label.strength && (label.confidence?.strength ?? 1) < CONFIDENT)) return NO_STRENGTH;
+  return sameAmounts(read, medicine) && sameKind(read, group.generic.name) ? null : OTHER_STRENGTH;
+}
+
+/** Why the label can't be trusted to say which pill is right, or null when what it says agrees. */
+export async function labelDoubt(label: LabelReading, product: Product | null, group: DrugGroup | null): Promise<string | null> {
+  if (!product) return doubtWithoutNdc(label, group);
+  const read = readFrom(label);
+  if (!read.words.length && (label.confidence?.ndc ?? 1) < CONFIDENT) return UNREAD;
+  if (!product.title) return null;
+  const medicine = medicineOf(product.title);
+  if (!sameAmounts(read, medicine) || !sameKind(read, `${product.title} ${group?.generic.name ?? ""}`)) return DISAGREE;
+  const brandNames = [product.brand, ...(group?.members ?? []).map((m) => describeConcept(m.name).brand)].flatMap((b) => (b ? [wordsOf(b)] : []));
+  if (!read.words.length || sameInWords(read.words, medicine, brandNames)) return null;
+  const term = drugTerm(label), found = term ? await approximateTerm(term).catch(() => null) : null;
+  return sameLookedUp(read, medicine, found) ? null : DISAGREE;
+}
+
+/** One pill: no match rests on a label that contradicts itself. A red stays, and says so. */
+export function withLabelChecked(result: CheckResult, doubt: string | null | undefined): CheckResult {
+  if (!doubt) return result;
+  return isPositive(result) ? withoutMatch(result, doubt) : { ...result, reasons: [doubt, ...result.reasons] };
+}
+
+const KEPT: ReadonlySet<BottleDecision["verdict"]> = new Set(["MISMATCH", "WARNING"]);
+export function withLabelDoubt(decision: BottleDecision, doubt: string | null | undefined): BottleDecision {
+  if (!doubt || KEPT.has(decision.verdict)) return decision;
+  return { ...decision, verdict: "UNSURE", title: "We can't be sure what your label says.", instruction: doubt, asks: [], next: undefined };
+}

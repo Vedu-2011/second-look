@@ -6,6 +6,7 @@ import { normalizeToken } from "@/lib/match/imprint";
 import { AiUnavailableError, DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { readLabel, readPill, readPillGroup } from "@/lib/ai/readers";
 import { earlyExit } from "@/lib/check-input";
+import { withLabelDoubt } from "@/lib/label-agreement";
 import { resolveLabelData, runResolvedCheck, type ResolvedLabelData } from "@/lib/check-service";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import { annotatePills, appearanceWarning, decideBottle } from "./decide-bottle";
@@ -91,7 +92,7 @@ export async function runBottleCheck(
   const regions = await readOneRegions(label, segmented, separate.length, resolved, dependencies, onUsage, budget);
   const piled = await readPiles(bottleImage, label, regions.segmented, separate.length + regions.pills.length, resolved, dependencies, onUsage, budget);
   const pills = applyConsensus(annotatePills([...separate, ...regions.pills, ...piled.pills]), piled.clumps);
-  return { kind: "bottle", label, pills, clumps: piled.clumps, decision: decideBottle(pills, piled.clumps), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage };
+  return { kind: "bottle", label, pills, clumps: piled.clumps, decision: withLabelDoubt(decideBottle(pills, piled.clumps), resolved.labelConflict), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage };
 }
 
 type ReadingBudget = { planned: number; extras: number; reserve: (total: number) => Promise<void> };
@@ -333,5 +334,5 @@ export async function runBottleFollowUp(
   const note = plan.mode === "fresh" ? `${plan.reason}${numbering.renumbered ? " We numbered the pills again." : ""}`
     : !reread.length ? `No new readings were made. All ${reused} earlier readings remain unconfirmed in this photo.`
     : `We read ${reread.length === 1 ? "pill" : "pills"} ${listNumbers(reread)} again and kept the other ${reused} ${reused === 1 ? "reading" : "readings"} as unconfirmed history from your first photo.`;
-  return { kind: "bottle", label: previous.label, pills, clumps: clumps, decision: unresolvedRegions && decideBottle(pills, clumps).verdict !== "MISMATCH" ? { ...decideBottle(pills, clumps), verdict: "UNSURE", title: "A circled region from an earlier photo is still unaccounted for.", instruction: "We cannot finish this bottle check. Put every pill back in view and start a new check.", asks: [], next: undefined } : decideBottle(pills, clumps), unresolvedRegions, highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } };
+  return { kind: "bottle", label: previous.label, pills, clumps: clumps, decision: withLabelDoubt(unresolvedRegions && decideBottle(pills, clumps).verdict !== "MISMATCH" ? { ...decideBottle(pills, clumps), verdict: "UNSURE", title: "A circled region from an earlier photo is still unaccounted for.", instruction: "We cannot finish this bottle check. Put every pill back in view and start a new check.", asks: [], next: undefined } : decideBottle(pills, clumps), resolved.labelConflict), unresolvedRegions, highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } };
 }
