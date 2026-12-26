@@ -215,7 +215,7 @@ describe("one letter off the label's imprint", () => {
     vi.mocked(runResolvedCheck).mockImplementation(async (label: LabelReading, pill: PillReading) => {
       const text = pill.imprintSides.join("").replace(/[^A-Z0-9]/gi, "").toUpperCase();
       const verdict = pill.imprintConfidence < 0.7 ? "UNSURE" : text === "IB200" ? "MATCH" : "MISMATCH";
-      return { ...structuredClone(source), expected: { ...source.expected!, imprintRaw: "IB200" }, label, pill, verdict };
+      return { ...structuredClone(source), expected: { ...source.expected!, imprintRaw: "IB200" }, matchedProduct: { ...source.matchedProduct!, imprintRaw: "IB200" }, label, pill, verdict };
     });
   });
   const run = async (count = 3, touching = false) => (await events(await POST(await request(count, touching)))).at(-1);
