@@ -20,12 +20,12 @@ import { oneRegionsToRead, pileCrop, pilePills, pillsInRegion, pilesToRead, PILE
 import { oddOnesOut } from "./lookalike";
 import { everyReading, lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeReadings, readingsInside, readingsOutside, type PhotoReader } from "./photo-look";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
-import { leftOpen, withEarlierPhoto } from "./earlier-photo";
+import { leftOpen, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { disagrees, hasPrint, listed, needsSecondLook, settleThree, settleTwo, sureTogether, withUncertainPrint } from "./two-readings";
 import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottle } from "./segment";
-import type { BottleClump, BottleEvent, BottlePill, BottleResult } from "./types";
+import type { BottleClump, BottleEvent, BottlePill, BottleResult, EarlierPhoto } from "./types";
 
 export class BottleQuotaError extends Error {}
 /** A used-up limit or no AI at all ends the whole check; one failed reading only leaves that pill unread. */
@@ -61,7 +61,16 @@ export type BottleDependencies = {
   onUsage?: ReadOptions["onUsage"];
   prepared?: SegmentedBottle;
   checkAnyway?: boolean;
+  /** Notes what this photo leaves open, and returns what the other photos of the same bottle left open. */
+  sameBottle?: (open: EarlierPhoto | null) => Promise<EarlierPhoto[]>;
 };
+/** The finished answer, with what every other photo of the same bottle left open. */
+async function withSameBottle(result: BottleResult, versions: readonly string[], sameBottle: BottleDependencies["sameBottle"]): Promise<BottleResult> {
+  const others = await sameBottle?.(leftOpen(result, versions));
+  if (!others?.length) return result;
+  const { decision, earlier } = withOtherPhotos({ decision: result.decision, earlier: result.earlier ?? null }, others, result.pills.length);
+  return { ...result, decision, ...(earlier ? { earlier } : {}) };
+}
 export async function runBottleCheck(
   labelImage: ImageInput,
   bottleImage: Buffer,
@@ -111,7 +120,7 @@ export async function runBottleCheck(
   const flagged = await flagsOn(withPeerDoubt(settled, await looksAt(look)), look, segmented.image, printsOf(resolved));
   const stray = piled.stray || flagged.loose || await sawStray(look, piled.clumps, printsOf(resolved), flagged.pills);
   const pills = applyConsensus(flagged.pills, piled.clumps, Number(stray), new Set([...flagged.unchecked].map((i) => flagged.pills[i].number)));
-  return { kind: "bottle", label, pills, clumps: piled.clumps, decision: withLabelDoubt(withStrayPrint(decideBottle(pills, piled.clumps), stray), resolved.labelConflict), ...(stray ? { strayPrint: true as const } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage };
+  return withSameBottle({ kind: "bottle", label, pills, clumps: piled.clumps, decision: withLabelDoubt(withStrayPrint(decideBottle(pills, piled.clumps), stray), resolved.labelConflict), ...(stray ? { strayPrint: true as const } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage }, printsOf(resolved), dependencies.sameBottle);
 }
 
 /**
@@ -493,5 +502,5 @@ export async function runBottleFollowUp(
     : `We read ${reread.length === 1 ? "pill" : "pills"} ${listNumbers(reread)} again and kept the other ${reused} ${reused === 1 ? "reading" : "readings"} as unconfirmed history from your first photo.`;
   const decision: BottleResult["decision"] = unresolvedRegions && decideBottle(pills, clumps).verdict !== "MISMATCH" ? { ...decideBottle(pills, clumps), verdict: "UNSURE", title: "A circled region from an earlier photo is still unaccounted for.", instruction: "We cannot finish this bottle check. Put every pill back in view and start a new check.", asks: [], next: undefined } : decideBottle(pills, clumps);
   const settled = withEarlierPhoto(withStrayPrint(decision, stray), leftOpen(previous, printsOf(resolved)), pills.length);
-  return { kind: "bottle", label: previous.label, pills, clumps: clumps, decision: withLabelDoubt(settled.decision, resolved.labelConflict), ...(settled.earlier ? { earlier: settled.earlier } : {}), unresolvedRegions, ...(stray ? { strayPrint: true as const } : {}), highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } };
+  return withSameBottle({ kind: "bottle", label: previous.label, pills, clumps: clumps, decision: withLabelDoubt(settled.decision, resolved.labelConflict), ...(settled.earlier ? { earlier: settled.earlier } : {}), unresolvedRegions, ...(stray ? { strayPrint: true as const } : {}), highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } }, printsOf(resolved), dependencies.sameBottle);
 }

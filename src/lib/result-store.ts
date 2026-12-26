@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { getRedis, key } from "@/lib/redis";
 import type { CheckResult } from "@/lib/check-service";
 import type { Explanation } from "@/lib/ai/guard";
+import type { BottleNote } from "@/lib/bottle/earlier-photo";
 
 export type StoredResult = { result: CheckResult; explanation: Explanation; createdAt: string };
 const memory = new Map<string, StoredResult>();
@@ -44,7 +45,9 @@ export async function getResult(id: string) {
 export function clearResultMemoryForTests() { memory.clear(); }
 
 // Bottle results use a separate discriminator, preserving the original one-pill storage contract.
-export type StoredBottleResult = { kind: "bottle"; result: import("./bottle/types").BottleResult; createdAt: string; continuationHash?: string };
+export type StoredBottleResult = { kind: "bottle"; result: import("./bottle/types").BottleResult; createdAt: string; continuationHash?: string; bottle?: BottlePlace };
+/** Where a photo sits among the photos of one bottle: the bottle's first photo, the pile it shows, the photos it takes in. */
+export type BottlePlace = { first: string; pile: string; after: string[] };
 const bottleMemory = new Map<string, StoredBottleResult>();
 
 export function canContinueBottle(stored: StoredBottleResult, token: string) {
@@ -53,8 +56,7 @@ export function canContinueBottle(stored: StoredBottleResult, token: string) {
   const expected = Buffer.from(stored.continuationHash, "hex");
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
-export async function saveBottleResult(value: import("./bottle/types").BottleResult, continuationToken?: string) {
-  const id = crypto.randomUUID();
+export async function saveBottleResult(value: import("./bottle/types").BottleResult, continuationToken?: string, id: string = crypto.randomUUID(), place?: BottlePlace) {
   // Allow-list the serialized result. Request-local crop buffers/photos cannot enter the store.
   const safeLabel = (label: CheckResult["label"]) => ({ ndc: label.ndc, drugName: label.drugName, strength: label.strength, form: label.form, isPrescriptionLabel: label.isPrescriptionLabel, confidence: label.confidence ? { drugName: label.confidence.drugName, strength: label.confidence.strength, ndc: label.confidence.ndc, form: label.confidence.form } : undefined });
   const safePill = (pill: CheckResult["pill"]) => ({ imprintSides: pill.imprintSides, imprintConfidence: pill.imprintConfidence, colors: pill.colors, colorConfidence: pill.colorConfidence, shape: pill.shape, shapeConfidence: pill.shapeConfidence, form: pill.form, guess: pill.guess ? { drugName: pill.guess.drugName, strength: pill.guess.strength } : pill.guess, pillVisible: pill.pillVisible, multiplePills: pill.multiplePills, photoProblems: pill.photoProblems, scored: pill.scored, viewCount: pill.viewCount, viewConflict: pill.viewConflict });
@@ -89,7 +91,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
       ...(p.carried ? { carried: true } : {}), ...(p.previousVerdict ? { previousVerdict: p.previousVerdict } : {}), ...(p.odd ? { odd: p.odd } : {}), ...(p.faceDown ? { faceDown: true } : {}), ...(p.reread ? { reread: true } : {}), ...(p.fromPile ? { fromPile: true } : {}), ...(p.openPrint ? { openPrint: true as const } : {}), ...(p.aiFlag ? { aiFlag: true as const } : {}), ...(p.softened ? { softened: true as const } : {}), ...(p.shapeNote ? { shapeNote: true } : {}) })),
     checkedAt: value.checkedAt, elapsedMs: value.elapsedMs, usage: value.usage.map((u) => ({ model: u.model, inputTokens: u.inputTokens, outputTokens: u.outputTokens, estimatedUsd: u.estimatedUsd })),
   };
-  const stored: StoredBottleResult = JSON.parse(JSON.stringify({ kind: "bottle", result, createdAt: new Date().toISOString(), ...(continuationToken ? { continuationHash: createHash("sha256").update(continuationToken).digest("hex") } : {}) }));
+  const stored: StoredBottleResult = JSON.parse(JSON.stringify({ kind: "bottle", result, createdAt: new Date().toISOString(), ...(continuationToken ? { continuationHash: createHash("sha256").update(continuationToken).digest("hex") } : {}), ...(place ? { bottle: place } : {}) }));
   for (const [k, v] of bottleMemory) if (Date.now() - Date.parse(v.createdAt) >= RESULT_TTL_MS) bottleMemory.delete(k);
   remember(bottleMemory, id, stored);
   const redis = getRedis();
@@ -105,6 +107,26 @@ export async function getBottleResult(id: string) {
   if (!redis) return null;
   try { return await redis.get<StoredBottleResult>(key(`bottle-result:${id}`)); } catch { return null; }
 }
+
+// What each photo of one bottle left open, together under the bottle's first photo, so a red can't be left behind by
+// continuing an older photo again. One field per photo: two checks at the same moment can't overwrite each other.
+const noteMemory = new Map<string, { notes: Record<string, BottleNote>; at: number }>();
+/** Adds this photo's note, then returns every note of the bottle. `complete` is false when the database didn't answer. */
+export async function noteBottlePhoto(first: string, note: BottleNote): Promise<{ notes: BottleNote[]; complete: boolean }> {
+  for (const [k, v] of noteMemory) if (Date.now() - v.at >= RESULT_TTL_MS) noteMemory.delete(k);
+  const mine = { ...noteMemory.get(first)?.notes, [note.id]: note };
+  remember(noteMemory, first, { notes: mine, at: Date.now() });
+  const redis = getRedis();
+  if (!redis) return { notes: Object.values(mine), complete: true };
+  try {
+    const name = key(`bottle-notes:${first}`);
+    await redis.hset(name, { [note.id]: note });
+    await redis.expire(name, RESULT_TTL_MS / 1000);
+    const saved = await redis.hgetall<Record<string, BottleNote>>(name);
+    return { notes: Object.values({ ...saved, ...mine }), complete: Boolean(saved?.[note.id]) };
+  } catch { return { notes: Object.values(mine), complete: false }; }
+}
+export function clearBottleNotesForTests() { noteMemory.clear(); }
 
 // Phase 12: the label readings of one check (up to three photos), held until the pills are checked. Readings only,
 // never photos. Only the browser holding the token can add to it or use it.

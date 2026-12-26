@@ -32,6 +32,33 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
   return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
 }
 
+/**
+ * What one photo of a bottle left open, kept under the bottle's first photo. `pile`: the first photo of the same pills
+ * (photos of other pills from the bottle start a new pile). `after`: the photos of that pile it already takes in.
+ */
+export type BottleNote = { id: string; pile: string; after: string[]; open: EarlierPhoto | null };
+/**
+ * What the bottle's OTHER photos left open, for a new photo of `pile`. A photo that a later one already takes in, or
+ * that is in `seen` (this photo carries it, or it is shown beside it), says nothing more. For photos of other pills,
+ * how many pills were read there doesn't matter here, and good pills here can't settle a question about those.
+ */
+export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: readonly string[]): EarlierPhoto[] {
+  const done = new Set([...seen, ...notes.flatMap((n) => n.after)]);
+  return notes.flatMap(({ id, pile: from, open }) => {
+    if (!open || done.has(id)) return [];
+    if (from === pile) return [open];
+    return open.red || open.question || open.held ? [{ red: open.red, question: false, held: true as const, pills: 0 }] : [];
+  });
+}
+/** The new photo's answer once every other photo of the bottle has had its say. Each can only take a green answer away. */
+export function withOtherPhotos(now: { decision: BottleDecision; earlier: EarlierPhoto | null }, others: readonly EarlierPhoto[], pills: number): { decision: BottleDecision; earlier: EarlierPhoto | null } {
+  return others.reduce((so, other) => {
+    const { decision, earlier: left } = withEarlierPhoto(so.decision, other, pills), kept = so.earlier;
+    if (!left || !kept) return { decision, earlier: left ?? kept };
+    return { decision, earlier: { red: left.red || kept.red, question: left.question || kept.question, ...(left.unread || kept.unread ? { unread: true as const } : {}), ...(left.held || kept.held ? { held: true as const } : {}), pills: Math.max(left.pills, kept.pills) } };
+  }, now);
+}
+
 /** The new photo's answer, with what the earlier one left open. `earlier` is null once nothing is open any more. */
 export function withEarlierPhoto(decision: BottleDecision, earlier: EarlierPhoto | null, pills: number): { decision: BottleDecision; earlier: EarlierPhoto | null } {
   if (!earlier) return { decision, earlier };

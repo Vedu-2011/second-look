@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { Camera, ImageUp, Plus, RotateCcw } from "lucide-react";
+import { Camera, ImageUp, Plus, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/button";
 import { BottleResults, type BottlePhotoEntry } from "@/components/bottle-results";
@@ -52,6 +52,8 @@ export function BottleFlow() {
   const [result, setResult] = useState<BottleResult>();
   const [shareId, setShareId] = useState<string>();
   const [continuationToken, setContinuationToken] = useState<string>();
+  /** The last red answer about this bottle. It stays on screen until a new check answers, whatever happens to a second photo. */
+  const [redAnswer, setRedAnswer] = useState<Pick<BottleResult["decision"], "title" | "instruction">>();
   const [error, setError] = useState("");
   const [coaching, setCoaching] = useState<string[]>([]);
   const [coachingPrevious, setCoachingPrevious] = useState<string>();
@@ -105,7 +107,7 @@ export function BottleFlow() {
   function startOver() {
     labelSeq.current++;
     setError(""); setFailure(undefined); setLabels([]); setLabelRead(undefined); setLabelNote(""); setLabelBusy(false); setChoices({}); setBottle(undefined); setAgain(undefined); setResult(undefined);
-    setEarlier([]); setMoreOf(undefined); setShareId(undefined); setContinuationToken(undefined); setCoaching([]); setCoachingPrevious(undefined); setPhase("label");
+    setEarlier([]); setMoreOf(undefined); setShareId(undefined); setContinuationToken(undefined); setCoaching([]); setCoachingPrevious(undefined); setRedAnswer(undefined); setPhase("label");
   }
   const unresolved = labelRead?.conflicts.filter((c) => choices[c.field] === undefined) ?? [];
   /** Use the label read before the pills, unless it couldn't be read there (then the photo goes with the pills). */
@@ -155,7 +157,7 @@ export function BottleFlow() {
       if (event.type === "progress") setProgress({ completed: event.completed, total: event.total });
       if (event.type === "segmented") setProgress({ completed: 0, total: event.boxes.length });
       if (event.type === "retake" || event.type === "error") { done = true; failed = classifyFailure({ why: "event", event }); }
-      if (event.type === "result") { done = true; if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
+      if (event.type === "result") { done = true; if (event.result.decision.verdict === "MISMATCH") setRedAnswer(event.result.decision); else if (!previousId && !moreOf) setRedAnswer(undefined); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
     }
     let thrown: unknown;
     try {
@@ -184,10 +186,17 @@ export function BottleFlow() {
       if (failed && failed.kind !== "photo") reportFailure(failed, { attempt, elapsedMs: performance.now() - started, bytes, followUp: Boolean(previousId), thrown });
     }
   }
+  /** After a second photo that didn't work: the result you came from is still there. */
+  const backToResult = moreOf ? backFromMore : result && shareId ? () => { setError(""); setFailure(undefined); setPhase("result"); } : undefined;
   const morePhoto = moreOf ? earlier.length + 2 : 0;
   const title = phase === "label" ? "Photo of the label" : phase === "bottle" ? (moreOf ? "Photo of more pills" : "Photo of all the pills") : phase === "again" ? "Snap the same pills again" : phase === "coaching" ? "A clearer photo will help" : phase === "checking" ? "Checking the pills we find" : phase === "result" ? "Your whole-bottle photo check" : "Let's take another look";
   return <div className="space-y-6">
     <div ref={heading} tabIndex={-1} className="outline-none"><p className="mb-2 text-lg font-semibold text-ink-soft">Check my pills{moreOf && phase === "bottle" ? ` · Photo ${morePhoto} of pills` : ["label", "bottle"].includes(phase) ? ` · Step ${phase === "label" ? 1 : 2} of 2` : ""}</p><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1></div>
+    {redAnswer && phase !== "result" && <section aria-label="What we already found" className="verdict-mismatch rounded-[var(--radius-card)] p-5 sm:p-6">
+      <p className="text-lg font-semibold">What we already found</p>
+      <p className="mt-1 flex items-start gap-3 text-xl font-bold sm:text-2xl"><X aria-hidden className="mt-0.5 size-7 shrink-0 text-mismatch" />{redAnswer.title}</p>
+      <p className="mt-2 text-lg">{redAnswer.instruction}</p>
+    </section>}
     {(phase === "label" || phase === "bottle" || phase === "again") && <>
       {phase === "label" && <p className="text-xl text-ink-soft">Fit the whole pharmacy label in the frame. Flat, in good light.</p>}
       {phase === "bottle" && moreOf && <><p className="text-xl font-semibold">Put the pills you already checked back in the bottle first.</p><p className="text-lg text-ink-soft">Then pour out more pills and spread them out, up to 20. We use the same label.</p></>}
@@ -214,8 +223,8 @@ export function BottleFlow() {
     {phase === "checking" && <CheckingSteps states={steps} labels={["Reading your label", "Finding the pills", `Reading each pill (${progress.completed} of ${progress.total || "…"})`, "Checking with FDA records"]} className="rounded-[var(--radius-photo)] bg-foil p-3" />}
     {error && <div role="alert" className="rounded-[var(--radius-card)] bg-foil p-5"><p className="text-lg font-semibold">{error}</p>{phase === "error" && (failure?.kind === "ours" || failure?.kind === "blocked"
       // Our side (or a limit): the photos are fine, so offer the SAME photos again, not the camera.
-      ? <div className="mt-4 flex flex-col gap-3 sm:flex-row"><Button onClick={() => void check(lastCheck.current.previousId, lastCheck.current.checkAnyway, lastCheck.current.checkId)}>Try again</Button>{failure.kind === "blocked" && <Button variant="ghost" onClick={startOver}>Start a new check</Button>}</div>
-      : <div className="mt-4 flex flex-col gap-3"><Button variant="secondary" onClick={() => setPhase(again ? "again" : "bottle")}>Retake pills photo</Button>{!moreOf && <Button variant="ghost" onClick={() => setPhase("label")}>Retake label photo</Button>}</div>)}</div>}
+      ? <div className="mt-4 flex flex-col gap-3 sm:flex-row"><Button onClick={() => void check(lastCheck.current.previousId, lastCheck.current.checkAnyway, lastCheck.current.checkId)}>Try again</Button>{backToResult && <Button variant="secondary" onClick={backToResult}>Back to my result</Button>}{failure.kind === "blocked" && <Button variant="ghost" onClick={startOver}>Start a new check</Button>}</div>
+      : <div className="mt-4 flex flex-col gap-3"><Button variant="secondary" onClick={() => setPhase(again ? "again" : "bottle")}>Retake pills photo</Button>{!moreOf && <Button variant="ghost" onClick={() => setPhase("label")}>Retake label photo</Button>}{backToResult && <Button variant="ghost" onClick={backToResult}>Back to my result</Button>}</div>)}</div>}
     {phase === "result" && result && <BottleResults entries={[...earlier, { id: shareId, result, photo: bottle?.preview }]} shareId={shareId} onNext={result.decision.next && shareId && continuationToken ? () => { setAgain(undefined); setError(""); setPhase("again"); } : undefined}
       onRetake={() => { setResult(undefined); setBottle(undefined); setEarlier([]); setPhase("bottle"); }} onMore={shareId && continuationToken ? checkMore : undefined} />}
   </div>;

@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { connection } from "next/server";
 import { AiUnavailableError, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import type { FlagLabel } from "@/lib/ai/prompts/flag-pills";
@@ -9,7 +9,8 @@ import { captureCoaching } from "@/lib/bottle/coaching";
 import { keepFailedLook } from "@/lib/bottle/photo-look";
 import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
-import type { BottleEvent } from "@/lib/bottle/types";
+import { openElsewhere } from "@/lib/bottle/earlier-photo";
+import type { BottleEvent, EarlierPhoto } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import { bottleCheckUnits, consumeCheckLimit, consumePreparationLimit, joinCheck } from "@/lib/rate-limit";
@@ -19,7 +20,7 @@ import { crossSite, errorKind } from "@/lib/request-guard";
 import { labelJpeg } from "@/lib/still-photo";
 import { visitorKey } from "@/lib/visitor";
 import type { LabelReading } from "@/lib/verdict-engine";
-import { canContinueBottle, canUseLabelSession, getBottleResult, getLabelSession, saveBottleResult, type StoredBottleResult } from "@/lib/result-store";
+import { canContinueBottle, canUseLabelSession, getBottleResult, getLabelSession, noteBottlePhoto, saveBottleResult, type BottlePlace, type StoredBottleResult } from "@/lib/result-store";
 
 // Hobby allows up to 300 s. A 17-pill photo measures ~6–7 rounds of reads (phase 11g); this is headroom, not the plan.
 export const maxDuration = 300;
@@ -75,6 +76,10 @@ export async function POST(request: Request) {
   }
   // A label read before the pills: only readings this server made, merged with the person's picks.
   let declaredLabel: LabelReading | undefined, photos: string[] | undefined;
+  // Where this photo sits among the photos of its bottle: every photo counts, whichever one the next starts from.
+  const id = randomUUID();
+  let place: BottlePlace = { first: id, pile: id, after: [] };
+  if (previous) place = { first: previous.bottle?.first ?? previousId, pile: previous.bottle?.pile ?? previousId, after: [...(previous.bottle?.after ?? []), previousId] };
   if (labelId) {
     const session = await getLabelSession(labelId);
     if (!session) return Response.json({ error: "Your label reading has expired. Take the label photo again." }, { status: 404, headers: { "cache-control": "no-store" } });
@@ -90,6 +95,7 @@ export async function POST(request: Request) {
     photos = [...(earlier.result.photos ?? []), morePillsOf];
     if (photos.length >= MAX_PILL_PHOTOS) return Response.json({ error: `You can check up to ${MAX_PILL_PHOTOS} photos of pills from one bottle.` }, { status: 400, headers: { "cache-control": "no-store" } });
     declaredLabel = earlier.result.label;
+    place = { first: earlier.bottle?.first ?? morePillsOf, pile: id, after: [] };
   }
   let prepared;
   try { prepared = await segmentBottle(bottle); }
@@ -141,12 +147,18 @@ export async function POST(request: Request) {
             const denied = await reserveUnits(bottleCheckUnits(count));
             if (denied) throw new BottleQuotaError(denied.message);
           };
-          const result = previous ? await runBottleFollowUp(previous.result, bottle, reserve, send, { prepared, checkAnyway: true, ...readers })
-            : await runBottleCheck(label ?? { mediaType: "image/jpeg", base64: "" }, bottle, reserve, send, { prepared, checkAnyway: true, ...readers, ...(declaredLabel ? { label: declaredLabel } : {}) });
+          const sameBottle = place.first === id ? undefined : async (open: EarlierPhoto | null) => {
+            const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open });
+            const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);
+            // Without the other photos' notes this one may not be called fine.
+            return complete ? others : [...others, { red: false, question: false, held: true as const, pills: 0 }];
+          };
+          const result = previous ? await runBottleFollowUp(previous.result, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, ...readers })
+            : await runBottleCheck(label ?? { mediaType: "image/jpeg", base64: "" }, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, ...readers, ...(declaredLabel ? { label: declaredLabel } : {}) });
           if (result && photos) result.photos = photos;
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
-            send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken), continuationToken });
+            send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken, id, place), continuationToken });
           }
         } catch (error) {
           // The kind of error only: its message could quote what was on the label.

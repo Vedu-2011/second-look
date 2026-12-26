@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { scene } from "@/lib/bottle/test-scenes";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
+import { openElsewhere, withOtherPhotos } from "@/lib/bottle/earlier-photo";
 
 vi.mock("next/server", () => ({ connection: async () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -20,7 +21,7 @@ const { readLabel, readPill } = await import("@/lib/ai/readers");
 const { runResolvedCheck } = await import("@/lib/check-service");
 const { clearNotesForTests, clearPaidForTests, clearRateLimitForTests, hourlyUsedForTests } = await import("@/lib/rate-limit");
 const { clearReadCacheForTests } = await import("@/lib/ai/read-cache");
-const { clearLabelSessionsForTests } = await import("@/lib/result-store");
+const { clearBottleNotesForTests, clearLabelSessionsForTests } = await import("@/lib/result-store");
 const { LABEL_UPLOAD_BYTES: LABEL_LIMIT } = await import("@/lib/bottle/upload");
 const source = SAMPLE_RESULTS[0].result;
 const labelPhoto = await scene(1), sidePhoto = await scene(2), bottle = await scene(9), more = await scene(6);
@@ -41,7 +42,7 @@ const events = async (response: Response) => (await response.text()).trim().spli
 let seenLabels: LabelReading[] = [];
 
 beforeEach(() => {
-  vi.clearAllMocks(); clearReadCacheForTests(); clearPaidForTests(); clearRateLimitForTests(); clearNotesForTests(); clearLabelSessionsForTests(); seenLabels = [];
+  vi.clearAllMocks(); clearReadCacheForTests(); clearPaidForTests(); clearRateLimitForTests(); clearNotesForTests(); clearLabelSessionsForTests(); clearBottleNotesForTests(); seenLabels = [];
   vi.mocked(readLabel).mockResolvedValue(FRONT);
   vi.mocked(readPill).mockResolvedValue(source.pill);
   vi.mocked(runResolvedCheck).mockImplementation(async (l: LabelReading, p: PillReading) => { seenLabels.push(l); return { ...structuredClone(source), label: l, pill: p, verdict: "MATCH" as const }; });
@@ -143,5 +144,60 @@ describe("more pills from the same bottle", () => {
     const second = (await events(await POST(checkRequest({ morePillsOf: first.shareId, continuationToken: first.continuationToken }, more)))).at(-1);
     const flipped = (await events(await POST(checkRequest({ previousId: second.shareId, continuationToken: second.continuationToken }, more)))).at(-1);
     expect(flipped.type).toBe("result"); expect(flipped.result.photos).toEqual([first.shareId]);
+  });
+});
+
+// A break-in round found that the same photo could be continued twice: a red from one new photo was forgotten when the
+// older photo was continued again. Every photo of one bottle now counts, whichever photo the next one starts from.
+describe("one bottle, several photos that each start from the same earlier one", () => {
+  const FINE = "MATCH" as const, WRONG = "MISMATCH" as const;
+  const answer = (verdict: "MATCH" | "MISMATCH") => vi.mocked(runResolvedCheck).mockImplementation(async (l: LabelReading, p: PillReading) => ({ ...structuredClone(source), label: l, pill: p, verdict }));
+  async function start(verdict: "MATCH" | "MISMATCH" = FINE) {
+    answer(verdict);
+    const form = new FormData(); form.set("labelImage", blob(labelPhoto), "label.png"); form.set("bottleImage", blob(bottle), "bottle.png");
+    return (await events(await POST(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })))).at(-1);
+  }
+  async function next(kind: "previousId" | "morePillsOf", from: { shareId: string; continuationToken: string }, verdict: "MATCH" | "MISMATCH", photo = more) {
+    answer(verdict); clearReadCacheForTests();
+    return (await events(await POST(checkRequest({ [kind]: from.shareId, continuationToken: from.continuationToken }, photo)))).at(-1);
+  }
+  const verdictOf = (e: { result: { decision: { verdict: string } } }) => e.result.decision.verdict;
+  for (const first of ["previousId", "morePillsOf"] as const) for (const second of ["previousId", "morePillsOf"] as const)
+    it(`red after ${first} stays when the first photo is continued again by ${second}`, async () => {
+      const a = await start(); expect(verdictOf(a)).toBe("MATCH");
+      expect(verdictOf(await next(first, a, WRONG))).toBe("MISMATCH");
+      const c = await next(second, a, FINE);
+      expect(verdictOf(c)).toBe("MISMATCH");
+      expect(verdictOf(await next("previousId", c, FINE))).toBe("MISMATCH"); // and it stays on what follows
+    });
+  it("a red on more pills of a later photo reaches a flip of the very first one", async () => {
+    const a = await start(), b = await next("previousId", a, FINE);
+    expect(verdictOf(b)).toBe("MATCH");
+    await next("morePillsOf", b, WRONG);
+    expect(verdictOf(await next("previousId", a, FINE))).toBe("MISMATCH");
+  });
+  it("other bottles, and good photos of the same bottle, change nothing", async () => {
+    const red = await start(WRONG); expect(verdictOf(red)).toBe("MISMATCH");
+    const a = await start(), b = await next("morePillsOf", a, FINE), c = await next("previousId", a, FINE);
+    expect([a, b, c].map(verdictOf)).toEqual(["MATCH", "MATCH", "MATCH"]);
+    expect(b.result.earlier).toBeUndefined(); expect(c.result.earlier).toBeUndefined();
+  });
+  it("notes: a later photo speaks for the ones it takes in; other pills can't settle a question; a lost note is never fine", () => {
+    const open = { red: false, question: true, pills: 5 }, note = (id: string, pile: string, after: string[], o: typeof open | null) => ({ id, pile, after, open: o });
+    expect(openElsewhere([note("b", "a", ["a"], open)], "a", ["c", "a"])).toEqual([open]);
+    expect(openElsewhere([note("b", "a", ["a"], open), note("d", "a", ["a", "b"], null)], "a", ["c", "a"])).toEqual([]);
+    expect(openElsewhere([note("m", "m", [], open)], "a", ["c", "a"])).toEqual([{ red: false, question: false, held: true, pills: 0 }]);
+    expect(openElsewhere([note("m", "m", [], open)], "n", ["n", "a", "m"])).toEqual([]); // shown beside it
+    const fine = { verdict: "MATCH" as const, title: "", instruction: "", matched: 5, unreadable: 0, flagged: [] };
+    expect(withOtherPhotos({ decision: fine, earlier: null }, [open], 5).decision.verdict).toBe("MATCH"); // same pills, all shown again and fine
+    expect(withOtherPhotos({ decision: fine, earlier: null }, [open], 4).decision.verdict).toBe("UNSURE");
+    expect(withOtherPhotos({ decision: fine, earlier: null }, [open, { red: true, question: false, pills: 1 }], 5)).toMatchObject({ decision: { verdict: "MISMATCH" }, earlier: { red: true } });
+  });
+  it("when the notes can't be read back, a follow-up is not called fine", async () => {
+    const a = await start();
+    const store = await import("@/lib/redis"), down = async () => { throw new Error("down"); };
+    const spy = vi.spyOn(store, "getRedis").mockImplementation(() => (new Error().stack?.includes("result-store") ? { hset: down, expire: down, hgetall: down, get: async () => null, set: async () => "OK" } as never : null)); // the limits keep their own memory
+    try { expect(verdictOf(await next("previousId", a, FINE))).toBe("UNSURE"); expect(verdictOf(await next("morePillsOf", a, FINE))).toBe("UNSURE"); }
+    finally { spy.mockRestore(); }
   });
 });
