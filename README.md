@@ -71,15 +71,15 @@ The builder applies orientation, resizes to 1600px, strips EXIF, runs the same l
 
 ## Pour and snap (whole-bottle check)
 
-`/check` opens on **Check my pills**. Photograph the label, then pour the pills onto something dark, like a towel or plate, and spread them out. Code finds and numbers every pill (no AI), the Sonnet reader transcribes each crop, and the deterministic FDA engine checks each one.
+`/check` opens on **Check my pills**. Photograph the label, then pour the pills onto something dark, like a towel or plate, and spread them out. Code finds and numbers every pill (no AI), the Sonnet reader transcribes a close-up of each pill and takes one look at the whole photo (up to 5 unclear pills get one more look), and the deterministic FDA engine checks each one. If the looks disagree in a way that matters, the answer is "can't tell".
 
 - **Red** if any pill doesn't match, read from either side ("93" alone or "2263" alone is enough). Naming what the wrong pill is needs both sides.
 - **Looks different**: code compares each pill's size, shape and color with the other pills in the same photo. An odd one out is never green and is the first pill we ask about.
 - **Writing face-down**: a pill that looks like the confirmed ones but shows no writing isn't confirmed. We ask you to flip just that pill, at most 3 at a time.
-- **Touching or cut-off pills** are circled and never counted as checked.
+- **Touching pills** are read together as a pile, at most 3 piles, and a photo with a pile can say "Looks right" but never the full match. Pills cut off at the edge, or that nobody could read, are circled and never counted as checked.
 - **Green** only when every pill we found is confirmed by its imprint. We only check the pills we can see.
 
-**Flip and snap again** uses positions to guide the requested reads, combining both views conservatively. Other readings are marked as unconfirmed history, since a position cannot prove pill identity. Before issuing a new green result, every carried pill is read again. A known mismatch stays red while another view can help identify it. If the pills moved too much to match, it starts a full check. Missing circled regions block completion. Quota covers every actual re-read, in groups of five (minimum one check).
+**Flip and snap again** uses positions to guide the requested reads, combining both views conservatively. Other readings are marked as unconfirmed history, since a position cannot prove pill identity. Before issuing a new green result, every carried pill is read again. A known mismatch stays red while another view can help identify it. If the pills moved too much to match, it starts a full check. Missing circled regions block completion. Quota covers every actual re-read, in groups of five (minimum one check); the whole-photo look counts as five reads.
 
 Shared bottle results contain readings, FDA evidence and numbered boxes on a neutral surface, **no uploaded photograph or crop**. A separate private token in the original browser authorizes continuation; public share links do not. These bottle rules are separate from the frozen single-pill benchmark.
 
