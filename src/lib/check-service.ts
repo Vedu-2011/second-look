@@ -4,6 +4,7 @@ import { approximateTerm, drugGroup, drugTerm, lookupNdc } from "@/lib/fda/rxnav
 import type { DrugConcept, LabelMeta, Product } from "@/lib/fda/types";
 import { decide, type EngineData, type EngineResult, type LabelReading, type PillReading } from "@/lib/verdict-engine";
 
+import { labelDoubt, withLabelChecked } from './label-agreement';
 import { listingEvidence, type ListingEvidence } from './listing-evidence';
 import { recordedLead } from './recorded-lead';
 import { requireWholePrint } from './whole-print';
@@ -52,7 +53,9 @@ export async function resolveLabelData(label: LabelReading) {
     labelNdcNotFound,
     labelNdcAmbiguous,
   };
-  return { data, group, timings, guesses: new Map<string, Promise<Product[]>>(), metas: new Map<string, Promise<LabelMeta | null>>() };
+  // The label's words and its NDC must name the same medicine, or nothing here can match.
+  const labelConflict = await labelDoubt(label, labelProduct, group);
+  return { data, group, labelConflict, timings, guesses: new Map<string, Promise<Product[]>>(), metas: new Map<string, Promise<LabelMeta | null>>() };
 }
 
 export type ResolvedLabelData = Awaited<ReturnType<typeof resolveLabelData>>;
@@ -99,7 +102,7 @@ export async function runResolvedCheck(label: LabelReading, pill: PillReading, r
   timings.dailymed = ms(t);
   timings.total = ms(t0);
 
-  return {
+  return withLabelChecked({
     ...result,
     matchingListings: listingEvidence(result.matchedProduct, data.sameDrugProducts, labelProduct?.productCode),
     identifiedListings: listingEvidence(result.identifiedAs, guessProducts, labelProduct?.productCode),
@@ -109,7 +112,7 @@ export async function runResolvedCheck(label: LabelReading, pill: PillReading, r
     labels: Object.fromEntries(metas.filter((m): m is LabelMeta => Boolean(m)).map((m) => [m.setId, m])),
     checkedAt: new Date().toISOString(),
     timings,
-  };
+  }, resolved.labelConflict);
 }
 
 /** One pill by itself ("Check one pill", and typed). Nothing else backs it up, so half of its print is never a match here. */

@@ -51,6 +51,25 @@ describe("one pill, checked by itself", () => {
     expect((await runCheck(LABEL, reads(["L484"]))).verdict).toBe("UNSURE");
     expect((await runCheck(LABEL, reads(["L484"], { viewCount: 2 }))).verdict).toBe("MATCH");
   });
+  it.each([["93;2263", ["93", "ZZ63"]], ["GG;961;500", ["GG", "96I", "SOO"]], ["132", ["L32"]], ["850", ["B50"]]])("can't tell from a print that only looks like it: record %s, pill %j", async (raw, sides) => {
+    fda.product = { ...amoxicillin, imprintRaw: raw, imprintTokens: raw.split(";") };
+    fda.group = { ...group, products: [fda.product as Product] };
+    expect((await runCheck(LABEL, reads(raw.split(";")))).verdict).toBe("MATCH");
+    const result = await runCheck(LABEL, reads(sides));
+    expect(["UNSURE", "MISMATCH"]).toContain(result.verdict);
+    expect(result.matchedProduct).toBeNull();
+    if (result.verdict === "UNSURE") expect(result.reasons.join(" ")).toMatch(/look alike|too few|short|clear/i);
+  });
+  it.each([[".12"], ["1,2"], ["1/2"]])("can't tell from %s when the record says 12", async (typed) => {
+    fda.product = { ...amoxicillin, imprintRaw: "G;12", imprintTokens: ["G", "12"] };
+    expect(["MATCH", "SAME_MEDICINE_DIFFERENT_MAKER"]).not.toContain((await runCheck(LABEL, reads(["G", typed]))).verdict);
+    expect((await runCheck(LABEL, reads(["G/12"]))).verdict).toBe("MATCH");
+  });
+  it("can't tell when the label's name and its NDC are two medicines", async () => {
+    const result = await runCheck({ ...LABEL, drugName: "Metformin", strength: "1000 mg" }, reads(["93", "2263"]));
+    expect(result).toMatchObject({ verdict: "UNSURE", matchedProduct: null, matchingListings: null });
+    expect(result.reasons[0]).toMatch(/don't agree/);
+  });
   it("leaves a mismatch alone", async () => {
     expect((await runCheck(LABEL, reads(["G", "12"]))).verdict).toBe("MISMATCH");
   });

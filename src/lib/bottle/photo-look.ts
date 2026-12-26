@@ -80,6 +80,8 @@ export function placeReadings(look: AiPhotoReading | null, boxes: readonly Norma
   return boxes.map((_, i) => pairs.find((p) => p.box === i)?.reading ?? null);
 }
 const asReading = ({ x: _x, y: _y, ...reading }: AiPhotoReading["pills"][number]): PillReading => { void _x; void _y; return { ...reading, pillVisible: true }; };
+/** Everything the look saw, wherever it was. */
+export const everyReading = (look: AiPhotoReading | null): PillReading[] => (look?.pills ?? []).map(asReading);
 const inBox = (x: number, y: number, b: NormalizedBox): boolean => x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height;
 /** What the look saw inside each region. `boxes` (every pill and region) say how its points are stretched. */
 export function readingsInside(look: AiPhotoReading | null, regions: readonly NormalizedBox[], boxes: readonly NormalizedBox[], image: Size): PillReading[][] {

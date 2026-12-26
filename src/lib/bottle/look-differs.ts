@@ -25,7 +25,19 @@ export function productsIn(pills: readonly BottlePill[]): Product[] {
   return matched.length ? matched : pills.flatMap((p) => (p.result.labelProduct ? [p.result.labelProduct] : [])).slice(0, 1);
 }
 
+const PEER_DOUBT = "This pill looked like another color or shape than the pills that match your label, so we can't be sure of it.";
 const DOUBT = "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.";
+/**
+ * A label without an NDC has no single record to compare a pill with, so the records of the pills that did match stand in.
+ * `looks` are the whole-photo readings, in the order of the pills. Never touches a match or a red.
+ */
+export function withPeerDoubt(pills: readonly BottlePill[], looks: readonly (PillReading | null | undefined)[]): BottlePill[] {
+  const matched = pills.flatMap((p) => (p.result.matchedProduct ? [p.result.matchedProduct] : []));
+  return pills.map((p, i) => {
+    if (p.result.labelProduct || p.result.verdict !== "UNSURE" || ![p.result.pill, looks[i]].some((r) => r && looksUnlike(r, matched))) return p;
+    return { ...p, openPrint: true, result: { ...p.result, reasons: [PEER_DOUBT, ...p.result.reasons] } };
+  });
+}
 /** A pill that the whole-photo look saw in another color or shape is "can't tell", never a match and never "looks the same". */
 export function withLookDoubt(pill: BottlePill, look: PillReading | null | undefined): BottlePill {
   const { result } = pill, product = result.matchedProduct ?? result.labelProduct;
