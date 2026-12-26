@@ -1,6 +1,6 @@
 // Practice, $0: the real pour check on p001 to p130 from saved readings, with plain AI's saved answers as the flags.
 // No key is read and no reader is called. A reading that isn't saved counts as a dropped one ("missing").
-// Usage: tsx 18-replay-flags.mts <out dir> <pour-1 | pour-2 | pour-3> [noflags]   (one process per set, side by side)
+// Usage: tsx 18-replay-flags.mts <out dir> <pour-1 | pour-2 | pour-3 | pour-4> [noflags]   (one process per set, side by side)
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -19,6 +19,8 @@ const SETS = [
   { name: "pour-1", key: "research/pour/key.json", pours: "research/data/pour/pours", from: "p001", to: "p070", reads: "research/pour-2/tune", plain: "research/pour/answers" },
   { name: "pour-2", key: "research/pour/key.json", pours: "research/data/pour/pours", from: "p071", to: "p100", reads: "research/pour-2/answers", plain: "research/pour-2/answers" },
   { name: "pour-3", key: "research/pour-3/key.json", pours: "research/data/pour-3/pours", from: "p101", to: "p130", reads: "research/pour-3/answers", plain: "research/pour-3/answers" },
+  // Added after test 4 was scored, only to count what the flag itself changed there.
+  { name: "pour-4", key: "research/pour-4/key.json", pours: "research/data/pour-4/pours", from: "p131", to: "p160", reads: "research/pour-4/answers", plain: "research/pour-4/answers" },
 ];
 const finder = readFileSync("src/lib/bottle/segment.ts"), FOUND = "research/data/pour-3/known12/found";
 /** Finding the pills is the slow part, so it is kept until the photo or segment.ts changes. */

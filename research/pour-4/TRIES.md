@@ -25,3 +25,11 @@ Version 1 was kept as written. I made no second try: every line was past the bar
 | 2 | version 1, saved readings, the new question asked live | p101 to p110 | 0 of 6 | 5 of 6 | 1 of 84 | $0.23 |
 
 This was to see that the new question works in the app's own path, not to change the rule. Every pill came out the same as in try 1. Nothing was changed after it.
+
+## The one scored run, on photos never used before
+
+| Try | What | Pours | Wrong pill called fine | Wrong pills red | Right pills falsely red | Cost |
+|---|---|---|---|---|---|---|
+| Final | version 1, frozen in `c03fefa` | p131 to p160 | 0 of 18 | 11 of 18 | 6 of 252 | $3.74 with plain AI, 4 dropped requests counted |
+
+Plain AI on the same pours: 18 of 18 wrong pills red, 0 fine, 20 of 252 right pills falsely red. See [RESULT.md](RESULT.md).
