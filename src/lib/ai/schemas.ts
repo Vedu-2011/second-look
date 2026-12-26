@@ -1,7 +1,9 @@
 import * as z from "zod";
+import { SIDE_MAX, SIDES_MAX } from "./clean-pill";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
 const confidence = z.number().min(0).max(1);
+const printSides = z.array(z.string().trim().max(SIDE_MAX)).max(SIDES_MAX);
 const nullableText = (max: number) => z.string().trim().max(max).nullable();
 
 export const labelReadingSchema = z.object({
@@ -25,7 +27,7 @@ const color = z.enum([
 ]);
 
 export const pillReadingSchema = z.object({
-  imprintSides: z.array(z.string().trim().max(40)).max(4),
+  imprintSides: printSides,
   imprintConfidence: confidence,
   colors: z.array(color).max(3),
   colorConfidence: confidence,
@@ -69,7 +71,7 @@ export const pillGroupReadingSchema = z.object({
   pills: z.array(z.object({
     center: z.object({ x: fraction, y: fraction }),
     box: z.object({ x: fraction, y: fraction, width: fraction, height: fraction }),
-    imprintSides: z.array(z.string().trim().max(40)).max(4),
+    imprintSides: printSides,
     imprintConfidence: confidence,
     colors: z.array(color).max(3),
     colorConfidence: confidence,
@@ -95,7 +97,7 @@ const lost = z.literal(true).optional();
 export const photoReadingSchema = z.object({
   pills: z.array(z.object({
     x: photoPoint, y: photoPoint,
-    imprintSides: z.array(z.string().trim().max(40)).max(4),
+    imprintSides: printSides,
     imprintConfidence: confidence,
     colors: z.array(color).max(3),
     colorConfidence: confidence,
@@ -108,7 +110,9 @@ export type AiPhotoReading = z.infer<typeof photoReadingSchema>;
 
 // Bottle mode: which pills the AI says don't belong to the label's medicine (prompt plain-v1).
 export const flagsSchema = z.object({
-  pills: z.array(z.object({ x: photoPoint, y: photoPoint, print: z.string().trim().max(80).default(""), answer: z.enum(["does_not_match", "matches", "cant_tell"]) })).max(MAX_ON_PHOTO),
+  pills: z.array(z.object({ x: photoPoint, y: photoPoint, print: z.string().trim().max(SIDE_MAX).default(""), answer: z.enum(["does_not_match", "matches", "cant_tell"]),
+    /** The answer was in words we didn't ask for, so it may have been a "does not match". */
+    unclear: z.literal(true).optional() })).max(MAX_ON_PHOTO),
   lost,
 });
 export type AiFlags = z.infer<typeof flagsSchema>;

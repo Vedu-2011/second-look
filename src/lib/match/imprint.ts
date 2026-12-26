@@ -97,10 +97,18 @@ export type ImprintComparison = {
 };
 
 /** A reader's own words about where the print is ("on cap", "(faint)"). They are not stamped on the pill. */
-const READER_NOTES = /\bon (?:the )?(?:cap|body|top|bottom|left|right)\b|\([a-z ,-]*\)/g;
+const WHERE = /\bon (?:the )?(?:cap|body|top|bottom|left|right)\b/g, IN_BRACKETS = /\([a-z ,-]*\)/g;
+/** The words such a note is made of. A bracket with any other word in it ("(teva)") can be a name that was stamped on the pill. */
+const NOTE_WORDS = new Set(("a an the of on in at with and or to by is not no very some side sides part partly partially mostly obscured unclear faint fainter blurry blurred worn faded hidden covered cut off "
+  + "rotated upside down turned legible illegible readable unreadable visible invisible seen blank plain scored score line lines bar bisect bisected half halves cap body top bottom left right upper lower center middle edge "
+  + "inner outer inside between vertical horizontal logo symbol mark marks marking markings icon drawing shape shaped style stylized debossed embossed engraved printed imprint imprinted print text letter letters number numbers "
+  + "digit digits character characters rectangle rectangular rounded round oval circle circular square triangle triangular inverted striped hexagon diamond star heart arrow crescent moon hourglass wave leaf arch like looks "
+  + "likely possibly maybe probably reading glare shadow blur light dark pale white yellow orange pink red green blue purple brown black gray grey beige tan turquoise company maker manufacturer brand").split(" "));
+export const isNoteWord = (word: string): boolean => NOTE_WORDS.has(word.toLowerCase());
+const withoutNotes = (text: string): string => text.replace(WHERE, " ").replace(IN_BRACKETS, (note) => ((note.match(/[a-z]+/g) ?? []).every(isNoteWord) ? " " : note));
 /** Every way one reading can be split into pieces: as written, with "/" and "|" between sides, and with a side that was written twice counted once. */
 function readingVariants(pillRaw: string | readonly string[] | null | undefined): string[][] {
-  const sides = (!pillRaw ? [] : typeof pillRaw === "string" ? [pillRaw] : [...pillRaw]).map((s) => s.replace(READER_NOTES, " "));
+  const sides = (!pillRaw ? [] : typeof pillRaw === "string" ? [pillRaw] : [...pillRaw]).map(withoutNotes);
   const split = sides.map((s) => tokenizeImprint(s.replace(/[/|\\]/g, " ")));
   const once = split.filter((tokens, i) => split.findIndex((t) => t.join(" ") === tokens.join(" ")) === i);
   // The FDA writes a strength like 2.5 as two pieces ("LUPIN;2;5"). Only a point that was really read splits it: 25 stays 25.

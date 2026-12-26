@@ -3,6 +3,7 @@
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReadOptions } from "@/lib/ai/client";
+import { cleanPillReading } from "@/lib/ai/clean-pill";
 import { parseFlags, parsePhotoReading } from "@/lib/ai/salvage";
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import type { DrugGroup } from "@/lib/fda/rxnav";
@@ -10,6 +11,7 @@ import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { bottleDisplayState } from "./display";
+import { segmentBottle } from "./segment";
 import { layout } from "./test-scenes";
 import type { BottleResult } from "./types";
 
@@ -44,9 +46,16 @@ type Spoil = (entries: Entry[]) => unknown[];
 type Looks = { spoilFlags?: Spoil; spoilPhoto?: Spoil; morePhoto?: AiPhotoReading["pills"]; onlyMore?: boolean; close: PillReading[]; photo?: PillReading[]; flags: Said[] | Error; extra?: AiFlags["pills"]; label?: typeof LABEL; previous?: BottleResult };
 const no: Said = { answer: "does_not_match" }, yes: Said = { answer: "matches" };
 const flagged = (...which: number[]): Said[] => Array.from({ length: PILLS }, (_, i) => (which.includes(i) ? no : yes));
+/** Every test looks at the same photo, so it is drawn, and its pills are found, only once. */
+let drawn: ReturnType<typeof draw> | undefined;
+const scene = () => (drawn ??= draw());
+async function draw() {
+  const image = await layout(Array.from({ length: PILLS }, (_, i) => ({ ...spot(i), rx: 60, ry: 33 })), { gradient: true }), prepared = await segmentBottle(image);
+  const { width = 1, height = 1 } = await sharp(image).metadata();
+  return { image, prepared, at: (i: number) => ({ x: spot(i).cx / width, y: spot(i).cy / height }) };
+}
 async function check({ close, photo = close, flags, extra = [], label = LABEL, previous, spoilFlags = (e) => e, spoilPhoto = (e) => e, morePhoto = [], onlyMore = false }: Looks): Promise<BottleResult> {
-  const image = await layout(Array.from({ length: PILLS }, (_, i) => ({ ...spot(i), rx: 60, ry: 33 })), { gradient: true });
-  const { width = 1, height = 1 } = await sharp(image).metadata(), at = (i: number) => ({ x: spot(i).cx / width, y: spot(i).cy / height });
+  const { image, prepared, at } = await scene();
   let next = 0;
   const readPill = async (_image: unknown, options: ReadOptions): Promise<PillReading> => {
     if (options.maxRetries !== 0) return structuredClone(close[next++ % close.length]);
@@ -58,7 +67,7 @@ async function check({ close, photo = close, flags, extra = [], label = LABEL, p
     if (flags instanceof Error) throw flags;
     return parseFlags({ pills: spoilFlags([...flags.map((f, i) => ({ ...at(i), print: f.print ?? "", answer: f.answer })), ...extra]) });
   };
-  const dependencies = { label, checkAnyway: true, readPill, readPhoto, readFlags };
+  const dependencies = { label, checkAnyway: true, prepared: { ...prepared, clumps: structuredClone(prepared.clumps) }, readPill, readPhoto, readFlags };
   const result = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
     : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
   if (!result) throw new Error("No result");
@@ -70,6 +79,8 @@ const FINE = ["MATCH", "LOOKS_RIGHT"], FINE_STATES = ["match", "looksLike"];
 beforeEach(() => { fda.product = amoxicillin; fda.group = makers; });
 
 const saved = async (r: BottleResult): Promise<BottleResult> => (await getBottleResult(await saveBottleResult(r)))!.result;
+/** A close-up as the reader really gives it: cleaned first. */
+const toPill = (side: string): PillReading => cleanPillReading(says(0.9, side)) as PillReading;
 const flip = (r: BottleResult, ...asks: number[]): BottleResult => ({ ...r, decision: { ...r.decision, asks, next: "flip" } });
 const pour = (r: BottleResult): BottleResult => ({ ...r, decision: { ...r.decision, asks: [], next: "pour_again" } });
 const flagOn = (said: Said, ...which: number[]): Said[] => flagged().map((f, i) => (which.includes(i) ? said : f));
@@ -197,4 +208,77 @@ it("a pill that was red by a flag says that first in the next photo", async () =
   const first = await check({ close: oneOdd(GOOD, BLANK), flags: flagged(ODD) }), second = await check({ close: all(GOOD), flags: flagged(), previous: flip(first, ODD + 1) });
   expect(second.pills[ODD].result.verdict).toBe("MISMATCH");
   expect(second.pills[ODD].result.reasons[0]).toMatch(/earlier photo/i);
+});
+
+// Found by the next break-in round, on the build with the fixes above. Each of these failed first too.
+const on = (which: number, change: (p: Entry) => unknown): Spoil => (e) => e.map((p, i) => (i === which ? change(p) : p));
+const withPrint = (...imprintSides: unknown[]) => (p: Entry): Entry => ({ ...p, imprintSides, imprintConfidence: 0.95 });
+
+describe("an answer in words we didn't ask for", () => {
+  it.each(["does_not_match.", "Does not match", "doesn't match", "mismatch", "not a match", "no", "matches? no, another pill", { verdict: "does_not_match" }, ["does_not_match"], 0, false])("%j is never read as fine", async (answer) => {
+    for (const close of [all(GOOD), oneOdd(GOOD, BLANK)]) notFine(await check({ close, flags: flagged(), spoilFlags: on(ODD, (p) => ({ ...p, answer })) }));
+  });
+  it("an entry that is only a sentence keeps the bottle from being called fine", async () => {
+    expect(FINE).not.toContain((await check({ close: all(GOOD), flags: flagged(), spoilFlags: on(ODD, () => "pill 4: TEVA 5728, does_not_match") })).decision.verdict);
+  });
+  it("our own three words still work, however they are written", async () => {
+    for (const answer of ["matches", "Matches.", "can't tell", "CANT_TELL"]) expect((await check({ close: all(GOOD), flags: flagged(), spoilFlags: on(ODD, (p) => ({ ...p, answer })) })).decision.verdict, answer).toBe("MATCH");
+  });
+});
+
+describe("a value of the wrong kind", () => {
+  it.each(["0.95", 95, "95%", "high", null, { value: 0.95 }])("sureness %j beside another medicine's print still counts", async (imprintConfidence) => {
+    notFine(await check({ close: all(GOOD), flags: flagged(), spoilPhoto: on(ODD, (p) => ({ ...withPrint(OTHER)(p), imprintConfidence })) }));
+  });
+  it.each([[[["IP", "465"]]], [{ text: "IP 465" }], [["IP"], { side: ["465"] }]])("a print inside another list or object is still read: %j", async (...sides) => {
+    for (const close of [all(GOOD), oneOdd(GOOD, BLANK)]) notFine(await check({ close, flags: flagged(), spoilPhoto: on(ODD, withPrint(...sides)) }));
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagged(), spoilFlags: on(ODD, (p) => ({ ...p, print: sides })) }));
+  });
+  it("a color given as one word, or a sureness as text, still speaks against the pill", async () => {
+    const photo = parsePhotoReading({ pills: [{ x: 0.5, y: 0.5, imprintSides: [], imprintConfidence: "0.4", colors: "yellow", colorConfidence: "0.95", shape: "oval", shapeConfidence: 90 }] });
+    expect(photo.pills[0]).toMatchObject({ colors: ["yellow"], colorConfidence: 0.95, shapeConfidence: 0.9, imprintConfidence: 0.4 });
+    expect(photo.lost).toBeUndefined();
+  });
+  it("something we can't read at all is said to be lost, and then no bottle is fine", async () => {
+    for (const spoil of [{ shape: { a: 1 } }, { colorConfidence: "very" }, { colors: 7 }, { note: "this one is TEVA" }]) {
+      expect(FINE, JSON.stringify(spoil)).not.toContain((await check({ close: all(GOOD), flags: flagged(), spoilPhoto: on(ODD, (p) => ({ ...p, ...spoil })) })).decision.verdict);
+    }
+    expect(FINE).not.toContain((await check({ close: all(GOOD), flags: flagged(), spoilFlags: on(ODD, (p) => ({ ...p, note: "this one is TEVA" })) })).decision.verdict);
+  });
+});
+
+describe("a long print", () => {
+  const LONG = ["93", "2263", "93", "2263", "TEVA 5728"];
+  it("keeps every side", () => {
+    expect(cleanPillReading({ imprintSides: LONG, imprintConfidence: 0.95 })).toMatchObject({ imprintSides: LONG });
+    expect(cleanPillReading({ imprintSides: ["93 2263 ".repeat(8) + "TEVA"], imprintConfidence: 0.95 })).toMatchObject({ imprintSides: [expect.stringContaining("TEVA")] });
+    expect(parsePhotoReading({ pills: [{ x: 0.5, y: 0.5, imprintSides: LONG, imprintConfidence: 0.9, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0 }] }).pills[0].imprintSides).toEqual(LONG);
+    expect(parseFlags({ pills: [{ x: 0.5, y: 0.5, print: "93 2263 ".repeat(20) + "TEVA", answer: "matches" }] }).pills[0].print).toContain("TEVA");
+  });
+  it("with another medicine's print at the end is not fine", async () => {
+    notFine(await check({ close: all(GOOD), flags: flagged(), spoilPhoto: on(ODD, withPrint(...LONG)) }));
+    notFine(await check({ close: oneOdd(GOOD, says(0.9, ...LONG)), photo: all(GOOD), flags: flagged() }));
+  });
+});
+
+describe("words and marks around another medicine's print", () => {
+  it.each(["5728 score line", "TEVA logo", "ＴＥＶＡ", "TEVA symbol", "Ω", "93 (teva)", "2263 [teva]"])("'%s' in the AI's answer keeps a blank pill from being fine", async (print) => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagOn({ answer: "matches", print }, ODD) }));
+  });
+  it.each(["93 (teva)", "93 2263 (ip)", "９３ ＴＥＶＡ"])("'%s' in the close-up is not the label's print", async (side) => {
+    notFine(await check({ close: oneOdd(GOOD, toPill(side)), photo: oneOdd(GOOD, BLANK), flags: flagged() }));
+  });
+  it("a reader's own words about the pill still are not a print", async () => {
+    for (const side of ["93 (partly obscured)", "93 (logo)", "93 (faint)", "93 (blank, scored)"]) {
+      const result = await check({ close: oneOdd(says(0.95, "93", "2263"), says(0.95, side, "2263")), photo: all(says(0.95, "93", "2263")), flags: flagged() });
+      expect(result.decision.verdict, side).toBe("MATCH");
+    }
+    for (const print of ["b logo", "crescent logo", "93 2263 score line"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
+  });
+});
+
+describe("a faint look at another medicine's print", () => {
+  it.each([0, 0.2, 0.4])("in the whole photo, at sureness %d, keeps the pill at can't tell", async (sure) => {
+    notFine(await check({ close: all(GOOD), photo: oneOdd(GOOD, says(sure, "IP", "465")), flags: flagged() }));
+  });
 });

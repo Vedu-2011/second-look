@@ -6,11 +6,12 @@ import { DEFAULT_VISION_MODEL } from "@/lib/ai/client";
 import type { FlagLabel } from "@/lib/ai/prompts/flag-pills";
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import { isNoPrint } from "@/lib/ai/clean-pill";
-import { tokenizeImprint } from "@/lib/match/imprint";
+import { isNoteWord, tokenizeImprint } from "@/lib/match/imprint";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import { isConfirmed } from "./decide-bottle";
 import { differencesFrom, FLOORS, referenceOf } from "./lookalike";
 import { productsIn } from "./look-differs";
+import { hasOtherMark, hasStrangeMark } from "./print-proof";
 import { pairPhotoReadings, photoImage, placeReadings } from "./photo-look";
 import { hasPrint, listed, standing } from "./two-readings";
 import type { BottlePill } from "./types";
@@ -43,6 +44,8 @@ const REASON = {
   record: "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
   alike: "The AI picked this pill and others like it out as another medicine. They may just be lying on a side it doesn't know, so we can't be sure of them.",
   print: "The AI's look at the whole photo read a print on this pill that isn't your medicine's, so we can't be sure of it.",
+  look: "One look at the whole photo read a print on this pill that isn't your medicine's, so we can't be sure of it.",
+  unclear: "We couldn't make out the AI's answer about this pill, so we can't be sure of it.",
   softened: "We read a print that isn't your medicine's, but it is close, and a second AI look said this pill belongs. So we can't be sure of it.",
   stands: "In an earlier photo something on this pill didn't fit your medicine. This photo can't settle that, so show it to your pharmacist.",
 } as const;
@@ -74,9 +77,27 @@ function red(pill: BottlePill): BottlePill {
   return { ...now, aiFlag: true, result: { ...pill.result, verdict: "MISMATCH", matchedProduct: null, matchingListings: null, identifiedAs: null, reasons: [REASON.red, ...pill.result.reasons] } };
 }
 
-/** "Abbott logo": the drawing on a pill, in words. It says nothing about the print. */
-const DRAWN = /\b(?:\w+ )?(?:logo|symbol|score(?: line)?)\b/gi;
-const flagPrint = (print: string): PillReading => { const text = print.replace(DRAWN, " ").trim(); return asReading(isNoPrint(text) ? [] : [text]); };
+/**
+ * Leaves out the words for a drawing: "crescent logo", "b logo", "score line". Only words that describe go with it. A name
+ * or a number beside it ("TEVA logo", "5728 score line") can be stamped on the pill, so that stays.
+ */
+function withoutDrawings(text: string): string {
+  const words = text.split(/\s+/).filter(Boolean), plain = words.map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, "")), drop = new Set<number>();
+  plain.forEach((word, i) => {
+    if (!["logo", "symbol", "score"].includes(word)) return;
+    drop.add(i);
+    if (word === "score" && plain[i + 1] === "line") drop.add(i + 1);
+    let at = i - 1;
+    while (at >= 0 && isNoteWord(plain[at])) drop.add(at--);
+    if (word !== "score" && at >= 0 && at === i - 1 && plain[at].length === 1) drop.add(at);
+  });
+  return words.filter((_, i) => !drop.has(i)).join(" ");
+}
+const printOf = (sides: readonly string[]): PillReading => asReading(sides.map(withoutDrawings).filter((text) => text && !isNoPrint(text)));
+const flagPrint = (print: string): PillReading => printOf([print]);
+/** A mark none of these prints has: a letter of another alphabet, a half, or 2.5 where they say 25. */
+const hasMarkOf = ({ imprintSides }: PillReading, here: readonly string[]): boolean =>
+  here.length ? here.every((raw) => hasOtherMark(raw, "", imprintSides)) : hasStrangeMark("", imprintSides);
 /**
  * What this photo's own pills say the print is: the records we matched, or every listed version when none was. A print another
  * maker uses is no wrong medicine, but beside these pills it is not theirs either.
@@ -94,19 +115,27 @@ type Seen = { flags: AiFlags | null; look: AiPhotoReading | null; image: { width
  */
 export function withFlags(pills: readonly BottlePill[], { flags, look, image }: Seen, versions: readonly string[], earlierRed: ReadonlySet<number> = new Set()): { pills: BottlePill[]; loose: boolean; unchecked: Set<number> } {
   const everyPill = new Set(pills.keys());
-  if (!flags?.pills.length) return { pills: [...pills], loose: false, unchecked: everyPill };
+  // Part of an answer couldn't be read. Nobody knows what it said, so this photo can't be called fine.
+  const lost = Boolean(flags?.lost || look?.lost), told = flags?.pills ?? [];
   const boxes = pills.map((p) => p.box), at = placeReadings(flags, boxes, image), looks = pairPhotoReadings(look, boxes, image);
-  const said = at.map((i) => (i === null ? null : flags.pills[i])), placed = new Set(at);
-  const here = printsHere(pills, versions), unchecked = flags.lost || look?.lost || !look?.pills.length ? everyPill : new Set([...everyPill].filter((i) => !said[i]));
-  const loose = flags.pills.some((f, i) => !placed.has(i) && (f.answer === "does_not_match" || (hasPrint(flagPrint(f.print)) && !listed(flagPrint(f.print), here))));
+  const said = at.map((i) => (i === null ? null : told[i])), placed = new Set(at);
+  const here = printsHere(pills, versions), unchecked = lost || !told.length || !look?.pills.length ? everyPill : new Set([...everyPill].filter((i) => !said[i]));
+  const foreign = (print: PillReading): boolean => hasMarkOf(print, here) || (hasPrint(print) && !listed(print, here));
+  const loose = lost || told.some((f, i) => !placed.has(i) && (f.answer === "does_not_match" || foreign(flagPrint(f.print))));
   // Our own clear reading of the label's print outweighs one letter read wrong here, but not another print.
-  const otherPrint = (pill: BottlePill, print: PillReading): boolean => hasPrint(print) && (isConfirmed(pill) ? standing(print, here) === "foreign" : !listed(print, here));
+  const otherPrint = (pill: BottlePill, print: PillReading): boolean => hasMarkOf(print, here) || (hasPrint(print) && (isConfirmed(pill) ? standing(print, here) === "foreign" : !listed(print, here)));
   const raised = pills.map((p, i) => p.result.verdict !== "MISMATCH" && said[i]?.answer === "does_not_match");
   const held = pills.map((p, i) => raised[i] && printsOn(p, looks[i], said[i]!.print).some((print) => nearRecord(print, versions)));
   return { loose, unchecked, pills: pills.map((pill, i) => {
     if (held[i]) return cantTell(pill, REASON.record);
     if (raised[i]) return pills.filter((other, j) => raised[j] && lookAlike(pill, other)).length >= ALIKE ? cantTell(pill, REASON.alike) : red(pill);
-    if (pill.result.verdict !== "MISMATCH") return said[i] && otherPrint(pill, flagPrint(said[i].print)) ? cantTell(pill, REASON.print) : pill;
+    if (pill.result.verdict !== "MISMATCH") {
+      if (said[i] && otherPrint(pill, flagPrint(said[i].print))) return cantTell(pill, REASON.print);
+      if (said[i]?.unclear) return cantTell(pill, REASON.unclear);
+      // However unsure that look was: one that was read badly may still have seen another medicine. A clean next photo can settle it.
+      const seen = looks[i] && printOf(looks[i].imprintSides);
+      return seen && otherPrint(pill, seen) ? { ...cantTell(pill, REASON.look), softened: pill.softened } : pill;
+    }
     const print = asReading(pill.result.pill.imprintSides);
     const softer = said[i]?.answer === "matches" && !earlierRed.has(i) && hasPrint(print) && (nearRecord(print, versions) || sharesAPiece(print, versions));
     return softer ? cantTell(pill, REASON.softened) : pill;
