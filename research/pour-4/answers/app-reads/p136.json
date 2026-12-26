@@ -1,0 +1,348 @@
+{
+ "sl:read:cb637e0103b1dcaa1e008517b1787ba491d26611c2f542afee17ecc76690c4c7:0": {
+  "imprintSides": [
+   "G32"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:34cf2c782161016fcf2dd8b5c5dbded1ccd61ba0857e509a12026f22cfe396b5:0": {
+  "imprintSides": [
+   "375"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Naproxen",
+   "strength": "375 mg"
+  }
+ },
+ "sl:read:049523abbf12794a1bbf2a647a045ef1223ee90cf11ead30ae61bc80e248f227:0": {
+  "imprintSides": [
+   "375"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Naproxen",
+   "strength": "375 mg"
+  }
+ },
+ "sl:read:a8e46790f15a16bde2ff259a3e379d0fa246ec1d7aed8538de526f1790e9dd20:0": {
+  "imprintSides": [
+   "375"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.93,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Naproxen",
+   "strength": "375 mg"
+  }
+ },
+ "sl:read:551f3e69f4229f011f8da91fb75ada763a10fc40e80624144256c90eee600aa4:0": {
+  "imprintSides": [
+   "G32"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:02ecd631d48e25e21acdf343751be2ac078fe86ff2cf3b29e961c8b76d76b253:0": {
+  "pills": [
+   {
+    "x": 0.197,
+    "y": 0.19,
+    "print": "G32",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.583,
+    "y": 0.253,
+    "print": "375",
+    "answer": "matches"
+   },
+   {
+    "x": 0.841,
+    "y": 0.153,
+    "print": "375",
+    "answer": "matches"
+   },
+   {
+    "x": 0.277,
+    "y": 0.579,
+    "print": "G32",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.461,
+    "y": 0.608,
+    "print": "375",
+    "answer": "matches"
+   },
+   {
+    "x": 0.611,
+    "y": 0.678,
+    "print": "375",
+    "answer": "matches"
+   },
+   {
+    "x": 0.223,
+    "y": 0.795,
+    "print": "250 A",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.533,
+    "y": 0.805,
+    "print": "G32",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.866,
+    "y": 0.81,
+    "print": "375",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:b98e33339e6c2b2b9a1fdf60c30e71a99a9bcc63a057a450987be719e551de92:0": {
+  "imprintSides": [
+   "375"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Naproxen",
+   "strength": "375 mg"
+  }
+ },
+ "sl:read:aefd29be757f5cd5a16359191d76cc35d7f97ef2832a5a7fe2dc602f6bb51673:0": {
+  "pills": [
+   {
+    "x": 0.197,
+    "y": 0.19,
+    "imprintSides": [
+     "G32"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.583,
+    "y": 0.253,
+    "imprintSides": [
+     "375"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.84,
+    "y": 0.153,
+    "imprintSides": [
+     "375"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.277,
+    "y": 0.578,
+    "imprintSides": [
+     "G32"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.461,
+    "y": 0.608,
+    "imprintSides": [
+     "375"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.611,
+    "y": 0.675,
+    "imprintSides": [
+     "375"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.223,
+    "y": 0.775,
+    "imprintSides": [
+     "250",
+     "A"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "white",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.533,
+    "y": 0.806,
+    "imprintSides": [
+     "G32"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.866,
+    "y": 0.81,
+    "imprintSides": [
+     "375"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:7bc1290e89d3247848c156686c1301fb0ad25ac2732b8f336dc15a4475e8516f:0": {
+  "imprintSides": [
+   "G32"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:275bae0821f9aa82c14e801a81989c92171e00f542375a0242701a63855272ae:0": {
+  "imprintSides": [
+   "375"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

@@ -1,0 +1,358 @@
+{
+ "sl:read:a149989e327b5a6f5b2929c4a03482d2b5235efc91aca95cecda66d4c21ec6e4:0": {
+  "imprintSides": [
+   "PLIVA 324"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.97,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Trazodone hydrochloride"
+  }
+ },
+ "sl:read:52bc2af9e82b60e6e0898f7ab82c9375b2ae09325205c1df46435f26a6a7978e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:3f32ac136e0576c9ae11424148f2aacc3164a52f2bde79337fcff1a91b6e92fd:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0cac85da11226dfeb7541a61616610c34ca7919f84c55b1d6e8648b01e55b33f:0": {
+  "imprintSides": [
+   "PLIVA 324"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.97,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Trazodone hydrochloride"
+  }
+ },
+ "sl:read:426a7406843eed5843cbb8e2225c06a3a57a988622d7d12b4469aae7201f688e:0": {
+  "imprintSides": [
+   "PLIVA 324"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.93,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Trazodone hydrochloride"
+  }
+ },
+ "sl:read:328a9228dd1aa9093fef29146472bb7868c2c0a0fc01f01968e54b06cb20a8ba:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:920ecabc91ea286d2c5c656009815e1995585d3e3146b6ddb2b0d72d9e1cb501:0": {
+  "pills": [
+   {
+    "x": 0.382,
+    "y": 0.132,
+    "imprintSides": [
+     "PLIVA",
+     "324"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.869,
+    "y": 0.218,
+    "imprintSides": [
+     "PLIVA",
+     "324"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.752,
+    "y": 0.302,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.472,
+    "y": 0.403,
+    "imprintSides": [
+     "PLIVA",
+     "324"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.345,
+    "y": 0.464,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.618,
+    "y": 0.542,
+    "imprintSides": [
+     "PLIVA",
+     "324"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.729,
+    "y": 0.535,
+    "imprintSides": [
+     "PLIVA",
+     "324"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.182,
+    "y": 0.67,
+    "imprintSides": [
+     "PLIVA",
+     "324"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.503,
+    "y": 0.758,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:d88248bd7b86363fa4968515a051a6a08add6104c166adba626e32cccb30bafd:0": {
+  "imprintSides": [
+   "PLIVA 324"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.97,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Trazodone hydrochloride"
+  }
+ },
+ "sl:read:b48f6207fb526a667ec72e0e39ce71dccd62605e3b43e6a53efe863e1a934186:0": {
+  "imprintSides": [
+   "PLIVA 324"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Trazodone hydrochloride"
+  }
+ },
+ "sl:read:c90d86cf904cd1f2e191976f0e958e197444fb49a59190991b4efbcbd82119b4:0": {
+  "imprintSides": [
+   "PLIVA 324"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Metoclopramide"
+  }
+ },
+ "sl:read:9bf6571626ed6dcce9abd07c76aae07b047705411c70a8beee83e7294d6dcd06:0": {
+  "pills": [
+   {
+    "x": 0.382,
+    "y": 0.132,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.87,
+    "y": 0.218,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.753,
+    "y": 0.303,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.472,
+    "y": 0.404,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.345,
+    "y": 0.464,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.617,
+    "y": 0.542,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.736,
+    "y": 0.534,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.182,
+    "y": 0.67,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.503,
+    "y": 0.758,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

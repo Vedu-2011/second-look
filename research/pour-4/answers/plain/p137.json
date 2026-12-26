@@ -1,0 +1,71 @@
+{
+ "id": "p137",
+ "sha256": "14650c59a980f6047ecda43fef040ed67f40e542772f3c99d111212a4f96d5da",
+ "seconds": 5.882,
+ "usage": [
+  {
+   "input": 5407,
+   "output": 754
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.382,
+    "y": 0.132,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.87,
+    "y": 0.218,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.753,
+    "y": 0.303,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.472,
+    "y": 0.404,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.345,
+    "y": 0.465,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.618,
+    "y": 0.542,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.737,
+    "y": 0.534,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.182,
+    "y": 0.67,
+    "print": "PLIVA 324",
+    "answer": "matches"
+   },
+   {
+    "x": 0.503,
+    "y": 0.759,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

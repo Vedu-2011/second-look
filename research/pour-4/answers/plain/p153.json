@@ -1,0 +1,71 @@
+{
+ "id": "p153",
+ "sha256": "28f724ead506b63de2e3023f48beb63df451e1c91651702d1c647e8e349c0170",
+ "seconds": 6.817,
+ "usage": [
+  {
+   "input": 5405,
+   "output": 723
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.573,
+    "y": 0.159,
+    "print": "ACTOS",
+    "answer": "matches"
+   },
+   {
+    "x": 0.65,
+    "y": 0.148,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.212,
+    "y": 0.323,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.342,
+    "y": 0.322,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.405,
+    "y": 0.382,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.255,
+    "y": 0.574,
+    "print": "",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.679,
+    "y": 0.565,
+    "print": "ACTOS",
+    "answer": "matches"
+   },
+   {
+    "x": 0.607,
+    "y": 0.769,
+    "print": "ACTOS",
+    "answer": "matches"
+   },
+   {
+    "x": 0.641,
+    "y": 0.891,
+    "print": "45",
+    "answer": "matches"
+   }
+  ]
+ }
+}

@@ -1,0 +1,417 @@
+{
+ "id": "p150",
+ "sha256": "657e7175512b84a310589cd6dbfcc8f95d8e6319ba765eabb2cab34a656bf87c",
+ "seconds": 10.181,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 341,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 343,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 832,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 5405,
+   "output": 720,
+   "write": 0,
+   "read": 0
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.07738095238095238,
+    "y": 0.15652557319223986,
+    "width": 0.11937830687830688,
+    "height": 0.11904761904761904
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "G 0522"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": "Fenofibrate 134 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Fenofibrate 134 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "G 0522"
+    ],
+    "secondImprint": [
+     "G 0522",
+     "G 0522"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6140873015873016,
+    "y": 0.17195767195767195,
+    "width": 0.13095238095238096,
+    "height": 0.07716049382716049
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "G 0522 G 0522"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We read a print that isn't your medicine's, but it is close, and a second AI look said this pill belongs. So we can't be sure of it.",
+    "No Fenofibrate 134 mg the FDA lists has \"G 0522 G 0522\" on it. We checked 18 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "G 0522 G 0522"
+    ],
+    "secondImprint": [
+     "G 0522",
+     "G 0522"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.3290343915343915,
+    "y": 0.22663139329805995,
+    "width": 0.08862433862433862,
+    "height": 0.16225749559082892
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.5248015873015873,
+    "y": 0.33641975308641975,
+    "width": 0.05191798941798942,
+    "height": 0.07142857142857142
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "G;0522",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI compared every pill in the photo with your label and picked this one out as another medicine. We found nothing of your medicine's print on it.",
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different shape, size and color",
+   "aiFlag": true,
+   "warning": "off-white round vs white capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.453042328042328,
+    "y": 0.48412698412698413,
+    "width": 0.13128306878306878,
+    "height": 0.07495590828924162
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "G 0522 G 0522"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We read a print that isn't your medicine's, but it is close, and a second AI look said this pill belongs. So we can't be sure of it.",
+    "No Fenofibrate 134 mg the FDA lists has \"G 0522 G 0522\" on it. We checked 18 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "G 0522 G 0522"
+    ],
+    "secondImprint": [
+     "G 0522",
+     "G 0522"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.22718253968253968,
+    "y": 0.6340388007054674,
+    "width": 0.07043650793650794,
+    "height": 0.17416225749559083
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5198412698412699,
+    "y": 0.6552028218694885,
+    "width": 0.07275132275132275,
+    "height": 0.16843033509700175
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "G 0522"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": "Fenofibrate 134 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Fenofibrate 134 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "G 0522"
+    ],
+    "secondImprint": [
+     "G 0522",
+     "G 0522"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.09887566137566138,
+    "y": 0.7354497354497355,
+    "width": 0.052248677248677246,
+    "height": 0.1746031746031746
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6474867724867724,
+    "y": 0.6829805996472663,
+    "width": 0.10251322751322751,
+    "height": 0.1437389770723104
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "G 0522"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "G;0522",
+   "matched": "Fenofibrate 134 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Fenofibrate 134 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "G 0522"
+    ],
+    "secondImprint": [
+     "G 0522",
+     "G 0522"
+    ]
+   }
+  }
+ ]
+}

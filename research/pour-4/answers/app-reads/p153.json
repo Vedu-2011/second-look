@@ -1,0 +1,376 @@
+{
+ "sl:read:ec696a67e49dfcd14f702edaa60e773fab7097db6f2c47458889b5a3a89a1065:0": {
+  "imprintSides": [
+   "45"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f9b81ece105b0406bb012cb27782478206f9fc455b320d622abcefa9892343d2:0": {
+  "imprintSides": [
+   "45"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0314e67a02e2271416e048aee4404ef7c5bb3f21ecaf3b872c2e04698a6c39e7:0": {
+  "imprintSides": [
+   "45"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:183c0046d1f0888aa8d0747f98e4601d6c392fd33f3095d794373ed01eefbf8b:0": {
+  "imprintSides": [
+   "45"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0bc41df4e0b8d52dc7a46b7095df25d45f396095f4c52ad2697a965616219546:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white",
+   "pink"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:af9009884d8f676077cb0607b30c3c3883a4a9de87dbcfb15439e05442614b04:0": {
+  "imprintSides": [
+   "ACTOS"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Actos (pioglitazone)"
+  }
+ },
+ "sl:read:d9e1279451e9d2da9076a6e876256fc1a496fdd2a4721325767a5cdbedae69c8:0": {
+  "imprintSides": [
+   "ACTOS"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Actos (pioglitazone)"
+  }
+ },
+ "sl:read:e94de1a0556d3669e5b3257b2df658b9f7587ce187e88acfac3ac72b610604b9:0": {
+  "pills": [
+   {
+    "x": 0.574,
+    "y": 0.16,
+    "print": "ACTOS",
+    "answer": "matches"
+   },
+   {
+    "x": 0.65,
+    "y": 0.148,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.212,
+    "y": 0.323,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.342,
+    "y": 0.322,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.405,
+    "y": 0.382,
+    "print": "45",
+    "answer": "matches"
+   },
+   {
+    "x": 0.255,
+    "y": 0.574,
+    "print": "",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.68,
+    "y": 0.565,
+    "print": "ACTOS",
+    "answer": "matches"
+   },
+   {
+    "x": 0.607,
+    "y": 0.769,
+    "print": "ACTOS",
+    "answer": "matches"
+   },
+   {
+    "x": 0.641,
+    "y": 0.891,
+    "print": "45",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:8b3144a5e40217931d9316094c87f02b1d3f8a4f15e74f3d2ab92b8c1de9c474:0": {
+  "imprintSides": [
+   "45"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c0d7281e12d0777a5f3e5e8cc22de8f3d92352d06d24f7c4988a336af74630dc:0": {
+  "imprintSides": [
+   "ACTOS"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Actos (pioglitazone)"
+  }
+ },
+ "sl:read:59493aadaa1cfbeed7aa2820f7746a9096461ca3de9edd5b8538e1d52f3270f6:0": {
+  "pills": [
+   {
+    "x": 0.573,
+    "y": 0.16,
+    "imprintSides": [
+     "norcs"
+    ],
+    "imprintConfidence": 0.3,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.65,
+    "y": 0.148,
+    "imprintSides": [
+     "45"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.212,
+    "y": 0.323,
+    "imprintSides": [
+     "45"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.341,
+    "y": 0.322,
+    "imprintSides": [
+     "45"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.405,
+    "y": 0.381,
+    "imprintSides": [
+     "45"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.68,
+    "y": 0.565,
+    "imprintSides": [
+     "norcs"
+    ],
+    "imprintConfidence": 0.3,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.607,
+    "y": 0.769,
+    "imprintSides": [
+     "norcs"
+    ],
+    "imprintConfidence": 0.3,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.641,
+    "y": 0.893,
+    "imprintSides": [
+     "45"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.255,
+    "y": 0.574,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white",
+     "pink"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   }
+  ]
+ },
+ "sl:read:d7880b59270da56ae428dddf2c2763ad179ac275f334f150566d601bd3514a1e:0": {
+  "imprintSides": [
+   "ACTOS"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Actos (pioglitazone)"
+  }
+ }
+}

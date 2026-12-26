@@ -1,0 +1,429 @@
+{
+ "id": "p136",
+ "sha256": "da9611df0a38e05a03ee17074014188a05252944cecba0ef64bba544657e9d87",
+ "seconds": 8.685,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 355,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 356,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 355,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 5403,
+   "output": 325,
+   "write": 0,
+   "read": 0
+  },
+  {
+   "input": 993,
+   "output": 356,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 785,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 334,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.18154761904761904,
+    "y": 0.7319223985890653,
+    "width": 0.05125661375661376,
+    "height": 0.08597883597883597
+   },
+   "relativeArea": 0.39
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.1597222222222222,
+    "y": 0.13095238095238096,
+    "width": 0.06944444444444445,
+    "height": 0.11816578483245149
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "G32"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Naproxen 375 mg the FDA lists has \"G32\" on it. We checked 58 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "G32"
+    ],
+    "secondImprint": [
+     "G32"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.8055555555555556,
+    "y": 0.09082892416225749,
+    "width": 0.06547619047619048,
+    "height": 0.1247795414462081
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "375"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters match Naproxen 375 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "375"
+    ],
+    "secondImprint": [
+     "375"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.5499338624338624,
+    "y": 0.18871252204585537,
+    "width": 0.06018518518518518,
+    "height": 0.1283068783068783
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "375"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters match Naproxen 375 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "375"
+    ],
+    "secondImprint": [
+     "375"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.23412698412698413,
+    "y": 0.5277777777777778,
+    "width": 0.08597883597883597,
+    "height": 0.0992063492063492
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "G32"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Naproxen 375 mg the FDA lists has \"G32\" on it. We checked 58 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "G32"
+    ],
+    "secondImprint": [
+     "G32"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.4166666666666667,
+    "y": 0.5599647266313933,
+    "width": 0.08928571428571429,
+    "height": 0.09038800705467372
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "375"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters match Naproxen 375 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "375"
+    ],
+    "secondImprint": [
+     "375"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.5658068783068783,
+    "y": 0.6274250440917107,
+    "width": 0.08928571428571429,
+    "height": 0.09171075837742504
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "375"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "beige"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters match Naproxen 375 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": "beige oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "375"
+    ],
+    "secondImprint": [
+     "375"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5016534391534392,
+    "y": 0.7464726631393298,
+    "width": 0.06944444444444445,
+    "height": 0.11948853615520282
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "G32"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Naproxen 375 mg the FDA lists has \"G32\" on it. We checked 58 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "G32"
+    ],
+    "secondImprint": [
+     "G32"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.8389550264550265,
+    "y": 0.7464726631393298,
+    "width": 0.05787037037037037,
+    "height": 0.1283068783068783
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "375"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "oval",
+   "expected": "G;32;375",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters match Naproxen 375 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": "off-white oval vs orange oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "375"
+    ],
+    "secondImprint": [
+     "375"
+    ]
+   }
+  }
+ ]
+}

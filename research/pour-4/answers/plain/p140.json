@@ -1,0 +1,71 @@
+{
+ "id": "p140",
+ "sha256": "a24da4edc6129587606c523a4407a0c7a5dacd953f73fd17ab19bd922843aa41",
+ "seconds": 7.464,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 874
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.142,
+    "y": 0.283,
+    "print": "S429 250 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.331,
+    "y": 0.295,
+    "print": "S429 250 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.829,
+    "y": 0.531,
+    "print": "S429 250 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.743,
+    "y": 0.218,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.505,
+    "y": 0.446,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.179,
+    "y": 0.608,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.218,
+    "y": 0.821,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.772,
+    "y": 0.744,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.414,
+    "y": 0.16,
+    "print": "P2",
+    "answer": "does_not_match"
+   }
+  ]
+ }
+}

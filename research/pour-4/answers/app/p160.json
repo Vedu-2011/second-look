@@ -1,0 +1,402 @@
+{
+ "id": "p160",
+ "sha256": "90491b741f501dd1443c6e7d6e31b58243b52cf11e671af3872e3ee948d60261",
+ "seconds": 14.474,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 749,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 5403,
+   "output": 838,
+   "write": 0,
+   "read": 0
+  },
+  {
+   "input": 993,
+   "output": 726,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 309,
+   "output": 279,
+   "write": 1724,
+   "read": 0
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.10317460317460317,
+    "y": 0.2707231040564374,
+    "width": 0.06018518518518518,
+    "height": 0.16181657848324515
+   },
+   "relativeArea": 3.03,
+   "pile": {
+    "read": 1,
+    "count": 3,
+    "countConfidence": 0.97,
+    "mayBeHidden": false
+   }
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.3548280423280423,
+    "y": 0.07627865961199294,
+    "width": 0.0419973544973545,
+    "height": 0.05511463844797178
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.24074074074074073,
+    "y": 0.23324514991181658,
+    "width": 0.041005291005291,
+    "height": 0.05599647266313933
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6064814814814815,
+    "y": 0.21957671957671956,
+    "width": 0.0419973544973545,
+    "height": 0.05599647266313933
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.6838624338624338,
+    "y": 0.33201058201058203,
+    "width": 0.04133597883597884,
+    "height": 0.05599647266313933
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "M2"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": "Furosemide 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Furosemide 20 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "M2"
+    ],
+    "secondImprint": [
+     "M2"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.2857142857142857,
+    "y": 0.3619929453262787,
+    "width": 0.0419973544973545,
+    "height": 0.054673721340388004
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "M2"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": "Furosemide 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Furosemide 20 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "M2"
+    ],
+    "secondImprint": [
+     "M2"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.46164021164021163,
+    "y": 0.5264550264550265,
+    "width": 0.041005291005291,
+    "height": 0.054673721340388004
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "M2"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": "Furosemide 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Furosemide 20 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "M2"
+    ],
+    "secondImprint": [
+     "M2"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.8548280423280423,
+    "y": 0.6331569664902998,
+    "width": 0.0419973544973545,
+    "height": 0.054673721340388004
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.7156084656084656,
+    "y": 0.7120811287477954,
+    "width": 0.0419973544973545,
+    "height": 0.054673721340388004
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "M2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.11152116402116401,
+    "y": 0.28010846560846564,
+    "width": 0.05001587301587303,
+    "height": 0.14304585537918874
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "brown",
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "M2",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI compared every pill in the photo with your label and picked this one out as another medicine. We found nothing of your medicine's print on it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": true,
+   "warning": "brown / orange capsule vs white round",
+   "fromRegion": false,
+   "fromPile": true,
+   "doubleRead": null
+  }
+ ]
+}

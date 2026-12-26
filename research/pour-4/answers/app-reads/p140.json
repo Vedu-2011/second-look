@@ -1,0 +1,419 @@
+{
+ "sl:read:18851a1f1af53e5060605fa8ddd5a2e3bc90f364bc641b0cd2550392a76e5ca5:0": {
+  "imprintSides": [
+   "2010"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue",
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ac300baceb7085c29a45888587839990aecfec6314cfbaca2ec6e7a47c658035:0": {
+  "imprintSides": [
+   "2010"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue",
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ddc454826fa41962b7f524c66b0e03af559eabff10b342ffcbf1aa3c3b3e9b68:0": {
+  "imprintSides": [
+   "2010"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue",
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:60c73eec90360ed5c2970dfd3dc0e992d0280b21904de085716a09719dc63409:0": {
+  "imprintSides": [
+   "2010"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue",
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a07aa613ec5422e5535d91fe1376a22aab3a0d0dd6ef8f3517d1437ba6c2ea6f:0": {
+  "imprintSides": [
+   "2010"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "green",
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:6ecc3f3cd8074e2ef37bddb85152b67c11c3037eb6636017b800ac0b63e49350:0": {
+  "pills": [
+   {
+    "x": 0.415,
+    "y": 0.185,
+    "imprintSides": [
+     "P2"
+    ],
+    "imprintConfidence": 0.5,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.142,
+    "y": 0.283,
+    "imprintSides": [
+     "S429 250 mg"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.331,
+    "y": 0.295,
+    "imprintSides": [
+     "S429 250 mg"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.725,
+    "y": 0.215,
+    "imprintSides": [
+     "2010"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.505,
+    "y": 0.448,
+    "imprintSides": [
+     "2010"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.832,
+    "y": 0.543,
+    "imprintSides": [
+     "S429 250 mg"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.179,
+    "y": 0.614,
+    "imprintSides": [
+     "2010"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.768,
+    "y": 0.745,
+    "imprintSides": [
+     "2010"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.218,
+    "y": 0.82,
+    "imprintSides": [
+     "2010"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue",
+     "green"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   }
+  ]
+ },
+ "sl:read:31312250a7738217e0a9d7bf551cb2b21c800e71a706bbe15ba9a21872226c3a:0": {
+  "imprintSides": [
+   "P2"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b3cc9e076d1e2646cb704e703e2f250e7c6e2b2e654efc6aac3dcfa818b29a4e:0": {
+  "pills": [
+   {
+    "x": 0.414,
+    "y": 0.16,
+    "print": "P2",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.142,
+    "y": 0.284,
+    "print": "S429 250 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.331,
+    "y": 0.295,
+    "print": "S429 250 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.829,
+    "y": 0.531,
+    "print": "S429 250 mg",
+    "answer": "matches"
+   },
+   {
+    "x": 0.743,
+    "y": 0.218,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.504,
+    "y": 0.446,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.179,
+    "y": 0.608,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.772,
+    "y": 0.744,
+    "print": "2010",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.218,
+    "y": 0.821,
+    "print": "2010",
+    "answer": "does_not_match"
+   }
+  ]
+ },
+ "sl:read:e4ea9ee831d4c8914b0ac4b08fe8c8d91d329672d66852d53ce5d4dffd22daa9:0": {
+  "imprintSides": [
+   "P2"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0c5dc1709adf09dda69305a73e3689b182dbfa4b59f37a9317c2d2bb5c949626:0": {
+  "imprintSides": [
+   "S429 250 mg"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "green",
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Sabril",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:b6a1a4ea0125da9936f9f95d29eb081076f028868ed653a1ca31d35bdfa96a0e:0": {
+  "imprintSides": [
+   "S429 250 mg",
+   "logo of dotted starburst pentagon"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue",
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Cefadroxil",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:192475db85b81ed3abe2a9cd4ad29d3ae9c859eaee3947933bc6a999f74c712e:0": {
+  "imprintSides": [
+   "S429 260 mg",
+   "dotted starburst pentagon logo"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue",
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Vimpat? no - Gabitril? no"
+  }
+ },
+ "sl:read:f6e6bc79d4a690c9f8287da0820d14813819f6e127ed49523843f358e322a1fe:0": {
+  "imprintSides": [
+   "S429 260 mg",
+   "starburst pentagon logo"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue",
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Ranolazine",
+   "strength": "260 mg"
+  }
+ }
+}

@@ -1,0 +1,541 @@
+{
+ "id": "p132",
+ "sha256": "2cf80ed038606d6f3403ecc86616fede0096782245fcaa47c2135844b3ba4909",
+ "seconds": 18.313,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 341,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 340,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 351,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 815,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 340,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 5412,
+   "output": 1034,
+   "write": 0,
+   "read": 0
+  },
+  {
+   "input": 159,
+   "output": 347,
+   "write": 1302,
+   "read": 0
+  },
+  {
+   "input": 174,
+   "output": 340,
+   "write": 1302,
+   "read": 0
+  },
+  {
+   "input": 170,
+   "output": 343,
+   "write": 1302,
+   "read": 0
+  },
+  {
+   "input": 173,
+   "output": 343,
+   "write": 1302,
+   "read": 0
+  },
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 340,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 340,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.7516534391534392,
+    "y": 0.08333333333333333,
+    "width": 0.08763227513227513,
+    "height": 0.0890652557319224
+   },
+   "relativeArea": 1.03,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.13558201058201058,
+    "y": 0.13977072310405644,
+    "width": 0.09623015873015874,
+    "height": 0.06922398589065255
+   },
+   "relativeArea": 1.01,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.8389550264550265,
+    "y": 0.3152557319223986,
+    "width": 0.082010582010582,
+    "height": 0.10052910052910052
+   },
+   "relativeArea": 1.03,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.6048280423280423,
+    "y": 0.4651675485008818,
+    "width": 0.06117724867724868,
+    "height": 0.12389770723104056
+   },
+   "relativeArea": 1.01,
+   "readAsOne": true
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.37566137566137564,
+    "y": 0.3253968253968254,
+    "width": 0.09623015873015874,
+    "height": 0.0582010582010582
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "20"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "pink",
+    "white",
+    "red"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "Your label lists Diphenhydramine hydrochloride 25 mg sold by Par Health USA, LLC. Your pill matches another FDA-listed version: same medicine, same strength.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "20"
+    ],
+    "secondImprint": [
+     "20"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.3558201058201058,
+    "y": 0.4722222222222222,
+    "width": 0.045304232804232805,
+    "height": 0.12786596119929453
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "logo: triangle with circle symbol"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink",
+    "white",
+    "red"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says logo: triangle with circle symbol)."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": "pink / white / red capsule vs pink capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8032407407407407,
+    "y": 0.43871252204585537,
+    "width": 0.06183862433862434,
+    "height": 0.1335978835978836
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "SANKYO"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "orange",
+    "pink"
+   ],
+   "shape": "oval",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Diphenhydramine hydrochloride 25 mg the FDA lists has \"SANKYO\" on it. We checked 179 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different shape, size and color",
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "SANKYO"
+    ],
+    "secondImprint": [
+     "SANKYO"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.1765873015873016,
+    "y": 0.6309523809523809,
+    "width": 0.08267195767195767,
+    "height": 0.0992063492063492
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "20"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "pink",
+    "white",
+    "red"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "Your label lists Diphenhydramine hydrochloride 25 mg sold by Par Health USA, LLC. Your pill matches another FDA-listed version: same medicine, same strength.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "20"
+    ],
+    "secondImprint": [
+     "20"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.06812169312169312,
+    "y": 0.7253086419753086,
+    "width": 0.08134920634920635,
+    "height": 0.1027336860670194
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "20"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "pink",
+    "white",
+    "red"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "Your label lists Diphenhydramine hydrochloride 25 mg sold by Par Health USA, LLC. Your pill matches another FDA-listed version: same medicine, same strength.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "20"
+    ],
+    "secondImprint": [
+     "20"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.7516534391534392,
+    "y": 0.08333333333333333,
+    "width": 0.08763227513227513,
+    "height": 0.0890652557319224
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "20"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "pink",
+    "white",
+    "red"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "Your label lists Diphenhydramine hydrochloride 25 mg sold by Par Health USA, LLC. Your pill matches another FDA-listed version: same medicine, same strength.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "20"
+    ],
+    "secondImprint": [
+     "20"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.13558201058201058,
+    "y": 0.13977072310405644,
+    "width": 0.09623015873015874,
+    "height": 0.06922398589065255
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "20"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "pink",
+    "white",
+    "red"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "Your label lists Diphenhydramine hydrochloride 25 mg sold by Par Health USA, LLC. Your pill matches another FDA-listed version: same medicine, same strength.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.7,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "20"
+    ],
+    "secondImprint": [
+     "20"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.8389550264550265,
+    "y": 0.3152557319223986,
+    "width": 0.082010582010582,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "20"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "pink",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "Your label lists Diphenhydramine hydrochloride 25 mg sold by Par Health USA, LLC. Your pill matches another FDA-listed version: same medicine, same strength.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "20"
+    ],
+    "secondImprint": [
+     "20"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6048280423280423,
+    "y": 0.4651675485008818,
+    "width": 0.06117724867724868,
+    "height": 0.12389770723104056
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "20"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white",
+    "pink",
+    "red"
+   ],
+   "shape": "capsule",
+   "expected": "AP;020",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "Your label lists Diphenhydramine hydrochloride 25 mg sold by Par Health USA, LLC. Your pill matches another FDA-listed version: same medicine, same strength.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.65,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "20"
+    ],
+    "secondImprint": [
+     "20"
+    ]
+   }
+  }
+ ]
+}

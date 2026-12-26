@@ -1,0 +1,71 @@
+{
+ "id": "p135",
+ "sha256": "5921cf56f73f33d306b1ea134bf5eac46e35d42a9ccc284911f8a4874ea5f4b3",
+ "seconds": 7.157,
+ "usage": [
+  {
+   "input": 5403,
+   "output": 866
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.529,
+    "y": 0.119,
+    "print": "crescent logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.482,
+    "y": 0.341,
+    "print": "G 30",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.373,
+    "y": 0.359,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.436,
+    "y": 0.492,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.743,
+    "y": 0.507,
+    "print": "crescent logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.254,
+    "y": 0.718,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.669,
+    "y": 0.775,
+    "print": "crescent logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.786,
+    "y": 0.765,
+    "print": "crescent logo",
+    "answer": "matches"
+   },
+   {
+    "x": 0.234,
+    "y": 0.878,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

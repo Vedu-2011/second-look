@@ -1,0 +1,344 @@
+{
+ "sl:read:f7365700f7ffbcfda47f5fd8a353a4d7acd4a0f15f627f91439148d2438313a7:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:605b114e01d6761d0ad407cfd3cb333ee7e232a336d1bc782faa92dde646f3b0:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:4687a1084108ce5951090982331d5a93153061c9ab3bb210b3390fce6e8b2754:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:74218d4c70b011b9a118f278b3982a356c678a329cde3026e7ba0a437f5a55e8:0": {
+  "imprintSides": [
+   "SOMA 250"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Soma (carisoprodol)",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:13e1d40ba98995f256aac6543fa4d1275eb956b03bcec2f298ab77325c364522:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:137e273829f865c81dde8e30cd362ecee366079804e395d801d2613bec7190a6:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b6488eaa95f0b55bfa3276aa3cd23df41b53da330a91155f57b49f60dca584b1:0": {
+  "pills": [
+   {
+    "x": 0.682,
+    "y": 0.129,
+    "imprintSides": [
+     "SOMA 250"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.848,
+    "y": 0.114,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.137,
+    "y": 0.175,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.883,
+    "y": 0.296,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.275,
+    "y": 0.497,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.821,
+    "y": 0.56,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.581,
+    "y": 0.661,
+    "imprintSides": [
+     "SOMA 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.393,
+    "y": 0.698,
+    "imprintSides": [
+     "SOMA 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.206,
+    "y": 0.795,
+    "imprintSides": [
+     "SOMA 250"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:23d0801ade7d652e4645c2b89ce5fcba3e82c564ef1e4dc40cbab635d015fc41:0": {
+  "imprintSides": [
+   "SOMA 250"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Soma (carisoprodol)",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:42d0156bbbcb68c3a2f3b75c3d1ef66a1fbe35a7337beb51908513b714a6f5c5:0": {
+  "imprintSides": [
+   "SOMA 250"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Soma (carisoprodol)",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:f7a276cc466fd70afc9b789dd443dc97562d4a94cfd98bfdb0d2b41437cb6b41:0": {
+  "imprintSides": [
+   "SOMA 250"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Soma (carisoprodol)",
+   "strength": "250 mg"
+  }
+ },
+ "sl:read:0de3165f611071a086b8649a6caf568c3c753b7953ce64e99a3603219e2bd62b:0": {
+  "pills": [
+   {
+    "x": 0.684,
+    "y": 0.13,
+    "print": "SOMA 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.848,
+    "y": 0.114,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.137,
+    "y": 0.175,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.883,
+    "y": 0.297,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.273,
+    "y": 0.497,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.821,
+    "y": 0.562,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.58,
+    "y": 0.661,
+    "print": "SOMA 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.393,
+    "y": 0.698,
+    "print": "SOMA 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.206,
+    "y": 0.794,
+    "print": "SOMA 250",
+    "answer": "matches"
+   }
+  ]
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "sl:read:140e49f52f65b1e50680467c87b2b935cc06da24fe0db0368252695b0b53b3e9:0": {
+  "imprintSides": [
+   "G G 258"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f50cabd5a04983bdf54d299933769e7378c03bdfa6c492eed67b2ab8b58732d2:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:2d2bb1dc9ea0ea2768505cb9cf70d8a75f210d3a06f46666afa63c7aaa03df3f:0": {
+  "imprintSides": [
+   "GG 258"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.93,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Alprazolam"
+  }
+ },
+ "sl:read:cdeeb1d52f587192eca6b591b7a853cca76661d9356ac5180e9ec12aa697f59e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:12efa3694b27aead48587888605aba82c1ca47ef206727edb35998ad4fedb3ab:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:c96c3e74ab1644f3832731b1ef7169589a00ea7c3ec3cb4c709076682894934e:0": {
+  "pills": [
+   {
+    "x": 0.329,
+    "y": 0.337,
+    "imprintSides": [
+     "GG 258"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.187,
+    "y": 0.423,
+    "imprintSides": [
+     "N"
+    ],
+    "imprintConfidence": 0.5,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.267,
+    "y": 0.629,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.412,
+    "y": 0.659,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.658,
+    "y": 0.617,
+    "imprintSides": [
+     "GG 258"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.749,
+    "y": 0.608,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.555,
+    "y": 0.69,
+    "imprintSides": [
+     "GG 258"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.124,
+    "y": 0.797,
+    "imprintSides": [
+     "GG 258"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.364,
+    "y": 0.826,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   }
+  ]
+ },
+ "sl:read:2a054102715c22a450076c0f9eed6d6b61fdbc3be11d8dbe4839189b47b53f7e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:c260e27d417984d5588e115ba80376f2c4ce873fccfba85bd1879aea131ca7cd:0": {
+  "imprintSides": [
+   "G G 258"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Glipizide and metformin"
+  }
+ },
+ "sl:read:58889f920d6b0db819d86c85fe5fc951f34f756e63c2e15794d08a44e8223f8a:0": {
+  "pills": [
+   {
+    "x": 0.329,
+    "y": 0.336,
+    "print": "GG 258",
+    "answer": "matches"
+   },
+   {
+    "x": 0.187,
+    "y": 0.416,
+    "print": "N",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.267,
+    "y": 0.628,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.413,
+    "y": 0.659,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.658,
+    "y": 0.617,
+    "print": "GG 258",
+    "answer": "matches"
+   },
+   {
+    "x": 0.75,
+    "y": 0.596,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.555,
+    "y": 0.693,
+    "print": "GG 258",
+    "answer": "matches"
+   },
+   {
+    "x": 0.124,
+    "y": 0.8,
+    "print": "GG 258",
+    "answer": "matches"
+   },
+   {
+    "x": 0.364,
+    "y": 0.826,
+    "print": "",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:9f5167248858405b09336bf389bc3c81859a440adb302f7bd1ab7cb9c613f7ce:0": {
+  "imprintSides": [
+   "G G G 258"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:63be0baed72fbdeb5f82ede2a160a557c8715809b0d49fe40d79c90044a01bef:0": {
+  "imprintSides": [
+   "G G 258"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

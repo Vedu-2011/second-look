@@ -1,0 +1,71 @@
+{
+ "id": "p156",
+ "sha256": "543cb7a4068e204bcdc2c3087861995e4b9f3e4fa140025e9c2e37d0885c5158",
+ "seconds": 6.384,
+ "usage": [
+  {
+   "input": 5405,
+   "output": 780
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.684,
+    "y": 0.129,
+    "print": "SOMA 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.848,
+    "y": 0.114,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.137,
+    "y": 0.175,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.883,
+    "y": 0.297,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.274,
+    "y": 0.497,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.821,
+    "y": 0.562,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.58,
+    "y": 0.661,
+    "print": "SOMA 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.393,
+    "y": 0.697,
+    "print": "SOMA 250",
+    "answer": "matches"
+   },
+   {
+    "x": 0.206,
+    "y": 0.794,
+    "print": "SOMA 250",
+    "answer": "matches"
+   }
+  ]
+ }
+}

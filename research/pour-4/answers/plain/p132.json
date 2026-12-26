@@ -1,0 +1,71 @@
+{
+ "id": "p132",
+ "sha256": "2cf80ed038606d6f3403ecc86616fede0096782245fcaa47c2135844b3ba4909",
+ "seconds": 8.333,
+ "usage": [
+  {
+   "input": 5412,
+   "output": 933
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.183,
+    "y": 0.174,
+    "print": "20",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.795,
+    "y": 0.127,
+    "print": "20",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.424,
+    "y": 0.355,
+    "print": "20",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.88,
+    "y": 0.365,
+    "print": "20",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.379,
+    "y": 0.535,
+    "print": "",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.635,
+    "y": 0.527,
+    "print": "20",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.835,
+    "y": 0.506,
+    "print": "SANKYO",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.217,
+    "y": 0.68,
+    "print": "20",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.108,
+    "y": 0.776,
+    "print": "20",
+    "answer": "does_not_match"
+   }
+  ]
+ }
+}

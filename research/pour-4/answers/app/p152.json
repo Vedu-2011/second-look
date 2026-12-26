@@ -1,0 +1,499 @@
+{
+ "id": "p152",
+ "sha256": "24eb2b3464c987bc88ac0e67a47c54d8bfa17b7c64f58a3dffb30d68e0dd0bc7",
+ "seconds": 24.906,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 4833,
+   "output": 755,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 612,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 641,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 566,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 802,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 5412,
+   "output": 981,
+   "write": 0,
+   "read": 0
+  },
+  {
+   "input": 993,
+   "output": 943,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 450,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 844,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 1049,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 517,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 669,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 665,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 838,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "UNSURE",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.4375,
+    "y": 0.1609347442680776,
+    "width": 0.047619047619047616,
+    "height": 0.06393298059964726
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "IV"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say TV 309, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says IV).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "IV"
+    ],
+    "secondImprint": [
+     "M"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.13822751322751323,
+    "y": 0.2208994708994709,
+    "width": 0.046957671957671955,
+    "height": 0.06393298059964726
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "30S"
+   ],
+   "printConfidence": 0.55,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+    "This might say TV 309, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 30S).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.55,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "30S"
+    ],
+    "secondImprint": [
+     "303"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6613756613756614,
+    "y": 0.21428571428571427,
+    "width": 0.04794973544973545,
+    "height": 0.06349206349206349
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "IV"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say TV 309, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says IV).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "IV"
+    ],
+    "secondImprint": [
+     "TV"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.3449074074074074,
+    "y": 0.27204585537918874,
+    "width": 0.047619047619047616,
+    "height": 0.06481481481481481
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "306"
+   ],
+   "printConfidence": 0.45,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+    "This might say TV 309, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 306).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.45,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "306"
+    ],
+    "secondImprint": [
+     "309"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.11474867724867725,
+    "y": 0.47442680776014107,
+    "width": 0.04794973544973545,
+    "height": 0.06349206349206349
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "3 S"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 3 S).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.4,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "3 S"
+    ],
+    "secondImprint": [
+     "309"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.44742063492063494,
+    "y": 0.5044091710758377,
+    "width": 0.047619047619047616,
+    "height": 0.06261022927689594
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "TV"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says TV).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "TV"
+    ],
+    "secondImprint": [
+     "IV"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.15476190476190477,
+    "y": 0.5908289241622575,
+    "width": 0.04794973544973545,
+    "height": 0.06481481481481481
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "SOE"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says SOE).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "SOE"
+    ],
+    "secondImprint": [
+     "300"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.24636243386243387,
+    "y": 0.7275132275132276,
+    "width": 0.04728835978835979,
+    "height": 0.06393298059964726
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "309"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 309).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "309"
+    ],
+    "secondImprint": [
+     "300"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.4322089947089947,
+    "y": 0.8333333333333334,
+    "width": 0.046957671957671955,
+    "height": 0.06349206349206349
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "3 0 3"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "TV;309",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+    "This might say TV 309, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 3 0 3).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "3 0 3"
+    ],
+    "secondImprint": [
+     "300"
+    ]
+   }
+  }
+ ]
+}

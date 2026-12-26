@@ -1,0 +1,71 @@
+{
+ "id": "p158",
+ "sha256": "e6492e9720ef0c186b7ba32d0deba2ca1c3f8f632c7ef6f14871baa3ebd4aa22",
+ "seconds": 8.556,
+ "usage": [
+  {
+   "input": 5413,
+   "output": 944
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.405,
+    "y": 0.228,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.083,
+    "y": 0.303,
+    "print": "WPI 858",
+    "answer": "matches"
+   },
+   {
+    "x": 0.217,
+    "y": 0.322,
+    "print": "WPI 858",
+    "answer": "matches"
+   },
+   {
+    "x": 0.532,
+    "y": 0.325,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.905,
+    "y": 0.325,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.298,
+    "y": 0.538,
+    "print": "WPI 858",
+    "answer": "matches"
+   },
+   {
+    "x": 0.455,
+    "y": 0.731,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.084,
+    "y": 0.832,
+    "print": "WPI 858",
+    "answer": "matches"
+   },
+   {
+    "x": 0.546,
+    "y": 0.885,
+    "print": "WPI 858",
+    "answer": "matches"
+   }
+  ]
+ }
+}

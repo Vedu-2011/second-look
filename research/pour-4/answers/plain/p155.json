@@ -1,0 +1,71 @@
+{
+ "id": "p155",
+ "sha256": "044141d427b943c49b3a1d3d30f1ed1da85fd0d2377686fff11604ef0de2d698",
+ "seconds": 8.452,
+ "usage": [
+  {
+   "input": 5409,
+   "output": 917
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.645,
+    "y": 0.131,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.43,
+    "y": 0.178,
+    "print": "93 54",
+    "answer": "matches"
+   },
+   {
+    "x": 0.161,
+    "y": 0.285,
+    "print": "TEVA",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.306,
+    "y": 0.279,
+    "print": "93 54",
+    "answer": "matches"
+   },
+   {
+    "x": 0.513,
+    "y": 0.366,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.676,
+    "y": 0.404,
+    "print": "93 54",
+    "answer": "matches"
+   },
+   {
+    "x": 0.529,
+    "y": 0.479,
+    "print": "93 54",
+    "answer": "matches"
+   },
+   {
+    "x": 0.683,
+    "y": 0.586,
+    "print": "",
+    "answer": "matches"
+   },
+   {
+    "x": 0.381,
+    "y": 0.615,
+    "print": "",
+    "answer": "matches"
+   }
+  ]
+ }
+}

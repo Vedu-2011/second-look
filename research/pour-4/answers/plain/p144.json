@@ -1,0 +1,71 @@
+{
+ "id": "p144",
+ "sha256": "9b48297e93ed63c45b3ede1aa3a39434c9d5d13042d079c5d34c18861b192664",
+ "seconds": 4.247,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 319
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.777,
+    "y": 0.135,
+    "print": "TAK 8MM-8",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.297,
+    "y": 0.37,
+    "print": "372",
+    "answer": "matches"
+   },
+   {
+    "x": 0.78,
+    "y": 0.51,
+    "print": "M",
+    "answer": "matches"
+   },
+   {
+    "x": 0.465,
+    "y": 0.54,
+    "print": "M",
+    "answer": "matches"
+   },
+   {
+    "x": 0.196,
+    "y": 0.6,
+    "print": "372",
+    "answer": "matches"
+   },
+   {
+    "x": 0.345,
+    "y": 0.665,
+    "print": "M",
+    "answer": "matches"
+   },
+   {
+    "x": 0.638,
+    "y": 0.735,
+    "print": "372",
+    "answer": "matches"
+   },
+   {
+    "x": 0.415,
+    "y": 0.8,
+    "print": "372",
+    "answer": "matches"
+   },
+   {
+    "x": 0.882,
+    "y": 0.835,
+    "print": "372",
+    "answer": "matches"
+   }
+  ]
+ }
+}

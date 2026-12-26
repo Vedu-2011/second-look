@@ -1,0 +1,459 @@
+{
+ "id": "p151",
+ "sha256": "4c90fe9e0d424740098a5d644ec94a1878cf8fb91b7cc5fd605838ebe88d2e29",
+ "seconds": 10.269,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 5406,
+   "output": 310,
+   "write": 0,
+   "read": 0
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 762,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 509,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.3958333333333333,
+    "y": 0.17768959435626103,
+    "width": 0.09259259259259259,
+    "height": 0.0992063492063492
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.7440476190476191,
+    "y": 0.19444444444444445,
+    "width": 0.09788359788359788,
+    "height": 0.08818342151675485
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "536"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": "Naproxen sodium 275 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.88,
+    "firstImprint": [
+     "536"
+    ],
+    "secondImprint": [
+     "536"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.3531746031746032,
+    "y": 0.35978835978835977,
+    "width": 0.0744047619047619,
+    "height": 0.16490299823633156
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "oblong",
+   "expected": "93;536",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different size",
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.8515211640211641,
+    "y": 0.39109347442680775,
+    "width": 0.10119047619047619,
+    "height": 0.08112874779541446
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.25727513227513227,
+    "y": 0.5806878306878307,
+    "width": 0.09788359788359788,
+    "height": 0.08862433862433862
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "536"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": "Naproxen sodium 275 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "536"
+    ],
+    "secondImprint": [
+     "536"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.6164021164021164,
+    "y": 0.5564373897707231,
+    "width": 0.05886243386243386,
+    "height": 0.13580246913580246
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.82,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.0796957671957672,
+    "y": 0.6353615520282186,
+    "width": 0.09887566137566138,
+    "height": 0.08818342151675485
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.5724206349206349,
+    "y": 0.7574955908289241,
+    "width": 0.08432539682539683,
+    "height": 0.10846560846560846
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6957671957671958,
+    "y": 0.7685185185185185,
+    "width": 0.07275132275132275,
+    "height": 0.12610229276895943
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "93;536",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Naproxen sodium 275 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "93"
+    ],
+    "secondImprint": [
+     "93"
+    ]
+   }
+  }
+ ]
+}

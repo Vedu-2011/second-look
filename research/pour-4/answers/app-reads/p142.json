@@ -1,0 +1,335 @@
+{
+ "sl:read:2e85e6a4441cc220ee1101d9c2f0d2f9fff1bb81c0f5dcbc4f1663c204bce52d:0": {
+  "imprintSides": [
+   "PLIVA 470"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:164356f9e676d80fcb4a91856b242ca17c5dc5d7cd8946c0e1d49fdc2b9741cb:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:752b1bfda4df2dbcb0c65ede73dc4f6edec9877f45a4f914976b4bbdb240b58b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:d97b6fb1176b1691b94c8e9ad4290516a91f8c47d9cec512af21f081d6de78bd:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:da43c9ca63e160e0458e1e6b6605a58094ef934f73d6982fedb13580bced41e5:0": {
+  "pills": [
+   {
+    "x": 0.234,
+    "y": 0.298,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.327,
+    "y": 0.371,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.48,
+    "y": 0.404,
+    "imprintSides": [
+     "PLIVA 470"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.795,
+    "y": 0.296,
+    "imprintSides": [
+     "PLIVA 470"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.086,
+    "y": 0.705,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.305,
+    "y": 0.889,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.7,
+    "y": 0.844,
+    "imprintSides": [
+     "PLIVA 470"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.553,
+    "y": 0.934,
+    "imprintSides": [
+     "PLIVA 470"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.667,
+    "y": 1.05,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:77637bdd1adfee6791195d7877a743df2ec5a11269a453d31713ef3446cd287e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:ec0ecad8d56e985ec1d1889b5b413615eb0c03a0ae1af62d8f54a9ec01044747:0": {
+  "imprintSides": [
+   "PLIVA 470"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Metoclopramide",
+   "strength": "10 mg"
+  }
+ },
+ "sl:read:82f792174d4e30b2e30c4577a06aaa5c670d1576490034371ba44d801ef259f4:0": {
+  "imprintSides": [
+   "PLIVA 470"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d1e03939777abc6e9a0b33d2ae89d5c4f4475852804cf0fb7a700d4d8a496904:0": {
+  "imprintSides": [
+   "PLIVA 470"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:bffbe2a7a2ed96fcf303f769c79971c315f137332bedf6afd08e3449899bdf90:0": {
+  "pills": [
+   {
+    "x": 0.234,
+    "y": 0.233,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.326,
+    "y": 0.29,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.481,
+    "y": 0.316,
+    "print": "PLIVA 470",
+    "answer": "matches"
+   },
+   {
+    "x": 0.795,
+    "y": 0.231,
+    "print": "PLIVA 470",
+    "answer": "matches"
+   },
+   {
+    "x": 0.086,
+    "y": 0.551,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.305,
+    "y": 0.695,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.698,
+    "y": 0.659,
+    "print": "PLIVA 470",
+    "answer": "matches"
+   },
+   {
+    "x": 0.552,
+    "y": 0.732,
+    "print": "PLIVA 470",
+    "answer": "matches"
+   },
+   {
+    "x": 0.668,
+    "y": 0.819,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ },
+ "sl:read:c7443abce04090ba1f910aa7db8edc2a1c36aaded83dc02453524d5c776583b7:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ }
+}

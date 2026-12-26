@@ -1,0 +1,431 @@
+{
+ "id": "p137",
+ "sha256": "14650c59a980f6047ecda43fef040ed67f40e542772f3c99d111212a4f96d5da",
+ "seconds": 8.925,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 360,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 360,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 360,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 782,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 360,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 360,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 356,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 5407,
+   "output": 728,
+   "write": 0,
+   "read": 0
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "LOOKS_RIGHT",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.3439153439153439,
+    "y": 0.082010582010582,
+    "width": 0.0763888888888889,
+    "height": 0.10052910052910052
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "PLIVA 324"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": "Bethanechol chloride 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Bethanechol chloride 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "PLIVA 324"
+    ],
+    "secondImprint": [
+     "PLIVA",
+     "324"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.8323412698412699,
+    "y": 0.1675485008818342,
+    "width": 0.07539682539682539,
+    "height": 0.10052910052910052
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "PLIVA 324"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": "Bethanechol chloride 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Bethanechol chloride 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "PLIVA 324"
+    ],
+    "secondImprint": [
+     "PLIVA",
+     "324"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.71494708994709,
+    "y": 0.25220458553791886,
+    "width": 0.07605820105820106,
+    "height": 0.10141093474426807
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.4348544973544973,
+    "y": 0.3531746031746032,
+    "width": 0.07539682539682539,
+    "height": 0.10141093474426807
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "PLIVA 324"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": "Bethanechol chloride 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Bethanechol chloride 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "PLIVA 324"
+    ],
+    "secondImprint": [
+     "PLIVA",
+     "324"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.3072089947089947,
+    "y": 0.414021164021164,
+    "width": 0.0763888888888889,
+    "height": 0.10052910052910052
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.5796957671957672,
+    "y": 0.49206349206349204,
+    "width": 0.0763888888888889,
+    "height": 0.10141093474426807
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "PLIVA 324"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": "Bethanechol chloride 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Bethanechol chloride 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "PLIVA 324"
+    ],
+    "secondImprint": [
+     "PLIVA",
+     "324"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6990740740740741,
+    "y": 0.48412698412698413,
+    "width": 0.07539682539682539,
+    "height": 0.10052910052910052
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "PLIVA 324"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": "Bethanechol chloride 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Bethanechol chloride 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "PLIVA 324"
+    ],
+    "secondImprint": [
+     "PLIVA",
+     "324"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.14484126984126985,
+    "y": 0.6199294532627866,
+    "width": 0.07539682539682539,
+    "height": 0.10008818342151675
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "PLIVA 324"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": "Bethanechol chloride 10 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Bethanechol chloride 10 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "PLIVA 324"
+    ],
+    "secondImprint": [
+     "PLIVA",
+     "324"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.4656084656084656,
+    "y": 0.7085537918871252,
+    "width": 0.07539682539682539,
+    "height": 0.10052910052910052
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "PLIVA;324",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

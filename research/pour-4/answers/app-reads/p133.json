@@ -1,0 +1,332 @@
+{
+ "sl:read:0474cf53ef84b57dae398f9776bc45fe7fbb6a880f15392828e780da99d653f6:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:02c6b40860f07b90453a01bfe5b4681e059052104c85cae30e61d24d11735177:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:2a3bdf3d2b01e347bdf7bdf918eaa6f26db6bf70b1d4110697413c04e9162e72:0": {
+  "imprintSides": [
+   "K 401"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Lorazepam"
+  }
+ },
+ "sl:read:d929dbf37ab04569527759b6a01519752bfba4e882babb60efa16a26ecefeff8:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:48af7fbde704c04a2a2b76e7be9ca2959e752cf8cf3b68cdd9a43463036f7b4a:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:2548aaf8b33e70570f0a9fb8ed9b5e14a3cb4d2e2e223654e0d5f5d6ba9026a8:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e25945bf08fd1ea1ec98cc1b223a5c593c63542be2580e4d8615e8c14bd8f26f:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:3fa618884f63ed473304a55644a5847c39a6e713dcefcfa26bc34b84280cb20a:0": {
+  "imprintSides": [
+   "K 401"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Potassium chloride"
+  }
+ },
+ "sl:read:1e7babc16db669764eeefe99cab20c03e11c30c5ad2f374699e5fda91e933d95:0": {
+  "pills": [
+   {
+    "x": 0.49,
+    "y": 0.174,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.91,
+    "y": 0.283,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.423,
+    "y": 0.502,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.53,
+    "y": 0.537,
+    "print": "K 401",
+    "answer": "matches"
+   },
+   {
+    "x": 0.746,
+    "y": 0.629,
+    "print": "K 401",
+    "answer": "matches"
+   },
+   {
+    "x": 0.124,
+    "y": 0.67,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.346,
+    "y": 0.652,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.232,
+    "y": 0.86,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.837,
+    "y": 0.891,
+    "print": "K 401",
+    "answer": "matches"
+   }
+  ]
+ },
+ "sl:read:b60f2478fc666b1361df8b8b2efae6a882833949af16a24da105c99c0875634e:0": {
+  "pills": [
+   {
+    "x": 0.49,
+    "y": 0.174,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.91,
+    "y": 0.283,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.423,
+    "y": 0.502,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.53,
+    "y": 0.537,
+    "imprintSides": [
+     "K 401"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.745,
+    "y": 0.629,
+    "imprintSides": [
+     "K 401"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.124,
+    "y": 0.67,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.346,
+    "y": 0.652,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.232,
+    "y": 0.86,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.837,
+    "y": 0.883,
+    "imprintSides": [
+     "K 401"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:fdcf0adc68d0cebdd93d2e9f512e5292be3c68bb35cc8e34150b805aa8b29ea1:0": {
+  "imprintSides": [
+   "K 401"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ }
+}

@@ -1,0 +1,355 @@
+{
+ "sl:read:2982e040ded7de06f140cc05f5c3d998ad1b4c79e5b0f42e67521d3fdad0b6a3:0": {
+  "imprintSides": [
+   "WPI"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d00a51ec539028541868b37d04b5639ab4e05a972422824169c274e4e59a857d:0": {
+  "imprintSides": [
+   "3248"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.93,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:792f1b58d4e25b87deb393fd37f1a348aedba946385c1f7f8f3b332acb04b1c7:0": {
+  "imprintSides": [
+   "WPI"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:3de2bb66925d1c634a89457cd1b5ed4272cdfbf9a2d08725f4c3b3cbf801d09c:0": {
+  "imprintSides": [
+   "3248"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule-shaped",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Emtricitabine and Tenofovir Disoproxil Fumarate"
+  }
+ },
+ "sl:read:8b118ddec10fb619c26c031a28d84d78fbf69ab1a254cffe9d25f3f55bbd2144:0": {
+  "imprintSides": [
+   "3248"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:dcc42a1f8cc369bd6f8dab548065fa3d3bef8dbd4c08600210974d2f017ef2f0:0": {
+  "pills": [
+   {
+    "x": 0.867,
+    "y": 0.175,
+    "imprintSides": [
+     "3248"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.595,
+    "y": 0.298,
+    "imprintSides": [
+     "3248"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.81,
+    "y": 0.495,
+    "imprintSides": [
+     "3248"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.235,
+    "y": 0.545,
+    "imprintSides": [
+     "WPI"
+    ],
+    "imprintConfidence": 0.88,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.61,
+    "y": 0.527,
+    "imprintSides": [
+     "WPI"
+    ],
+    "imprintConfidence": 0.88,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.715,
+    "y": 0.7,
+    "imprintSides": [
+     "3248"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.114,
+    "y": 0.785,
+    "imprintSides": [
+     "WPI"
+    ],
+    "imprintConfidence": 0.88,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.39,
+    "y": 0.855,
+    "imprintSides": [
+     "WPI"
+    ],
+    "imprintConfidence": 0.88,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.838,
+    "y": 0.858,
+    "imprintSides": [
+     "170"
+    ],
+    "imprintConfidence": 0.75,
+    "colors": [
+     "yellow",
+     "beige"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "oval",
+    "shapeConfidence": 0.8
+   }
+  ]
+ },
+ "sl:read:5ae6997395fbd10508a24bad3bb87dbba047e1240389264fe2eddb87f5e1178a:0": {
+  "imprintSides": [
+   "3248"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:7661127e21c8556a2b40b2ea1908606f3359f1a1e70be70dab5b5b7339f050e4:0": {
+  "imprintSides": [
+   "WPI"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:49ecf407240083fb98a56df2dc786ae762d67a2bc2c930832e3d172a54dfc689:0": {
+  "imprintSides": [
+   "1170"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:1b83d5a4493f641464de8208c9e3b6a37d843439b05b39e140316746372aef79:0": {
+  "pills": [
+   {
+    "x": 0.868,
+    "y": 0.175,
+    "print": "3248",
+    "answer": "matches"
+   },
+   {
+    "x": 0.6,
+    "y": 0.297,
+    "print": "3248",
+    "answer": "matches"
+   },
+   {
+    "x": 0.809,
+    "y": 0.495,
+    "print": "3248",
+    "answer": "matches"
+   },
+   {
+    "x": 0.61,
+    "y": 0.518,
+    "print": "WPI",
+    "answer": "matches"
+   },
+   {
+    "x": 0.235,
+    "y": 0.534,
+    "print": "WPI",
+    "answer": "matches"
+   },
+   {
+    "x": 0.717,
+    "y": 0.684,
+    "print": "3248",
+    "answer": "matches"
+   },
+   {
+    "x": 0.114,
+    "y": 0.76,
+    "print": "WPI",
+    "answer": "matches"
+   },
+   {
+    "x": 0.39,
+    "y": 0.822,
+    "print": "WPI",
+    "answer": "matches"
+   },
+   {
+    "x": 0.841,
+    "y": 0.816,
+    "print": "170",
+    "answer": "does_not_match"
+   }
+  ]
+ },
+ "sl:read:8e5f5c95f21facd8c3b3067dbee087bdaea75a843816f43bd0a3c01406e3ca1b:0": {
+  "imprintSides": [
+   "WPI"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

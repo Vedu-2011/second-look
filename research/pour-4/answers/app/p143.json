@@ -1,0 +1,399 @@
+{
+ "id": "p143",
+ "sha256": "79120fd561fc88a0f47625466fbbc234edd341bbaf0bf4c66f9f8abd988061ce",
+ "seconds": 12.568,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 337,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 334,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 334,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 341,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 334,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 766,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 5409,
+   "output": 688,
+   "write": 0,
+   "read": 0
+  },
+  {
+   "input": 993,
+   "output": 341,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 334,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 357,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.49404761904761907,
+    "y": 0.11331569664902998,
+    "width": 0.05357142857142857,
+    "height": 0.0701058201058201
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WATSON 605"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": "Labetalol hydrochloride 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Labetalol hydrochloride 100 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.44246031746031744,
+    "y": 0.19444444444444445,
+    "width": 0.056878306878306875,
+    "height": 0.0701058201058201
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8581349206349206,
+    "y": 0.23544973544973544,
+    "width": 0.05191798941798942,
+    "height": 0.07583774250440917
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.748015873015873,
+    "y": 0.2865961199294533,
+    "width": 0.05291005291005291,
+    "height": 0.07451499118165784
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WATSON 605"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": "Labetalol hydrochloride 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Labetalol hydrochloride 100 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "WATSON 605"
+    ],
+    "secondImprint": [
+     "WATSON 605"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.11904761904761904,
+    "y": 0.486331569664903,
+    "width": 0.05191798941798942,
+    "height": 0.07495590828924162
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.46825396825396826,
+    "y": 0.5806878306878307,
+    "width": 0.05191798941798942,
+    "height": 0.07495590828924162
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "WATSON 605"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": "Labetalol hydrochloride 100 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Labetalol hydrochloride 100 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "WATSON 605"
+    ],
+    "secondImprint": [
+     "WATSON 605"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.4408068783068783,
+    "y": 0.7464726631393298,
+    "width": 0.06183862433862434,
+    "height": 0.07716049382716049
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "A logo with J T"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says A logo with J T).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": "a different size and color",
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.3,
+    "firstImprint": [
+     "A logo with J T"
+    ],
+    "secondImprint": [
+     "Logo: triangle/V-shaped emblem with swor"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.059854497354497355,
+    "y": 0.7896825396825397,
+    "width": 0.05291005291005291,
+    "height": 0.07495590828924162
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6382275132275133,
+    "y": 0.8430335097001763,
+    "width": 0.056878306878306875,
+    "height": 0.06922398589065255
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "round",
+   "expected": "WATSON;605",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "aiFlag": false,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}
