@@ -28,7 +28,9 @@ it("the times on the page are the times in the code", () => {
   expect(store).toContain("LABEL_TTL_SECONDS = 60 * 60"); expect(words).toContain("label reading for 1 hour");
   expect(readFileSync("src/lib/flip-store.ts", "utf8")).toContain("ttl = 600"); expect(words).toContain("for 10 minutes");
   expect(READ_CACHE_SECONDS).toBe(15 * 60); expect(words).toContain("readings for 15 minutes");
-  expect(FDA_TTL_SECONDS).toBe(24 * 60 * 60); expect(words).toContain("up to 24 hours");
+  // 24 hours in the database, then up to 24 more in one server's memory: the memory copy starts its own clock.
+  expect(FDA_TTL_SECONDS).toBe(24 * 60 * 60); expect(words).toContain("up to 2 days");
+  expect(readFileSync("src/lib/rate-limit.ts", "utf8")).toContain("PAID_SECONDS = 15 * 60"); expect(words).toContain("made from your photos is kept for 15 minutes");
 });
 it("the browser and server only talk to the places the page names", () => {
   const outside = code.flatMap(({ text }) => [...text.matchAll(/fetch\(\s*["'`](https?:[^"'`]+)/g)].map((m) => m[1]));

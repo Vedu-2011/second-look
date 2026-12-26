@@ -60,10 +60,7 @@ function nearestPairs(look: AiPhotoReading, boxes: readonly NormalizedBox[], ima
  */
 export function pairPhotoReadings(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], image: Size): (PillReading | null)[] {
   return placeReadings(look, boxes, image).map((at) => {
-    if (!look || at === null) return null;
-    const { x: _x, y: _y, ...reading } = look.pills[at];
-    void _x; void _y;
-    return { ...reading, pillVisible: true };
+    return look && at !== null ? asReading(look.pills[at]) : null;
   });
 }
 type Placed = { pairs: Pair[]; stretch: number };
@@ -82,9 +79,21 @@ export function placeReadings(look: AiPhotoReading | null, boxes: readonly Norma
   if (pairs.filter((p) => p.far <= CLOSE).length < MOST * boxes.length) return none;
   return boxes.map((_, i) => pairs.find((p) => p.box === i)?.reading ?? null);
 }
-/** How many pills the look saw inside each region. `boxes` (every pill and region) say how its points are stretched. */
-export function readingsInside(look: AiPhotoReading | null, regions: readonly NormalizedBox[], boxes: readonly NormalizedBox[], image: Size): number[] {
-  if (!look || !boxes.length) return regions.map(() => 0);
+const asReading = ({ x: _x, y: _y, ...reading }: AiPhotoReading["pills"][number]): PillReading => { void _x; void _y; return { ...reading, pillVisible: true }; };
+const inBox = (x: number, y: number, b: NormalizedBox): boolean => x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height;
+/** What the look saw inside each region. `boxes` (every pill and region) say how its points are stretched. */
+export function readingsInside(look: AiPhotoReading | null, regions: readonly NormalizedBox[], boxes: readonly NormalizedBox[], image: Size): PillReading[][] {
+  if (!look || !boxes.length) return regions.map(() => []);
   const { stretch } = place(look, boxes, image);
-  return regions.map((b) => look.pills.filter(({ x, y }) => x >= b.x && x <= b.x + b.width && y * stretch >= b.y && y * stretch <= b.y + b.height).length);
+  return regions.map((b) => look.pills.filter(({ x, y }) => inBox(x, y * stretch, b)).map(asReading));
+}
+/** Past the end of a pill, in half-lengths of its box: a point out here is about something else. */
+const PAST_THE_PILL = 1;
+/** What the look saw where no box and no region is: a pill the box finder missed. Empty when its points can't be trusted. */
+export function readingsOutside(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], regions: readonly NormalizedBox[], image: Size): PillReading[] {
+  if (!look || placeReadings(look, boxes, image).every((at) => at === null)) return [];
+  const { stretch } = place(look, boxes, image);
+  const onPill = (x: number, y: number): boolean => boxes.some((b) =>
+    Math.hypot((x - b.x - b.width / 2) * image.width, (y - b.y - b.height / 2) * image.height) <= PAST_THE_PILL * Math.max(b.width * image.width, b.height * image.height) / 2);
+  return look.pills.filter(({ x, y }) => !onPill(x, y * stretch) && ![...boxes, ...regions].some((b) => inBox(x, y * stretch, b))).map(asReading);
 }

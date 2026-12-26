@@ -34,6 +34,13 @@ describe("one pill, checked by itself", () => {
     expect(result.reasons.join(" ")).toMatch(/lists more print/);
     expect(result.reasons.join(" ")).not.toMatch(/\bmatch/i);
   });
+  it.each([["G/1.2", ["G", "1.2"]], ["G 1.2 in one line", ["G 1.2"]]])("can't tell when the pill has a point that the record doesn't: %s", async (_name, sides) => {
+    fda.product = { ...amoxicillin, imprintRaw: "G;12", imprintTokens: ["G", "12"] };
+    expect((await runCheck(LABEL, reads(["G", "12"]))).verdict).toBe("MATCH");
+    const result = await runCheck(LABEL, reads(sides));
+    expect(result).toMatchObject({ verdict: "UNSURE", matchedProduct: null });
+    expect(result.reasons[0]).toMatch(/point in the number/);
+  });
   it("can't tell another maker's version from half of its print either", async () => {
     fda.product = { ...amoxicillin, productCode: "other", imprintRaw: "XYZ;999", imprintTokens: ["XYZ", "999"] };
     expect((await runCheck(LABEL, reads(["93", "2263"]))).verdict).toBe("SAME_MEDICINE_DIFFERENT_MAKER");

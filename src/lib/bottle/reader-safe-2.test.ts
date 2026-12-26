@@ -132,10 +132,13 @@ describe("5: a print that is on no numbered pill", () => {
     expect(result.decision).toMatchObject({ verdict: "UNSURE", title: "We may have missed a pill.", next: "pour_again" });
     expect(JSON.stringify(result.decision)).not.toContain("TYLENOL");
   });
-  it("does not mind the label's own print, a blank, or a guess", async () => {
-    for (const reading of [GOOD, BLANK, says(0.3, "TYLENOL 500")]) {
-      expect((await check({ close: all(GOOD), photo: all(GOOD), stray: { reading, ...away } })).decision.verdict).toBe("MATCH");
-    }
+  it("does not mind the label's own print", async () => {
+    const result = await check({ close: all(GOOD), photo: all(GOOD), stray: { reading: GOOD, ...away } });
+    expect(result.decision.verdict).toBe("MATCH");
+  });
+  it.each([["a blank", BLANK], ["a guess", says(0.3, "TYLENOL 500")]])("%s with no number may be a missed pill", async (_name, reading) => {
+    const result = await check({ close: all(GOOD), photo: all(GOOD), stray: { reading, ...away } });
+    expect(result.decision).toMatchObject({ verdict: "UNSURE", title: "We may have missed a pill." });
   });
 });
 

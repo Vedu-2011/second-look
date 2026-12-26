@@ -1,7 +1,9 @@
 // The look at the whole photo can read a pill the box finder missed. Such a print belongs to no numbered pill, so no pill
 // can go red for it, but the bottle must not be called fine either. This can only ever take a green answer away.
 import type { AiPhotoReading } from "@/lib/ai/schemas";
+import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
+import { looksUnlike } from "./look-differs";
 import { hasPrint, listed, MATCH_LOOK } from "./two-readings";
 import type { BottleDecision } from "./types";
 
@@ -20,8 +22,12 @@ export function hasStrayPrint(look: AiPhotoReading | null, placed: ReadonlySet<n
   });
 }
 
+/** Seen where no pill has a number. Only a fair look at the label's own print, in its own color and shape, can be let go. */
+export const missedPill = (reading: PillReading, versions: readonly string[], products: readonly Product[]): boolean =>
+  !hasPrint(reading) || reading.imprintConfidence < MATCH_LOOK || !listed(reading, versions) || looksUnlike(reading, products);
+
 export function withStrayPrint(decision: BottleDecision, stray: boolean): BottleDecision {
   if (!stray || !GREEN.has(decision.verdict)) return decision;
   return { ...decision, verdict: "UNSURE", title: "We may have missed a pill.",
-    instruction: "We saw a print in the photo that isn't on your label's medicine, and we couldn't tie it to a numbered pill. Look for a pill without a number, spread them out, and snap again.", asks: [], next: "pour_again" };
+    instruction: "We saw something in the photo that may not be your label's medicine, and we couldn't tie it to a numbered pill. Look for a pill without a number, spread them out, and snap again.", asks: [], next: "pour_again" };
 }

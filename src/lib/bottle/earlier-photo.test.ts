@@ -106,6 +106,55 @@ describe("a second photo of the same bottle", () => {
   });
 });
 
+describe("pills nobody could read in an earlier photo", () => {
+  const few = (n: number): readonly Spot[] => MOVED.slice(0, n), good = (n: number): PillReading[] => Array.from({ length: n }, () => GOOD);
+  const NOTHING: PillReading = { ...BLANK, imprintConfidence: 0.2, colorConfidence: 0.1, shapeConfidence: 0.1 };
+  it.each([["six it can't read, then one clear pill", good(6).map(() => NOTHING), 1], ["six blank ones, then three", good(6).map(() => BLANK), 3], ["two blank ones, then three", [BLANK, BLANK, ...good(4)], 3], ["two half prints, then one", [says(0.6, "2263"), says(0.6, "2263"), ...good(4)], 1]])("are not forgotten: %s", async (_name, close, left) => {
+    const first = await snap(FIRST, close), second = await snap(few(left), good(left), first);
+    expect(first.decision.verdict).not.toBe("MATCH");
+    expect(second.decision.verdict).toBe("UNSURE");
+    expect(second.decision.title).toBe("Your earlier photo had more pills.");
+    const third = await snap(few(left), good(left), second);
+    expect(FINE).not.toContain(third.decision.verdict);
+  });
+  it("are settled by a photo with as many pills that all match", async () => {
+    const first = await snap(FIRST, FIRST.map(() => NOTHING)), second = await snap(few(1), good(1), first), third = await snap(MOVED, good(6), second);
+    expect(third.decision.verdict).toBe("MATCH");
+    expect(third.earlier).toBeUndefined();
+  });
+  it("may still end as looks right when as many pills are in view", async () => {
+    const first = await snap(FIRST, [BLANK, ...good(5)]), second = await snap(MOVED, [BLANK, ...good(5)], first);
+    expect(first.decision.verdict).toBe("LOOKS_RIGHT");
+    expect(second.decision.verdict).toBe("LOOKS_RIGHT");
+  });
+});
+
+describe("what the whole-photo look saw", () => {
+  const BLUE: PillReading = { ...BLANK, colors: ["blue"], shape: "round" };
+  const blueGood: PillReading = { ...GOOD, colors: ["blue"], shape: "round" };
+  it.each([["the same print on a blue round pill", with4(blueGood)], ["a blank blue round pill", with4(BLUE)], ["six blue round pills", FIRST.map(() => BLUE)]])("%s, where the close-up read the label's print", async (_name, photo) => {
+    const result = await snap(FIRST, with4(GOOD), undefined, { photo });
+    expect(result.pills[3].result.verdict).toBe("UNSURE");
+    expect(FINE).not.toContain(result.decision.verdict);
+  });
+  it.each([["a blank blue one", BLUE], ["a blue one with the right print", blueGood]])("%s, where the close-up was blank", async (_name, seen) => {
+    const result = await snap(FIRST, with4(BLANK), undefined, { photo: with4(seen) });
+    expect(FINE).not.toContain(result.decision.verdict);
+    expect(FINE).not.toContain((await snap(MOVED, with4(BLANK), result)).decision.verdict);
+  });
+  it("a color it wasn't sure of changes nothing", async () => {
+    const result = await snap(FIRST, with4(GOOD), undefined, { photo: with4({ ...BLUE, colorConfidence: 0.49, shapeConfidence: 0.49 }) });
+    expect(result.decision.verdict).toBe("MATCH");
+  });
+  it.each([["a blank blue one", BLUE], ["a blank white one", BLANK], ["a poor look at another print", says(0.45, "I", "2")], ["a poor look at the right print", says(0.4, "93", "2263")]])("a pill with no number: %s", async (_name, reading) => {
+    const result = await snap(FIRST, with4(GOOD), undefined, { stray: { reading, x: 0.5, y: 0.93 } });
+    expect(result.decision).toMatchObject({ verdict: "UNSURE", title: "We may have missed a pill." });
+  });
+  it("a pill with no number that plainly shows the label's print is fine", async () => {
+    expect((await snap(FIRST, with4(GOOD), undefined, { stray: { reading: GOOD, x: 0.5, y: 0.93 } })).decision.verdict).toBe("MATCH");
+  });
+});
+
 describe("what an earlier photo left open", () => {
   const decision = (verdict: BottleDecision["verdict"]): BottleDecision => ({ verdict, title: "t", instruction: "i", asks: [], flagged: [] } as unknown as BottleDecision);
   const VERDICTS: BottleDecision["verdict"][] = ["MATCH", "LOOKS_RIGHT", "MISMATCH", "WARNING", "FACE_DOWN", "UNSURE"];
@@ -146,12 +195,12 @@ describe("a foreign print seen on or beside touching pills", () => {
   /** Between the two rows, close enough that its padded crop shows the bottom edge of pill 2. */
   const PILE = { x: 0.4, y: 0.36, width: 0.3, height: 0.22 };
   /** Six separate pills and one touching region with two pills in it. */
-  async function withPile(options: { look?: PillReading; group?: AiPillGroupReading["pills"] }): Promise<BottleResult> {
+  async function withPile(options: { look?: PillReading; looks?: PillReading[]; group?: AiPillGroupReading["pills"]; count?: number; area?: number }): Promise<BottleResult> {
     const image = await layout(FIRST.map((s) => ({ ...s, rx: 60, ry: 33 })), { gradient: true }), base = await segmentBottle(image), box = PILE;
-    const prepared = { ...base, clumps: [{ kind: "touching", box, relativeArea: 2 } as BottleClump], clumpCrops: [base.crops[0]], clumpOutlines: [null] };
-    const { width, height } = base.image, looks = [...FIRST.map((s) => asPhoto(GOOD, s.cx / width, s.cy / height)), ...(options.look ? [asPhoto(options.look, box.x + box.width / 2, box.y + box.height / 2)] : [])];
+    const prepared = { ...base, clumps: [{ kind: "touching", box, relativeArea: options.area ?? 2 } as BottleClump], clumpCrops: [base.crops[0]], clumpOutlines: [null] };
+    const { width, height } = base.image, looks = [...FIRST.map((s) => asPhoto(GOOD, s.cx / width, s.cy / height)), ...(options.looks ?? (options.look ? [options.look] : [])).map((r, i, all) => asPhoto(r, box.x + (box.width * (i + 1)) / (all.length + 1), box.y + box.height / 2))];
     const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared, readPill: async () => structuredClone(GOOD), readPhoto: async () => ({ pills: looks }),
-      readPillGroup: async () => ({ pills: options.group ?? [entry(GOOD, 0.4), entry(GOOD, 0.6)], pileCount: 2, countConfidence: 0.95, somePillsMayBeHidden: false }) });
+      readPillGroup: async () => ({ pills: options.group ?? [entry(GOOD, 0.4), entry(GOOD, 0.6)], pileCount: options.count ?? 2, countConfidence: 0.95, somePillsMayBeHidden: false }) });
     if (!result) throw new Error("No result");
     return result;
   }
@@ -162,6 +211,16 @@ describe("a foreign print seen on or beside touching pills", () => {
     const result = await withPile({ look: WRONG });
     expect(result.strayPrint).toBe(true);
     expect(FINE).not.toContain(result.decision.verdict);
+  });
+  it.each([["both", [0, 1]], ["one", [1]]])("the whole-photo look sees %s of two pile pills in another color and shape", async (_name, odd) => {
+    const looks = [0, 1].map((i): PillReading => (odd.includes(i) ? { ...GOOD, colors: ["blue"], shape: "round" } : GOOD));
+    expect(FINE).not.toContain((await withPile({ looks })).decision.verdict);
+  });
+  it.each([["the region is two pills in size", 2, undefined], ["the look sees two pills there", 1.35, [GOOD, GOOD]], ["the region is three pills in size and two are listed", 3, undefined]])("the pile reader counts too few: %s", async (_name, area, looks) => {
+    const two = area === 3, group = two ? undefined : [entry(GOOD, 0.4)];
+    const result = await withPile({ area, looks, group, count: two ? 2 : 1 });
+    expect(FINE).not.toContain(result.decision.verdict);
+    expect(result.decision.next).toBe("pour_again");
   });
   it("the pile reader reads another medicine on a pill that already has a number", async () => {
     // The padded crop reaches a neighbour, so this reading is about a pill the close-ups called fine.

@@ -56,6 +56,9 @@ export async function pileCrop(photo: Buffer, box: NormalizedBox): Promise<Image
   return { mediaType: "image/jpeg", base64: jpeg.toString("base64") };
 }
 
+/** How many pills a touching region must hold, by its size and by the look at the whole photo. Never fewer than either says. */
+export const pillsInRegion = ({ relativeArea = 0 }: BottleClump, seen: number): number => Math.max(Math.round(relativeArea), seen);
+
 const inside = (p: { x: number; y: number }, b: NormalizedBox) => p.x >= b.x && p.x <= b.x + b.width && p.y >= b.y && p.y <= b.y + b.height;
 /**
  * Maps one pile reading back onto the photo. Drops pills whose center lands on a pill the segmenter already numbered

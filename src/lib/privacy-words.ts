@@ -12,16 +12,16 @@ export const PRIVACY_LEAD =
 export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: readonly string[] }[] = [
   { id: "photos", title: "When you check a photo", points: [
     "Your label photo and pill photo go through this site's server to Anthropic, the company that makes the Claude AI. The AI reads the words on the label and what the pill looks like.",
-    "On “Check my pills”, the label photo is sent as soon as you pick it. On “Check one pill”, nothing is sent until you start the check.",
+    "On “Check my pills”, the label photo is sent as soon as you pick it. On “Check one pill”, nothing is sent until you start the check. After that check, the medicine's name and what matched can go to Anthropic once more, to write the short explanation.",
     "The whole label photo goes, so anything printed on it goes too, like a name, address or prescription number. The AI is told not to repeat the patient's name, and I don't ask it for an address or prescription number. To keep those private, cover them before you take the photo.",
     "I don't save your photos. Hidden details in the photo file, like where it was taken, are removed before it goes to Anthropic.",
     "Anthropic says it deletes what it gets this way within 30 days, with some exceptions. Its safety systems can flag something and keep it for up to 2 years, and the law can make it keep things longer.",
   ] },
   { id: "results", title: "What is kept from a photo check", points: [
-    "The result is saved for 7 days, then deleted by itself. It holds the medicine name, strength, form and code read from the label, what the pills looked like, where they were in the photo, the answer and the time. It does not hold your photos.",
+    "The result is saved for 7 days, then deleted by itself. It holds the medicine name, strength, form and code read from the label, what the pills looked like, where they were in the photo, the answer and the time. It also holds how much AI text the check used and what that cost. It does not hold your photos.",
     "The AI also reads the pharmacy name and directions. Those are thrown away right after.",
     "The result has its own link with a long random code. Anyone who has the link can open it, so share it only with people you trust.",
-    "To finish a check, a few things are kept for a shorter time: the label reading for 1 hour, a check waiting for the pill's other side for 10 minutes, and the AI's readings for 15 minutes so a retry doesn't start over.",
+    "To finish a check, a few things are kept for a shorter time: the label reading for 1 hour after your last label photo, a check waiting for the pill's other side for 10 minutes, and the AI's readings for 15 minutes so a retry doesn't start over. A scrambled code made from your photos is kept for 15 minutes too, so a retry isn't counted twice. It can't be turned back into a photo.",
     "These are kept in a database run by Upstash.",
   ] },
   { id: "typed", title: "When you type what's on your pill", points: [
@@ -29,12 +29,12 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
   ] },
   { id: "records", title: "Looking up the FDA records", points: [
     "The server asks two public services of the National Library of Medicine, RxNav and DailyMed, about the medicine. They get the medicine's name, strength and form, or its code. The question comes from the server, so they don't get your internet address or your photos.",
-    "Their answers are kept for up to 24 hours to make the next check faster. The medicine that was looked up is kept with the answer, but not who asked.",
+    "Their answers are kept for up to 2 days to make the next check faster. The medicine that was looked up is kept with the answer, but not who asked.",
   ] },
   { id: "limits", title: "Your internet address, and keeping the site fair", points: [
     "The site runs on Vercel, a hosting company. Vercel gets your internet (IP) address, the page you open, the time and what kind of browser you use. Any web host gets these.",
     "To stop one visitor from using up everyone's checks, I turn your internet address into a scrambled code and count checks under it. The code changes every day, and each count is deleted within about 2 days. The address itself is not saved in my database.",
-    "If a whole-bottle check fails, your browser sends a short note: what kind of failure, which try it was, how long it took, how big the photos were, whether it was a second photo, the error's name and web error number, and whether you were online. The server adds whether it was an iPhone, an Android phone or something else. It never has photos or what was read.",
+    "If a whole-bottle check fails, your browser sends a short note: what kind of failure, which try it was, how long it took, how big the photos were, whether it was a second photo, the error's name and web error number, and whether you were online. The server adds whether it was an iPhone or iPad, an Android phone or something else. It never has photos or what was read.",
     "When a label read or a bottle check fails, the server also logs the kind of error and where in the code it happened. Nothing about you or your photo is in that line.",
     "The server also writes down which AI model ran and how much text it used, with nothing about who asked. These notes sit in Vercel's records, and Vercel's own rules say how long.",
   ] },

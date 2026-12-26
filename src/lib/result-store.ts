@@ -76,7 +76,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
     ...(value.photos?.length ? { photos: value.photos.filter((p) => /^[0-9a-f-]{36}$/i.test(p)).slice(0, 2) } : {}),
     image: { width: value.image.width, height: value.image.height },
     ...(value.strayPrint ? { strayPrint: true as const } : {}),
-    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), pills: Number(value.earlier.pills) } } : {}),
+    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
     ...(value.unresolvedRegions ? { unresolvedRegions: value.unresolvedRegions } : {}),
     pills: value.pills.map((p) => ({ number: p.number, box: safeBox(p.box), result: safeCheck(p.result), ...(p.appearanceWarning ? { appearanceWarning: p.appearanceWarning } : {}),
       // Silhouette numbers only (size, shape, average color): needed to match pills after "Flip and snap again".

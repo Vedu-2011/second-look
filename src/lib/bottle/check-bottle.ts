@@ -11,11 +11,12 @@ import { resolveLabelData, type ResolvedLabelData } from "@/lib/check-service";
 import { IMPRINT_MIN_CONFIDENCE, type LabelReading, type PillReading } from "@/lib/verdict-engine";
 import { annotatePills, appearanceWarning, decideBottle } from "./decide-bottle";
 import { checkBottlePill } from "./extra-letters";
+import { looksUnlike, productsIn, withLookDoubt } from "./look-differs";
 import { keepNumbers, planFollowUp } from "./match-positions";
-import { oneRegionsToRead, pileCrop, pilePills, pilesToRead, PILE_READ_UNITS, readingOrder, type PilePill, type PileReader } from "./pile";
+import { oneRegionsToRead, pileCrop, pilePills, pillsInRegion, pilesToRead, PILE_READ_UNITS, readingOrder, type PilePill, type PileReader } from "./pile";
 import { oddOnesOut } from "./lookalike";
-import { lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeReadings, readingsInside, type PhotoReader } from "./photo-look";
-import { hasStrayPrint, strayReading, withStrayPrint } from "./stray-print";
+import { lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeReadings, readingsInside, readingsOutside, type PhotoReader } from "./photo-look";
+import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
 import { leftOpen, withEarlierPhoto } from "./earlier-photo";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
@@ -100,9 +101,9 @@ export async function runBottleCheck(
   const look = lookOnce(bottleImage, segmented, printsOf(resolved), dependencies, onUsage);
   const separate = await readAndCheck(label, segmented, segmented.crops.map((_, i) => i), new Map(), resolved, send, dependencies, onUsage, budget, look);
   const regions = await readOneRegions(label, segmented, separate.length, resolved, dependencies, onUsage, budget, look);
-  const piled = await readPiles(bottleImage, label, regions.segmented, separate.length + regions.pills.length, resolved, dependencies, onUsage, budget);
+  const piled = await readPiles(bottleImage, label, regions.segmented, separate.length + regions.pills.length, resolved, dependencies, onUsage, budget, look);
   const pills = applyConsensus(annotatePills(withoutMakerOnlyMatches([...separate, ...regions.pills, ...piled.pills])), piled.clumps);
-  const stray = piled.stray || await sawStray(look, piled.clumps, printsOf(resolved));
+  const stray = piled.stray || await sawStray(look, piled.clumps, printsOf(resolved), pills);
   return { kind: "bottle", label, pills, clumps: piled.clumps, decision: withStrayPrint(decideBottle(pills, piled.clumps), stray), ...(stray ? { strayPrint: true as const } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage };
 }
 
@@ -122,7 +123,7 @@ function readingBudget(planned: number, reserve: (n: number) => Promise<void>): 
 }
 
 /** The whole-photo reading of each separate pill and of each touching region, by position. Null where it has none. */
-type Look = Promise<{ pills: (PillReading | null)[]; regions: (PillReading | null)[]; inRegion: number[]; stray: boolean }>;
+type Look = Promise<{ pills: (PillReading | null)[]; regions: (PillReading | null)[]; inRegion: PillReading[][]; outside: PillReading[]; stray: boolean }>;
 /** The look starts the first time a reading needs it, and there is never a second one in a check. */
 type Looker = { started: boolean; take: () => Look };
 function lookOnce(photo: Buffer, segmented: SegmentedBottle, versions: readonly string[], dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"]): Looker {
@@ -136,14 +137,20 @@ function startLook(photo: Buffer, segmented: SegmentedBottle, versions: readonly
     const boxes = [...segmented.boxes, ...touching], found = pairPhotoReadings(look, boxes, segmented.image), next = found.slice(segmented.boxes.length);
     return { pills: found.slice(0, segmented.boxes.length), regions: segmented.clumps.map((c) => (c.kind === "touching" ? next.shift() ?? null : null)),
       inRegion: readingsInside(look, segmented.clumps.map((c) => c.box), boxes, segmented.image),
+      outside: readingsOutside(look, boxes, segmented.clumps.filter((c) => c.kind === "cutoff").map((c) => c.box), segmented.image),
       stray: hasStrayPrint(look, new Set(placeReadings(look, boxes, segmented.image).flatMap((at) => (at === null ? [] : [at]))), versions) };
   });
 }
-/** The look read a foreign print on no pill, or on a touching region that nobody read as one pill (no pill there can answer for it). */
-async function sawStray(look: Looker, clumps: readonly BottleClump[], versions: readonly string[]): Promise<boolean> {
+/**
+ * The look saw a pill that no number answers for: a foreign print on no pill, any pill where none was found, or a foreign
+ * print, color or shape on a touching region that nobody read as one pill.
+ */
+async function sawStray(look: Looker, clumps: readonly BottleClump[], versions: readonly string[], pills: readonly BottlePill[]): Promise<boolean> {
   if (!look.started) return false;
-  const { stray, regions } = await look.take();
-  return stray || clumps.some((c, i) => { const reading = regions[i]; return !c.readAsOne && Boolean(reading) && strayReading(reading!, versions); });
+  const { stray, regions, inRegion, outside } = await look.take(), products = productsIn(pills);
+  if (stray || outside.some((r) => missedPill(r, versions, products))) return true;
+  if (clumps.some((c, i) => !c.readAsOne && inRegion[i].some((r) => looksUnlike(r, products)))) return true;
+  return clumps.some((c, i) => { const reading = regions[i]; return !c.readAsOne && Boolean(reading) && strayReading(reading!, versions); });
 }
 /** Marks a pill that stayed unsure although one of the looks at it read a print that is on no version of the label's medicine. */
 function withOpenPrint(pill: BottlePill, looks: readonly (PillReading | null | undefined)[], evidence: DoubleRead | undefined, versions: readonly string[], before = false): BottlePill {
@@ -189,7 +196,7 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
     const checked = withDoubleRead(pill, notes.get(i)?.evidence, notes.get(i)?.note);
     // A mismatch carried from the first photo stands; only a fresh reading gets the near-miss second opinion.
     const final = reading && before?.result.verdict !== "MISMATCH" ? await confirmNearMiss(checked, async () => segmented.crops[i], dependencies.readPill ?? readPill, budget, onUsage) : checked;
-    return withOpenPrint(final, looks.get(i)?.all ?? [], looks.get(i)?.evidence, versions, Boolean(kept?.openPrint ?? before?.openPrint));
+    return withOpenPrint(reading ? withLookDoubt(final, fromPhoto[i]) : final, looks.get(i)?.all ?? [], looks.get(i)?.evidence, versions, Boolean(kept?.openPrint ?? before?.openPrint));
   });
   send({ type: "step", step: 3, state: "done" });
   return annotatePills(pills);
@@ -323,10 +330,10 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
     try {
       const reading = await reader({ mediaType: "image/png", base64: crop.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage });
       if (reading.multiplePills || reading.pillVisible === false) return null; // Really touching pills, or nothing: stays "Not read".
-      const photo = await seen, there = photo?.inRegion[i] ?? 0;
+      const photo = await seen, there = photo?.inRegion[i].length ?? 0;
       // The look at the whole photo sees several pills here, or no single pill shows how big one is: not one pill.
       if (there > 1 || (!segmented.boxes.length && there !== 1)) return null;
-      return { i, crop, looks: [reading, photo?.regions[i]], ...await settle(reading, photo?.regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
+      return { i, crop, photo: photo?.regions[i], looks: [reading, photo?.regions[i]], ...await settle(reading, photo?.regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
     } catch (error) { if (stops(error)) throw error; return null; }
   });
   const pills: BottlePill[] = [];
@@ -334,7 +341,7 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
     if (!r) continue;
     const result = await checkBottlePill(label, r.reading, resolved), outline = segmented.clumpOutlines?.[r.i], features = segmented.clumpFeatures?.[r.i];
     const pill = withDoubleRead({ number: firstNumber + pills.length + 1, box: clumps[r.i].box, result, fromRegion: true, ...(features ? { features } : {}), ...(outline ? { outline } : {}) }, r.evidence, r.note);
-    pills.push(withOpenPrint(await confirmNearMiss(pill, async () => r.crop, reader, budget, onUsage), r.looks, r.evidence, printsOf(resolved)));
+    pills.push(withOpenPrint(withLookDoubt(await confirmNearMiss(pill, async () => r.crop, reader, budget, onUsage), r.photo), r.looks, r.evidence, printsOf(resolved)));
     clumps[r.i] = { ...clumps[r.i], readAsOne: true };
   }
   return { pills, segmented: { ...segmented, clumps, boxes: [...segmented.boxes, ...pills.map((p) => p.box)] } };
@@ -345,7 +352,7 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
  * A failed pile read leaves that region "Not read". Pile pills are numbered after the separate pills.
  * `stray`: the pile reader read a print the label doesn't have, and no numbered pill carries that reading.
  */
-async function readPiles(photo: Buffer, label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget): Promise<{ pills: BottlePill[]; clumps: BottleClump[]; stray: boolean }> {
+async function readPiles(photo: Buffer, label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Looker): Promise<{ pills: BottlePill[]; clumps: BottleClump[]; stray: boolean }> {
   const clumps = segmented.clumps.map((c) => ({ ...c })), order = pilesToRead(clumps);
   if (!order.length) return { pills: [], clumps, stray: false };
   const reader = dependencies.readPillGroup ?? readPillGroup;
@@ -353,6 +360,8 @@ async function readPiles(photo: Buffer, label: LabelReading, segmented: Segmente
     try { return await reader(await pileCrop(photo, clumps[i].box), { model: DEFAULT_VISION_MODEL, onUsage }); }
     catch (error) { if (stops(error)) throw error; return null; } // That region stays "Not read".
   }));
+  // The look is never started just for a pile. If it was taken anyway, the pills it saw there count too.
+  const inRegion = look.started ? (await look.take()).inRegion : [];
   const taken = [...segmented.boxes], found: PilePill[] = [], unnumbered: PillReading[] = [];
   order.forEach((i, k) => {
     const group = groups[k];
@@ -363,7 +372,7 @@ async function readPiles(photo: Buffer, label: LabelReading, segmented: Segmente
     unnumbered.push(...mapped.dropped, ...mapped.pills.slice(pills.length).map((p) => p.reading));
     // A pile read that found no new pill leaves the region "Not read".
     if (!pills.length) return;
-    clumps[i] = { ...clumps[i], pile: { ...mapped.pile, read: pills.length } };
+    clumps[i] = { ...clumps[i], pile: { ...mapped.pile, read: pills.length, count: Math.max(mapped.pile.count, pillsInRegion(clumps[i], inRegion[i]?.length ?? 0)) } };
     taken.push(...pills.map((p) => p.box)); found.push(...pills);
   });
   found.sort(readingOrder);
@@ -425,7 +434,7 @@ export async function runBottleFollowUp(
   let clumps = segmented.clumps, piledStray = false;
   if (plan.mode === "fresh") {
     const regions = await readOneRegions(previous.label, segmented, pills.length, resolved, dependencies, onUsage, budget, look);
-    const piled = await readPiles(bottleImage, previous.label, regions.segmented, pills.length + regions.pills.length, resolved, dependencies, onUsage, budget);
+    const piled = await readPiles(bottleImage, previous.label, regions.segmented, pills.length + regions.pills.length, resolved, dependencies, onUsage, budget, look);
     pills = annotatePills([...pills, ...regions.pills, ...piled.pills]); clumps = piled.clumps; piledStray = piled.stray;
   }
   const unresolvedRegions = plan.mode === "reread" ? plan.unresolvedRegions : (previous.unresolvedRegions ?? 0) + (previous.clumps?.filter(c => !c.readAsOne).length ?? 0);
@@ -449,7 +458,7 @@ export async function runBottleFollowUp(
   const note = plan.mode === "fresh" ? `${plan.reason}${numbering.renumbered ? " We numbered the pills again." : ""}`
     : !reread.length ? `No new readings were made. All ${reused} earlier readings remain unconfirmed in this photo.`
     : `We read ${reread.length === 1 ? "pill" : "pills"} ${listNumbers(reread)} again and kept the other ${reused} ${reused === 1 ? "reading" : "readings"} as unconfirmed history from your first photo.`;
-  const stray = piledStray || await sawStray(look, clumps, printsOf(resolved));
+  const stray = piledStray || await sawStray(look, clumps, printsOf(resolved), pills);
   const decision: BottleResult["decision"] = unresolvedRegions && decideBottle(pills, clumps).verdict !== "MISMATCH" ? { ...decideBottle(pills, clumps), verdict: "UNSURE", title: "A circled region from an earlier photo is still unaccounted for.", instruction: "We cannot finish this bottle check. Put every pill back in view and start a new check.", asks: [], next: undefined } : decideBottle(pills, clumps);
   const settled = withEarlierPhoto(withStrayPrint(decision, stray), leftOpen(previous, printsOf(resolved)), pills.length);
   return { kind: "bottle", label: previous.label, pills, clumps: clumps, decision: settled.decision, ...(settled.earlier ? { earlier: settled.earlier } : {}), unresolvedRegions, ...(stray ? { strayPrint: true as const } : {}), highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } };
