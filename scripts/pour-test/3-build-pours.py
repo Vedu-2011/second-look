@@ -1,6 +1,6 @@
 """Step 2: build the pours. 8 pills of the labelled medicine + 1 wrong pill, or 9 right ones. No AI.
 
-Usage: python -I 3-build-pours.py <products.json> <photos.json> <cut dir> <out dir> <key.json>
+Usage: python -I 3-build-pours.py <products.json> <photos.json> <cut dir> <out dir> <key.json> [seed]
 Every pill, right or wrong, goes through the same steps: random side, random turn, true size from FDA, same light, same
 shadow, same blur, same noise. The seed decides everything, so the same inputs always give the same pours.
 """
@@ -57,8 +57,8 @@ def place(rng, radii):
 
 
 def build(job):
-    n, pour, photos, cut_dir, out_dir = job
-    rng = np.random.default_rng([SEED, n])
+    n, pour, photos, cut_dir, out_dir, seed = job
+    rng = np.random.default_rng([seed, n])
     pills = [("right", pour["label"])] * (PILLS if pour["kind"] == "none" else PILLS - 1)
     if "wrong" in pour:
         pills = pills + [("wrong", pour["wrong"])]
@@ -108,10 +108,11 @@ def build(job):
 
 if __name__ == "__main__":
     products_file, photos_file, cut_dir, out_dir, key_file = sys.argv[1:6]
+    seed = int(sys.argv[6]) if len(sys.argv) > 6 else SEED
     os.makedirs(out_dir, exist_ok=True)
     photos = {p["url"]: p for p in json.load(open(photos_file))["photos"]}
     pours = json.load(open(products_file))["pours"]
     with ProcessPoolExecutor(3) as pool:
-        rows = list(pool.map(build, [(i, p, photos, cut_dir, out_dir) for i, p in enumerate(pours)]))
-    json.dump({"seed": SEED, "width": W, "height": H, "pxPerMm": PX_PER_MM, "pours": rows}, open(key_file, "w"), indent=1)
+        rows = list(pool.map(build, [(i, p, photos, cut_dir, out_dir, seed) for i, p in enumerate(pours)]))
+    json.dump({"seed": seed, "width": W, "height": H, "pxPerMm": PX_PER_MM, "pours": rows}, open(key_file, "w"), indent=1)
     print(len(rows), "pours,", max(r["bytes"] for r in rows) // 1000, "KB at most")

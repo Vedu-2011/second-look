@@ -16,7 +16,7 @@ const text = ({ range: r }: Row): string => `${r.k} of ${r.n}`.padEnd(12);
 const old: readonly [string, Saved[]][] = [["saved p001-070 (old app)", load(pickPours(key.pours, "1-70"), "research/pour/answers")], ["saved p071-100 (pour-2)", load(pickPours(key.pours, "71-100"), "research/pour-2/answers")]];
 const groups: { name: string; rows: Row[]; odd: Row[] }[] = [
   { name: "NOW p001-100", rows: table(all, score(all, now), key.seed), odd: table(all, score(all, orOdd(now)), key.seed) },
-  ...["1-70", "71-100"].map((range, i) => { const pours = pickPours(key.pours, range), rows = load(pours, newDir); return { name: `NOW ${range}`, rows: table(pours, score(pours, rows), key.seed), odd: table(pours, score(pours, orOdd(rows)), key.seed) }; }),
+  ...["1-70", "71-100"].map((range) => { const pours = pickPours(key.pours, range), rows = load(pours, newDir); return { name: `NOW ${range}`, rows: table(pours, score(pours, rows), key.seed), odd: table(pours, score(pours, orOdd(rows)), key.seed) }; }),
   ...old.map(([name, rows], i) => { const pours = pickPours(key.pours, ["1-70", "71-100"][i]); return { name, rows: table(pours, score(pours, rows), key.seed), odd: table(pours, score(pours, orOdd(rows)), key.seed) }; }),
 ];
 console.log("Known pours, practice".padEnd(48), groups.map((g) => g.name).join(" | "));
