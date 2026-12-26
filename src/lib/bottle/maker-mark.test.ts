@@ -21,13 +21,17 @@ describe("a maker's name on its own", () => {
     expect(after.result.matchedProduct).toBeNull();
     expect(after.result.reasons[0]).toContain("other side");
   });
-  it("counts when two pills that look the same were confirmed by a number", () => {
-    expect(verdicts([pill(1, ["Pfizer"]), pill(2, ["VGR50"]), pill(3, ["VGR 50"])])).toEqual(["MATCH", "MATCH", "MATCH"]);
+  it("stays can't tell when pills around it that look the same were confirmed: the wrong pill can look the same too", () => {
+    expect(verdicts([pill(1, ["Pfizer"]), pill(2, ["VGR50"]), pill(3, ["VGR 50"])])).toEqual(["UNSURE", "MATCH", "MATCH"]);
   });
-  it("does not count with one such pill, or when it looks different from them", () => {
-    expect(verdicts([pill(1, ["Pfizer"]), pill(2, ["VGR50"])])[0]).toBe("UNSURE");
-    const bigger = pill(1, ["Pfizer"], { features: { ...looks, relativeArea: 1.8 } });
-    expect(verdicts([bigger, pill(2, ["VGR50"]), pill(3, ["VGR50"])])[0]).toBe("UNSURE");
+  it("is the same for a maker's number, one or two characters, and a strength", () => {
+    const teva = { ndc9: "0093-2263", productCode: "000932263", title: "Amoxicillin 500 mg" };
+    const own = (sides: string[], raw: string): BottlePill => { const p = pill(1, sides, {}, raw); return { ...p, result: { ...p.result, matchedProduct: { ...p.result.matchedProduct!, ...teva } } }; };
+    expect(verdicts([own(["93"], "93;2263")])).toEqual(["UNSURE"]);
+    expect(verdicts([own(["G"], "G;45")])).toEqual(["UNSURE"]);
+    expect(verdicts([own(["500"], "AMO;500")])).toEqual(["UNSURE"]);
+    expect(verdicts([own(["2263"], "93;2263")])).toEqual(["MATCH"]);
+    expect(verdicts([own(["93", "2263"], "93;2263")])).toEqual(["MATCH"]);
   });
   it("cannot be backed by other pills that show only the maker's name", () => {
     expect(verdicts([1, 2, 3].map((n) => pill(n, ["Pfizer"])))).toEqual(["UNSURE", "UNSURE", "UNSURE"]);

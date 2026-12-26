@@ -3,6 +3,7 @@
 import { displayImprint, hasExtraLettersOnly } from "@/lib/match/imprint";
 import { runResolvedCheck, type CheckResult, type ResolvedLabelData } from "@/lib/check-service";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
+import { withoutNearlyMatches } from "./print-proof";
 
 export function withoutUnfairRed(result: CheckResult, data?: ResolvedLabelData["data"]): CheckResult {
   // A red that names another FDA medicine for this print has its own proof and stays.
@@ -15,7 +16,7 @@ export function withoutUnfairRed(result: CheckResult, data?: ResolvedLabelData["
   ] };
 }
 
-/** The same engine as a single pill, plus the one rule above. */
+/** The same engine as a single pill, plus the rule above and the one in print-proof.ts. */
 export async function checkBottlePill(label: LabelReading, pill: PillReading, resolved: ResolvedLabelData): Promise<CheckResult> {
-  return withoutUnfairRed(await runResolvedCheck(label, pill, resolved), resolved.data);
+  return withoutNearlyMatches(withoutUnfairRed(await runResolvedCheck(label, pill, resolved), resolved.data));
 }

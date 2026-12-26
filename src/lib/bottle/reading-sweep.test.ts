@@ -9,7 +9,7 @@ import recorded from "./__fixtures__/real-readings.json";
 import { layout } from "./test-scenes";
 
 type Product = { imprintRaw?: string };
-type Records = { products: Record<string, Product | null>; groups: Record<string, { generic: { rxcui: string }; members: { rxcui: string }[] }> };
+type Records = { products: Record<string, Product | null>; groups: Record<string, { generic: { rxcui: string }; members: { rxcui: string }[]; products: Product[] }> };
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
 vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
 vi.mock("@/lib/fda/rxnav", async (original) => {
@@ -18,7 +18,7 @@ vi.mock("@/lib/fda/rxnav", async (original) => {
     ...(await original<typeof import("@/lib/fda/rxnav")>()),
     lookupNdc: async (ndc: string) => ({ product: real.products[ndc] ?? null, ambiguous: false }),
     drugGroup: async (rxcui: string) => Object.values(real.groups).find((g) => g.generic.rxcui === rxcui || g.members.some((m) => m.rxcui === rxcui)) ?? null,
-    approximateTerm: async () => null,
+    approximateTerm: async (name: string) => (/amox/i.test(name) ? Object.values(real.groups).find((g) => g.products.some((p) => p.imprintRaw === "93;2263"))!.generic : null),
   };
 });
 // The picture never changes, so it is cut up once. Everything after that is the real code.
@@ -42,14 +42,18 @@ const { runBottleCheck } = await import("./check-bottle");
 const { products } = (await import("@/lib/fda/__fixtures__/real-demo.json")).default as unknown as Records;
 const ndcOf = (imprint: string): string => Object.keys(products).find((ndc) => products[ndc]?.imprintRaw === imprint)!;
 
+const GREEN: ReadonlySet<string> = new Set(["MATCH", "SAME_MEDICINE_DIFFERENT_MAKER"]);
 const FAIR = 0.5, SURE = 0.7, CONFIDENCES = [0.3, FAIR, 0.69, 0.9], PILLS = 6, ODD = 3;
-type Look = { sides: string[]; confidence: number; kind: "label" | "part" | "other" | "blank" };
-type Medicine = { name: string; label: { ndc: string; drugName: string; strength: string; form: string }; good: string[]; prints: [string[], Look["kind"]][] };
+type Look = { sides: string[]; confidence: number; kind: "label" | "part" | "weak" | "other" | "blank" };
+type Medicine = { name: string; label: { ndc?: string; drugName: string; strength: string; form: string }; good: string[]; prints: [string[], Look["kind"]][] };
 const MEDICINES: Medicine[] = [
   { name: "metformin G;12", label: { ndc: ndcOf("G;12"), drugName: "Metformin HCl", strength: "1,000 mg", form: "tablet" }, good: ["G", "12"],
-    prints: [[["G", "12"], "label"], [["12"], "part"], [["G"], "part"], [["G", "13"], "other"], [["FH1"], "other"], [["G", "12", "XYZ 9"], "other"], [["12", "93"], "other"]] },
+    prints: [[["G", "12"], "label"], [["12"], "weak"], [["G"], "weak"], [["G", "13"], "other"], [["FH1"], "other"], [["G", "12", "XYZ 9"], "other"], [["12", "93"], "other"]] },
   { name: "amoxicillin 93;2263", label: { ndc: ndcOf("93;2263"), drugName: "Amoxicillin", strength: "500 mg", form: "tablet" }, good: ["93", "2263"],
-    prints: [[["93", "2263"], "label"], [["2263"], "part"], [["93"], "part"], [["93", "2264"], "other"], [["93", "1174"], "other"], [["226393"], "other"], [["TYLENOL 500"], "other"]] },
+    prints: [[["93", "2263"], "label"], [["2263"], "part"], [["93"], "weak"], [["93", "2264"], "other"], [["93", "1174"], "other"], [["226393"], "other"], [["TYLENOL 500"], "other"]] },
+  // No NDC on this label, so any maker's version counts. "961" is half of one of them.
+  { name: "amoxicillin, no NDC", label: { drugName: "Amoxicillin", strength: "500 mg", form: "tablet" }, good: ["93", "2263"],
+    prints: [[["93", "2263"], "label"], [["2263"], "part"], [["961"], "part"], [["93"], "weak"], [["93", "1174"], "other"], [["TYLENOL 500"], "other"]] },
 ];
 const looksAt = ({ prints }: Medicine): Look[] => [{ sides: [], confidence: 0.9, kind: "blank" }, ...prints.flatMap(([sides, kind]) => CONFIDENCES.map((confidence) => ({ sides, confidence, kind })))];
 
@@ -78,8 +82,10 @@ async function verdictOf(medicine: Medicine, close: Look, photo: Look, third: Lo
 /** Why this match should not have happened, or null. */
 function wrongMatch(looks: Look[]): string | null {
   if (looks.some((l) => l.kind === "other" && l.confidence >= FAIR)) return "a fair look saw another print";
+  // "93" is the maker's number and "G" one letter: more looks at them prove nothing more.
   const own = looks.filter((l) => l.kind === "label" || l.kind === "part"), fair = own.filter((l) => l.confidence >= FAIR);
-  return fair.length >= 2 || own.some((l) => l.confidence >= SURE) ? null : "fewer than two fair looks, and no sure one";
+  if (own.some((l) => l.confidence >= SURE)) return null;
+  return fair.length >= 2 && fair.some((l) => l.kind === "label") ? null : "no sure look, and not two fair ones with the whole print";
 }
 const told = (l: Look | null): string => (l ? `${l.sides.join("/") || "blank"}@${l.confidence}` : "failed");
 
@@ -102,7 +108,7 @@ describe("no mix of readings makes a match out of a weak or contradicted print",
         // The extra look was never asked for, so the other extra looks would give the same answer.
         if (!got.asked) noThird.set(pair, verdict);
         const used = [close, photo, ...(got.asked && third ? [third] : [])];
-        const why = verdict === "MATCH" ? wrongMatch(used) : null;
+        const why = GREEN.has(verdict) ? wrongMatch(used) : null;
         if (why) wrong.push(`${pair} | ${got.asked ? told(third) : "not asked"}: ${why}`);
       }
       count[verdict] = (count[verdict] ?? 0) + 1;

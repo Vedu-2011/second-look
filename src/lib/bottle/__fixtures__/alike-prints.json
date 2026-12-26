@@ -1,0 +1,180 @@
+[
+ {
+  "ndc9": "16714-816",
+  "productCode": "167140816",
+  "ndc10": "16714-816-01",
+  "rxcui": "199123",
+  "setId": "ad46d58b-3f81-4bcf-bf5f-de70c8b6c930",
+  "labeler": "Northstar RxLLC",
+  "title": "Bicalutamide 50 mg",
+  "imprintRaw": "B50",
+  "imprintTokens": [
+   "B50"
+  ],
+  "colorCodes": [
+   "C48325"
+  ],
+  "colorText": "white(WHITE TO OFF- WHITE)",
+  "shapeCode": "C48348",
+  "sizeMm": 7,
+  "scored": false,
+  "marketingStatus": "COMPLETED",
+  "active": false
+ },
+ {
+  "ndc9": "51224-120",
+  "productCode": "512240120",
+  "ndc10": "51224-120-50",
+  "rxcui": "861010",
+  "setId": "9e8686e9-cc6e-41a5-8709-215a6670575a",
+  "labeler": "TAGI Pharma, Inc.",
+  "title": "Metformin hydrochloride 850 mg",
+  "imprintRaw": "850",
+  "imprintTokens": [
+   "850"
+  ],
+  "colorCodes": [
+   "C48325"
+  ],
+  "colorText": "WHITE",
+  "shapeCode": "C48348",
+  "sizeMm": 13,
+  "scored": false,
+  "marketingStatus": "COMPLETED",
+  "active": false
+ },
+ {
+  "ndc9": "25000-132",
+  "productCode": "250000132",
+  "ndc10": "25000-132-03",
+  "rxcui": "861004",
+  "setId": "b8004451-7b26-425b-b5ea-cbb1b08e30e3",
+  "labeler": "MARKSANS PHARMA LIMITED",
+  "title": "Metformin hydrochloride 1000 mg",
+  "imprintRaw": "132",
+  "imprintTokens": [
+   "132"
+  ],
+  "colorCodes": [
+   "C48325"
+  ],
+  "colorText": "WHITE(white to off-white)",
+  "shapeCode": "C48345",
+  "sizeMm": 19,
+  "scored": true,
+  "marketingStatus": "ACTIVE",
+  "active": true
+ },
+ {
+  "ndc9": "42385-992",
+  "productCode": "423850992",
+  "ndc10": "42385-992-05",
+  "rxcui": "349200",
+  "setId": "6e1f63ad-e554-421b-a699-4e8c9bd4d239",
+  "labeler": "Laurus Labs Limited",
+  "title": "Valsartan 320 mg",
+  "imprintRaw": "L32",
+  "imprintTokens": [
+   "L32"
+  ],
+  "colorCodes": [
+   "C48324"
+  ],
+  "colorText": "GRAY(Dark grey violet)",
+  "shapeCode": "C48345",
+  "sizeMm": 16,
+  "scored": false,
+  "marketingStatus": "ACTIVE",
+  "active": true
+ },
+ {
+  "ndc9": "0363-6231",
+  "productCode": "003636231",
+  "ndc10": "0363-6231-24",
+  "rxcui": "997420",
+  "setId": "0eaf28a5-f8dd-3888-e063-6394a90a8cc6",
+  "labeler": "Walgreens",
+  "title": "Fexofenadine hydrochloride 180 mg",
+  "imprintRaw": "G18",
+  "imprintTokens": [
+   "G18"
+  ],
+  "colorCodes": [
+   "C48324"
+  ],
+  "colorText": "gray(White band in the middle)",
+  "shapeCode": "C48345",
+  "sizeMm": 20,
+  "scored": false,
+  "marketingStatus": "ACTIVE",
+  "active": true
+ },
+ {
+  "ndc9": "43547-503",
+  "productCode": "435470503",
+  "ndc10": "43547-503-10",
+  "rxcui": "1807915",
+  "setId": "1016cad7-2198-483c-893b-e25fd397a226",
+  "labeler": "Solco Healthcare US, LLC.",
+  "title": "Modified 24 HR metformin hydrochloride 500 mg",
+  "imprintRaw": "618",
+  "imprintTokens": [
+   "618"
+  ],
+  "colorCodes": [
+   "C48325"
+  ],
+  "colorText": "WHITE(white to off-white)",
+  "shapeCode": "C48345",
+  "sizeMm": 16,
+  "scored": false,
+  "marketingStatus": "ACTIVE",
+  "active": true
+ },
+ {
+  "ndc9": "45802-571",
+  "productCode": "458020571",
+  "ndc10": "45802-571-78",
+  "rxcui": "997420",
+  "setId": "cce5b39f-dd3f-4621-8a18-454756c4eb7e",
+  "labeler": "Padagis Israel Pharmaceuticals Ltd",
+  "title": "Fexofenadine hydrochloride 180 mg",
+  "imprintRaw": "93;7253",
+  "imprintTokens": [
+   "93",
+   "7253"
+  ],
+  "colorCodes": [
+   "C48331"
+  ],
+  "colorText": "ORANGE(peach)",
+  "shapeCode": "C48348",
+  "sizeMm": 12,
+  "scored": false,
+  "marketingStatus": "COMPLETED",
+  "active": false
+ },
+ {
+  "ndc9": "0093-1113",
+  "productCode": "000931113",
+  "ndc10": "0093-1113-10",
+  "rxcui": "314076",
+  "setId": "d88f72da-e540-43aa-a432-346cc710694c",
+  "labeler": "Teva Pharmaceuticals USA, Inc.",
+  "title": "Lisinopril 10 mg",
+  "imprintRaw": "93;1113",
+  "imprintTokens": [
+   "93",
+   "1113"
+  ],
+  "colorCodes": [
+   "C48326"
+  ],
+  "colorText": "RED",
+  "shapeCode": "C48348",
+  "sizeMm": 8,
+  "scored": false,
+  "marketingStatus": "COMPLETED",
+  "active": false
+ }
+]

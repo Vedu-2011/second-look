@@ -59,6 +59,15 @@ function nearestPairs(look: AiPhotoReading, boxes: readonly NormalizedBox[], ima
  * points as a whole don't land on the pills: a print given to the wrong pill is worse than no second reading.
  */
 export function pairPhotoReadings(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], image: Size): (PillReading | null)[] {
+  return placeReadings(look, boxes, image).map((at) => {
+    if (!look || at === null) return null;
+    const { x: _x, y: _y, ...reading } = look.pills[at];
+    void _x; void _y;
+    return { ...reading, pillVisible: true };
+  });
+}
+/** For each pill, which of the look's readings is about it. */
+export function placeReadings(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], image: Size): (number | null)[] {
   const none = boxes.map(() => null);
   if (!look || !boxes.length) return none;
   const cost = (pairs: readonly Pair[]): number => pairs.reduce((sum, p) => sum + p.far, 0) + (boxes.length - pairs.length) * NEAR;
@@ -66,11 +75,5 @@ export function pairPhotoReadings(look: AiPhotoReading | null, boxes: readonly N
     .reduce((kept, pairs) => (cost(pairs) < cost(kept) ? pairs : kept));
   const plain = nearestPairs(look, boxes, image, 1), pairs = cost(best) < cost(plain) - CLEARLY_BETTER ? best : plain;
   if (pairs.filter((p) => p.far <= CLOSE).length < MOST * boxes.length) return none;
-  return boxes.map((_, i) => {
-    const pair = pairs.find((p) => p.box === i);
-    if (!pair) return null;
-    const { x: _x, y: _y, ...reading } = look.pills[pair.reading];
-    void _x; void _y;
-    return { ...reading, pillVisible: true };
-  });
+  return boxes.map((_, i) => pairs.find((p) => p.box === i)?.reading ?? null);
 }

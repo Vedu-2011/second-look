@@ -1,14 +1,17 @@
-// One side of many pills shows only the maker's name ("Pfizer", "TEVA"), and that name is on many medicines. It fits the
-// FDA record, but it can't tell two pills of one maker apart. So on its own it is "can't tell", unless pills in the same
-// photo that look the same were confirmed by a print with a number. This can only ever take a match away.
+// One side of many pills shows only the maker's mark: a name ("Pfizer"), or a number ("93" is on hundreds of Teva pills).
+// It fits the FDA record, but it can't tell two pills of one maker apart, and neither can a strength like "500". So on
+// its own it is "can't tell". Pills around it that look the same don't change that: the wrong medicine can look the same
+// too. The bottle can still say "these look like your medicine" (consensus.ts). This can only ever take a match away.
 import { compareImprint, tokenizeImprint } from "@/lib/match/imprint";
+import type { Product } from "@/lib/fda/types";
 import { isConfirmed } from "./decide-bottle";
-import { differencesFrom, FLOORS, referenceOf, toleranceOf } from "./lookalike";
 import type { BottlePill } from "./types";
 
-/** One neighbour could be the same wrong medicine. */
-const MIN_NEIGHBOURS = 2;
-const REASON = "This side shows only letters that can be on more than one medicine, like a maker's name. The other side should say more.";
+/** One or two characters are on far too many pills to name one. */
+const TOO_SHORT = 2;
+/** The first four digits of a product code say who made it: 0093-2263 is Teva, and Teva stamps "93". */
+const MAKER_DIGITS = 4;
+const REASON = "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.";
 
 const lettersOf = (text: string): string => text.toUpperCase().replace(/[^A-Z]/g, "");
 /** The medicine's own name printed on the pill does say what it is. */
@@ -17,20 +20,28 @@ function saysTheMedicine(pill: BottlePill): boolean {
   const names = [matchedProduct?.brand, matchedProduct?.title, label.drugName].flatMap((name) => (name ?? "").split(/\s+/)).map(lettersOf);
   return names.some((name) => name.length >= 4 && print.includes(name));
 }
-function makerOnly(pill: BottlePill): boolean {
-  const raw = pill.result.matchedProduct?.imprintRaw, sides = pill.result.pill.imprintSides;
-  return Boolean(raw) && !tokenizeImprint(sides).some((token) => /\d/.test(token)) && compareImprint(raw, sides, false).partial && !saysTheMedicine(pill);
+const isMakerNumber = (token: string, { ndc9, productCode }: Product): boolean =>
+  [ndc9.split("-")[0], productCode.slice(0, MAKER_DIGITS), productCode.slice(0, MAKER_DIGITS + 1)].some((code) => code.replace(/^0+/, "") === token);
+const strengthsIn = (text: string): string[] => (text.replace(/,(?=\d)/g, "").match(/\d+(?:\.\d+)?/g) ?? []).map((n) => n.replace(".", ""));
+
+/** "VGR 50" is one piece of the FDA print ("VGR50"), read with a space in it. */
+const wholePieces = (raw: string, sides: readonly string[]): string[] => {
+  const joined = sides.map((side) => tokenizeImprint([side]).join(""));
+  return tokenizeImprint(raw).filter((token) => joined.includes(token));
+};
+
+/** Everything read on this pill could be on another medicine too. */
+function saysTooLittle(pill: BottlePill): boolean {
+  const product = pill.result.matchedProduct, sides = pill.result.pill.imprintSides, tokens = tokenizeImprint(sides);
+  if (!product?.imprintRaw || saysTheMedicine(pill)) return false;
+  const strengths = strengthsIn(`${product.title ?? ""} ${pill.result.label.strength ?? ""}`);
+  if (tokens.every((token) => isMakerNumber(token, product))) return true;
+  return compareImprint(product.imprintRaw, sides, false).partial &&
+    [...tokens, ...wholePieces(product.imprintRaw, sides)].every((token) => !/\d/.test(token) || token.length <= TOO_SHORT || isMakerNumber(token, product) || strengths.includes(token));
 }
 
 export function withoutMakerOnlyMatches(pills: readonly BottlePill[]): BottlePill[] {
-  const numbered = pills.filter((p) => isConfirmed(p) && p.features && !makerOnly(p));
-  const looks = pills.flatMap((p) => (p.features ? [p.features] : []));
-  const backed = (p: BottlePill): boolean => {
-    if (!p.features || numbered.length < MIN_NEIGHBOURS) return false;
-    const reference = referenceOf(numbered.map((q) => q.features!));
-    return !differencesFrom(p.features, reference, looks.length ? toleranceOf(looks, reference) : FLOORS).length;
-  };
-  return pills.map((p) => (isConfirmed(p) && makerOnly(p) && !backed(p)
+  return pills.map((p) => (isConfirmed(p) && saysTooLittle(p)
     ? { ...p, result: { ...p.result, verdict: "UNSURE" as const, matchedProduct: null, reasons: [REASON, ...p.result.reasons] } }
     : p));
 }

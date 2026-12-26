@@ -15,6 +15,8 @@ export type Settled = { reading: PillReading; evidence: Evidence; note?: string 
 const UNSURE_AT = 0.69;
 /** A reading below this is a guess. It can't argue with another reading. */
 const CAN_DISAGREE = 0.5;
+/** Half a print proves less, so a poorer look at something else already argues with it. */
+const CAN_DISAGREE_WITH_A_SIDE = 0.4;
 /** A look below this is a guess, so it can never be half of a match. */
 export const MATCH_LOOK = 0.5;
 /** Two readings of one print, neither of them sure. How sure they must be together, by what the print would prove. */
@@ -85,7 +87,7 @@ const floorFor = (reading: PillReading, versions: readonly string[]): { low: num
   return kind !== "nearMiss" && joined(reading.imprintSides).length === 1 ? FLOOR.oneCharacter : FLOOR[kind];
 };
 /** `odd`: the pill also looks unlike the rest. That is evidence of its own, so one foreign letter read twice is enough. */
-function sureTogether(a: PillReading, b: PillReading, versions: readonly string[], odd: boolean): boolean {
+export function sureTogether(a: PillReading, b: PillReading, versions: readonly string[], odd: boolean): boolean {
   const { low, sum, high = 0 } = floorFor(a, versions), [x, y] = [a.imprintConfidence, b.imprintConfidence];
   return Math.min(x, y) >= low && x + y >= sum - ROUNDING && (Math.max(x, y) >= high || (odd && standing(a, versions) === "foreign"));
 }
@@ -120,8 +122,10 @@ export function settleTwo(close: PillReading, photo: PillReading, versions: read
   return null;
 }
 
+/** How sure another look must be before it argues with this print. */
+const arguesFrom = (p: PillReading, versions: readonly string[]): number => (standing(p, versions) === "side" ? CAN_DISAGREE_WITH_A_SIDE : CAN_DISAGREE);
 /** What was read fits a listed version, so agreeing on it leads towards green. */
-const listed = (p: PillReading, versions: readonly string[]): boolean => ["whole", "side"].includes(standing(p, versions));
+export const listed = (p: PillReading, versions: readonly string[]): boolean => ["whole", "side"].includes(standing(p, versions));
 /** `more` holds every piece of `less`, so nothing in `less` argues with it. */
 const holds = (more: PillReading, less: PillReading): boolean => compareImprint(more.imprintSides, less.imprintSides, false).result === "exact";
 /**
@@ -132,7 +136,7 @@ function speaksAgainst(out: PillReading, a: PillReading, b: PillReading, version
   if (!hasPrint(out) || sameReading(a, out)) return false;
   if (!listed(a, versions)) return out.imprintConfidence >= IMPRINT_MIN_CONFIDENCE;
   if (holds(a, out) || (holds(out, a) && listed(out, versions))) return false;
-  return out.imprintConfidence >= Math.min(CAN_DISAGREE, a.imprintConfidence, b.imprintConfidence);
+  return out.imprintConfidence >= Math.min(arguesFrom(a, versions), a.imprintConfidence, b.imprintConfidence);
 }
 
 /** With a third, independent reading: two that agree win, unless the one left out speaks against them. */
@@ -152,7 +156,7 @@ export function settleThree(close: PillReading, photo: PillReading, third: PillR
  * is no argument ("TAP" beside "TAP, PREVACID 30"). Seeing MORE is one, unless all of it is on one listed version.
  */
 export const disagrees = (close: PillReading, photo: PillReading | null, versions: readonly string[]): boolean =>
-  hasPrint(close) && hasPrint(photo) && photo.imprintConfidence >= CAN_DISAGREE && !sameReading(close, photo) &&
+  hasPrint(close) && hasPrint(photo) && photo.imprintConfidence >= arguesFrom(close, versions) && !sameReading(close, photo) &&
   !holds(close, photo) && !(holds(photo, close) && listed(photo, versions)) &&
   !(standing(close, versions) === "foreign" && standing(photo, versions) === "foreign");
 

@@ -79,6 +79,8 @@ export type BottleResult = {
   checkedAt: string;
   elapsedMs: number;
   unresolvedRegions?: number;
+  /** The whole-photo look read a print that is on no numbered pill and not on the label's medicine. Never green. */
+  strayPrint?: true;
   usage: { model: string; inputTokens: number; outputTokens: number; estimatedUsd: number | null }[];
 };
 export type BottleEvent =
