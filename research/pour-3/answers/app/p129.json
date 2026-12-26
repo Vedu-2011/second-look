@@ -1,0 +1,491 @@
+{
+ "id": "p129",
+ "sha256": "93fe64223ba5b043113bbfe0f66bc7e1b147347be18346dafe93c5b2bc984ab6",
+ "seconds": 12.413,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 223,
+   "output": 335,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 205,
+   "output": 335,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 191,
+   "output": 339,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 210,
+   "output": 343,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 191,
+   "output": 341,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 4833,
+   "output": 803,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 213,
+   "output": 335,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 225,
+   "output": 335,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 214,
+   "output": 335,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 213,
+   "output": 352,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 993,
+   "output": 342,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.2199074074074074,
+    "y": 0.10846560846560846,
+    "width": 0.11607142857142858,
+    "height": 0.11067019400352733
+   },
+   "relativeArea": 0.96,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.6805555555555556,
+    "y": 0.1111111111111111,
+    "width": 0.05787037037037037,
+    "height": 0.16358024691358025
+   },
+   "relativeArea": 1,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.7873677248677249,
+    "y": 0.18077601410934743,
+    "width": 0.11607142857142858,
+    "height": 0.11155202821869488
+   },
+   "relativeArea": 1.01,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.10052910052910052,
+    "y": 0.2566137566137566,
+    "width": 0.060515873015873016,
+    "height": 0.16358024691358025
+   },
+   "relativeArea": 0.97,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.4623015873015873,
+    "y": 0.30864197530864196,
+    "width": 0.12202380952380952,
+    "height": 0.0873015873015873
+   },
+   "relativeArea": 1,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.48578042328042326,
+    "y": 0.4876543209876543,
+    "width": 0.09689153439153439,
+    "height": 0.13932980599647266
+   },
+   "relativeArea": 1.01,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.6240079365079365,
+    "y": 0.564373897707231,
+    "width": 0.09854497354497355,
+    "height": 0.1335978835978836
+   },
+   "relativeArea": 1.01,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.798941798941799,
+    "y": 0.6653439153439153,
+    "width": 0.10945767195767196,
+    "height": 0.12169312169312169
+   },
+   "relativeArea": 1.01,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.5522486772486772,
+    "y": 0.7275132275132276,
+    "width": 0.11044973544973545,
+    "height": 0.11728395061728394
+   },
+   "relativeArea": 1,
+   "readAsOne": true
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.2199074074074074,
+    "y": 0.10846560846560846,
+    "width": 0.11607142857142858,
+    "height": 0.11067019400352733
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "RX632 RX632"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "orange",
+    "green"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Fluoxetine 40 mg the FDA lists has \"RX632 RX632\" on it. We checked 67 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "RX632 RX632"
+    ],
+    "secondImprint": [
+     "RX632",
+     "RX632"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6805555555555556,
+    "y": 0.1111111111111111,
+    "width": 0.05787037037037037,
+    "height": 0.16358024691358025
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "green",
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "green / orange capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.7873677248677249,
+    "y": 0.18077601410934743,
+    "width": 0.11607142857142858,
+    "height": 0.11155202821869488
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "orange",
+    "green"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / green capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.10052910052910052,
+    "y": 0.2566137566137566,
+    "width": 0.060515873015873016,
+    "height": 0.16358024691358025
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "RX632"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange",
+    "green"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters match Fluoxetine 40 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different color",
+   "warning": "orange / green capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "RX632"
+    ],
+    "secondImprint": [
+     "RX632",
+     "RX632"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.4623015873015873,
+    "y": 0.30864197530864196,
+    "width": 0.12202380952380952,
+    "height": 0.0873015873015873
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "green"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / green capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.48578042328042326,
+    "y": 0.4876543209876543,
+    "width": 0.09689153439153439,
+    "height": 0.13932980599647266
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "green",
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "green / orange capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6240079365079365,
+    "y": 0.564373897707231,
+    "width": 0.09854497354497355,
+    "height": 0.1335978835978836
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "green"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / green capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.798941798941799,
+    "y": 0.6653439153439153,
+    "width": 0.10945767195767196,
+    "height": 0.12169312169312169
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "green"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / green capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.5522486772486772,
+    "y": 0.7275132275132276,
+    "width": 0.11044973544973545,
+    "height": 0.11728395061728394
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "RX632 on green half; RX632 on orange hal"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "green",
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "RX632",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says RX632 on green half; RX632 on orange hal).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": "a different color",
+   "warning": "green / orange capsule vs green capsule",
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.69,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "RX632 on green half; RX632 on orange hal"
+    ],
+    "secondImprint": [
+     "RX632 RX632"
+    ]
+   }
+  }
+ ]
+}

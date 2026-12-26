@@ -1,0 +1,469 @@
+{
+ "id": "p117",
+ "sha256": "97b73466b9f56d59280b8937fb0642b582585ab7d71949cd9bbf4047eeb8a07c",
+ "seconds": 16.105,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 757,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 332,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 599,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 949,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 652,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "UNSURE",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.32142857142857145,
+    "y": 0.33201058201058203,
+    "width": 0.07043650793650794,
+    "height": 0.0873015873015873
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "4"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 4).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "4"
+    ],
+    "secondImprint": [
+     "4"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.7516534391534392,
+    "y": 0.31746031746031744,
+    "width": 0.06349206349206349,
+    "height": 0.09391534391534391
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "KC"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Livalo (pitavastatin calcium 4 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "KC"
+    ],
+    "secondImprint": [
+     "KC"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8323412698412699,
+    "y": 0.3699294532627866,
+    "width": 0.06448412698412699,
+    "height": 0.09259259259259259
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "KC"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Livalo (pitavastatin calcium 4 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "KC"
+    ],
+    "secondImprint": [
+     "KC"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.21395502645502645,
+    "y": 0.43871252204585537,
+    "width": 0.06944444444444445,
+    "height": 0.0890652557319224
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "4"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Livalo (pitavastatin calcium 4 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "4"
+    ],
+    "secondImprint": [
+     "4"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6316137566137566,
+    "y": 0.4532627865961199,
+    "width": 0.06514550264550265,
+    "height": 0.09259259259259259
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "KC"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Livalo (pitavastatin calcium 4 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "KC"
+    ],
+    "secondImprint": [
+     "KC"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.861441798941799,
+    "y": 0.5052910052910053,
+    "width": 0.06779100529100529,
+    "height": 0.09171075837742504
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "4"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 4).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.4,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "4"
+    ],
+    "secondImprint": [
+     "4"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3872354497354497,
+    "y": 0.6397707231040565,
+    "width": 0.06779100529100529,
+    "height": 0.08950617283950617
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "KC"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Livalo (pitavastatin calcium 4 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.65,
+    "firstImprint": [
+     "KC"
+    ],
+    "secondImprint": [
+     "KC"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.09656084656084656,
+    "y": 0.7843915343915344,
+    "width": 0.06944444444444445,
+    "height": 0.08686067019400352
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "4"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Livalo (pitavastatin calcium 4 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "4"
+    ],
+    "secondImprint": [
+     "4"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.7347883597883598,
+    "y": 0.7918871252204586,
+    "width": 0.07043650793650794,
+    "height": 0.08597883597883597
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "KC"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "4;KC",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Livalo (pitavastatin calcium 4 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "KC"
+    ],
+    "secondImprint": [
+     "KC"
+    ]
+   }
+  }
+ ]
+}

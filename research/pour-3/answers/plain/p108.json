@@ -1,0 +1,71 @@
+{
+ "id": "p108",
+ "sha256": "b9beaefa90dda4bd7228fc2bfa396de139c6599e77f5a7b02f103054c4cd73ce",
+ "seconds": 6.289,
+ "usage": [
+  {
+   "input": 5403,
+   "output": 758
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.462,
+    "y": 0.23,
+    "print": "MYLAN G1",
+    "answer": "matches"
+   },
+   {
+    "x": 0.653,
+    "y": 0.234,
+    "print": "MYLAN G1",
+    "answer": "matches"
+   },
+   {
+    "x": 0.783,
+    "y": 0.262,
+    "print": "MYLAN G1",
+    "answer": "matches"
+   },
+   {
+    "x": 0.117,
+    "y": 0.417,
+    "print": "MYLAN G1",
+    "answer": "matches"
+   },
+   {
+    "x": 0.868,
+    "y": 0.413,
+    "print": "MYLAN G1",
+    "answer": "matches"
+   },
+   {
+    "x": 0.62,
+    "y": 0.451,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.33,
+    "y": 0.657,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.655,
+    "y": 0.82,
+    "print": "MYLAN G1",
+    "answer": "matches"
+   },
+   {
+    "x": 0.814,
+    "y": 0.807,
+    "print": "MYLAN G1",
+    "answer": "matches"
+   }
+  ]
+ }
+}

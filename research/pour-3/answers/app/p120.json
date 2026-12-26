@@ -1,0 +1,393 @@
+{
+ "id": "p120",
+ "sha256": "2850c28ddf836be8fe629fb9a31cb69c65fe0777628ada5915fe1cb3ba1df7d8",
+ "seconds": 8.441,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 342,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 337,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 337,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 337,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 822,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 342,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 348,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 337,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 342,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.8131613756613757,
+    "y": 0.1353615520282187,
+    "width": 0.06944444444444445,
+    "height": 0.09171075837742504
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": "white round vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.16832010582010581,
+    "y": 0.23412698412698413,
+    "width": 0.08763227513227513,
+    "height": 0.14947089947089948
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.36904761904761907,
+    "y": 0.30423280423280424,
+    "width": 0.08035714285714286,
+    "height": 0.15696649029982362
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7781084656084656,
+    "y": 0.3262786596119929,
+    "width": 0.08531746031746032,
+    "height": 0.15520282186948853
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93 7338"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Tamsulosin hydrochloride 0.4 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "93 7338"
+    ],
+    "secondImprint": [
+     "93 7338",
+     "93 7338"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.5674603174603174,
+    "y": 0.5308641975308642,
+    "width": 0.09854497354497355,
+    "height": 0.1349206349206349
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.22982804232804233,
+    "y": 0.5921516754850088,
+    "width": 0.09953703703703703,
+    "height": 0.1335978835978836
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93 7338"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Tamsulosin hydrochloride 0.4 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "93 7338"
+    ],
+    "secondImprint": [
+     "93 7338",
+     "93 7338"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7248677248677249,
+    "y": 0.558641975308642,
+    "width": 0.12202380952380952,
+    "height": 0.09171075837742504
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93 7338",
+    "93 7338"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Tamsulosin hydrochloride 0.4 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "93 7338",
+     "93 7338"
+    ],
+    "secondImprint": [
+     "93 7338",
+     "93 7338"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.4656084656084656,
+    "y": 0.70326278659612,
+    "width": 0.08796296296296297,
+    "height": 0.1490299823633157
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "93 7338"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Tamsulosin hydrochloride 0.4 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "93 7338"
+    ],
+    "secondImprint": [
+     "93 7338",
+     "93 7338"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.7123015873015873,
+    "y": 0.7588183421516755,
+    "width": 0.0787037037037037,
+    "height": 0.1591710758377425
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "93;7338;93;7338",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "orange / off-white capsule vs brown / brown capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

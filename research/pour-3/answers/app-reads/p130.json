@@ -1,0 +1,301 @@
+{
+ "sl:read:1ba82c5358ca5f97f403425c256b833d732ec8748aa3ff2e4eb5e57af5c5c406:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:84fd8d83e6824b9283e2c03f0bf0a819bc85302555cab3fd6d7dae3c4f13c66a:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:75ac2134db524df9a0e91cd5b98e9fda69dcacb07e9889d9407dc0ffd8544ea9:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f3999da6775a4852b28b968167601bec7882c438cba8647d9851b8cb3b71a86e:0": {
+  "pills": [
+   {
+    "x": 0.538,
+    "y": 0.222,
+    "imprintSides": [
+     "RDY",
+     "340"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.378,
+    "y": 0.357,
+    "imprintSides": [
+     "RDY",
+     "340"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.171,
+    "y": 0.43,
+    "imprintSides": [
+     "RDY",
+     "340"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.57,
+    "y": 0.425,
+    "imprintSides": [],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.714,
+    "y": 0.416,
+    "imprintSides": [],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.226,
+    "y": 0.617,
+    "imprintSides": [],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.429,
+    "y": 0.614,
+    "imprintSides": [
+     "RDY",
+     "340"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.782,
+    "y": 0.774,
+    "imprintSides": [],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "orange",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.666,
+    "y": 0.834,
+    "imprintSides": [],
+    "imprintConfidence": 0.3,
+    "colors": [
+     "off-white"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   }
+  ]
+ },
+ "sl:read:d3dec639fef53929bc2e1b54cf60db27849572b19da1de26b26182a7a9c3a0f0:0": {
+  "imprintSides": [
+   "TA90"
+  ],
+  "imprintConfidence": 0.35,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:46d976cb8570dab0344b45cb643fc38760dfe5dc5a71704dd5b8dea4e1d0202b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:880abc3d439e75a4f6a206ac3b9894dcf239edcf347f3cf29d73f2bcc6364648:0": {
+  "imprintSides": [
+   "RDY 340"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "orange",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d00ebbf2fbee824533d99dda7581c3fd46eec2270521b899a3f9bba36c259bac:0": {
+  "imprintSides": [
+   "RDY 340"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "red",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Omeprazole"
+  }
+ },
+ "sl:read:cdcc85fcede6679d81ad0a91fd092330b590775802caf79ffa852c0c78fc1fed:0": {
+  "imprintSides": [
+   "RDY 340"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "orange",
+   "off-white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d013869e783375eb84bd4fa0d51ad48ced777d75c68cc7fcf85f7f79f98e7953:0": {
+  "imprintSides": [
+   "RDY 340"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "orange",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Ranitidine",
+   "strength": "300 mg"
+  }
+ }
+}

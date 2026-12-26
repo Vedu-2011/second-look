@@ -1,0 +1,288 @@
+{
+ "sl:read:55256e1d97d31dac6ee9a4a549fa7a6b8b9ce621ca4ca46b02a8d3242ce14553:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:4877d1d9957b57f11569eefeac7295f7cfac50641415c09ba274d3fb5c864621:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:7ce86c92e53305c438f992a6470c3c86235f6322a49f18ca62741d6594545292:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:af1c6cd824f0ffa2aa39b9bdc6933202687ec37cc7e3f52f465f3f0167d7fa10:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:03c9052b3a31c7150f4fadc101993a793f14b6a63e588eaebc1b26de08d52708:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:f4acc641e356dcb2139087019ed4880ab6285d3fbcf393f2036877e958ccd565:0": {
+  "pills": [
+   {
+    "x": 0.487,
+    "y": 0.148,
+    "imprintSides": [
+     "RDY",
+     "339"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.339,
+    "y": 0.222,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.723,
+    "y": 0.225,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.415,
+    "y": 0.408,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.27,
+    "y": 0.534,
+    "imprintSides": [
+     "RDY",
+     "339"
+    ],
+    "imprintConfidence": 0.88,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.135,
+    "y": 0.688,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.62,
+    "y": 0.697,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.868,
+    "y": 0.73,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.236,
+    "y": 0.855,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow",
+     "off-white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   }
+  ]
+ },
+ "sl:read:01b8c6ee6a789c3e086f843b4dcc22427ff1b3acd9050ed355fea6a6efc0573e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:01502121181fe9af71b9df9129452c814a5daade7ca9e64e2ae8345b3120dc77:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:309f8ae0442c3de7107d9485380fdf6ee9a4fbea86fe653b631819e6be725f67:0": {
+  "imprintSides": [
+   "RDY 339"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:e6f270ed200a7a90f14f3e48f5b3c76bf4350d842df11d0275b4e94abbdcc8d6:0": {
+  "imprintSides": [
+   "RDY 339"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Fluoxetine"
+  }
+ }
+}

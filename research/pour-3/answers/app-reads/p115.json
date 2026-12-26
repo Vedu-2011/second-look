@@ -1,0 +1,370 @@
+{
+ "sl:read:84d2a81eb9c85ec75b97fd466f32e8996066b9c71e5d4493f790118cedc40e29:0": {
+  "imprintSides": [
+   "230"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:ed6c0d8ab69b1a40ed22242684a36a51dbe65bf9c371cec887feb1dda312afdf:0": {
+  "imprintSides": [
+   "Z30"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:cc245aa0b72a66412aea5dbe2246ac650b57b8e4acc4f117c3739ae97fc48daa:0": {
+  "imprintSides": [
+   "Z30"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:8d4c041f563cf624dade2842968fe5780866ced8e9953d160cc8ff68d5dea078:0": {
+  "imprintSides": [
+   "Z30"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:72126e2d5c0adee0cf151560b80b2163363d6cd450d5d2c79cdbe837d9c23873:0": {
+  "imprintSides": [
+   "VALTREX 500 mg"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule-shaped",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Valtrex",
+   "strength": "500 mg"
+  }
+ },
+ "sl:read:296708dfd0e3de454af8777b61fff05c4fa02b08d5e2835f90b707a102f513f4:0": {
+  "pills": [
+   {
+    "x": 0.436,
+    "y": 0.304,
+    "imprintSides": [
+     "230"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.72,
+    "y": 0.298,
+    "imprintSides": [
+     "230"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.865,
+    "y": 0.521,
+    "imprintSides": [
+     "230"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.371,
+    "y": 0.536,
+    "imprintSides": [
+     "VALTREX",
+     "500 mg"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "blue"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.148,
+    "y": 0.67,
+    "imprintSides": [
+     "230"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.318,
+    "y": 0.708,
+    "imprintSides": [
+     "SYNTHO"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.78,
+    "y": 0.714,
+    "imprintSides": [
+     "230"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.207,
+    "y": 0.853,
+    "imprintSides": [
+     "230"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.434,
+    "y": 0.866,
+    "imprintSides": [
+     "230"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "turquoise"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   }
+  ]
+ },
+ "sl:read:28d71bdd8547ce9ce01ce9c95e3c3bd94982cba833e6bf96661537e1f63c2803:0": {
+  "imprintSides": [
+   "230"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:6c23cb8cc226035770a99fbe5ad74e56581ea04c5ea6e302480e41ded6121741:0": {
+  "imprintSides": [
+   "SYNTHO"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:00a769262520c187309ae34b5acb8567376e99eff8b3dc6ec0b121f8a0ed19ee:0": {
+  "imprintSides": [
+   "230"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:48ba65713458e0131edaeda634e65836a2c5e8181b09386c07a0b03b811115cf:0": {
+  "imprintSides": [
+   "Z30"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:995d6c0a6be12f9bce646243e96d8e5a8f24fa45fbedaf6d677d7406ffa7827f:0": {
+  "imprintSides": [
+   "230"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d7c4da2449b77b901b60970d5bf692d76daf02d6e3f6e62459ed1b6d20b4a20e:0": {
+  "imprintSides": [
+   "230"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d95d7d4db37dc407218a270fe1bd5255a383ead1836a675c1028a2175a7dfca9:0": {
+  "imprintSides": [
+   "230"
+  ],
+  "imprintConfidence": 0.92,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:b04e78872a07424e18913a9289c12187551f5563ec1d8a1644212f1cb23f8dc6:0": {
+  "imprintSides": [
+   "230"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "sl:read:327176c78556a34b05242744d64a024ba8b4352d2588ecd33203645ba8131da9:0": {
+  "imprintSides": [
+   "PFIZER 396"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Pfizerpen"
+  }
+ },
+ "sl:read:e211f7dd7ffae1c1c892500823c7558637a321543d8a76eb01a368391a310a02:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:dbea772de34456fdac32c02eaa6142615043c102414e0dac7c416ce73f7ecea8:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:95c5bd56f174fc74292044d917ba7579412707b5e895d1acee2d68fc7ef45cf5:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "guess": null
+ },
+ "sl:read:07136ff002da1c5dcbedb133d82dc6766acbb23b4033506e1c4716c69326199a:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue",
+   "off-white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:db38f3af33e49a510382f581dc39999a515b196647794b789da65c3ff4ef31d6:0": {
+  "pills": [
+   {
+    "x": 0.72,
+    "y": 0.13,
+    "imprintSides": [],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.667,
+    "y": 0.173,
+    "imprintSides": [
+     "PFIZER 396",
+     "PFIZER 396"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.434,
+    "y": 0.23,
+    "imprintSides": [],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.243,
+    "y": 0.347,
+    "imprintSides": [],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.862,
+    "y": 0.413,
+    "imprintSides": [],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.2,
+    "y": 0.52,
+    "imprintSides": [
+     "PFIZER 396",
+     "PFIZER 396"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.83,
+    "y": 0.624,
+    "imprintSides": [
+     "PFIZER 396",
+     "PFIZER 396"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.382,
+    "y": 0.74,
+    "imprintSides": [],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   },
+   {
+    "x": 0.747,
+    "y": 0.724,
+    "imprintSides": [
+     "PFIZER 396",
+     "PFIZER 396"
+    ],
+    "imprintConfidence": 0.7,
+    "colors": [
+     "blue",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.97
+   }
+  ]
+ },
+ "sl:read:9bea2fe6ae446b456ec0bdd0d218b17ca62b56233d3bf7fa1d59516494710165:0": {
+  "imprintSides": [
+   "PFIZER 396",
+   "PFIZER 396"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Glucotrol XL"
+  }
+ },
+ "sl:read:c610eeef4e61fdbfd848c5b4ccaef8acde9bbee17c23b68f99cf6f814e8b8953:0": {
+  "imprintSides": [
+   "PFIZER 396"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.92,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Glipizide"
+  }
+ },
+ "sl:read:4779fd23082e352785f1ccde948527bef188b16548d3b7e4a2385f67c56bdef7:0": {
+  "imprintSides": [
+   "PFIZER 396"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.97,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Glucotrol"
+  }
+ },
+ "sl:read:e93911df48320fee7850608af2c7cfdf16e6c48dcb7c071427485e174f53be72:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

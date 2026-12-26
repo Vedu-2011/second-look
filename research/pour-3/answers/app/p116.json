@@ -1,0 +1,415 @@
+{
+ "id": "p116",
+ "sha256": "d0f187a7229ca4db1ccfdd136d325497aeb0a1d16339d3aeca5f7cf4b9801a86",
+ "seconds": 7.779,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 374,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 362,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 376,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 799,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 368,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "UNSURE",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.875,
+    "y": 0.09303350970017636,
+    "width": 0.03505291005291005,
+    "height": 0.06040564373897707
+   },
+   "relativeArea": 0.1
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.2724867724867725,
+    "y": 0.20634920634920634,
+    "width": 0.15443121693121692,
+    "height": 0.1318342151675485
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "2.5/1000"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "2.5/1000"
+    ],
+    "secondImprint": [
+     "2.5/1000"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5631613756613757,
+    "y": 0.23765432098765432,
+    "width": 0.13194444444444445,
+    "height": 0.17372134038800705
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "2.5/1000"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "2.5/1000"
+    ],
+    "secondImprint": [
+     "2.5/1000"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.10218253968253968,
+    "y": 0.3985890652557319,
+    "width": 0.10449735449735449,
+    "height": 0.19929453262786595
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "2.5/1000"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "2.5/1000"
+    ],
+    "secondImprint": [
+     "2.5/1000"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7083333333333334,
+    "y": 0.3765432098765432,
+    "width": 0.14351851851851852,
+    "height": 0.15608465608465608
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "4222"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "4222"
+    ],
+    "secondImprint": [
+     "4222"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.27314814814814814,
+    "y": 0.49867724867724866,
+    "width": 0.1593915343915344,
+    "height": 0.11022927689594356
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "4222"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "4222"
+    ],
+    "secondImprint": [
+     "4222"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.08994708994708994,
+    "y": 0.6640211640211641,
+    "width": 0.15674603174603174,
+    "height": 0.12389770723104056
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "2.5/1000"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "2.5/1000"
+    ],
+    "secondImprint": [
+     "2.5/1000"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.36243386243386244,
+    "y": 0.7508818342151675,
+    "width": 0.15343915343915343,
+    "height": 0.13580246913580246
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "4222"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "4222"
+    ],
+    "secondImprint": [
+     "4222"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.6058201058201058,
+    "y": 0.7208994708994709,
+    "width": 0.13260582010582012,
+    "height": 0.1728395061728395
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "4222"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "2;5;1000;4222",
+   "matched": "24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Kombiglyze (24 HR metformin hydrochloride 1000 mg / saxagliptin 2.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "4222"
+    ],
+    "secondImprint": [
+     "4222"
+    ]
+   }
+  }
+ ]
+}

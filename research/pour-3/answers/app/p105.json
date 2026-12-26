@@ -1,0 +1,384 @@
+{
+ "id": "p105",
+ "sha256": "e3b2082c09194b68531d69a340758a0dad71c13c095cc997c45af8fb6e614418",
+ "seconds": 11.731,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 752,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 333,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 574,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 878,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.4930555555555556,
+    "y": 0.0718694885361552,
+    "width": 0.06944444444444445,
+    "height": 0.08597883597883597
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.40145502645502645,
+    "y": 0.1710758377425044,
+    "width": 0.06448412698412699,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "par 290"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": "Megestrol acetate 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Megestrol acetate 40 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "par 290"
+    ],
+    "secondImprint": [
+     "par 290"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.566468253968254,
+    "y": 0.1988536155202822,
+    "width": 0.06448412698412699,
+    "height": 0.09347442680776014
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.17328042328042328,
+    "y": 0.24426807760141092,
+    "width": 0.06944444444444445,
+    "height": 0.0890652557319224
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.16997354497354497,
+    "y": 0.4210758377425044,
+    "width": 0.0701058201058201,
+    "height": 0.08597883597883597
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "par 290"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": "Megestrol acetate 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Megestrol acetate 40 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "par 290"
+    ],
+    "secondImprint": [
+     "par 290"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.7847222222222222,
+    "y": 0.4087301587301587,
+    "width": 0.06448412698412699,
+    "height": 0.09259259259259259
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.32407407407407407,
+    "y": 0.44753086419753085,
+    "width": 0.055224867724867725,
+    "height": 0.08156966490299823
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "LEV7"
+   ],
+   "printConfidence": 0.25,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says LEV7)."
+   ],
+   "odd": "a different size",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.05324074074074074,
+    "y": 0.6587301587301587,
+    "width": 0.06779100529100529,
+    "height": 0.09038800705467372
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "par 290"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": "Megestrol acetate 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Megestrol acetate 40 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "par 290"
+    ],
+    "secondImprint": [
+     "par 290"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.1574074074074074,
+    "y": 0.8218694885361552,
+    "width": 0.06944444444444445,
+    "height": 0.0873015873015873
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "par 290"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "Par;290",
+   "matched": "Megestrol acetate 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Megestrol acetate 40 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "par 290"
+    ],
+    "secondImprint": [
+     "par 290"
+    ]
+   }
+  }
+ ]
+}

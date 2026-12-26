@@ -1,0 +1,71 @@
+{
+ "id": "p126",
+ "sha256": "4530b15ccfd083b2e204757980687fa3dfeb435492fe2b2e3aec84e75a04d5de",
+ "seconds": 6.21,
+ "usage": [
+  {
+   "input": 5408,
+   "output": 756
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.534,
+    "y": 0.158,
+    "print": "BNP 7600",
+    "answer": "matches"
+   },
+   {
+    "x": 0.738,
+    "y": 0.178,
+    "print": "BNP 7600",
+    "answer": "matches"
+   },
+   {
+    "x": 0.418,
+    "y": 0.282,
+    "print": "BNP 7600",
+    "answer": "matches"
+   },
+   {
+    "x": 0.67,
+    "y": 0.389,
+    "print": "BNP 7600",
+    "answer": "matches"
+   },
+   {
+    "x": 0.449,
+    "y": 0.508,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.123,
+    "y": 0.606,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.264,
+    "y": 0.643,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.684,
+    "y": 0.706,
+    "print": "BNP 7600",
+    "answer": "matches"
+   },
+   {
+    "x": 0.432,
+    "y": 0.784,
+    "print": "",
+    "answer": "cant_tell"
+   }
+  ]
+ }
+}

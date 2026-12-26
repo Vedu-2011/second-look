@@ -1,0 +1,290 @@
+{
+ "sl:read:a84d9201dac3b3e799f54b0e0a0665a0f9fcfe28b28fd47e6520ae072eadfaa2:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "pink"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "rounded rectangle",
+  "shapeConfidence": 0.4,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:58586ee9f286d91631eafe156e60147f33e3c0f8759ab6c625da5c07c3e9ccd2:0": {
+  "imprintSides": [
+   "RP5"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "red",
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "capsule",
+  "shapeConfidence": 0.95,
+  "form": "capsule",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a8184e71baac89fc7acd9ec621c4f2b93c4260ec964bddf305747ee79e5be94b:0": {
+  "imprintSides": [
+   "FLZ 200"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "trapezoid",
+  "shapeConfidence": 0.55,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Fluconazole",
+   "strength": "200 mg"
+  }
+ },
+ "sl:read:80eee2c9eb220c3fb0a22a353cc32ec229064ec794f97baa83e8e469c58c1a64:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "rounded trapezoid",
+  "shapeConfidence": 0.4,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:da7312ecae02c8590794036303f6fb621127dad778fb54dcdbc2fdf5111c048b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "red",
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "rounded rectangle",
+  "shapeConfidence": 0.4,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:db75cae68583244c8be96aee17d5e3a5cc0334619ec7f3838e5e993c728f6648:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "red",
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "rounded trapezoid",
+  "shapeConfidence": 0.4,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:98598df1fafd08d075378fcddee0307c8c12dfccff33945018ee88f0767712ab:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "red",
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "rounded square",
+  "shapeConfidence": 0.4,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:66ab15e73ba7ee2326409284f137eb0ab4865a3e25a01558df4f597562c9993f:0": {
+  "pills": [
+   {
+    "x": 0.111,
+    "y": 0.348,
+    "imprintSides": [
+     "RP5"
+    ],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "red",
+     "white"
+    ],
+    "colorConfidence": 0.95,
+    "shape": "capsule",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.369,
+    "y": 0.3,
+    "imprintSides": [
+     "FLZ200"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   },
+   {
+    "x": 0.48,
+    "y": 0.357,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   },
+   {
+    "x": 0.228,
+    "y": 0.405,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   },
+   {
+    "x": 0.811,
+    "y": 0.456,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   },
+   {
+    "x": 0.622,
+    "y": 0.576,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   },
+   {
+    "x": 0.435,
+    "y": 0.65,
+    "imprintSides": [
+     "FLZ200"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   },
+   {
+    "x": 0.834,
+    "y": 0.704,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   },
+   {
+    "x": 0.322,
+    "y": 0.768,
+    "imprintSides": [
+     "FLZ200"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "pink"
+    ],
+    "colorConfidence": 0.7,
+    "shape": "rounded rectangle",
+    "shapeConfidence": 0.6
+   }
+  ]
+ },
+ "sl:read:1eac93cd72c6e218cb45ade83a257347f9d3eec1fc0b6be07c39cb5550b9a2eb:0": {
+  "imprintSides": [
+   "FLZ200"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "rectangle",
+  "shapeConfidence": 0.5,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Fluconazole",
+   "strength": "200 mg"
+  }
+ },
+ "sl:read:5afd006f8a3c1121d8768322c0357df270ff34d12a8eca2ffb812fd3952d59f0:0": {
+  "imprintSides": [
+   "FLZ 200"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "trapezoid",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Fluconazole",
+   "strength": "200 mg"
+  }
+ }
+}

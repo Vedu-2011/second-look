@@ -1,0 +1,71 @@
+{
+ "id": "p110",
+ "sha256": "d3619a3fe064a0024776f75869252952692c0939028d4ae2fb8fed98ea1db79b",
+ "seconds": 5.817,
+ "usage": [
+  {
+   "input": 5404,
+   "output": 735
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.776,
+    "y": 0.285,
+    "print": "AX 5307",
+    "answer": "matches"
+   },
+   {
+    "x": 0.261,
+    "y": 0.429,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.485,
+    "y": 0.447,
+    "print": "AX 5307",
+    "answer": "matches"
+   },
+   {
+    "x": 0.672,
+    "y": 0.531,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.217,
+    "y": 0.697,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.61,
+    "y": 0.69,
+    "print": "93 7437",
+    "answer": "does_not_match"
+   },
+   {
+    "x": 0.866,
+    "y": 0.725,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.4,
+    "y": 0.802,
+    "print": "",
+    "answer": "cant_tell"
+   },
+   {
+    "x": 0.688,
+    "y": 0.835,
+    "print": "AX 5307",
+    "answer": "matches"
+   }
+  ]
+ }
+}

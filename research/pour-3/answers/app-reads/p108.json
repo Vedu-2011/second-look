@@ -1,0 +1,358 @@
+{
+ "sl:read:ab25717f81ca87160345ad90479d83ed8a9bebcf07740273becea13e0cb1ae9d:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:1942b5b78aec8d260211cea03028e1038dc1e71b317c1f8663766514948b58c8:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.92,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:f54bbf654c868069405dd5dd52557d2cc94359caf18172bf39f544ec8e870161:0": {
+  "pills": [
+   {
+    "x": 0.462,
+    "y": 0.229,
+    "imprintSides": [
+     "TAYLAN G1"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.653,
+    "y": 0.236,
+    "imprintSides": [
+     "TAYLAN G1"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.784,
+    "y": 0.263,
+    "imprintSides": [
+     "TAYLAN G1"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.117,
+    "y": 0.417,
+    "imprintSides": [
+     "TAYLAN G1"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.868,
+    "y": 0.414,
+    "imprintSides": [
+     "TAYLAN G1"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.621,
+    "y": 0.451,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.33,
+    "y": 0.657,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.655,
+    "y": 0.82,
+    "imprintSides": [
+     "TAYLAN G1"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   },
+   {
+    "x": 0.816,
+    "y": 0.807,
+    "imprintSides": [
+     "TAYLAN G1"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.95
+   }
+  ]
+ },
+ "sl:read:6ed0e6a945cd6e54e7255f2a03cdba904d086544b0a79b4c2dca056aa88b6d2b:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.7,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:9a2c029da6abf56ca9b52785ca32d0ec3ae2ec2fb340352aa495f1e0cd4fc3e2:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:6293f4e89c48660f3770583187f6a3ae7655c8b112f27533b1c219dd1804d92e:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:0b4af93996ee013dca516f3a63ce500017b39460524f0a635c035cc5b21aa112:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:bdd7fa80a7fb7c086235494e12053418821c75a9f53d7833d8acd59e7909de47:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:9fbc363f909e89ec61c917407e7428182971c4cf4332b037cf0b7c9b969f5e02:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:c0aacbb8527a385081ad3f21c688a742f8b9399800a56557cc611806a9367188:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.7,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:c33ccaddc8515607c7cb27ecdd9727335f854a8e690dee6944227c79d8c99152:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:440f1b8b6d1e17b83302d330b8308c84c1e8c075f13186de577402902f4f14c4:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.7,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:40685e0ff2a0d38c0d8c4ba9628f372ada34e40b750fa2aa1ce812c756c3b1c5:0": {
+  "imprintSides": [
+   "TAYLAN G1"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:2ee53bfa3d03571cc0ef2b79538fd8c2b4c325b6d0726fc44d5077bf1139c47a:0": {
+  "imprintSides": [
+   "MYLAN G1"
+  ],
+  "imprintConfidence": 0.7,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
+ }
+}

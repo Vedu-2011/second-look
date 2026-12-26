@@ -1,0 +1,304 @@
+{
+ "sl:read:bfe1af93694a614c1fd372e91d750ac4b9e49a0ca2798c7fde0947cd03bb80e3:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:5be03fbbad9e1e47b70e6168427f6797b52107c5b9b5f4121f983e9f7092dd8b:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:80fb2dfa92a6db8e5570192789a879c6e15290dcf1604844dc346d77673623f6:0": {
+  "pills": [
+   {
+    "x": 0.517,
+    "y": 0.315,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.641,
+    "y": 0.307,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.904,
+    "y": 0.302,
+    "imprintSides": [
+     "22"
+    ],
+    "imprintConfidence": 0.3,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.815,
+    "y": 0.543,
+    "imprintSides": [
+     "TEVA"
+    ],
+    "imprintConfidence": 0.45,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.29,
+    "y": 0.592,
+    "imprintSides": [
+     "22"
+    ],
+    "imprintConfidence": 0.25,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.418,
+    "y": 0.664,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.521,
+    "y": 0.739,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.653,
+    "y": 0.736,
+    "imprintSides": [],
+    "imprintConfidence": 0.8,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.923,
+    "y": 0.894,
+    "imprintSides": [
+     "22"
+    ],
+    "imprintConfidence": 0.25,
+    "colors": [
+     "white"
+    ],
+    "colorConfidence": 0.9,
+    "shape": "round",
+    "shapeConfidence": 0.85
+   }
+  ]
+ },
+ "sl:read:35322ec5486dc9b60698d2653b01b27a79c799a404514e6a0f8d9deff23a8a96:0": {
+  "imprintSides": [
+   "LTG 2"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lamotrigine"
+  }
+ },
+ "sl:read:dd565394c9461ee9e4500d683daff627e2f6b67c5102de377400e7367bfdab48:0": {
+  "imprintSides": [
+   "TEVA"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:89bc5400ff3b1844a8af0d3f6a0d1a92e4d8f6d186a44f197a24f81354c4ccba:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:1e80c93e059c51cedf786e661a2b863f865b3e3d0cc494f551270c42aeef4239:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:8c72cb6c9689fbe4c4fed10a52010960b609cea322305763b090d8868a9d3c1c:0": {
+  "imprintSides": [
+   "LTG 2"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": {
+   "drugName": "lamotrigine"
+  }
+ },
+ "sl:read:d9b0201884db51b32bbfe0c5af3d2df7bbda3ed83915d8637cef3637c6753749:0": {
+  "imprintSides": [
+   "LTG 2"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lamotrigine",
+   "strength": "2 mg"
+  }
+ },
+ "sl:read:bb24b3565c3d44a8af61a0dd2ca6aca4fb2a8dba456fe82cb940cec615944dd7:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:7225d883823304ad8b1bb9a85fe10a23ef6ac74089bb3dbfe613c2ea9bbff0a0:0": {
+  "imprintSides": [
+   "LTG 2"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Lamotrigine",
+   "strength": "25 mg"
+  }
+ }
+}

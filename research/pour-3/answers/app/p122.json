@@ -1,0 +1,426 @@
+{
+ "id": "p122",
+ "sha256": "fa65fef0ac9517860828c97ca4ec6cfb6ca63c60443b945a6780e655dc890c47",
+ "seconds": 14.913,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 331,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 329,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 623,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 553,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 790,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 796,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 565,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 355,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 635,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 823,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [
+  "Move closer — the pills should fill most of the photo."
+ ],
+ "decision": "LOOKS_RIGHT",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.25562169312169314,
+    "y": 0.1388888888888889,
+    "width": 0.04298941798941799,
+    "height": 0.05555555555555555
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "MYLAN 152"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": "Clonidine hydrochloride 0.1 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clonidine hydrochloride 0.1 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "MYLAN 152"
+    ],
+    "secondImprint": [
+     "MYLAN 152"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6332671957671958,
+    "y": 0.11860670194003527,
+    "width": 0.04265873015873016,
+    "height": 0.05731922398589065
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "MYLAN 152"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": "Clonidine hydrochloride 0.1 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clonidine hydrochloride 0.1 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "MYLAN 152"
+    ],
+    "secondImprint": [
+     "MYLAN 152"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8591269841269841,
+    "y": 0.09964726631393298,
+    "width": 0.04265873015873016,
+    "height": 0.05731922398589065
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.28406084656084657,
+    "y": 0.3932980599647266,
+    "width": 0.04265873015873016,
+    "height": 0.056878306878306875
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.7291666666666666,
+    "y": 0.43209876543209874,
+    "width": 0.041666666666666664,
+    "height": 0.056878306878306875
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "MYLAN 152"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": "Clonidine hydrochloride 0.1 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clonidine hydrochloride 0.1 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "MYLAN 152"
+    ],
+    "secondImprint": [
+     "MYLAN 152"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.25496031746031744,
+    "y": 0.5753968253968254,
+    "width": 0.0419973544973545,
+    "height": 0.05599647266313933
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "MYLAN 152"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": "Clonidine hydrochloride 0.1 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clonidine hydrochloride 0.1 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.7,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "MYLAN 152"
+    ],
+    "secondImprint": [
+     "MYLAN 152"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.583994708994709,
+    "y": 0.576278659611993,
+    "width": 0.04298941798941799,
+    "height": 0.05731922398589065
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "MYLAN 152"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": "Clonidine hydrochloride 0.1 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clonidine hydrochloride 0.1 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "MYLAN 152"
+    ],
+    "secondImprint": [
+     "MYLAN 152"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.798941798941799,
+    "y": 0.5718694885361552,
+    "width": 0.04298941798941799,
+    "height": 0.05731922398589065
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "MYLAN 152"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": "Clonidine hydrochloride 0.1 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clonidine hydrochloride 0.1 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "MYLAN 152"
+    ],
+    "secondImprint": [
+     "MYLAN 152"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.4599867724867725,
+    "y": 0.6754850088183422,
+    "width": 0.04265873015873016,
+    "height": 0.056878306878306875
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "MYLAN 152"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "MYLAN;152",
+   "matched": "Clonidine hydrochloride 0.1 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clonidine hydrochloride 0.1 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "MYLAN 152"
+    ],
+    "secondImprint": [
+     "MYLAN 152"
+    ]
+   }
+  }
+ ]
+}

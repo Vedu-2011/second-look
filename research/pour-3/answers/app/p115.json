@@ -1,0 +1,474 @@
+{
+ "id": "p115",
+ "sha256": "b9788e21325c4839144ce9156765128f7480188c697602e22758e065d7760437",
+ "seconds": 11.944,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 337,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 369,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 809,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 340,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 338,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.396494708994709,
+    "y": 0.2429453262786596,
+    "width": 0.08101851851851852,
+    "height": 0.12301587301587301
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "Z30"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oblong",
+   "expected": "SYNTHO;230",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say SYNTHO 230, but we couldn't read it clearly. Check it with your pharmacist.",
+    "These short or partial letters only look alike. We need an exact imprint to confirm this pill. Ask your pharmacist.",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.95,
+    "firstImprint": [
+     "Z30"
+    ],
+    "secondImprint": [
+     "230"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6782407407407407,
+    "y": 0.23192239858906524,
+    "width": 0.08267195767195767,
+    "height": 0.11728395061728394
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "Z30"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oblong",
+   "expected": "SYNTHO;230",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say SYNTHO 230, but we couldn't read it clearly. Check it with your pharmacist.",
+    "These short or partial letters only look alike. We need an exact imprint to confirm this pill. Ask your pharmacist.",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.92,
+    "firstImprint": [
+     "Z30"
+    ],
+    "secondImprint": [
+     "230"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.3158068783068783,
+    "y": 0.468694885361552,
+    "width": 0.11011904761904762,
+    "height": 0.11948853615520282
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "VALTREX 500 mg"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "blue"
+   ],
+   "shape": "capsule-shaped",
+   "expected": "SYNTHO;230",
+   "matched": null,
+   "saidToBe": "Valacyclovir 500 mg",
+   "reasons": [
+    "No Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg the FDA lists has \"VALTREX 500 mg\" on it. We checked 19 products from every maker.",
+    "\"VALTREX 500 mg\" is listed for Valtrex (valacyclovir 500 mg) (FDA record).",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "VALTREX 500 mg"
+    ],
+    "secondImprint": [
+     "VALTREX",
+     "500 mg"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.8174603174603174,
+    "y": 0.4576719576719577,
+    "width": 0.0958994708994709,
+    "height": 0.09788359788359788
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "230"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oblong",
+   "expected": "SYNTHO;230",
+   "matched": "Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "230"
+    ],
+    "secondImprint": [
+     "230"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.10582010582010581,
+    "y": 0.607583774250441,
+    "width": 0.08432539682539683,
+    "height": 0.1146384479717813
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "Z30"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oval",
+   "expected": "SYNTHO;230",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say SYNTHO 230, but we couldn't read it clearly. Check it with your pharmacist.",
+    "These short or partial letters only look alike. We need an exact imprint to confirm this pill. Ask your pharmacist.",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.95,
+    "firstImprint": [
+     "Z30"
+    ],
+    "secondImprint": [
+     "230"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.2791005291005291,
+    "y": 0.6331569664902998,
+    "width": 0.07771164021164022,
+    "height": 0.1247795414462081
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "SYNTHO"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oval",
+   "expected": "SYNTHO;230",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This side shows only something that can be on more than one medicine, like a maker's name or number. The other side should say more.",
+    "The letters, color and shape match the FDA record for Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "SYNTHO"
+    ],
+    "secondImprint": [
+     "SYNTHO"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7390873015873016,
+    "y": 0.6529982363315696,
+    "width": 0.09424603174603174,
+    "height": 0.10185185185185185
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "230"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oblong",
+   "expected": "SYNTHO;230",
+   "matched": "Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "230"
+    ],
+    "secondImprint": [
+     "230"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.15476190476190477,
+    "y": 0.8029100529100529,
+    "width": 0.10449735449735449,
+    "height": 0.07716049382716049
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "230"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oblong",
+   "expected": "SYNTHO;230",
+   "matched": "Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Estrogens, esterified (USP) 0.625 mg / methyltestosterone 1.25 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "230"
+    ],
+    "secondImprint": [
+     "230"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.38657407407407407,
+    "y": 0.8077601410934744,
+    "width": 0.09623015873015874,
+    "height": 0.0992063492063492
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "Z30"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "turquoise"
+   ],
+   "shape": "oblong",
+   "expected": "SYNTHO;230",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "This might say SYNTHO 230, but we couldn't read it clearly. Check it with your pharmacist.",
+    "These short or partial letters only look alike. We need an exact imprint to confirm this pill. Ask your pharmacist.",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "Z30"
+    ],
+    "secondImprint": [
+     "230"
+    ]
+   }
+  }
+ ]
+}

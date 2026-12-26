@@ -1,0 +1,71 @@
+{
+ "id": "p115",
+ "sha256": "b9788e21325c4839144ce9156765128f7480188c697602e22758e065d7760437",
+ "seconds": 7.465,
+ "usage": [
+  {
+   "input": 5428,
+   "output": 769
+  }
+ ],
+ "stop": "tool_use",
+ "text": "",
+ "answer": {
+  "pills": [
+   {
+    "x": 0.437,
+    "y": 0.304,
+    "print": "230",
+    "answer": "matches"
+   },
+   {
+    "x": 0.72,
+    "y": 0.29,
+    "print": "230",
+    "answer": "matches"
+   },
+   {
+    "x": 0.865,
+    "y": 0.508,
+    "print": "230",
+    "answer": "matches"
+   },
+   {
+    "x": 0.148,
+    "y": 0.665,
+    "print": "230",
+    "answer": "matches"
+   },
+   {
+    "x": 0.318,
+    "y": 0.695,
+    "print": "SYNTHO",
+    "answer": "matches"
+   },
+   {
+    "x": 0.787,
+    "y": 0.703,
+    "print": "230",
+    "answer": "matches"
+   },
+   {
+    "x": 0.207,
+    "y": 0.839,
+    "print": "230",
+    "answer": "matches"
+   },
+   {
+    "x": 0.434,
+    "y": 0.855,
+    "print": "230",
+    "answer": "matches"
+   },
+   {
+    "x": 0.371,
+    "y": 0.523,
+    "print": "VALTREX 500 mg",
+    "answer": "does_not_match"
+   }
+  ]
+ }
+}

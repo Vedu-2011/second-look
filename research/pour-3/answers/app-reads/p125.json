@@ -1,0 +1,376 @@
+{
+ "sl:read:2b8849a52e34e45d0f3ae55f2fe5521719956c3bed3e91436ad6ac937e805fd4:0": {
+  "imprintSides": [
+   "650"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:2630c7911063c9da14b0c535a131d96ac7ebe28c8bfb0321ae3abc7225c71292:0": {
+  "imprintSides": [
+   "650"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Acetaminophen ER",
+   "strength": "650 mg"
+  }
+ },
+ "sl:read:d5e7ab778917c640a65597426a0c14efe2aaa0842134353e26ac44ab4b3d277b:0": {
+  "imprintSides": [
+   "O-M"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:419bcf57cc8779758468e0062c1f75cf381b1cb3fbf50d6db69ed8aeaed1d5a4:0": {
+  "imprintSides": [
+   "O·M"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:35a7239cdac894b353dc32e1c04dc9bd73c71383e39c3ebd0c74bcbf56793c3f:0": {
+  "imprintSides": [
+   "O-M"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow",
+   "beige"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:61262cfc51f8a50798424b0a8e08e2e67effc7e03f123817c1eaf2ef67afc68a:0": {
+  "imprintSides": [
+   "650"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Methocarbamol",
+   "strength": "650 mg"
+  }
+ },
+ "sl:read:d82a87865c09679ce5894800f6814a6a1a371168abdbb532d29ef60c63667447:0": {
+  "imprintSides": [
+   "650"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Naproxen",
+   "strength": "650 mg"
+  }
+ },
+ "sl:read:e3aa6a790b142aa4708a597f6fc76435d5c2c592ff25f82aedd287ace7aa6e32:0": {
+  "imprintSides": [
+   "650"
+  ],
+  "imprintConfidence": 0.9,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:6c9e090659f9f95927c4a7c65651a7bac9e4e119e5bfb7ec02ae8e99f57cc207:0": {
+  "imprintSides": [
+   "O·M"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:53714128490d4f87678939e76c96053285fe4cdc4e739da22be4728f7bfbdff1:0": {
+  "pills": [
+   {
+    "x": 0.304,
+    "y": 0.139,
+    "imprintSides": [
+     "M-O"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.574,
+    "y": 0.269,
+    "imprintSides": [
+     "M-O"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.765,
+    "y": 0.407,
+    "imprintSides": [
+     "M-O"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.157,
+    "y": 0.386,
+    "imprintSides": [
+     "650"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.294,
+    "y": 0.555,
+    "imprintSides": [
+     "650"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.512,
+    "y": 0.605,
+    "imprintSides": [
+     "650"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.693,
+    "y": 0.638,
+    "imprintSides": [
+     "650"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.806,
+    "y": 0.723,
+    "imprintSides": [
+     "M-O"
+    ],
+    "imprintConfidence": 0.6,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   },
+   {
+    "x": 0.532,
+    "y": 0.837,
+    "imprintSides": [
+     "650"
+    ],
+    "imprintConfidence": 0.85,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.6,
+    "shape": "capsule",
+    "shapeConfidence": 0.85
+   }
+  ]
+ },
+ "sl:read:7d5fa0211df4d8db6d5761e833ec5f016198271a75e0425e0292d73271a06513:0": {
+  "imprintSides": [
+   "O·M"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a91048a449dc808f2efa14785a391e3a149591e019e4993e45a7437c2169bb97:0": {
+  "imprintSides": [
+   "O·M"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:61f0ec84b87ac73e2842ca85b79351e986a3307b936d2213aaa2a11fcf533e96:0": {
+  "imprintSides": [
+   "O-M"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c93707321bafaf796d27091f90a73a0b7eb115b08e34f802a789904b436e6989:0": {
+  "imprintSides": [
+   "O-M"
+  ],
+  "imprintConfidence": 0.75,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oblong",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}

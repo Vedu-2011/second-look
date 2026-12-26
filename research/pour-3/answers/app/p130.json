@@ -1,0 +1,408 @@
+{
+ "id": "p130",
+ "sha256": "762e66bfddf4531c8715ffd23924dc2974c44ce2d961ecb55d282c2bd0c543fe",
+ "seconds": 9.855,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 993,
+   "output": 336,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 236,
+   "output": 343,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 198,
+   "output": 360,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 233,
+   "output": 343,
+   "write": 0,
+   "read": 1302
+  },
+  {
+   "input": 233,
+   "output": 367,
+   "write": 0,
+   "read": 1302
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.4722222222222222,
+    "y": 0.18430335097001763,
+    "width": 0.13128306878306878,
+    "height": 0.07804232804232804
+   },
+   "relativeArea": 0.97,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.3333333333333333,
+    "y": 0.27645502645502645,
+    "width": 0.08928571428571429,
+    "height": 0.1626984126984127
+   },
+   "relativeArea": 0.98,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.12400793650793651,
+    "y": 0.3509700176366843,
+    "width": 0.09292328042328042,
+    "height": 0.16049382716049382
+   },
+   "relativeArea": 0.98,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.38657407407407407,
+    "y": 0.5308641975308642,
+    "width": 0.08432539682539683,
+    "height": 0.1662257495590829
+   },
+   "relativeArea": 0.96,
+   "readAsOne": true
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.5089285714285714,
+    "y": 0.3699294532627866,
+    "width": 0.12301587301587301,
+    "height": 0.11596119929453262
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6547619047619048,
+    "y": 0.3531746031746032,
+    "width": 0.11805555555555555,
+    "height": 0.12610229276895943
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.164021164021164,
+    "y": 0.558641975308642,
+    "width": 0.12433862433862433,
+    "height": 0.11067019400352733
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7156084656084656,
+    "y": 0.7297178130511464,
+    "width": 0.1302910052910053,
+    "height": 0.0873015873015873
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6349206349206349,
+    "y": 0.7962962962962963,
+    "width": 0.06117724867724868,
+    "height": 0.07716049382716049
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "TA90"
+   ],
+   "printConfidence": 0.35,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "expected": "RDY;340",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says TA90)."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": "off-white round vs gray / orange capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.4722222222222222,
+    "y": 0.18430335097001763,
+    "width": 0.13128306878306878,
+    "height": 0.07804232804232804
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "RDY 340"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "red",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": "Amlodipine 5 mg / benazepril hydrochloride 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Amlodipine 5 mg / benazepril hydrochloride 20 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "RDY 340"
+    ],
+    "secondImprint": [
+     "RDY",
+     "340"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3333333333333333,
+    "y": 0.27645502645502645,
+    "width": 0.08928571428571429,
+    "height": 0.1626984126984127
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "RDY 340"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": "Amlodipine 5 mg / benazepril hydrochloride 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Amlodipine 5 mg / benazepril hydrochloride 20 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "RDY 340"
+    ],
+    "secondImprint": [
+     "RDY",
+     "340"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.12400793650793651,
+    "y": 0.3509700176366843,
+    "width": 0.09292328042328042,
+    "height": 0.16049382716049382
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "RDY 340"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": "Amlodipine 5 mg / benazepril hydrochloride 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Amlodipine 5 mg / benazepril hydrochloride 20 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "RDY 340"
+    ],
+    "secondImprint": [
+     "RDY",
+     "340"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.38657407407407407,
+    "y": 0.5308641975308642,
+    "width": 0.08432539682539683,
+    "height": 0.1662257495590829
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "RDY 340"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "RDY;340",
+   "matched": "Amlodipine 5 mg / benazepril hydrochloride 20 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Amlodipine 5 mg / benazepril hydrochloride 20 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "RDY 340"
+    ],
+    "secondImprint": [
+     "RDY",
+     "340"
+    ]
+   }
+  }
+ ]
+}

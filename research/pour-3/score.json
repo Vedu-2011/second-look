@@ -1,0 +1,1930 @@
+{
+ "pours": 30,
+ "rows": {
+  "app": [
+   {
+    "name": "Wrong pill ringed red",
+    "range": {
+     "k": 5,
+     "n": 18,
+     "rate": 0.2777777777777778,
+     "low": 0.1249975330046966,
+     "high": 0.5087265674100965
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "low": 0,
+     "high": 0.17587922593328437
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill \"can't tell\"",
+    "range": {
+     "k": 12,
+     "n": 18,
+     "rate": 0.6666666666666666,
+     "low": 0.43749467125120434,
+     "high": 0.8372122534377008
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill never read or found",
+    "range": {
+     "k": 1,
+     "n": 18,
+     "rate": 0.05555555555555555,
+     "low": 0.009875190868776945,
+     "high": 0.2575730099608091
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill ringed red",
+    "range": {
+     "k": 3,
+     "n": 9,
+     "rate": 0.3333333333333333,
+     "low": 0.12058381743407343,
+     "high": 0.6457978664749412
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill ringed red",
+    "range": {
+     "k": 2,
+     "n": 9,
+     "rate": 0.2222222222222222,
+     "low": 0.06322510654056962,
+     "high": 0.5474110333077882
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Right pills falsely ringed red",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 9,
+     "n": 252,
+     "rate": 0.03571428571428571,
+     "low": 0.00796812749003984,
+     "high": 0.07058823529411765
+    }
+   },
+   {
+    "name": "Right pills \"can't tell\"",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 166,
+     "n": 252,
+     "rate": 0.6587301587301587,
+     "low": 0.5335968379446641,
+     "high": 0.7768924302788844
+    }
+   },
+   {
+    "name": "Right pills called fine",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 77,
+     "n": 252,
+     "rate": 0.3055555555555556,
+     "low": 0.18503937007874016,
+     "high": 0.4365079365079365
+    }
+   },
+   {
+    "name": "Right pills never read or found",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 0,
+     "n": 252,
+     "rate": 0,
+     "low": 0,
+     "high": 0.11351339476145206
+    }
+   },
+   {
+    "name": "Pours with the right pill count",
+    "range": {
+     "k": 29,
+     "n": 30,
+     "rate": 0.9666666666666667,
+     "low": 0.8332960885388428,
+     "high": 0.9940914096838022
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pour: at least one red mark anywhere",
+    "range": {
+     "k": 5,
+     "n": 18,
+     "rate": 0.2777777777777778,
+     "low": 0.1249975330046966,
+     "high": 0.5087265674100965
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Clean pour: at least one red mark (false alarm)",
+    "range": {
+     "k": 4,
+     "n": 12,
+     "rate": 0.3333333333333333,
+     "low": 0.13812009012485985,
+     "high": 0.6093779130595061
+    },
+    "method": "Wilson"
+   }
+  ],
+  "plain": [
+   {
+    "name": "Wrong pill ringed red",
+    "range": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "low": 0.8241207740667156,
+     "high": 1
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "low": 0,
+     "high": 0.17587922593328437
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill \"can't tell\"",
+    "range": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "low": 0,
+     "high": 0.17587922593328437
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill never read or found",
+    "range": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "low": 0,
+     "high": 0.17587922593328437
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill ringed red",
+    "range": {
+     "k": 9,
+     "n": 9,
+     "rate": 1,
+     "low": 0.700854948272956,
+     "high": 1
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill ringed red",
+    "range": {
+     "k": 9,
+     "n": 9,
+     "rate": 1,
+     "low": 0.700854948272956,
+     "high": 1
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Right pills falsely ringed red",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 0,
+     "n": 252,
+     "rate": 0,
+     "low": 0,
+     "high": 0.11351339476145206
+    }
+   },
+   {
+    "name": "Right pills \"can't tell\"",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 94,
+     "n": 252,
+     "rate": 0.373015873015873,
+     "low": 0.27091633466135456,
+     "high": 0.4782608695652174
+    }
+   },
+   {
+    "name": "Right pills called fine",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 158,
+     "n": 252,
+     "rate": 0.626984126984127,
+     "low": 0.5217391304347826,
+     "high": 0.7290836653386454
+    }
+   },
+   {
+    "name": "Right pills never read or found",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 0,
+     "n": 252,
+     "rate": 0,
+     "low": 0,
+     "high": 0.11351339476145206
+    }
+   },
+   {
+    "name": "Pours with the right pill count",
+    "range": {
+     "k": 30,
+     "n": 30,
+     "rate": 1,
+     "low": 0.886486605238548,
+     "high": 1
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pour: at least one red mark anywhere",
+    "range": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "low": 0.8241207740667156,
+     "high": 1
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Clean pour: at least one red mark (false alarm)",
+    "range": {
+     "k": 0,
+     "n": 12,
+     "rate": 0,
+     "low": 0,
+     "high": 0.2424940095530979
+    },
+    "method": "Wilson"
+   }
+  ]
+ },
+ "cost": {
+  "app": {
+   "timedPours": 24,
+   "secondsMiddle": 12.357,
+   "seconds95": 32.721,
+   "usdMiddle": 0.0771629,
+   "usd95": 0.16579259999999998,
+   "usdTotal": 2.7769289
+  },
+  "plain": {
+   "timedPours": 30,
+   "secondsMiddle": 6.22,
+   "seconds95": 7.487,
+   "usdMiddle": 0.018338,
+   "usd95": 0.019254,
+   "usdTotal": 0.540806
+  }
+ },
+ "spend": {
+  "settledUsd": 3.3177349000000014,
+  "unreported": 14,
+  "boundUsd": 3.6602051000000015
+ },
+ "after": {
+  "redOrLooksDifferent": [
+   {
+    "name": "Wrong pill ringed red",
+    "range": {
+     "k": 16,
+     "n": 18,
+     "rate": 0.8888888888888888,
+     "low": 0.6720023466389031,
+     "high": 0.9689804776352089
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "low": 0,
+     "high": 0.17587922593328437
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill \"can't tell\"",
+    "range": {
+     "k": 1,
+     "n": 18,
+     "rate": 0.05555555555555555,
+     "low": 0.009875190868776945,
+     "high": 0.2575730099608091
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill never read or found",
+    "range": {
+     "k": 1,
+     "n": 18,
+     "rate": 0.05555555555555555,
+     "low": 0.009875190868776945,
+     "high": 0.2575730099608091
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill ringed red",
+    "range": {
+     "k": 9,
+     "n": 9,
+     "rate": 1,
+     "low": 0.700854948272956,
+     "high": 1
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill ringed red",
+    "range": {
+     "k": 7,
+     "n": 9,
+     "rate": 0.7777777777777778,
+     "low": 0.45258896669221177,
+     "high": 0.9367748934594302
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Right pills falsely ringed red",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 11,
+     "n": 252,
+     "rate": 0.04365079365079365,
+     "low": 0.011857707509881422,
+     "high": 0.08300395256916997
+    }
+   },
+   {
+    "name": "Right pills \"can't tell\"",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 164,
+     "n": 252,
+     "rate": 0.6507936507936508,
+     "low": 0.5294117647058824,
+     "high": 0.768
+    }
+   },
+   {
+    "name": "Right pills called fine",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 77,
+     "n": 252,
+     "rate": 0.3055555555555556,
+     "low": 0.18503937007874016,
+     "high": 0.4365079365079365
+    }
+   },
+   {
+    "name": "Right pills never read or found",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 0,
+     "n": 252,
+     "rate": 0,
+     "low": 0,
+     "high": 0.11351339476145206
+    }
+   },
+   {
+    "name": "Pours with the right pill count",
+    "range": {
+     "k": 29,
+     "n": 30,
+     "rate": 0.9666666666666667,
+     "low": 0.8332960885388428,
+     "high": 0.9940914096838022
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pour: at least one red mark anywhere",
+    "range": {
+     "k": 16,
+     "n": 18,
+     "rate": 0.8888888888888888,
+     "low": 0.6720023466389031,
+     "high": 0.9689804776352089
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Clean pour: at least one red mark (false alarm)",
+    "range": {
+     "k": 4,
+     "n": 12,
+     "rate": 0.3333333333333333,
+     "low": 0.13812009012485985,
+     "high": 0.6093779130595061
+    },
+    "method": "Wilson"
+   }
+  ],
+  "cantTellAndNoPrintSeen": [
+   {
+    "name": "Wrong pill ringed red",
+    "range": {
+     "k": 6,
+     "n": 18,
+     "rate": 0.3333333333333333,
+     "low": 0.16278774656229913,
+     "high": 0.5625053287487956
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "low": 0,
+     "high": 0.17587922593328437
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill \"can't tell\"",
+    "range": {
+     "k": 11,
+     "n": 18,
+     "rate": 0.6111111111111112,
+     "low": 0.38619041442114627,
+     "high": 0.7969475353714572
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pill never read or found",
+    "range": {
+     "k": 1,
+     "n": 18,
+     "rate": 0.05555555555555555,
+     "low": 0.009875190868776945,
+     "high": 0.2575730099608091
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill ringed red",
+    "range": {
+     "k": 4,
+     "n": 9,
+     "rate": 0.4444444444444444,
+     "low": 0.18877851977054566,
+     "high": 0.7333487081991259
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Look-alike wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill ringed red",
+    "range": {
+     "k": 2,
+     "n": 9,
+     "rate": 0.2222222222222222,
+     "low": 0.06322510654056962,
+     "high": 0.5474110333077882
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Different-looking wrong pill called fine",
+    "range": {
+     "k": 0,
+     "n": 9,
+     "rate": 0,
+     "low": 0,
+     "high": 0.299145051727044
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Right pills falsely ringed red",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 82,
+     "n": 252,
+     "rate": 0.3253968253968254,
+     "low": 0.21653543307086615,
+     "high": 0.4392156862745098
+    }
+   },
+   {
+    "name": "Right pills \"can't tell\"",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 170,
+     "n": 252,
+     "rate": 0.6746031746031746,
+     "low": 0.5607843137254902,
+     "high": 0.7834645669291339
+    }
+   },
+   {
+    "name": "Right pills called fine",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 0,
+     "n": 252,
+     "rate": 0,
+     "low": 0,
+     "high": 0.11351339476145206
+    }
+   },
+   {
+    "name": "Right pills never read or found",
+    "method": "redrawn by pour",
+    "range": {
+     "k": 0,
+     "n": 252,
+     "rate": 0,
+     "low": 0,
+     "high": 0.11351339476145206
+    }
+   },
+   {
+    "name": "Pours with the right pill count",
+    "range": {
+     "k": 29,
+     "n": 30,
+     "rate": 0.9666666666666667,
+     "low": 0.8332960885388428,
+     "high": 0.9940914096838022
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Wrong pour: at least one red mark anywhere",
+    "range": {
+     "k": 15,
+     "n": 18,
+     "rate": 0.8333333333333334,
+     "low": 0.6077796169796655,
+     "high": 0.9416342323981449
+    },
+    "method": "Wilson"
+   },
+   {
+    "name": "Clean pour: at least one red mark (false alarm)",
+    "range": {
+     "k": 5,
+     "n": 12,
+     "rate": 0.4166666666666667,
+     "low": 0.1932603124346072,
+     "high": 0.6804886891575758
+    },
+    "method": "Wilson"
+   }
+  ]
+ },
+ "perPour": [
+  {
+   "id": "p101",
+   "kind": "different",
+   "wrong": 0,
+   "app": {
+    "id": "p101",
+    "told": [
+     "red",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": null,
+    "usd": 0.005626
+   },
+   "plain": {
+    "id": "p101",
+    "listed": 9,
+    "seconds": 3.669,
+    "usd": 0.014158,
+    "told": [
+     "red",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p102",
+   "kind": "alike",
+   "wrong": 1,
+   "app": {
+    "id": "p102",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 12.357,
+    "usd": 0.06931
+   },
+   "plain": {
+    "id": "p102",
+    "listed": 9,
+    "seconds": 7.496,
+    "usd": 0.018876,
+    "told": [
+     "cantTell",
+     "red",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p103",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p103",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 29.24,
+    "usd": 0.12738
+   },
+   "plain": {
+    "id": "p103",
+    "listed": 9,
+    "seconds": 6.862,
+    "usd": 0.01841,
+    "told": [
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p104",
+   "kind": "alike",
+   "wrong": 7,
+   "app": {
+    "id": "p104",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 32.721,
+    "usd": 0.119758
+   },
+   "plain": {
+    "id": "p104",
+    "listed": 9,
+    "seconds": 6.483,
+    "usd": 0.018338,
+    "told": [
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "red",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p105",
+   "kind": "alike",
+   "wrong": 0,
+   "app": {
+    "id": "p105",
+    "told": [
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 11.731,
+    "usd": 0.07277
+   },
+   "plain": {
+    "id": "p105",
+    "listed": 9,
+    "seconds": 5.606,
+    "usd": 0.017752,
+    "told": [
+     "red",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p106",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p106",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 12.065,
+    "usd": 0.073916
+   },
+   "plain": {
+    "id": "p106",
+    "listed": 9,
+    "seconds": 5.532,
+    "usd": 0.017354,
+    "told": [
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p107",
+   "kind": "different",
+   "wrong": 2,
+   "app": {
+    "id": "p107",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 29.244,
+    "usd": 0.154424
+   },
+   "plain": {
+    "id": "p107",
+    "listed": 9,
+    "seconds": 7.064,
+    "usd": 0.019254,
+    "told": [
+     "fine",
+     "fine",
+     "red",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p108",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p108",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "red",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": null,
+    "usd": 0.066064
+   },
+   "plain": {
+    "id": "p108",
+    "listed": 9,
+    "seconds": 6.289,
+    "usd": 0.018386,
+    "told": [
+     "fine",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p109",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p109",
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 7.627,
+    "usd": 0.06724
+   },
+   "plain": {
+    "id": "p109",
+    "listed": 9,
+    "seconds": 3.191,
+    "usd": 0.01423,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p110",
+   "kind": "different",
+   "wrong": 4,
+   "app": {
+    "id": "p110",
+    "told": [
+     "cantTell",
+     "red",
+     "cantTell",
+     "cantTell",
+     "red",
+     "cantTell",
+     "red",
+     "cantTell",
+     "red"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 9.805,
+    "usd": 0.07135999999999999
+   },
+   "plain": {
+    "id": "p110",
+    "listed": 9,
+    "seconds": 5.817,
+    "usd": 0.018158,
+    "told": [
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "red",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p111",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p111",
+    "told": [
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 14.423,
+    "usd": 0.07814199999999999
+   },
+   "plain": {
+    "id": "p111",
+    "listed": 9,
+    "seconds": 5.395,
+    "usd": 0.01713,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p112",
+   "kind": "alike",
+   "wrong": 6,
+   "app": {
+    "id": "p112",
+    "told": [
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "red",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 14.282,
+    "usd": 0.08252599999999999
+   },
+   "plain": {
+    "id": "p112",
+    "listed": 9,
+    "seconds": 6.212,
+    "usd": 0.01839,
+    "told": [
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "red",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p113",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p113",
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 13.296,
+    "usd": 0.063336
+   },
+   "plain": {
+    "id": "p113",
+    "listed": 9,
+    "seconds": 7.457,
+    "usd": 0.01878,
+    "told": [
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p114",
+   "kind": "alike",
+   "wrong": 2,
+   "app": {
+    "id": "p114",
+    "told": [
+     "fine",
+     "fine",
+     "cantTell",
+     "fine",
+     "fine",
+     "cantTell",
+     "fine",
+     "fine",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": null,
+    "usd": 0.041252
+   },
+   "plain": {
+    "id": "p114",
+    "listed": 9,
+    "seconds": 7.487,
+    "usd": 0.019496,
+    "told": [
+     "fine",
+     "fine",
+     "red",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p115",
+   "kind": "alike",
+   "wrong": 5,
+   "app": {
+    "id": "p115",
+    "told": [
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "red",
+     "cantTell",
+     "cantTell",
+     "fine"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 11.944,
+    "usd": 0.087674
+   },
+   "plain": {
+    "id": "p115",
+    "listed": 9,
+    "seconds": 7.465,
+    "usd": 0.018546,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "red",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p116",
+   "kind": "different",
+   "wrong": 3,
+   "app": {
+    "id": "p116",
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "missed",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "listed": 8,
+    "extraRed": 0,
+    "seconds": 7.779,
+    "usd": 0.061744
+   },
+   "plain": {
+    "id": "p116",
+    "listed": 9,
+    "seconds": 5.6,
+    "usd": 0.017624,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "red",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p117",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p117",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 16.105,
+    "usd": 0.087612
+   },
+   "plain": {
+    "id": "p117",
+    "listed": 9,
+    "seconds": 5.546,
+    "usd": 0.017806,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p118",
+   "kind": "different",
+   "wrong": 7,
+   "app": {
+    "id": "p118",
+    "told": [
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 19.537,
+    "usd": 0.07567600000000001
+   },
+   "plain": {
+    "id": "p118",
+    "listed": 9,
+    "seconds": 6.329,
+    "usd": 0.01828,
+    "told": [
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "red",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p119",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p119",
+    "told": [
+     "cantTell",
+     "red",
+     "cantTell",
+     "red",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": null,
+    "usd": 0.034466
+   },
+   "plain": {
+    "id": "p119",
+    "listed": 9,
+    "seconds": 6.636,
+    "usd": 0.018624,
+    "told": [
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "fine",
+     "fine",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p120",
+   "kind": "different",
+   "wrong": 7,
+   "app": {
+    "id": "p120",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 8.441,
+    "usd": 0.06627
+   },
+   "plain": {
+    "id": "p120",
+    "listed": 9,
+    "seconds": 5.804,
+    "usd": 0.018356,
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "fine",
+     "red",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p121",
+   "kind": "alike",
+   "wrong": 0,
+   "app": {
+    "id": "p121",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 10.131,
+    "usd": 0.06897000000000002
+   },
+   "plain": {
+    "id": "p121",
+    "listed": 9,
+    "seconds": 6.416,
+    "usd": 0.01858,
+    "told": [
+     "red",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p122",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p122",
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 14.913,
+    "usd": 0.08554
+   },
+   "plain": {
+    "id": "p122",
+    "listed": 9,
+    "seconds": 5.786,
+    "usd": 0.017942,
+    "told": [
+     "fine",
+     "fine",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p123",
+   "kind": "alike",
+   "wrong": 4,
+   "app": {
+    "id": "p123",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 11.3,
+    "usd": 0.07008
+   },
+   "plain": {
+    "id": "p123",
+    "listed": 9,
+    "seconds": 7.319,
+    "usd": 0.018976,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "red",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p124",
+   "kind": "different",
+   "wrong": 0,
+   "app": {
+    "id": "p124",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": null,
+    "usd": 0.08669999999999999
+   },
+   "plain": {
+    "id": "p124",
+    "listed": 9,
+    "seconds": 6.244,
+    "usd": 0.018148,
+    "told": [
+     "red",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p125",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p125",
+    "told": [
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 26.323,
+    "usd": 0.127204
+   },
+   "plain": {
+    "id": "p125",
+    "listed": 9,
+    "seconds": 6.22,
+    "usd": 0.018716,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p126",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p126",
+    "told": [
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "red",
+     "red",
+     "fine",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 11.738,
+    "usd": 0.07156
+   },
+   "plain": {
+    "id": "p126",
+    "listed": 9,
+    "seconds": 6.21,
+    "usd": 0.018376,
+    "told": [
+     "cantTell",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p127",
+   "kind": "different",
+   "wrong": 4,
+   "app": {
+    "id": "p127",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 9.188,
+    "usd": 0.07338
+   },
+   "plain": {
+    "id": "p127",
+    "listed": 9,
+    "seconds": 5.883,
+    "usd": 0.017478,
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "red",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p128",
+   "kind": "alike",
+   "wrong": 5,
+   "app": {
+    "id": "p128",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "red",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 44.325,
+    "usd": 0.193456
+   },
+   "plain": {
+    "id": "p128",
+    "listed": 9,
+    "seconds": 6.037,
+    "usd": 0.017812,
+    "told": [
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "fine",
+     "red",
+     "fine",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p129",
+   "kind": "none",
+   "wrong": -1,
+   "app": {
+    "id": "p129",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "red",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": 12.413,
+    "usd": 0.057372000000000006
+   },
+   "plain": {
+    "id": "p129",
+    "listed": 9,
+    "seconds": 6.296,
+    "usd": 0.01856,
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  },
+  {
+   "id": "p130",
+   "kind": "different",
+   "wrong": 6,
+   "app": {
+    "id": "p130",
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "cantTell",
+     "cantTell",
+     "fine"
+    ],
+    "listed": 9,
+    "extraRed": 0,
+    "seconds": null,
+    "usd": 0.021276
+   },
+   "plain": {
+    "id": "p130",
+    "listed": 9,
+    "seconds": 6.401,
+    "usd": 0.01827,
+    "told": [
+     "cantTell",
+     "cantTell",
+     "fine",
+     "fine",
+     "fine",
+     "cantTell",
+     "red",
+     "cantTell",
+     "fine"
+    ],
+    "extraRed": 0
+   }
+  }
+ ]
+}

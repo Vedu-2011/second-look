@@ -1,0 +1,319 @@
+{
+ "id": "p101",
+ "sha256": "fd6d2fce50548720f5ae5ab94628043f8f83b64275551935ca69a5ee5012fbb3",
+ "seconds": 5.618,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 993,
+   "output": 364,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.08498677248677249,
+    "y": 0.2830687830687831,
+    "width": 0.05026455026455026,
+    "height": 0.12918871252204586
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "RP5"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Fluconazole 200 mg the FDA lists has \"RP5\" on it. We checked 53 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "RP5"
+    ],
+    "secondImprint": [
+     "RP5"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.3306878306878307,
+    "y": 0.24514991181657847,
+    "width": 0.07605820105820106,
+    "height": 0.10934744268077601
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "FLZ 200"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "pink"
+   ],
+   "shape": "trapezoid",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters, color and shape match the FDA record for Fluconazole 200 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.44477513227513227,
+    "y": 0.3029100529100529,
+    "width": 0.06944444444444445,
+    "height": 0.10934744268077601
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "pink"
+   ],
+   "shape": "rounded rectangle",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.1875,
+    "y": 0.3584656084656085,
+    "width": 0.08167989417989419,
+    "height": 0.09523809523809523
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "pink"
+   ],
+   "shape": "rounded trapezoid",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.771494708994709,
+    "y": 0.4021164021164021,
+    "width": 0.07936507936507936,
+    "height": 0.10802469135802469
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "red",
+    "pink"
+   ],
+   "shape": "rounded rectangle",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.5806878306878307,
+    "y": 0.5343915343915344,
+    "width": 0.08366402116402116,
+    "height": 0.08465608465608465
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "pink"
+   ],
+   "shape": "rounded trapezoid",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.39384920634920634,
+    "y": 0.6018518518518519,
+    "width": 0.082010582010582,
+    "height": 0.10052910052910052
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "FLZ 200"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "pink"
+   ],
+   "shape": "trapezoid",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters, color and shape match the FDA record for Fluconazole 200 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.7999338624338624,
+    "y": 0.6507936507936508,
+    "width": 0.07605820105820106,
+    "height": 0.10934744268077601
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "red",
+    "pink"
+   ],
+   "shape": "rounded square",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.2814153439153439,
+    "y": 0.7151675485008818,
+    "width": 0.08134920634920635,
+    "height": 0.10493827160493827
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "FLZ200"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "pink"
+   ],
+   "shape": "rectangle",
+   "expected": "FLZ;200",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "In the whole photo this pill looked like another color or shape than the FDA record says, so we can't be sure of it.",
+    "The letters match Fluconazole 200 mg, but the shape doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "pink rectangle vs pink trapezoid",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "FLZ200"
+    ],
+    "secondImprint": [
+     "FLZ200"
+    ]
+   }
+  }
+ ]
+}

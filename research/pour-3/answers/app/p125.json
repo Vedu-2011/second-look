@@ -1,0 +1,477 @@
+{
+ "id": "p125",
+ "sha256": "3ae0428c4d078838a62112e436c414eaaf992e188163128e9fe664e9fa51591e",
+ "seconds": 26.323,
+ "resumed": false,
+ "usage": [
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 361,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 514,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 595,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 625,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 359,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 357,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 335,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 528,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 4833,
+   "output": 1957,
+   "write": 0,
+   "read": 1174
+  },
+  {
+   "input": 993,
+   "output": 572,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 591,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 952,
+   "write": 0,
+   "read": 1377
+  },
+  {
+   "input": 993,
+   "output": 1091,
+   "write": 0,
+   "read": 1377
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "UNSURE",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.27314814814814814,
+    "y": 0.06657848324514991,
+    "width": 0.056878306878306875,
+    "height": 0.1349206349206349
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "O-M"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says O-M).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "O-M"
+    ],
+    "secondImprint": [
+     "O-M"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5357142857142857,
+    "y": 0.19753086419753085,
+    "width": 0.07936507936507936,
+    "height": 0.12257495590828923
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "O-M"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says O-M).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "O-M"
+    ],
+    "secondImprint": [
+     "O·M"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.10582010582010581,
+    "y": 0.3430335097001764,
+    "width": 0.10449735449735449,
+    "height": 0.06481481481481481
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "650"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": "Acetaminophen 325 mg / tramadol hydrochloride 37.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ultracet (acetaminophen 325 mg / tramadol hydrochloride 37.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "650"
+    ],
+    "secondImprint": [
+     "650"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.7265211640211641,
+    "y": 0.32760141093474426,
+    "width": 0.0710978835978836,
+    "height": 0.1283068783068783
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "O·M"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says O·M).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "O·M"
+    ],
+    "secondImprint": [
+     "O·M"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.24305555555555555,
+    "y": 0.4929453262786596,
+    "width": 0.10119047619047619,
+    "height": 0.08068783068783068
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "650"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": "Acetaminophen 325 mg / tramadol hydrochloride 37.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ultracet (acetaminophen 325 mg / tramadol hydrochloride 37.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "650"
+    ],
+    "secondImprint": [
+     "650"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.46164021164021163,
+    "y": 0.5440917107583775,
+    "width": 0.10185185185185185,
+    "height": 0.07275132275132275
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "650"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": "Acetaminophen 325 mg / tramadol hydrochloride 37.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ultracet (acetaminophen 325 mg / tramadol hydrochloride 37.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "650"
+    ],
+    "secondImprint": [
+     "650"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6656746031746031,
+    "y": 0.5454144620811288,
+    "width": 0.05026455026455026,
+    "height": 0.13932980599647266
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "650"
+   ],
+   "printConfidence": 0.95,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": "Acetaminophen 325 mg / tramadol hydrochloride 37.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ultracet (acetaminophen 325 mg / tramadol hydrochloride 37.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.95,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "650"
+    ],
+    "secondImprint": [
+     "650"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.7847222222222222,
+    "y": 0.6274250440917107,
+    "width": 0.046957671957671955,
+    "height": 0.13932980599647266
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "O·M"
+   ],
+   "printConfidence": 0.69,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says O·M).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "O·M"
+    ],
+    "secondImprint": [
+     "O-M"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.48148148148148145,
+    "y": 0.7707231040564374,
+    "width": 0.10119047619047619,
+    "height": 0.07716049382716049
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "650"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "O-M;650",
+   "matched": "Acetaminophen 325 mg / tramadol hydrochloride 37.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Ultracet (acetaminophen 325 mg / tramadol hydrochloride 37.5 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "650"
+    ],
+    "secondImprint": [
+     "650"
+    ]
+   }
+  }
+ ]
+}

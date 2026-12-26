@@ -1,0 +1,285 @@
+{
+ "sl:read:f3e3ba80223fbb60fc26ff219e422a8e12c96ee96650096ecb5222e9779fabfa:0": {
+  "imprintSides": [
+   "4222"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:bcc94caaefb2c972ac728f64acde1d2c1c161a9858328bb34454d7bffab15077:0": {
+  "imprintSides": [
+   "2.5/1000"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "saxagliptin and metformin",
+   "strength": "2.5 mg/1000 mg"
+  }
+ },
+ "sl:read:848deff5c40b262722efebeecb1e4974cb39aea39bd37444d666ed5bffde14e4:0": {
+  "imprintSides": [
+   "4222"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:45597521b895a856f9244652866863c8327a3b6da4fb62beefd9c27ba0cf35e8:0": {
+  "imprintSides": [
+   "2.5/1000"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Saxagliptin and metformin"
+  }
+ },
+ "sl:read:2360df85fb6e0f81e4312298c3bf49bac5447f8891ca471abd94414e613fdfc2:0": {
+  "imprintSides": [
+   "2.5/1000"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "saxagliptin and metformin",
+   "strength": "2.5 mg/1000 mg"
+  }
+ },
+ "sl:read:f4a06aab33c412d2360ca0a122c817b753194a9dc5b2b67136944f090d5b17fd:0": {
+  "pills": [
+   {
+    "x": 0.35,
+    "y": 0.268,
+    "imprintSides": [
+     "2.5/1000"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.627,
+    "y": 0.325,
+    "imprintSides": [
+     "2.5/1000"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.783,
+    "y": 0.457,
+    "imprintSides": [
+     "4222"
+    ],
+    "imprintConfidence": 0.92,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.152,
+    "y": 0.5,
+    "imprintSides": [
+     "2.5/1000"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.352,
+    "y": 0.552,
+    "imprintSides": [
+     "4222"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.168,
+    "y": 0.727,
+    "imprintSides": [
+     "2.5/1000"
+    ],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.439,
+    "y": 0.825,
+    "imprintSides": [
+     "4222"
+    ],
+    "imprintConfidence": 0.92,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.673,
+    "y": 0.81,
+    "imprintSides": [
+     "4222"
+    ],
+    "imprintConfidence": 0.92,
+    "colors": [
+     "yellow"
+    ],
+    "colorConfidence": 0.85,
+    "shape": "oval",
+    "shapeConfidence": 0.9
+   },
+   {
+    "x": 0.9,
+    "y": 0.125,
+    "imprintSides": [],
+    "imprintConfidence": 0.9,
+    "colors": [
+     "brown"
+    ],
+    "colorConfidence": 0.8,
+    "shape": "round",
+    "shapeConfidence": 0.9
+   }
+  ]
+ },
+ "sl:read:ba690282f8351e95311b86f047008e860b0bbb53bd3f53c4cedb9784ff60c613:0": {
+  "imprintSides": [
+   "2.5/1000"
+  ],
+  "imprintConfidence": 0.95,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Janumet",
+   "strength": "2.5 mg/1000 mg"
+  }
+ },
+ "sl:read:b42a3aae379c3e031a8b88d07abd1d254f584603e6381357c7b5fd693a8d1b8d:0": {
+  "imprintSides": [
+   "4222"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d9fb59d66bb8c42974b0eaf997fefdc2953ed9a35953d9c5d061f01737ba9c5a:0": {
+  "imprintSides": [
+   "4222"
+  ],
+  "imprintConfidence": 0.93,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ }
+}
