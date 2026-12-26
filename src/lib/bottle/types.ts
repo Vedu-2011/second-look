@@ -39,7 +39,7 @@ export type BottlePill = {
   openPrint?: true;
   /** Red because the AI picked this pill out of the photo, not because we read a print. */
   aiFlag?: true;
-  /** We read a print that isn't the label's, and only the AI's "matches" keeps it from being red. No later photo makes it fine. */
+  /** Held at "can't tell" because the AI's answer and our reading speak against each other. No later photo makes it fine. */
   softened?: true;
   /** Blank face up, label medicine has writing, and it looks like the imprint-confirmed pills. Not confirmed. */
   faceDown?: boolean;
@@ -72,7 +72,7 @@ export type BottleDecision = {
 /**
  * `red`: a pill there did not match. `question`: a print or a look there is unexplained; `pills` must all match to close it.
  * `unread`: a pill there was never confirmed; a photo with at least `pills` pills must come out fine to close it.
- * `held`: a red there was softened to "can't tell"; no later photo closes that, only a new check.
+ * `held`: a pill there was held at "can't tell" against something that spoke for red; no later photo closes that, only a new check.
  */
 export type EarlierPhoto = { red: boolean; question: boolean; unread?: true; held?: true; pills: number };
 export type BottleResult = {

@@ -4,8 +4,8 @@ import { oddOnesOut } from './lookalike';
 import { hasStrangeMark, pointDiffers } from './print-proof';
 import type { BottleClump, BottlePill } from './types';
 
-/** Appearance support, never a new engine MATCH. All references must be current imprint confirmations. */
-export function applyConsensus(input: readonly BottlePill[], clumps: readonly BottleClump[] = [], unresolved = 0): BottlePill[] {
+/** Appearance support, never a new engine MATCH. All references must be current imprint confirmations. `unchecked`: numbers of pills a look at the whole photo gave no answer for. */
+export function applyConsensus(input: readonly BottlePill[], clumps: readonly BottleClump[] = [], unresolved = 0, unchecked: ReadonlySet<number> = new Set()): BottlePill[] {
   const pills = input.map(p => { const { consensus: _old, ...rest } = p; void _old; return rest as BottlePill; });
   if (clumps.some(c => !c.readAsOne) || unresolved || pills.some(p => p.result.verdict === 'MISMATCH' || p.softened || p.odd || p.appearanceWarning)) return pills;
   if (pills.some(p => !p.features)) return pills;
@@ -28,7 +28,7 @@ export function applyConsensus(input: readonly BottlePill[], clumps: readonly Bo
   const otherNumber = ({ result: { pill } }: BottlePill): boolean => pointDiffers(raw, title, pill.imprintSides) || hasStrangeMark(raw, pill.imprintSides);
   if (pills.some(p => p.doubleRead?.agreed === false || !consistent(p) || otherNumber(p))) return pills;
   for (const p of pills) {
-    if (p.carried || p.openPrint || isConfirmed(p) || p.result.verdict !== 'UNSURE' || p.result.pill.pillVisible === false || p.result.pill.multiplePills) continue;
+    if (p.carried || p.openPrint || unchecked.has(p.number) || isConfirmed(p) || p.result.verdict !== 'UNSURE' || p.result.pill.pillVisible === false || p.result.pill.multiplePills) continue;
     p.consensus = { confirmedNumbers: confirmed.map(c => c.number), partialConsistent: tokenizeImprint(p.result.pill.imprintSides).length > 0 };
   }
   return pills;

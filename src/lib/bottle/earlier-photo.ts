@@ -2,7 +2,7 @@
 // up, or outside the picture), so it may never quietly undo a red or an open question. A red stays red until a new check.
 // A pill nobody could read isn't forgotten either: a later photo must show at least as many pills before it can be fine.
 // An open question closes only when every pill, and at least as many as before, shows the label's own print.
-// A red that was only softened to "can't tell" never closes: that takes a new check.
+// A pill held at "can't tell" by the AI's answer never closes: that takes a new check.
 // This can only ever take a green answer away.
 import type { PillReading } from "@/lib/verdict-engine";
 import { isConfirmed } from "./decide-bottle";

@@ -88,6 +88,10 @@ export type AiPillGroupReading = z.infer<typeof pillGroupReadingSchema>;
 // Bottle mode: one reading per pill in the whole photo (prompt photo-v1). x and y are fractions of the photo. Some
 // answers stretch one axis past 1; the pairing step undoes that, so a point a little outside is not an error here.
 const photoPoint = z.number().min(0).max(2);
+/** Far more pills than one photo can hold. A longer list is cut here. */
+export const MAX_ON_PHOTO = 200;
+/** Part of the answer couldn't be read (src/lib/ai/salvage.ts), so what it doesn't say proves nothing. */
+const lost = z.literal(true).optional();
 export const photoReadingSchema = z.object({
   pills: z.array(z.object({
     x: photoPoint, y: photoPoint,
@@ -97,12 +101,14 @@ export const photoReadingSchema = z.object({
     colorConfidence: confidence,
     shape: z.string().trim().max(30),
     shapeConfidence: confidence,
-  })).max(40),
+  })).max(MAX_ON_PHOTO),
+  lost,
 });
 export type AiPhotoReading = z.infer<typeof photoReadingSchema>;
 
 // Bottle mode: which pills the AI says don't belong to the label's medicine (prompt plain-v1).
 export const flagsSchema = z.object({
-  pills: z.array(z.object({ x: photoPoint, y: photoPoint, print: z.string().trim().max(80).default(""), answer: z.enum(["does_not_match", "matches", "cant_tell"]) })).max(40),
+  pills: z.array(z.object({ x: photoPoint, y: photoPoint, print: z.string().trim().max(80).default(""), answer: z.enum(["does_not_match", "matches", "cant_tell"]) })).max(MAX_ON_PHOTO),
+  lost,
 });
 export type AiFlags = z.infer<typeof flagsSchema>;

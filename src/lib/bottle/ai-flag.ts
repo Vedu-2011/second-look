@@ -5,11 +5,14 @@ import type { ImageInput, ReadOptions } from "@/lib/ai/client";
 import { DEFAULT_VISION_MODEL } from "@/lib/ai/client";
 import type { FlagLabel } from "@/lib/ai/prompts/flag-pills";
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
+import { isNoPrint } from "@/lib/ai/clean-pill";
 import { tokenizeImprint } from "@/lib/match/imprint";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
+import { isConfirmed } from "./decide-bottle";
 import { differencesFrom, FLOORS, referenceOf } from "./lookalike";
+import { productsIn } from "./look-differs";
 import { pairPhotoReadings, photoImage, placeReadings } from "./photo-look";
-import { hasPrint, standing } from "./two-readings";
+import { hasPrint, listed, standing } from "./two-readings";
 import type { BottlePill } from "./types";
 
 export type FlagReader = (image: ImageInput, options: ReadOptions, label: FlagLabel) => Promise<AiFlags>;
@@ -39,8 +42,9 @@ const REASON = {
   red: "The AI compared every pill in the photo with your label and picked this one out as another medicine. We found nothing of your medicine's print on it.",
   record: "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
   alike: "The AI picked this pill and others like it out as another medicine. They may just be lying on a side it doesn't know, so we can't be sure of them.",
+  print: "The AI's look at the whole photo read a print on this pill that isn't your medicine's, so we can't be sure of it.",
   softened: "We read a print that isn't your medicine's, but it is close, and a second AI look said this pill belongs. So we can't be sure of it.",
-  stands: "In an earlier photo we read a print on this pill that isn't your medicine's. This photo can't settle that, so show it to your pharmacist.",
+  stands: "In an earlier photo something on this pill didn't fit your medicine. This photo can't settle that, so show it to your pharmacist.",
 } as const;
 
 const asReading = (imprintSides: string[]): PillReading => ({ imprintSides, imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0, pillVisible: true });
@@ -62,34 +66,53 @@ function cleared(pill: BottlePill): BottlePill {
   const { consensus: _c, faceDown: _f, previousVerdict, ...rest } = pill; void _c; void _f;
   return { ...rest, ...(previousVerdict === "MISMATCH" ? { previousVerdict } : {}) };
 }
-const cantTell = (pill: BottlePill, reason: string): BottlePill => ({ ...cleared(pill), openPrint: true,
+/** `softened` makes it last: no later photo of this pill, or of this bottle, can come out fine. */
+const cantTell = (pill: BottlePill, reason: string): BottlePill => ({ ...cleared(pill), openPrint: true, softened: true,
   result: { ...pill.result, verdict: "UNSURE", matchedProduct: null, matchingListings: null, identifiedAs: null, reasons: [reason, ...pill.result.reasons] } });
 function red(pill: BottlePill): BottlePill {
   const { carried: _carried, ...now } = cleared(pill); void _carried;
   return { ...now, aiFlag: true, result: { ...pill.result, verdict: "MISMATCH", matchedProduct: null, matchingListings: null, identifiedAs: null, reasons: [REASON.red, ...pill.result.reasons] } };
 }
 
+/** "Abbott logo": the drawing on a pill, in words. It says nothing about the print. */
+const DRAWN = /\b(?:\w+ )?(?:logo|symbol|score(?: line)?)\b/gi;
+const flagPrint = (print: string): PillReading => { const text = print.replace(DRAWN, " ").trim(); return asReading(isNoPrint(text) ? [] : [text]); };
+/**
+ * What this photo's own pills say the print is: the records we matched, or every listed version when none was. A print another
+ * maker uses is no wrong medicine, but beside these pills it is not theirs either.
+ */
+export function printsHere(pills: readonly BottlePill[], versions: readonly string[]): readonly string[] {
+  const matched = pills.some((p) => p.result.matchedProduct) ? productsIn(pills).flatMap((p) => (p.imprintRaw ? [p.imprintRaw] : [])) : [];
+  return matched.length ? matched : versions;
+}
+
 type Seen = { flags: AiFlags | null; look: AiPhotoReading | null; image: { width: number; height: number } };
 /**
  * `earlierRed`: which pills were already red in an earlier photo, by index. `loose`: the AI flagged something that belongs to no numbered pill, so the bottle must not be called fine. A pill that was
- * red in an earlier photo is left alone: nothing in a later photo undoes that.
+ * red in an earlier photo is left alone: nothing in a later photo undoes that. A print the AI wrote down counts whatever it
+ * answered beside it. `unchecked`: pills, by index, that one of the two looks at the whole photo doesn't answer for; none of them may be called "the same as the rest".
  */
-export function withFlags(pills: readonly BottlePill[], { flags, look, image }: Seen, versions: readonly string[], earlierRed: ReadonlySet<number> = new Set()): { pills: BottlePill[]; loose: boolean } {
-  if (!flags?.pills.length) return { pills: [...pills], loose: false };
+export function withFlags(pills: readonly BottlePill[], { flags, look, image }: Seen, versions: readonly string[], earlierRed: ReadonlySet<number> = new Set()): { pills: BottlePill[]; loose: boolean; unchecked: Set<number> } {
+  const everyPill = new Set(pills.keys());
+  if (!flags?.pills.length) return { pills: [...pills], loose: false, unchecked: everyPill };
   const boxes = pills.map((p) => p.box), at = placeReadings(flags, boxes, image), looks = pairPhotoReadings(look, boxes, image);
   const said = at.map((i) => (i === null ? null : flags.pills[i])), placed = new Set(at);
-  const loose = flags.pills.some((f, i) => f.answer === "does_not_match" && !placed.has(i));
+  const here = printsHere(pills, versions), unchecked = flags.lost || look?.lost || !look?.pills.length ? everyPill : new Set([...everyPill].filter((i) => !said[i]));
+  const loose = flags.pills.some((f, i) => !placed.has(i) && (f.answer === "does_not_match" || (hasPrint(flagPrint(f.print)) && !listed(flagPrint(f.print), here))));
+  // Our own clear reading of the label's print outweighs one letter read wrong here, but not another print.
+  const otherPrint = (pill: BottlePill, print: PillReading): boolean => hasPrint(print) && (isConfirmed(pill) ? standing(print, here) === "foreign" : !listed(print, here));
   const raised = pills.map((p, i) => p.result.verdict !== "MISMATCH" && said[i]?.answer === "does_not_match");
   const held = pills.map((p, i) => raised[i] && printsOn(p, looks[i], said[i]!.print).some((print) => nearRecord(print, versions)));
-  return { loose, pills: pills.map((pill, i) => {
+  return { loose, unchecked, pills: pills.map((pill, i) => {
     if (held[i]) return cantTell(pill, REASON.record);
     if (raised[i]) return pills.filter((other, j) => raised[j] && lookAlike(pill, other)).length >= ALIKE ? cantTell(pill, REASON.alike) : red(pill);
+    if (pill.result.verdict !== "MISMATCH") return said[i] && otherPrint(pill, flagPrint(said[i].print)) ? cantTell(pill, REASON.print) : pill;
     const print = asReading(pill.result.pill.imprintSides);
-    const softer = pill.result.verdict === "MISMATCH" && said[i]?.answer === "matches" && !earlierRed.has(i) && hasPrint(print) && (nearRecord(print, versions) || sharesAPiece(print, versions));
-    return softer ? { ...cantTell(pill, REASON.softened), softened: true } : pill;
+    const softer = said[i]?.answer === "matches" && !earlierRed.has(i) && hasPrint(print) && (nearRecord(print, versions) || sharesAPiece(print, versions));
+    return softer ? cantTell(pill, REASON.softened) : pill;
   }) };
 }
 
-/** A pill whose red was softened in an earlier photo: whatever this photo shows on it, it stays "can't tell" or goes red. */
+/** A pill held at "can't tell" in an earlier photo: whatever this photo shows on it, it stays "can't tell" or goes red. */
 export const stillSoftened = (pills: readonly BottlePill[], before: ReadonlySet<number>): BottlePill[] =>
-  pills.map((pill, i) => (!before.has(i) || pill.softened || pill.result.verdict === "MISMATCH" ? pill : { ...cantTell(pill, REASON.stands), softened: true }));
+  pills.map((pill, i) => (!before.has(i) || pill.softened || pill.result.verdict === "MISMATCH" ? pill : cantTell(pill, REASON.stands)));

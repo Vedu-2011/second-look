@@ -1,4 +1,7 @@
 import { normalizeColor } from "../match/color";
+/** Words for "nothing written here", which some answers give in place of an empty print. */
+export const isNoPrint = (side: string): boolean =>
+  /^(blank|none|plain|no (visible )?(imprint|markings?|text)|unreadable|illegible|unknown|n\/?a)[.!]?$/i.test(side.trim());
 /** Preserve readable evidence. Never promote confidence after lossy cleanup. */
 export function cleanPillReading(input: unknown): unknown {
   if (!input || typeof input !== "object" || Array.isArray(input)) return input;
@@ -26,10 +29,7 @@ export function cleanPillReading(input: unknown): unknown {
       )
       .filter(
         (s) =>
-          typeof s !== "string" ||
-          !/^(blank|none|plain|no (visible )?(imprint|markings?|text)|unreadable|illegible|unknown|n\/?a)[.!]?$/i.test(
-            s,
-          ),
+          typeof s !== "string" || !isNoPrint(s),
       );
     if (
       (out.imprintSides as unknown[]).some(

@@ -1,0 +1,200 @@
+// Five ways a pill could still look fine although some look had spoken against it (break-in round of Dec 26). Each test here
+// failed before its fix. The readings and answers are made up; the FDA records are real recorded ones. The odd pill is number 4 of 6.
+import sharp from "sharp";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { ReadOptions } from "@/lib/ai/client";
+import { parseFlags, parsePhotoReading } from "@/lib/ai/salvage";
+import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
+import type { DrugGroup } from "@/lib/fda/rxnav";
+import type { Product } from "@/lib/fda/types";
+import type { PillReading } from "@/lib/verdict-engine";
+import recorded from "./__fixtures__/real-readings.json";
+import { bottleDisplayState } from "./display";
+import { layout } from "./test-scenes";
+import type { BottleResult } from "./types";
+
+const fda = vi.hoisted(() => ({ product: null as unknown, group: null as unknown }));
+vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
+vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
+vi.mock("@/lib/fda/rxnav", async (original) => ({
+  ...(await original<typeof import("@/lib/fda/rxnav")>()),
+  lookupNdc: async () => ({ product: fda.product, ambiguous: false }),
+  drugGroup: async () => fda.group,
+  approximateTerm: async () => (fda.group as DrugGroup).generic,
+}));
+const { runBottleCheck, runBottleFollowUp } = await import("./check-bottle");
+const { getBottleResult, saveBottleResult } = await import("@/lib/result-store");
+const real = (await import("@/lib/fda/__fixtures__/real-demo.json")).default as unknown as { products: Record<string, Product | null>; groups: Record<string, DrugGroup> };
+const amoxicillin = Object.values(real.products).find((p) => p?.imprintRaw === "93;2263")!;
+const makers = Object.values(real.groups).find((g) => g.products.some((p) => p.productCode === amoxicillin.productCode))!;
+
+const PILLS = 6, ODD = 3;
+const LABEL = { ndc: "0093-2263-01", drugName: "Amoxicillin", strength: "500 mg", form: "tablet" };
+const says = (imprintConfidence: number, ...imprintSides: string[]): PillReading => ({ ...structuredClone(recorded.g12 as PillReading), imprintSides, imprintConfidence });
+const spot = (i: number): { cx: number; cy: number } => ({ cx: 160 + (i % 3) * 330, cy: 300 + Math.floor(i / 3) * 360 });
+const all = (reading: PillReading): PillReading[] => Array<PillReading>(PILLS).fill(reading);
+const oneOdd = (rest: PillReading, odd: PillReading): PillReading[] => all(rest).map((r, i) => (i === ODD ? odd : r));
+const GOOD = says(0.9, "93", "2263"), BLANK = says(0.9);
+
+type Answer = AiFlags["pills"][number]["answer"];
+type Said = { answer: Answer; print?: string };
+type Entry = Record<string, unknown>;
+/** Changes the raw answer, as the AI would have sent it, before it is read. */
+type Spoil = (entries: Entry[]) => unknown[];
+type Looks = { spoilFlags?: Spoil; spoilPhoto?: Spoil; morePhoto?: AiPhotoReading["pills"]; onlyMore?: boolean; close: PillReading[]; photo?: PillReading[]; flags: Said[] | Error; extra?: AiFlags["pills"]; label?: typeof LABEL; previous?: BottleResult };
+const no: Said = { answer: "does_not_match" }, yes: Said = { answer: "matches" };
+const flagged = (...which: number[]): Said[] => Array.from({ length: PILLS }, (_, i) => (which.includes(i) ? no : yes));
+async function check({ close, photo = close, flags, extra = [], label = LABEL, previous, spoilFlags = (e) => e, spoilPhoto = (e) => e, morePhoto = [], onlyMore = false }: Looks): Promise<BottleResult> {
+  const image = await layout(Array.from({ length: PILLS }, (_, i) => ({ ...spot(i), rx: 60, ry: 33 })), { gradient: true });
+  const { width = 1, height = 1 } = await sharp(image).metadata(), at = (i: number) => ({ x: spot(i).cx / width, y: spot(i).cy / height });
+  let next = 0;
+  const readPill = async (_image: unknown, options: ReadOptions): Promise<PillReading> => {
+    if (options.maxRetries !== 0) return structuredClone(close[next++ % close.length]);
+    throw new Error("The extra look failed");
+  };
+  const seen = [...(onlyMore ? [] : photo.map((r, i) => ({ ...at(i), imprintSides: r.imprintSides, imprintConfidence: r.imprintConfidence, colors: r.colors, colorConfidence: r.colorConfidence, shape: r.shape ?? "", shapeConfidence: r.shapeConfidence }))), ...morePhoto];
+  const readPhoto = async (): Promise<AiPhotoReading> => parsePhotoReading({ pills: spoilPhoto(structuredClone(seen)) });
+  const readFlags = async (): Promise<AiFlags> => {
+    if (flags instanceof Error) throw flags;
+    return parseFlags({ pills: spoilFlags([...flags.map((f, i) => ({ ...at(i), print: f.print ?? "", answer: f.answer })), ...extra]) });
+  };
+  const dependencies = { label, checkAnyway: true, readPill, readPhoto, readFlags };
+  const result = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
+    : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
+  if (!result) throw new Error("No result");
+  return result;
+}
+const verdicts = (r: BottleResult): string[] => r.pills.map((p) => p.result.verdict);
+const states = (r: BottleResult): string[] => r.pills.map((p) => bottleDisplayState(p));
+const FINE = ["MATCH", "LOOKS_RIGHT"], FINE_STATES = ["match", "looksLike"];
+beforeEach(() => { fda.product = amoxicillin; fda.group = makers; });
+
+const saved = async (r: BottleResult): Promise<BottleResult> => (await getBottleResult(await saveBottleResult(r)))!.result;
+const flip = (r: BottleResult, ...asks: number[]): BottleResult => ({ ...r, decision: { ...r.decision, asks, next: "flip" } });
+const pour = (r: BottleResult): BottleResult => ({ ...r, decision: { ...r.decision, asks: [], next: "pour_again" } });
+const flagOn = (said: Said, ...which: number[]): Said[] => flagged().map((f, i) => (which.includes(i) ? said : f));
+const notFine = (r: BottleResult, pill = ODD): void => { expect(FINE).not.toContain(r.decision.verdict); expect(FINE_STATES).not.toContain(states(r)[pill]); };
+const OTHER = "IP 465";
+
+describe("the pours these tests start from", () => {
+  it("come out fine when nothing speaks against a pill", async () => {
+    expect((await check({ close: all(GOOD), flags: flagged() })).decision.verdict).toBe("MATCH");
+    const blank = await check({ close: oneOdd(GOOD, BLANK), flags: flagged() });
+    expect(blank.decision.verdict).toBe("LOOKS_RIGHT"); expect(states(blank)[ODD]).toBe("looksLike");
+  });
+});
+
+describe("gap 1: a pill held at can't tell because the AI picked it out", () => {
+  it.each([["with its print read well", all(GOOD), [ODD]], ["as one of three alike", all(GOOD).map((r, i) => (i % 2 ? BLANK : r)), [1, 3, 5]]])("never comes out fine in a later photo, %s", async (_name, close, which) => {
+    const first = await saved(await check({ close, flags: flagged(...which) }));
+    expect(verdicts(first)[ODD]).toBe("UNSURE");
+    for (const previous of [flip(first, ODD + 1), flip(first, 1), pour(first)]) for (const flags of [flagged(), new Error("down")]) {
+      const second = await saved(await check({ close: all(GOOD), flags, previous })), third = await check({ close: all(GOOD), flags, previous: second });
+      for (const later of [second, third]) expect(FINE).not.toContain(later.decision.verdict);
+      if (second.followUp?.mode === "reread") notFine(second);
+    }
+  });
+});
+
+describe("gap 2: another medicine's print in the AI's answer, without 'doesn't match'", () => {
+  it.each([["cant_tell", BLANK], ["matches", BLANK], ["cant_tell", GOOD], ["matches", GOOD]] as const)("%s keeps the pill from being fine", async (answer, close) => {
+    const first = await check({ close: oneOdd(GOOD, close), flags: flagOn({ answer, print: OTHER }, ODD) });
+    notFine(first);
+    notFine(await check({ close: all(GOOD), flags: flagged(), previous: flip(await saved(first), ODD + 1) }));
+  });
+  it("a print one slip from the label's also keeps a blank pill from being fine, but not one we read ourselves", async () => {
+    const flags = flagOn({ answer: "matches", print: "93 2283" }, ODD);
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags }));
+    expect((await check({ close: all(GOOD), flags })).decision.verdict).toBe("MATCH");
+  });
+  it("words about the pill are not a print", async () => {
+    for (const print of ["none", "blank", "unreadable", "93 logo", "score line"]) expect((await check({ close: oneOdd(GOOD, BLANK), flags: flagOn({ answer: "cant_tell", print }, ODD) })).decision.verdict).toBe("LOOKS_RIGHT");
+  });
+  it("never softens a red", async () => {
+    expect(verdicts(await check({ close: oneOdd(GOOD, says(0.95, "IP", "204")), flags: flagOn({ answer: "cant_tell", print: OTHER }, ODD) }))[ODD]).toBe("MISMATCH");
+  });
+});
+
+describe("gap 3: one badly formed entry", () => {
+  const spoiled: [string, Spoil][] = [
+    ["a missing print", (e) => e.map((p, i) => (i === 0 ? { ...p, print: null } : p))],
+    ["an answer word we don't know", (e) => e.map((p, i) => (i === 0 ? { ...p, answer: "maybe" } : p))],
+    ["no point", (e) => e.map((p, i) => (i === 0 ? { ...p, x: null, y: "?" } : p))],
+    ["not an entry at all", (e) => ["pill one", ...e.slice(1)]],
+    ["far too many entries", (e) => [...Array.from({ length: 60 }, () => ({ x: 0.1, y: 0.1, print: "", answer: "matches" })), ...e]],
+  ];
+  const tooMany: typeof spoiled[number][1] = (e) => [...Array.from({ length: 300 }, () => ({ x: 0.1, y: 0.1, print: "", answer: "matches" })), ...e];
+  it.each(spoiled)("%s: the flag on another pill still counts", async (_name, spoilFlags) => {
+    const result = await check({ close: oneOdd(GOOD, BLANK), flags: flagged(ODD), spoilFlags });
+    expect(states(result)[ODD]).toBe("mismatch");
+  });
+  it.each([["an answer word we don't know", spoiled[1][1]], ["not an entry at all", spoiled[3][1]], ["far more than can be on a photo", tooMany]])("%s, and no flag: a blank pill is not called the same as the rest", async (_name, spoilFlags) => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagged(), spoilFlags }));
+  });
+  it("a flag whose point is lost still keeps the bottle from being called fine", async () => {
+    expect(FINE).not.toContain((await check({ close: all(GOOD), flags: flagged(ODD), spoilFlags: (e) => e.map((p, i) => (i === ODD ? { ...p, x: null } : p)) })).decision.verdict);
+  });
+  it("a flag at the end of a list far too long still keeps the bottle from being called fine", async () => {
+    expect(FINE).not.toContain((await check({ close: all(GOOD), flags: flagged(ODD), spoilFlags: tooMany })).decision.verdict);
+  });
+  it.each([["the whole answer is lost", new Error("down")], ["the answer is empty", []]])("a blank pill is not called the same as the rest when %s", async (_name, flags) => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags }));
+  });
+  it("a pill the AI left out of its answer is not called the same as the rest", async () => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), flags: flagged(), spoilFlags: (e) => e.filter((_, i) => i !== ODD) }));
+  });
+  const other = oneOdd(GOOD, says(0.9, OTHER));
+  it.each<[string, Spoil]>([
+    ["a null sureness", (e) => e.map((p, i) => (i === 0 ? { ...p, imprintConfidence: null } : p))],
+    ["no print list", (e) => e.map((p, i) => (i === 0 ? { ...p, imprintSides: null } : p))],
+    ["a color we don't know", (e) => e.map((p, i) => (i === 0 ? { ...p, colors: ["plaid"], shape: null } : p))],
+    ["no point", (e) => e.map((p, i) => (i === 0 ? { ...p, x: null } : p))],
+    ["not an entry at all", (e) => [null, ...e.slice(1)]],
+    ["far too many entries", (e) => [...Array.from({ length: 60 }, () => ({ ...e[0], imprintSides: [], x: 0.1, y: 0.1 })), ...e]],
+  ])("in the look at the whole photo, %s: another medicine's print on another pill still counts", async (_name, spoilPhoto) => {
+    notFine(await check({ close: oneOdd(GOOD, BLANK), photo: other, flags: flagged(), spoilPhoto }));
+    expect((await check({ close: oneOdd(GOOD, BLANK), photo: other, flags: flagged(), spoilPhoto })).pills[ODD].openPrint).toBe(true);
+  });
+  it("an answer that is no list at all is still a failed one", () => {
+    for (const bad of [null, "x", {}, { pills: "x" }, { pills: null }]) { expect(() => parseFlags(bad)).toThrow(); expect(() => parsePhotoReading(bad)).toThrow(); }
+  });
+});
+
+describe("gap 4: a wrong print in a follow-up photo on a pill that isn't read close up again", () => {
+  it("is remembered, so the next photo can't call the pill the same as the rest", async () => {
+    const unread = says(0.2, "9"), hidden = 1;
+    const first = await saved(await check({ close: all(GOOD).map((r, i) => (i === hidden ? unread : r)), photo: all(GOOD).map((r, i) => (i === hidden ? BLANK : r)), flags: flagged() }));
+    const second = await saved(await check({ close: [unread], photo: oneOdd(GOOD, says(0.9, OTHER)).map((r, i) => (i === hidden ? BLANK : r)), flags: flagged(), previous: flip(first, hidden + 1) }));
+    expect(second.pills[ODD].carried).toBe(true);
+    expect(second.pills[ODD].openPrint).toBe(true);
+    const third = await check({ close: [GOOD, GOOD, GOOD, BLANK, GOOD, GOOD], photo: oneOdd(GOOD, BLANK), flags: flagged(), previous: pour(second) });
+    expect(FINE).not.toContain(third.decision.verdict);
+  });
+});
+
+describe("gap 5: a print where no pill has a number", () => {
+  const looseLook = (...imprintSides: string[]): AiPhotoReading["pills"] => [{ x: 0.02, y: 0.98, imprintSides, imprintConfidence: 0.95, colors: ["white"], colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9 }];
+  // Another maker's print of the same medicine: on the list, but on none of the pills in this photo.
+  const listedElsewhere = makers.products.map((p) => p.imprintRaw ?? "").find((raw) => raw && !/93|2263/.test(raw))!;
+  it("that is on none of the pills we matched is not let go because another maker uses it", async () => {
+    for (const sides of [listedElsewhere.split(";"), [listedElsewhere.split(";")[0]], [OTHER]]) for (const onlyMore of [true, false])
+      expect(FINE, `${sides} ${onlyMore}`).not.toContain((await check({ close: all(GOOD), flags: flagged(), morePhoto: looseLook(...sides), onlyMore })).decision.verdict);
+  });
+  it.each(["cant_tell", "matches"] as const)("in a '%s' answer on no numbered pill keeps the bottle from being called fine", async (answer) => {
+    expect(FINE).not.toContain((await check({ close: all(GOOD), flags: flagged(), extra: [{ x: 0.97, y: 0.97, print: OTHER, answer }] })).decision.verdict);
+  });
+  it("also when the AI's points land on no pill at all", async () => {
+    const away: Spoil = (e) => e.map((p) => ({ ...p, x: 0.99, y: 0.99 }));
+    expect(FINE).not.toContain((await check({ close: all(GOOD), flags: flagOn({ answer: "cant_tell", print: OTHER }, ODD), spoilFlags: away })).decision.verdict);
+  });
+  it("a blank pill then doesn't wear 'looks the same' either", async () => {
+    const result = await check({ close: oneOdd(GOOD, BLANK), flags: flagged(), extra: [{ x: 0.97, y: 0.97, print: "", answer: "does_not_match" }] });
+    notFine(result);
+  });
+});
+
+it("a pill that was red by a flag says that first in the next photo", async () => {
+  const first = await check({ close: oneOdd(GOOD, BLANK), flags: flagged(ODD) }), second = await check({ close: all(GOOD), flags: flagged(), previous: flip(first, ODD + 1) });
+  expect(second.pills[ODD].result.verdict).toBe("MISMATCH");
+  expect(second.pills[ODD].result.reasons[0]).toMatch(/earlier photo/i);
+});
