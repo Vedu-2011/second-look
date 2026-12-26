@@ -284,5 +284,41 @@
   "pileCount": 1,
   "countConfidence": 0.98,
   "somePillsMayBeHidden": false
+ },
+ "sl:read:1aadffa6ada2d2182ff9206671aa02350dc999ef7a11e2f05974817720e725a1:0": {
+  "imprintSides": [
+   "100 100 100"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:157b01b7c28b6e8e69daf715c5a4094dbfce24dc1b03f239f5092fcc01f13b38:0": {
+  "imprintSides": [
+   "F"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
  }
 }

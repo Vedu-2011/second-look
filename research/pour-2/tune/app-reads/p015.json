@@ -252,5 +252,45 @@
   "photoProblems": [],
   "scored": true,
   "guess": null
+ },
+ "sl:read:c47f28574bff7be33aaae9f9610019c34b11efc0bbc64b464c6bc95859d38390:0": {
+  "imprintSides": [
+   "M L 2"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:063cd49ee9044bf4c7a2789db5b763791bc805398670e279db0966ad9a22f643:0": {
+  "imprintSides": [
+   "WATSON 503 | 4Z1"
+  ],
+  "imprintConfidence": 0.35,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
  }
 }

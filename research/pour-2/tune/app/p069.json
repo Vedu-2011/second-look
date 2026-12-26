@@ -1,0 +1,400 @@
+{
+ "id": "p069",
+ "sha256": "45a10adec13d89a78c362008761bcf2c3168d48582c97d050234b45f319c17f7",
+ "seconds": 1.914,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.6213624338624338,
+    "y": 0.0974426807760141,
+    "width": 0.10615079365079365,
+    "height": 0.12962962962962962
+   },
+   "relativeArea": 0.95,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.2916666666666667,
+    "y": 0.468694885361552,
+    "width": 0.10945767195767196,
+    "height": 0.12389770723104056
+   },
+   "relativeArea": 0.95,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.1130952380952381,
+    "y": 0.6296296296296297,
+    "width": 0.0796957671957672,
+    "height": 0.15828924162257496
+   },
+   "relativeArea": 0.95,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.7023809523809523,
+    "y": 0.6164021164021164,
+    "width": 0.09623015873015874,
+    "height": 0.14153439153439154
+   },
+   "relativeArea": 0.95,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.5582010582010583,
+    "y": 0.6997354497354498,
+    "width": 0.12202380952380952,
+    "height": 0.09171075837742504
+   },
+   "relativeArea": 0.95,
+   "readAsOne": true
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.781415343915344,
+    "y": 0.11419753086419752,
+    "width": 0.10714285714285714,
+    "height": 0.12610229276895943
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4156746031746032,
+    "y": 0.33641975308641975,
+    "width": 0.08267195767195767,
+    "height": 0.15476190476190477
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8088624338624338,
+    "y": 0.31966490299823636,
+    "width": 0.11871693121693122,
+    "height": 0.11596119929453262
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "FH1"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "oval",
+   "expected": "TOP;15mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Topamax (topiramate 15 mg) the FDA lists has \"FH1\" on it. We checked 12 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "FH1"
+    ],
+    "secondImprint": [
+     "FH1"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.548941798941799,
+    "y": 0.4810405643738977,
+    "width": 0.09027777777777778,
+    "height": 0.14682539682539683
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6213624338624338,
+    "y": 0.0974426807760141,
+    "width": 0.10615079365079365,
+    "height": 0.12962962962962962
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "TOP 15 mg"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": "Topiramate 15 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Topamax (topiramate 15 mg).",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "TOP 15 mg"
+    ],
+    "secondImprint": [
+     "TOP 15 mg"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.2916666666666667,
+    "y": 0.468694885361552,
+    "width": 0.10945767195767196,
+    "height": 0.12389770723104056
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "TOP 15 mg"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": "Topiramate 15 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Topamax (topiramate 15 mg).",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "TOP 15 mg"
+    ],
+    "secondImprint": [
+     "TOP 15 mg"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.1130952380952381,
+    "y": 0.6296296296296297,
+    "width": 0.0796957671957672,
+    "height": 0.15828924162257496
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "TOP 15 mg"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": "Topiramate 15 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Topamax (topiramate 15 mg).",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "TOP 15 mg"
+    ],
+    "secondImprint": [
+     "TOP 15 mg"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.7023809523809523,
+    "y": 0.6164021164021164,
+    "width": 0.09623015873015874,
+    "height": 0.14153439153439154
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "TOP 15 mg"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": "Topiramate 15 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Topamax (topiramate 15 mg).",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "TOP 15 mg"
+    ],
+    "secondImprint": [
+     "TOP 15 mg"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.5582010582010583,
+    "y": 0.6997354497354498,
+    "width": 0.12202380952380952,
+    "height": 0.09171075837742504
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "15 mg TOP"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "TOP;15mg",
+   "matched": "Topiramate 15 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Topamax (topiramate 15 mg).",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "15 mg TOP"
+    ],
+    "secondImprint": [
+     "TOP 15 mg"
+    ]
+   }
+  }
+ ]
+}

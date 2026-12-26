@@ -1,0 +1,316 @@
+{
+ "id": "p021",
+ "sha256": "492cdf95676e81096061642a4b9f02485efdd026ae8788de49c8078bc77c4555",
+ "seconds": 2.19,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.22056878306878308,
+    "y": 0.09523809523809523,
+    "width": 0.10119047619047619,
+    "height": 0.13051146384479717
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "West-ward on cap; 3141 on body"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Doxycycline hyclate 50 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "West-ward on cap; 3141 on body"
+    ],
+    "secondImprint": [
+     "West-ward",
+     "3141"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6332671957671958,
+    "y": 0.12742504409171077,
+    "width": 0.05257936507936508,
+    "height": 0.1662257495590829
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.8072089947089947,
+    "y": 0.16887125220458554,
+    "width": 0.12136243386243387,
+    "height": 0.08818342151675485
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.4808201058201058,
+    "y": 0.24206349206349206,
+    "width": 0.08366402116402116,
+    "height": 0.15608465608465608
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.5138888888888888,
+    "y": 0.4444444444444444,
+    "width": 0.10218253968253968,
+    "height": 0.12918871252204586
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "3141 west-ward"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Doxycycline hyclate 50 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "3141 west-ward"
+    ],
+    "secondImprint": [
+     "West-ward",
+     "3141"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.27744708994708994,
+    "y": 0.486331569664903,
+    "width": 0.12268518518518519,
+    "height": 0.0873015873015873
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.4289021164021164,
+    "y": 0.6807760141093474,
+    "width": 0.10449735449735449,
+    "height": 0.1318342151675485
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.5856481481481481,
+    "y": 0.6419753086419753,
+    "width": 0.08862433862433862,
+    "height": 0.1472663139329806
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.7549603174603174,
+    "y": 0.791005291005291,
+    "width": 0.11838624338624339,
+    "height": 0.10141093474426807
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "3141 West-ward"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "turquoise",
+    "off-white"
+   ],
+   "shape": "capsule",
+   "expected": "West;ward;3141",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "The letters match Doxycycline hyclate 50 mg, but the color doesn't. That can mean a mix-up, or just a hard photo.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": "turquoise / off-white capsule vs blue capsule",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "3141 West-ward"
+    ],
+    "secondImprint": [
+     "West-ward",
+     "3141"
+    ]
+   }
+  }
+ ]
+}

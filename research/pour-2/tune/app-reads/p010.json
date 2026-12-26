@@ -207,5 +207,26 @@
    "drugName": "Zantac",
    "strength": "150 mg"
   }
+ },
+ "sl:read:26620a5f7a7ba63c2812babd8b4b6fba4dd3bdb5874897940d7099cc86e4c662:0": {
+  "imprintSides": [
+   "ZANTAC 150"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "beige"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "pentagon",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Zantac (ranitidine)",
+   "strength": "150 mg"
+  }
  }
 }

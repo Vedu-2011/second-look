@@ -1,0 +1,342 @@
+{
+ "id": "p062",
+ "sha256": "ea95b80b874f72994f421548c15015c931800052705b759cffbbb88145457fed",
+ "seconds": 4.903,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 1437,
+   "output": 335
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.09986772486772487,
+    "y": 0.10537918871252204,
+    "width": 0.06613756613756613,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C 53"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": "Amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Tribenzor (amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C 53"
+    ],
+    "secondImprint": [
+     "C53"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.5631613756613757,
+    "y": 0.07407407407407407,
+    "width": 0.054563492063492064,
+    "height": 0.08068783068783068
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "COL"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Tribenzor (amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg) the FDA lists has \"COL\" on it. We checked 9 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "The two readings differ in a character, but neither is on any version of your medicine."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "COL"
+    ],
+    "secondImprint": [
+     "cor"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.77744708994709,
+    "y": 0.0855379188712522,
+    "width": 0.06944444444444445,
+    "height": 0.0890652557319224
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C53"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": "Amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Tribenzor (amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C53"
+    ],
+    "secondImprint": [
+     "C53"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.22817460317460317,
+    "y": 0.14329805996472664,
+    "width": 0.06448412698412699,
+    "height": 0.09259259259259259
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.46494708994708994,
+    "y": 0.2998236331569665,
+    "width": 0.06845238095238096,
+    "height": 0.09171075837742504
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.16137566137566137,
+    "y": 0.42548500881834217,
+    "width": 0.06977513227513228,
+    "height": 0.0890652557319224
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C53"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": "Amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Tribenzor (amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C53"
+    ],
+    "secondImprint": [
+     "C53"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.6574074074074074,
+    "y": 0.46296296296296297,
+    "width": 0.06944444444444445,
+    "height": 0.08950617283950617
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "C 53"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": "Amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Tribenzor (amlodipine 5 mg / hydrochlorothiazide 12.5 mg / olmesartan medoxomil 40 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "C 53"
+    ],
+    "secondImprint": [
+     "C53"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.75,
+    "y": 0.6410934744268078,
+    "width": 0.0701058201058201,
+    "height": 0.0890652557319224
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.17493386243386244,
+    "y": 0.8231922398589065,
+    "width": 0.06944444444444445,
+    "height": 0.08818342151675485
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "expected": "C53",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

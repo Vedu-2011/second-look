@@ -1,0 +1,331 @@
+{
+ "id": "p012",
+ "sha256": "4d117eda0f072f28548e6f827ea10323d60f96c0b4b11249f62e3fcd99cee348",
+ "seconds": 2.111,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.22321428571428573,
+    "y": 0.16313932980599646,
+    "width": 0.12367724867724868,
+    "height": 0.11155202821869488
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "85 | 1"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "185",
+   "matched": "Oxcarbazepine 600 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Oxcarbazepine 600 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "85 | 1"
+    ],
+    "secondImprint": [
+     "1 85"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.732473544973545,
+    "y": 0.16181657848324515,
+    "width": 0.12367724867724868,
+    "height": 0.11155202821869488
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "185",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.4398148148148148,
+    "y": 0.34656084656084657,
+    "width": 0.09457671957671958,
+    "height": 0.1591710758377425
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "185",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.6058201058201058,
+    "y": 0.33994708994708994,
+    "width": 0.09523809523809523,
+    "height": 0.16137566137566137
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "1 85"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "185",
+   "matched": "Oxcarbazepine 600 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Oxcarbazepine 600 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "1 85"
+    ],
+    "secondImprint": [
+     "1 85"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.07242063492063493,
+    "y": 0.445326278659612,
+    "width": 0.13095238095238096,
+    "height": 0.08818342151675485
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "185",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.7582671957671958,
+    "y": 0.4607583774250441,
+    "width": 0.06514550264550265,
+    "height": 0.17504409171075838
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "1 85"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "185",
+   "matched": "Oxcarbazepine 600 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Oxcarbazepine 600 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "1 85"
+    ],
+    "secondImprint": [
+     "1 85"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5806878306878307,
+    "y": 0.6953262786596119,
+    "width": 0.12268518518518519,
+    "height": 0.11728395061728394
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "1 85"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "185",
+   "matched": "Oxcarbazepine 600 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Oxcarbazepine 600 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "1 85"
+    ],
+    "secondImprint": [
+     "1 85"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.8449074074074074,
+    "y": 0.7173721340388007,
+    "width": 0.10119047619047619,
+    "height": 0.12522045855379188
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "IP 254"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oblong",
+   "expected": "185",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Oxcarbazepine 600 mg the FDA lists has \"IP 254\" on it. We checked 33 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different shape and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "IP 254"
+    ],
+    "secondImprint": [
+     "IP 254"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.06481481481481481,
+    "y": 0.767636684303351,
+    "width": 0.12863756613756613,
+    "height": 0.10141093474426807
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "oval",
+   "expected": "185",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  }
+ ]
+}

@@ -8,6 +8,10 @@ Use our FDA color words when possible. Report photo problems: blur, glare, too f
 The guess is a separate lead only. Code will verify it against FDA records; the guess must never decide the verdict.
 If no pill is visible, pillVisible is false. If more than one pill is visible, multiplePills is true. This is reading only.`;
 
+/** Added when the picture is a turned sheet. */
+export const turnedSheetNote = `
+This image is a sheet that shows ONE pill four times, each copy a quarter turn further. Work out which copy is the right way up and read that one. Report one pill, once. multiplePills is true only if a single copy shows more than one pill.`;
+
 export const readPillTool = {
   name: "record_pill",
   description: "Return the strict transcription and appearance reading of the visible pill.",

@@ -1,0 +1,307 @@
+{
+ "id": "p027",
+ "sha256": "b97fa69aced98e9a420b92517f7edf8f4998fee7ee6eb5ee760d63a5005d0a16",
+ "seconds": 1.977,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.3898809523809524,
+    "y": 0.07848324514991181,
+    "width": 0.05291005291005291,
+    "height": 0.07054673721340388
+   },
+   "state": "odd",
+   "verdict": "MATCH",
+   "print": [
+    "759"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": "24 HR venlafaxine 75 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 75 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "759"
+    ],
+    "secondImprint": [
+     "759"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4097222222222222,
+    "y": 0.17195767195767195,
+    "width": 0.0539021164021164,
+    "height": 0.068342151675485
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.10747354497354497,
+    "y": 0.32848324514991184,
+    "width": 0.05357142857142857,
+    "height": 0.06966490299823633
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.5691137566137566,
+    "y": 0.3487654320987654,
+    "width": 0.05357142857142857,
+    "height": 0.07142857142857142
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.27414021164021163,
+    "y": 0.5220458553791887,
+    "width": 0.05357142857142857,
+    "height": 0.07495590828924162
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "pink"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.08498677248677249,
+    "y": 0.5806878306878307,
+    "width": 0.05357142857142857,
+    "height": 0.0718694885361552
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "pink"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.3247354497354497,
+    "y": 0.6521164021164021,
+    "width": 0.0539021164021164,
+    "height": 0.06922398589065255
+   },
+   "state": "odd",
+   "verdict": "MATCH",
+   "print": [
+    "759"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": "24 HR venlafaxine 75 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 75 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.9,
+    "firstImprint": [
+     "759"
+    ],
+    "secondImprint": [
+     "759"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.6798941798941799,
+    "y": 0.6820987654320988,
+    "width": 0.05357142857142857,
+    "height": 0.07142857142857142
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "pink"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.7407407407407407,
+    "y": 0.7808641975308642,
+    "width": 0.05191798941798942,
+    "height": 0.07054673721340388
+   },
+   "state": "odd",
+   "verdict": "MATCH",
+   "print": [
+    "759"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "expected": "759",
+   "matched": "24 HR venlafaxine 75 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for 24 HR venlafaxine 75 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "759"
+    ],
+    "secondImprint": [
+     "759"
+    ]
+   }
+  }
+ ]
+}

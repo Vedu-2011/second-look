@@ -197,5 +197,106 @@
   ],
   "scored": false,
   "guess": null
+ },
+ "sl:read:325e8ec2b888e943e3fbcc0a49136336c9c7f5e385c149f85da25ac875a4d564:0": {
+  "imprintSides": [
+   "S AS"
+  ],
+  "imprintConfidence": 0.35,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:06247ec517c00f1ab7cfff58455a25c86908d67a7b1cdf8af7cc07887d3b4dcb:0": {
+  "imprintSides": [
+   "UV 2"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "yellow",
+   "off-white"
+  ],
+  "colorConfidence": 0.55,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:88b28f531d4ce24c04e74c00b400344c3485f7bc702b3410aeec6b68bc47f3b6:0": {
+  "imprintSides": [
+   "L5 52"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:40022aa49cc0487e94f8de15cdf974e0a2fdf25022409a34acc3074e6a9fa667:0": {
+  "imprintSides": [
+   "USL"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:d110a60ef873ba69e57c0c3ec31054c47e8ae9683be3e2e7d0ae6ff25bf3e86c:0": {
+  "imprintSides": [
+   "5 AA"
+  ],
+  "imprintConfidence": 0.2,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
  }
 }

@@ -285,5 +285,46 @@
    "drugName": "Viagra (sildenafil citrate)",
    "strength": "50 mg"
   }
+ },
+ "sl:read:2c114547aea2c349104e4d7d374e5ea48d4eab689f9c778581c8edc7a4f4694d:0": {
+  "imprintSides": [
+   "Pfizer"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "diamond",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "Viagra (sildenafil citrate)"
+  }
+ },
+ "sl:read:ec0d6456f3d1f746b950d9a6813f1bd8c21ef30da318f42adedc9c9368c2f1a8:0": {
+  "imprintSides": [
+   "VGR50"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "diamond",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": {
+   "drugName": "sildenafil",
+   "strength": "50 mg"
+  }
  }
 }

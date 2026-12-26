@@ -1,0 +1,145 @@
+{
+ "id": "p063",
+ "seconds": 6.028,
+ "usage": {
+  "input": 6007,
+  "output": 809
+ },
+ "pills": [
+  {
+   "x": 0.387,
+   "y": 0.296,
+   "imprintSides": [
+    "BC2"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.78,
+   "y": 0.265,
+   "imprintSides": [
+    "LL"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.708,
+   "y": 0.47,
+   "imprintSides": [
+    "LL"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.872,
+   "y": 0.714,
+   "imprintSides": [
+    "LL"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.299,
+   "y": 0.857,
+   "imprintSides": [
+    "LL"
+   ],
+   "imprintConfidence": 0.55,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.143,
+   "y": 1.018,
+   "imprintSides": [
+    "LL"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.645,
+   "y": 0.962,
+   "imprintSides": [
+    "LL"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.677,
+   "y": 1.092,
+   "imprintSides": [
+    "LL"
+   ],
+   "imprintConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "beige"
+   ],
+   "colorConfidence": 0.8,
+   "shape": "round",
+   "shapeConfidence": 0.95
+  },
+  {
+   "x": 0.485,
+   "y": 1.067,
+   "imprintSides": [
+    "100 100 100"
+   ],
+   "imprintConfidence": 0.75,
+   "colors": [
+    "white",
+    "pink"
+   ],
+   "colorConfidence": 0.7,
+   "shape": "oval",
+   "shapeConfidence": 0.9
+  }
+ ]
+}

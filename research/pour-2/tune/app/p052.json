@@ -1,0 +1,409 @@
+{
+ "id": "p052",
+ "sha256": "ef285d0f7f89e93f6db6287192cededb4be2650d56e13db5d3f0713eebae5349",
+ "seconds": 4.845,
+ "resumed": true,
+ "usage": [
+  {
+   "input": 1681,
+   "output": 339
+  },
+  {
+   "input": 1731,
+   "output": 336
+  },
+  {
+   "input": 1694,
+   "output": 339
+  },
+  {
+   "input": 1731,
+   "output": 335
+  }
+ ],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.13227513227513227,
+    "y": 0.14638447971781304,
+    "width": 0.05952380952380952,
+    "height": 0.1349206349206349
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "U"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "red",
+    "orange"
+   ],
+   "shape": "round",
+   "expected": "C;62",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says U).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "red / orange round vs red oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "U"
+    ],
+    "secondImprint": [
+     "U"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.6557539682539683,
+    "y": 0.22530864197530864,
+    "width": 0.09358465608465609,
+    "height": 0.10052910052910052
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "62"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "red",
+    "brown"
+   ],
+   "shape": "oval",
+   "expected": "C;62",
+   "matched": "Cefpodoxime 200 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefpodoxime 200 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "62"
+    ],
+    "secondImprint": [
+     "62"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.5181878306878307,
+    "y": 0.2808641975308642,
+    "width": 0.07275132275132275,
+    "height": 0.12698412698412698
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "U"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "red",
+    "orange"
+   ],
+   "shape": "round",
+   "expected": "C;62",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says U).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "red / orange round vs red oval",
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.35,
+    "firstImprint": [
+     "U"
+    ],
+    "secondImprint": [
+     "U"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.21164021164021163,
+    "y": 0.3888888888888889,
+    "width": 0.09358465608465609,
+    "height": 0.09788359788359788
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7962"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "orange",
+    "red"
+   ],
+   "shape": "oval",
+   "expected": "C;62",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 7962).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "7962"
+    ],
+    "secondImprint": [
+     "29"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6722883597883598,
+    "y": 0.5630511463844797,
+    "width": 0.10218253968253968,
+    "height": 0.07583774250440917
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [
+    "◡"
+   ],
+   "printConfidence": 0.2,
+   "colors": [
+    "orange",
+    "red"
+   ],
+   "shape": "oval",
+   "expected": "C;62",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side.",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.2,
+    "secondConfidence": 0.3,
+    "firstImprint": [
+     "◡"
+    ],
+    "secondImprint": [
+     "C"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.08234126984126984,
+    "y": 0.6040564373897708,
+    "width": 0.0744047619047619,
+    "height": 0.12389770723104056
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "62"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "red",
+    "brown"
+   ],
+   "shape": "oval",
+   "expected": "C;62",
+   "matched": "Cefpodoxime 200 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefpodoxime 200 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "62"
+    ],
+    "secondImprint": [
+     "62"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5171957671957672,
+    "y": 0.6111111111111112,
+    "width": 0.10449735449735449,
+    "height": 0.07451499118165784
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "62"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "red",
+    "orange"
+   ],
+   "shape": "oval",
+   "expected": "C;62",
+   "matched": "Cefpodoxime 200 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefpodoxime 200 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "62"
+    ],
+    "secondImprint": [
+     "62"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.25165343915343913,
+    "y": 0.6688712522045855,
+    "width": 0.10449735449735449,
+    "height": 0.07583774250440917
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "C"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "red",
+    "orange"
+   ],
+   "shape": "oval",
+   "expected": "C;62",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says C).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "C"
+    ],
+    "secondImprint": [
+     "C"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.1974206349206349,
+    "y": 0.7918871252204586,
+    "width": 0.07341269841269842,
+    "height": 0.12610229276895943
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "62"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "red",
+    "orange"
+   ],
+   "shape": "oval",
+   "expected": "C;62",
+   "matched": "Cefpodoxime 200 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cefpodoxime 200 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "62"
+    ],
+    "secondImprint": [
+     "62"
+    ]
+   }
+  }
+ ]
+}

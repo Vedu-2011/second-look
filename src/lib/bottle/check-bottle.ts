@@ -130,7 +130,7 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
   const reader = dependencies.readPill ?? readPill;
   const closeUps = await mapFive(read, async (i): Promise<PillReading> => {
     let reading: PillReading;
-    try { reading = await reader({ mediaType: "image/png", base64: segmented.crops[i].toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage }); }
+    try { reading = await reader({ mediaType: "image/png", base64: segmented.crops[i].toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, turns: "quarters" }); }
     catch (error) { if (stops(error)) throw error; reading = unreadablePill(); } // A failed reader abstains; never turns a partial bottle green.
     send({ type: "progress", completed: ++completed, total: read.length });
     return reading;
@@ -192,7 +192,7 @@ async function settle(close: PillReading, photo: PillReading | null, crop: Buffe
 async function enlargedRead(crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, onUsage: ReadOptions["onUsage"]): Promise<PillReading> {
   let attempt = 0;
   const transformed = await secondReadImage(crop);
-  return reader({ mediaType: "image/png", base64: transformed.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, beforeAttempt: async () => { if (++attempt > 1) throw new Error("One independent second read only"); } });
+  return reader({ mediaType: "image/png", base64: transformed.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, turns: "between", beforeAttempt: async () => { if (++attempt > 1) throw new Error("One independent second read only"); } });
 }
 /** A third reading, when the close-up and the whole photo leave a print open. Null when there is none to have. */
 async function readAgain(crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, onUsage: ReadOptions["onUsage"]): Promise<PillReading | null> {

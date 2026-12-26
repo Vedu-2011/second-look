@@ -250,5 +250,23 @@
   "photoProblems": [],
   "scored": false,
   "guess": null
+ },
+ "sl:read:e0be7d158efd5bbaf852a89a841c763693529a766848d99ad1556f113acc93fc:0": {
+  "imprintSides": [
+   "T87"
+  ],
+  "imprintConfidence": 0.85,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "oval",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
  }
 }

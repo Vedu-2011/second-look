@@ -195,5 +195,45 @@
   ],
   "scored": false,
   "guess": null
+ },
+ "sl:read:ea39dbeaa1ec51b0da31fda46bfbeb8fbf1f5e67e3f4dbf3f9245c3fd38cde62:0": {
+  "imprintSides": [
+   "M"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "yellow"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:1e1c0ce1d91fd79b97d851927f5581d92d4446379f421b8d283d56c77e006c51:0": {
+  "imprintSides": [
+   "V"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
  }
 }

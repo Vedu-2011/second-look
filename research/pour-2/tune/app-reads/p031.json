@@ -252,5 +252,23 @@
   "photoProblems": [],
   "scored": false,
   "guess": null
+ },
+ "sl:read:a2a4e7e506bc03e9f3c9fe10952fd2fbe6c7aba66361f57f2cd4fc385c4f2da8:0": {
+  "imprintSides": [
+   "WATSON 609"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "blue"
+  ],
+  "colorConfidence": 0.8,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
  }
 }

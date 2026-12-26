@@ -1,0 +1,366 @@
+{
+ "id": "p004",
+ "sha256": "68567e9b072ae4b2f9816ba98ef2c2750e08bcdbc0b294bcdc11b2615e2b8dcd",
+ "seconds": 3.245,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "MISMATCH",
+ "clumps": [
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.08068783068783068,
+    "y": 0.3218694885361552,
+    "width": 0.10515873015873016,
+    "height": 0.18165784832451498
+   },
+   "relativeArea": 0.84,
+   "readAsOne": true
+  },
+  {
+   "kind": "touching",
+   "box": {
+    "x": 0.6706349206349206,
+    "y": 0.6529982363315696,
+    "width": 0.12037037037037036,
+    "height": 0.1626984126984127
+   },
+   "relativeArea": 0.95,
+   "readAsOne": true
+  }
+ ],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.28406084656084657,
+    "y": 0.09435626102292768,
+    "width": 0.09457671957671958,
+    "height": 0.1591710758377425
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "635 barr"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange",
+    "yellow"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "No Gabapentin 400 mg the FDA lists has \"635 barr\" on it. We checked 131 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different shape and color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "635 barr"
+    ],
+    "secondImprint": [
+     "barr",
+     "635"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4513888888888889,
+    "y": 0.1675485008818342,
+    "width": 0.11210317460317461,
+    "height": 0.17592592592592593
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6180555555555556,
+    "y": 0.24074074074074073,
+    "width": 0.1488095238095238,
+    "height": 0.10626102292768959
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.3098544973544973,
+    "y": 0.2821869488536155,
+    "width": 0.09292328042328042,
+    "height": 0.19135802469135801
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.11243386243386243,
+    "y": 0.4210758377425044,
+    "width": 0.023478835978835978,
+    "height": 0.03262786596119929
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "D"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "orange"
+   ],
+   "shape": "unclear",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says D)."
+   ],
+   "odd": "a different shape and size",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.3505291005291005,
+    "y": 0.48412698412698413,
+    "width": 0.08300264550264551,
+    "height": 0.19620811287477954
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5532407407407407,
+    "y": 0.4497354497354497,
+    "width": 0.1412037037037037,
+    "height": 0.1371252204585538
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.3488756613756614,
+    "y": 0.7530864197530864,
+    "width": 0.1531084656084656,
+    "height": 0.09171075837742504
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.08068783068783068,
+    "y": 0.3218694885361552,
+    "width": 0.10515873015873016,
+    "height": 0.18165784832451498
+   },
+   "state": "odd",
+   "verdict": "MATCH",
+   "print": [
+    "D 04"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "orange"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": "Gabapentin 400 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Gabapentin 400 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size",
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "D 04"
+    ],
+    "secondImprint": [
+     "D",
+     "04"
+    ]
+   }
+  },
+  {
+   "number": 10,
+   "box": {
+    "x": 0.6706349206349206,
+    "y": 0.6529982363315696,
+    "width": 0.12037037037037036,
+    "height": 0.1626984126984127
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "D 04"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "orange",
+    "brown"
+   ],
+   "shape": "capsule",
+   "expected": "D;04",
+   "matched": "Gabapentin 400 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Gabapentin 400 mg.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": true,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "D 04"
+    ],
+    "secondImprint": [
+     "D",
+     "04"
+    ]
+   }
+  }
+ ]
+}

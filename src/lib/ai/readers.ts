@@ -1,10 +1,11 @@
 import { readLabelPrompt, readLabelTool } from "@/lib/ai/prompts/read-label";
-import { readPillPrompt, readPillTool } from "@/lib/ai/prompts/read-pill";
+import { readPillPrompt, readPillTool, turnedSheetNote } from "@/lib/ai/prompts/read-pill";
 import { readPillGroupPrompt, readPillGroupTool } from "@/lib/ai/prompts/read-pill-group";
 import { readPhotoPrompt, readPhotoTool } from "@/lib/ai/prompts/read-photo";
 import { labelReadingSchema, photoReadingSchema, pillGroupReadingSchema, pillReadingSchema, toLabelReading, toPillReading, type AiPhotoReading, type AiPillGroupReading } from "@/lib/ai/schemas";
 import { toolRead, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { cleanPillReading } from './clean-pill';
+import { turnedSheet } from "@/lib/ai/turned-sheet";
 
 export async function readLabel(image: ImageInput, options: ReadOptions = {}) {
   const value = await toolRead({ ...options, image, system: readLabelPrompt, tool: readLabelTool, validate: (input) => labelReadingSchema.parse(input) });
@@ -12,7 +13,9 @@ export async function readLabel(image: ImageInput, options: ReadOptions = {}) {
 }
 
 export async function readPill(image: ImageInput, options: ReadOptions = {}) {
-  const value = await toolRead({ ...options, image, system: readPillPrompt, tool: readPillTool, validate: (input) => pillReadingSchema.parse(cleanPillReading(input)) });
+  const { turns, ...rest } = options;
+  const shown = turns ? await turnedSheet(image, turns) : image;
+  const value = await toolRead({ ...rest, image: shown, system: turns ? readPillPrompt + turnedSheetNote : readPillPrompt, tool: readPillTool, validate: (input) => pillReadingSchema.parse(cleanPillReading(input)) });
   return toPillReading(value);
 }
 

@@ -220,5 +220,61 @@
   "photoProblems": [],
   "scored": true,
   "guess": null
+ },
+ "sl:read:efc6ab8ab65e6d7339b9cb94a9660099c9842482f8dbc477983d220582fce053:0": {
+  "imprintSides": [
+   "OZ 20"
+  ],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:bb191979cb11bc546ba1f4d7a3d478f0a765ce0d440ad4845868dc475bc9d369:0": {
+  "imprintSides": [
+   "20"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "turquoise"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:220bfbf5623f6138ab4ef9ea15409443496a1031ac4ac085435c26c3689e99c8:0": {
+  "imprintSides": [
+   "EZ 59"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
  }
 }

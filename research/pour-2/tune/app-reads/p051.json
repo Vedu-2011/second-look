@@ -284,5 +284,25 @@
   ],
   "scored": false,
   "guess": null
+ },
+ "sl:read:a739ba55f1caec8fb04c2cf9a71bba9270165bed9f9bb21cf4090caec1957cdf:0": {
+  "imprintSides": [
+   "G29"
+  ],
+  "imprintConfidence": 0.35,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.5,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
  }
 }

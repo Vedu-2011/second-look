@@ -1,0 +1,323 @@
+{
+ "id": "p046",
+ "sha256": "766c9472157b5af7068ea757267088888b0f68c1d5b5c4863e53335ac0a70051",
+ "seconds": 1.969,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.15575396825396826,
+    "y": 0.09964726631393298,
+    "width": 0.06018518518518518,
+    "height": 0.1437389770723104
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.4755291005291005,
+    "y": 0.08774250440917107,
+    "width": 0.08134920634920635,
+    "height": 0.12786596119929453
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "18 mg",
+    "Strattera 3238"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white",
+    "yellow"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 18 mg / Strattera 3238).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "18 mg",
+     "Strattera 3238"
+    ],
+    "secondImprint": [
+     "18 mg",
+     "Sandoz 3238"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.3773148148148148,
+    "y": 0.23633156966490299,
+    "width": 0.056878306878306875,
+    "height": 0.14506172839506173
+   },
+   "state": "odd",
+   "verdict": "MATCH",
+   "print": [
+    "Lilly 3238 18 mg"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": "Atomoxetine 18 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Strattera (atomoxetine 18 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "Lilly 3238 18 mg"
+    ],
+    "secondImprint": [
+     "Lilly 3238",
+     "18 mg"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.19146825396825398,
+    "y": 0.2742504409171076,
+    "width": 0.11044973544973545,
+    "height": 0.06393298059964726
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.21726190476190477,
+    "y": 0.550705467372134,
+    "width": 0.08300264550264551,
+    "height": 0.12742504409171077
+   },
+   "state": "odd",
+   "verdict": "MATCH",
+   "print": [
+    "Lilly 3238 18 mg"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": "Atomoxetine 18 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Strattera (atomoxetine 18 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record."
+   ],
+   "odd": "a different color",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.5849867724867724,
+    "y": 0.5921516754850088,
+    "width": 0.11011904761904762,
+    "height": 0.06040564373897707
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "white",
+    "yellow"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.35813492063492064,
+    "y": 0.6485890652557319,
+    "width": 0.08630952380952381,
+    "height": 0.11816578483245149
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.5373677248677249,
+    "y": 0.7530864197530864,
+    "width": 0.05125661375661376,
+    "height": 0.1472663139329806
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6388888888888888,
+    "y": 0.7341269841269841,
+    "width": 0.10945767195767196,
+    "height": 0.06261022927689594
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "Lilly 3238 18 mg"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white",
+    "yellow"
+   ],
+   "shape": "capsule",
+   "expected": "LILLY;3238;18;mg",
+   "matched": "Atomoxetine 18 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Strattera (atomoxetine 18 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "Lilly 3238 18 mg"
+    ],
+    "secondImprint": [
+     "Lilly 3238",
+     "18 mg"
+    ]
+   }
+  }
+ ]
+}

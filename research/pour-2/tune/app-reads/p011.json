@@ -253,5 +253,43 @@
   "photoProblems": [],
   "scored": true,
   "guess": null
+ },
+ "sl:read:c8936b4c03253379c028384759b3a1d5e1f908afc1d999c3deb2bb9bb6c60cb7:0": {
+  "imprintSides": [
+   "MYLAN 10"
+  ],
+  "imprintConfidence": 0.45,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": true,
+  "guess": null
+ },
+ "sl:read:ef34b75702cb4bc01239dc40cc5458a5f46bcc37b7a8dadb9e54074d8bb147f8:0": {
+  "imprintSides": [
+   "MYLAN 181"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "green"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": null
  }
 }

@@ -227,5 +227,65 @@
   ],
   "scored": false,
   "guess": null
+ },
+ "sl:read:e6c49da0332e067cc72da9f3f3cd9cff631465a8f422ef97749cb3ad358477de:0": {
+  "imprintSides": [
+   "A7 00"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.8,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:c17d055f9bdc63a613b839f297cdb96447c935d0c83f0a6a4f402649a0ef606d:0": {
+  "imprintSides": [
+   "0014"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.7,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a2fcbd39e6ba3b72fa63ac87675182f5ce6478a6fb593263a622044103df6ef9:0": {
+  "imprintSides": [
+   "O O ◇ ▷"
+  ],
+  "imprintConfidence": 0.3,
+  "colors": [
+   "pink"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "oval",
+  "shapeConfidence": 0.6,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
  }
 }

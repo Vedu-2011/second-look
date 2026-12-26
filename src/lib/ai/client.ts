@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { reserveAiCall } from "@/lib/rate-limit";
+import type { Turns } from "@/lib/ai/turned-sheet";
 
 export const DEFAULT_VISION_MODEL = "claude-sonnet-5-5";
 export const DEFAULT_TEXT_MODEL = "claude-haiku-5-5";
@@ -75,6 +76,8 @@ export type ReadOptions = {
   maxTokens?: number;
   /** Epoch ms after which no new request starts; each request's timeout shrinks to fit. Set by the bottle API. */
   deadline?: number;
+  /** Pour mode: show a pill close-up four ways up in one picture (see turned-sheet.ts). Only readPill uses it. */
+  turns?: Turns;
 };
 
 export async function toolRead<T>({

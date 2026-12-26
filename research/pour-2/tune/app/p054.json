@@ -1,0 +1,391 @@
+{
+ "id": "p054",
+ "sha256": "0081b8593854074cdb6a68291721613476547063d7912224937ca9485eeaa58b",
+ "seconds": 2.178,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "LOOKS_RIGHT",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.3072089947089947,
+    "y": 0.12874779541446207,
+    "width": 0.05886243386243386,
+    "height": 0.1146384479717813
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [
+    "B"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says B).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "B"
+    ],
+    "secondImprint": [
+     "B"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.43386243386243384,
+    "y": 0.13095238095238096,
+    "width": 0.06448412698412699,
+    "height": 0.11243386243386243
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "120"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": "24 HR diltiazem hydrochloride 120 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cardizem (24 HR diltiazem hydrochloride 120 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "120"
+    ],
+    "secondImprint": [
+     "120"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6716269841269841,
+    "y": 0.3430335097001764,
+    "width": 0.05853174603174603,
+    "height": 0.11596119929453262
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "120"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": "24 HR diltiazem hydrochloride 120 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cardizem (24 HR diltiazem hydrochloride 120 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "120"
+    ],
+    "secondImprint": [
+     "120"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.38326719576719576,
+    "y": 0.38756613756613756,
+    "width": 0.08862433862433862,
+    "height": 0.068342151675485
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "120"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": "24 HR diltiazem hydrochloride 120 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cardizem (24 HR diltiazem hydrochloride 120 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.7,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "120"
+    ],
+    "secondImprint": [
+     "120"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.48743386243386244,
+    "y": 0.5498236331569665,
+    "width": 0.05026455026455026,
+    "height": 0.11816578483245149
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "120"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": "24 HR diltiazem hydrochloride 120 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cardizem (24 HR diltiazem hydrochloride 120 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "120"
+    ],
+    "secondImprint": [
+     "120"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.36904761904761907,
+    "y": 0.6587301587301587,
+    "width": 0.08366402116402116,
+    "height": 0.08686067019400352
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [
+    "B"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says B).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "B"
+    ],
+    "secondImprint": [
+     "B"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.8240740740740741,
+    "y": 0.6318342151675485,
+    "width": 0.0701058201058201,
+    "height": 0.10405643738977072
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "120"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": "24 HR diltiazem hydrochloride 120 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cardizem (24 HR diltiazem hydrochloride 120 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "120"
+    ],
+    "secondImprint": [
+     "120"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.6498015873015873,
+    "y": 0.7332451499118166,
+    "width": 0.082010582010582,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "120"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "B;120;mg",
+   "matched": "24 HR diltiazem hydrochloride 120 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cardizem (24 HR diltiazem hydrochloride 120 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.7,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "120"
+    ],
+    "secondImprint": [
+     "120"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.051587301587301584,
+    "y": 0.8342151675485009,
+    "width": 0.08763227513227513,
+    "height": 0.07054673721340388
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "120"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "B;120;mg",
+   "matched": "24 HR diltiazem hydrochloride 120 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Cardizem (24 HR diltiazem hydrochloride 120 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "120"
+    ],
+    "secondImprint": [
+     "120"
+    ]
+   }
+  }
+ ]
+}

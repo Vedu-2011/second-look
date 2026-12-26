@@ -180,5 +180,24 @@
   "pileCount": 1,
   "countConfidence": 0.97,
   "somePillsMayBeHidden": false
+ },
+ "sl:read:9edd2d65df7954d9432f7b2152a98682e57286c19ae85454ba479a8fb000334d:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "pink",
+   "orange"
+  ],
+  "colorConfidence": 0.6,
+  "shape": "round",
+  "shapeConfidence": 0.85,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "too far"
+  ],
+  "scored": false,
+  "guess": null
  }
 }

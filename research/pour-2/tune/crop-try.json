@@ -1,0 +1,1490 @@
+[
+ {
+  "id": "p001",
+  "ndc": "16252059099",
+  "role": "right",
+  "imprint": "SA;25",
+  "way": "fourWays",
+  "print": [
+   "G"
+  ],
+  "confidence": 0.45,
+  "standing": "foreign"
+ },
+ {
+  "id": "p001",
+  "ndc": "16252059099",
+  "role": "right",
+  "imprint": "SA;25",
+  "way": "fourWays",
+  "print": [
+   "6/ 25"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p001",
+  "ndc": "16252059099",
+  "role": "right",
+  "imprint": "SA;25",
+  "way": "large",
+  "print": [
+   "G"
+  ],
+  "confidence": 0.4,
+  "standing": "foreign"
+ },
+ {
+  "id": "p001",
+  "ndc": "16252059099",
+  "role": "right",
+  "imprint": "SA;25",
+  "way": "large",
+  "print": [
+   "SL/25"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p001",
+  "ndc": "16252059099",
+  "role": "right",
+  "imprint": "SA;25",
+  "way": "plain",
+  "print": [
+   "S/ 25"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p001",
+  "ndc": "16252059099",
+  "role": "right",
+  "imprint": "SA;25",
+  "way": "plain",
+  "print": [
+   "G"
+  ],
+  "confidence": 0.3,
+  "standing": "foreign"
+ },
+ {
+  "id": "p003",
+  "ndc": "65597011430",
+  "role": "right",
+  "imprint": "C51",
+  "way": "fourWays",
+  "print": [
+   "C51"
+  ],
+  "confidence": 0.5,
+  "standing": "whole"
+ },
+ {
+  "id": "p003",
+  "ndc": "65597011430",
+  "role": "right",
+  "imprint": "C51",
+  "way": "large",
+  "print": [
+   "C57"
+  ],
+  "confidence": 0.85,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p003",
+  "ndc": "65597011430",
+  "role": "right",
+  "imprint": "C51",
+  "way": "plain",
+  "print": [
+   "C57"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p007",
+  "ndc": "00555086902",
+  "role": "right",
+  "imprint": "869;2;barr",
+  "way": "fourWays",
+  "print": [
+   "barr"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p007",
+  "ndc": "00555086902",
+  "role": "right",
+  "imprint": "869;2;barr",
+  "way": "fourWays",
+  "print": [
+   "B69 | 2"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p007",
+  "ndc": "00555086902",
+  "role": "right",
+  "imprint": "869;2;barr",
+  "way": "large",
+  "print": [
+   "barr"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p007",
+  "ndc": "00555086902",
+  "role": "right",
+  "imprint": "869;2;barr",
+  "way": "large",
+  "print": [
+   "969 2"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p007",
+  "ndc": "00555086902",
+  "role": "right",
+  "imprint": "869;2;barr",
+  "way": "plain",
+  "print": [
+   "869 | 2"
+  ],
+  "confidence": 0.45,
+  "standing": "side"
+ },
+ {
+  "id": "p007",
+  "ndc": "00555086902",
+  "role": "right",
+  "imprint": "869;2;barr",
+  "way": "plain",
+  "print": [
+   "Jeq"
+  ],
+  "confidence": 0.25,
+  "standing": "foreign"
+ },
+ {
+  "id": "p009",
+  "ndc": "16252050590",
+  "role": "right",
+  "imprint": "SV;5",
+  "way": "fourWays",
+  "print": [
+   "SV 55"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p009",
+  "ndc": "16252050590",
+  "role": "right",
+  "imprint": "SV;5",
+  "way": "large",
+  "print": [
+   "U4 2"
+  ],
+  "confidence": 0.2,
+  "standing": "foreign"
+ },
+ {
+  "id": "p009",
+  "ndc": "16252050590",
+  "role": "right",
+  "imprint": "SV;5",
+  "way": "plain",
+  "print": [
+   "U 5"
+  ],
+  "confidence": 0.3,
+  "standing": "foreign"
+ },
+ {
+  "id": "p010",
+  "ndc": "00173034442",
+  "role": "right",
+  "imprint": "ZANTAC;150;Glaxo",
+  "way": "fourWays",
+  "print": [
+   "ZANTAC 150"
+  ],
+  "confidence": 0.9,
+  "standing": "side"
+ },
+ {
+  "id": "p010",
+  "ndc": "00173034442",
+  "role": "right",
+  "imprint": "ZANTAC;150;Glaxo",
+  "way": "large",
+  "print": [
+   "ZANTAC 150"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p010",
+  "ndc": "00173034442",
+  "role": "right",
+  "imprint": "ZANTAC;150;Glaxo",
+  "way": "plain",
+  "print": [
+   "ZANTAC 150"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p011",
+  "ndc": "00555025202",
+  "role": "right",
+  "imprint": "b;252",
+  "way": "fourWays",
+  "print": [
+   "6"
+  ],
+  "confidence": 0.5,
+  "standing": "foreign"
+ },
+ {
+  "id": "p011",
+  "ndc": "00555025202",
+  "role": "right",
+  "imprint": "b;252",
+  "way": "large",
+  "print": [
+   "9"
+  ],
+  "confidence": 0.6,
+  "standing": "foreign"
+ },
+ {
+  "id": "p011",
+  "ndc": "00555025202",
+  "role": "right",
+  "imprint": "b;252",
+  "way": "plain",
+  "print": [
+   "9"
+  ],
+  "confidence": 0.4,
+  "standing": "foreign"
+ },
+ {
+  "id": "p013",
+  "ndc": "00781235510",
+  "role": "right",
+  "imprint": "TAP;PREVACID;30",
+  "way": "fourWays",
+  "print": [
+   "TAP; LEVACID 30"
+  ],
+  "confidence": 0.6,
+  "standing": "foreign"
+ },
+ {
+  "id": "p013",
+  "ndc": "00781235510",
+  "role": "right",
+  "imprint": "TAP;PREVACID;30",
+  "way": "large",
+  "print": [
+   "TAP / EVACID 30"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p013",
+  "ndc": "00781235510",
+  "role": "right",
+  "imprint": "TAP;PREVACID;30",
+  "way": "plain",
+  "print": [
+   "TAP / EVACID 30"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p015",
+  "ndc": "00591042401",
+  "role": "right",
+  "imprint": "WATSON;424",
+  "way": "fourWays",
+  "print": [
+   "WATSON 424"
+  ],
+  "confidence": 0.85,
+  "standing": "whole"
+ },
+ {
+  "id": "p015",
+  "ndc": "00591042401",
+  "role": "right",
+  "imprint": "WATSON;424",
+  "way": "fourWays",
+  "print": [
+   "WATSON 421"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p015",
+  "ndc": "00591042401",
+  "role": "right",
+  "imprint": "WATSON;424",
+  "way": "large",
+  "print": [
+   "WATSON 421"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p015",
+  "ndc": "00591042401",
+  "role": "right",
+  "imprint": "WATSON;424",
+  "way": "large",
+  "print": [
+   "WATSON 721"
+  ],
+  "confidence": 0.6,
+  "standing": "foreign"
+ },
+ {
+  "id": "p015",
+  "ndc": "00591042401",
+  "role": "right",
+  "imprint": "WATSON;424",
+  "way": "plain",
+  "print": [
+   "WATSON 421"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p015",
+  "ndc": "00591042401",
+  "role": "right",
+  "imprint": "WATSON;424",
+  "way": "plain",
+  "print": [
+   "WATSON 121"
+  ],
+  "confidence": 0.5,
+  "standing": "foreign"
+ },
+ {
+  "id": "p019",
+  "ndc": "00093117401",
+  "role": "right",
+  "imprint": "9;3;1174",
+  "way": "fourWays",
+  "print": [
+   "93"
+  ],
+  "confidence": 0.8,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p019",
+  "ndc": "00093117401",
+  "role": "right",
+  "imprint": "9;3;1174",
+  "way": "large",
+  "print": [
+   "3 6"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p019",
+  "ndc": "00093117401",
+  "role": "right",
+  "imprint": "9;3;1174",
+  "way": "plain",
+  "print": [
+   "3 6"
+  ],
+  "confidence": 0.55,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p022",
+  "ndc": "00093440401",
+  "role": "right",
+  "imprint": "4404;50",
+  "way": "fourWays",
+  "print": [
+   "1L4O4L"
+  ],
+  "confidence": 0.2,
+  "standing": "foreign"
+ },
+ {
+  "id": "p022",
+  "ndc": "00093440401",
+  "role": "right",
+  "imprint": "4404;50",
+  "way": "fourWays",
+  "print": [
+   "L44OZ ▽ △"
+  ],
+  "confidence": 0.2,
+  "standing": "foreign"
+ },
+ {
+  "id": "p022",
+  "ndc": "00093440401",
+  "role": "right",
+  "imprint": "4404;50",
+  "way": "large",
+  "print": [
+   "1077 ▽ △"
+  ],
+  "confidence": 0.3,
+  "standing": "foreign"
+ },
+ {
+  "id": "p022",
+  "ndc": "00093440401",
+  "role": "right",
+  "imprint": "4404;50",
+  "way": "large",
+  "print": [
+   "70MM1 ΔΔ"
+  ],
+  "confidence": 0.2,
+  "standing": "foreign"
+ },
+ {
+  "id": "p022",
+  "ndc": "00093440401",
+  "role": "right",
+  "imprint": "4404;50",
+  "way": "plain",
+  "print": [
+   "9077 with triangle below"
+  ],
+  "confidence": 0.35,
+  "standing": "foreign"
+ },
+ {
+  "id": "p022",
+  "ndc": "00093440401",
+  "role": "right",
+  "imprint": "4404;50",
+  "way": "plain",
+  "print": [
+   "TV 7 0 4 ▽"
+  ],
+  "confidence": 0.3,
+  "standing": "foreign"
+ },
+ {
+  "id": "p024",
+  "ndc": "00093023356",
+  "role": "right",
+  "imprint": "93;233",
+  "way": "fourWays",
+  "print": [
+   "93"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p024",
+  "ndc": "00093023356",
+  "role": "right",
+  "imprint": "93;233",
+  "way": "large",
+  "print": [
+   "E6"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p024",
+  "ndc": "00093023356",
+  "role": "right",
+  "imprint": "93;233",
+  "way": "plain",
+  "print": [
+   "86"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p026",
+  "ndc": "68180051602",
+  "role": "right",
+  "imprint": "LUPIN;30",
+  "way": "fourWays",
+  "print": [
+   "LUPIN"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p026",
+  "ndc": "68180051602",
+  "role": "right",
+  "imprint": "LUPIN;30",
+  "way": "large",
+  "print": [
+   "LU A N1"
+  ],
+  "confidence": 0.35,
+  "standing": "foreign"
+ },
+ {
+  "id": "p026",
+  "ndc": "68180051602",
+  "role": "right",
+  "imprint": "LUPIN;30",
+  "way": "plain",
+  "print": [
+   "LU MI"
+  ],
+  "confidence": 0.35,
+  "standing": "foreign"
+ },
+ {
+  "id": "p029",
+  "ndc": "59746011506",
+  "role": "right",
+  "imprint": "TL115",
+  "way": "fourWays",
+  "print": [
+   "TL 115"
+  ],
+  "confidence": 0.9,
+  "standing": "whole"
+ },
+ {
+  "id": "p029",
+  "ndc": "59746011506",
+  "role": "right",
+  "imprint": "TL115",
+  "way": "large",
+  "print": [
+   "115 11"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p029",
+  "ndc": "59746011506",
+  "role": "right",
+  "imprint": "TL115",
+  "way": "plain",
+  "print": [
+   "TL 115"
+  ],
+  "confidence": 0.5,
+  "standing": "whole"
+ },
+ {
+  "id": "p030",
+  "ndc": "65597010390",
+  "role": "right",
+  "imprint": "Sankyo;C14",
+  "way": "fourWays",
+  "print": [
+   "C74"
+  ],
+  "confidence": 0.85,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p030",
+  "ndc": "65597010390",
+  "role": "right",
+  "imprint": "Sankyo;C14",
+  "way": "large",
+  "print": [
+   "C74"
+  ],
+  "confidence": 0.7,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p030",
+  "ndc": "65597010390",
+  "role": "right",
+  "imprint": "Sankyo;C14",
+  "way": "plain",
+  "print": [
+   "C74"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p031",
+  "ndc": "00591060701",
+  "role": "right",
+  "imprint": "WATSON;607",
+  "way": "fourWays",
+  "print": [
+   "WATSON 609"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p031",
+  "ndc": "00591060701",
+  "role": "right",
+  "imprint": "WATSON;607",
+  "way": "large",
+  "print": [
+   "WATSON 607"
+  ],
+  "confidence": 0.6,
+  "standing": "whole"
+ },
+ {
+  "id": "p031",
+  "ndc": "00591060701",
+  "role": "right",
+  "imprint": "WATSON;607",
+  "way": "plain",
+  "print": [
+   "ATSON R 601"
+  ],
+  "confidence": 0.6,
+  "standing": "foreign"
+ },
+ {
+  "id": "p032",
+  "ndc": "16252052301",
+  "role": "right",
+  "imprint": "AR",
+  "way": "fourWays",
+  "print": [
+   "AR"
+  ],
+  "confidence": 0.85,
+  "standing": "whole"
+ },
+ {
+  "id": "p032",
+  "ndc": "16252052301",
+  "role": "right",
+  "imprint": "AR",
+  "way": "large",
+  "print": [
+   "P4"
+  ],
+  "confidence": 0.3,
+  "standing": "foreign"
+ },
+ {
+  "id": "p032",
+  "ndc": "16252052301",
+  "role": "right",
+  "imprint": "AR",
+  "way": "plain",
+  "print": [
+   "R"
+  ],
+  "confidence": 0.3,
+  "standing": "foreign"
+ },
+ {
+  "id": "p037",
+  "ndc": "51672403101",
+  "role": "right",
+  "imprint": "4;WARFARIN;TARO",
+  "way": "fourWays",
+  "print": [
+   "WARFARIN TARO"
+  ],
+  "confidence": 0.9,
+  "standing": "side"
+ },
+ {
+  "id": "p037",
+  "ndc": "51672403101",
+  "role": "right",
+  "imprint": "4;WARFARIN;TARO",
+  "way": "large",
+  "print": [
+   "TARO warfarin"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p037",
+  "ndc": "51672403101",
+  "role": "right",
+  "imprint": "4;WARFARIN;TARO",
+  "way": "plain",
+  "print": [
+   "WARFARIN TARO"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p039",
+  "ndc": "00378488101",
+  "role": "right",
+  "imprint": "V;1;M",
+  "way": "fourWays",
+  "print": [
+   "M"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p039",
+  "ndc": "00378488101",
+  "role": "right",
+  "imprint": "V;1;M",
+  "way": "large",
+  "print": [
+   "Z"
+  ],
+  "confidence": 0.5,
+  "standing": "foreign"
+ },
+ {
+  "id": "p039",
+  "ndc": "00378488101",
+  "role": "right",
+  "imprint": "V;1;M",
+  "way": "plain",
+  "print": [
+   "M"
+  ],
+  "confidence": 0.45,
+  "standing": "side"
+ },
+ {
+  "id": "p040",
+  "ndc": "00172572960",
+  "role": "right",
+  "imprint": "TEVA;5729",
+  "way": "fourWays",
+  "print": [
+   "5729"
+  ],
+  "confidence": 0.9,
+  "standing": "side"
+ },
+ {
+  "id": "p040",
+  "ndc": "00172572960",
+  "role": "right",
+  "imprint": "TEVA;5729",
+  "way": "large",
+  "print": [
+   "5723"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p040",
+  "ndc": "00172572960",
+  "role": "right",
+  "imprint": "TEVA;5729",
+  "way": "plain",
+  "print": [
+   "5729"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p042",
+  "ndc": "50111078766",
+  "role": "right",
+  "imprint": "PLIVA;787",
+  "way": "fourWays",
+  "print": [
+   "PLIVA"
+  ],
+  "confidence": 0.9,
+  "standing": "side"
+ },
+ {
+  "id": "p042",
+  "ndc": "50111078766",
+  "role": "right",
+  "imprint": "PLIVA;787",
+  "way": "large",
+  "print": [
+   "PLIVA"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p042",
+  "ndc": "50111078766",
+  "role": "right",
+  "imprint": "PLIVA;787",
+  "way": "plain",
+  "print": [
+   "PLIVA"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p043",
+  "ndc": "00603616132",
+  "role": "right",
+  "imprint": "61;61;V",
+  "way": "fourWays",
+  "print": [
+   "19 | 19"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p043",
+  "ndc": "00603616132",
+  "role": "right",
+  "imprint": "61;61;V",
+  "way": "large",
+  "print": [
+   "2 61"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p043",
+  "ndc": "00603616132",
+  "role": "right",
+  "imprint": "61;61;V",
+  "way": "large",
+  "print": [
+   "61 61"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p043",
+  "ndc": "00603616132",
+  "role": "right",
+  "imprint": "61;61;V",
+  "way": "plain",
+  "print": [
+   "61/61"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p043",
+  "ndc": "00603616132",
+  "role": "right",
+  "imprint": "61;61;V",
+  "way": "plain",
+  "print": [
+   "61 / 61"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p045",
+  "ndc": "68180051403",
+  "role": "right",
+  "imprint": "LUPIN;10",
+  "way": "fourWays",
+  "print": [
+   "10"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p045",
+  "ndc": "68180051403",
+  "role": "right",
+  "imprint": "LUPIN;10",
+  "way": "fourWays",
+  "print": [
+   "LUPIN"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p045",
+  "ndc": "68180051403",
+  "role": "right",
+  "imprint": "LUPIN;10",
+  "way": "large",
+  "print": [
+   "WARFARIN 1"
+  ],
+  "confidence": 0.3,
+  "standing": "foreign"
+ },
+ {
+  "id": "p045",
+  "ndc": "68180051403",
+  "role": "right",
+  "imprint": "LUPIN;10",
+  "way": "large",
+  "print": [
+   "10"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p045",
+  "ndc": "68180051403",
+  "role": "right",
+  "imprint": "LUPIN;10",
+  "way": "plain",
+  "print": [
+   "N 1"
+  ],
+  "confidence": 0.3,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p045",
+  "ndc": "68180051403",
+  "role": "right",
+  "imprint": "LUPIN;10",
+  "way": "plain",
+  "print": [
+   "10"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p047",
+  "ndc": "00591532501",
+  "role": "right",
+  "imprint": "DAN;DAN;5325",
+  "way": "fourWays",
+  "print": [
+   "DAN DAN"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p047",
+  "ndc": "00591532501",
+  "role": "right",
+  "imprint": "DAN;DAN;5325",
+  "way": "large",
+  "print": [
+   "DAN DAN"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p047",
+  "ndc": "00591532501",
+  "role": "right",
+  "imprint": "DAN;DAN;5325",
+  "way": "plain",
+  "print": [
+   "DAN DAN"
+  ],
+  "confidence": 0.35,
+  "standing": "side"
+ },
+ {
+  "id": "p049",
+  "ndc": "00093073856",
+  "role": "right",
+  "imprint": "TEVA;738",
+  "way": "fourWays",
+  "print": [
+   "TEVA"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p049",
+  "ndc": "00093073856",
+  "role": "right",
+  "imprint": "TEVA;738",
+  "way": "fourWays",
+  "print": [
+   "733"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p049",
+  "ndc": "00093073856",
+  "role": "right",
+  "imprint": "TEVA;738",
+  "way": "large",
+  "print": [
+   "3E7"
+  ],
+  "confidence": 0.35,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p049",
+  "ndc": "00093073856",
+  "role": "right",
+  "imprint": "TEVA;738",
+  "way": "large",
+  "print": [
+   "TEVA"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p049",
+  "ndc": "00093073856",
+  "role": "right",
+  "imprint": "TEVA;738",
+  "way": "plain",
+  "print": [
+   "321"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p049",
+  "ndc": "00093073856",
+  "role": "right",
+  "imprint": "TEVA;738",
+  "way": "plain",
+  "print": [
+   "TEVA"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p051",
+  "ndc": "00378272191",
+  "role": "right",
+  "imprint": "M;G21",
+  "way": "fourWays",
+  "print": [
+   "G21"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p051",
+  "ndc": "00378272191",
+  "role": "right",
+  "imprint": "M;G21",
+  "way": "large",
+  "print": [
+   "129"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p051",
+  "ndc": "00378272191",
+  "role": "right",
+  "imprint": "M;G21",
+  "way": "plain",
+  "print": [
+   "129"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p052",
+  "ndc": "65862009620",
+  "role": "right",
+  "imprint": "C;62",
+  "way": "fourWays",
+  "print": [
+   "C"
+  ],
+  "confidence": 0.5,
+  "standing": "side"
+ },
+ {
+  "id": "p052",
+  "ndc": "65862009620",
+  "role": "right",
+  "imprint": "C;62",
+  "way": "large",
+  "print": [
+   "U"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p052",
+  "ndc": "65862009620",
+  "role": "right",
+  "imprint": "C;62",
+  "way": "plain",
+  "print": [
+   "U"
+  ],
+  "confidence": 0.4,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p053",
+  "ndc": "00456045701",
+  "role": "right",
+  "imprint": "A;TC",
+  "way": "fourWays",
+  "print": [
+   "A logo TC"
+  ],
+  "confidence": 0.5,
+  "standing": "whole"
+ },
+ {
+  "id": "p053",
+  "ndc": "00456045701",
+  "role": "right",
+  "imprint": "A;TC",
+  "way": "large",
+  "print": [
+   "C"
+  ],
+  "confidence": 0.2,
+  "standing": "foreign"
+ },
+ {
+  "id": "p053",
+  "ndc": "00456045701",
+  "role": "right",
+  "imprint": "A;TC",
+  "way": "plain",
+  "print": [
+   "A"
+  ],
+  "confidence": 0.2,
+  "standing": "side"
+ },
+ {
+  "id": "p054",
+  "ndc": "00074304590",
+  "role": "right",
+  "imprint": "B;120;mg",
+  "way": "fourWays",
+  "print": [
+   "B logo"
+  ],
+  "confidence": 0.5,
+  "standing": "side"
+ },
+ {
+  "id": "p054",
+  "ndc": "00074304590",
+  "role": "right",
+  "imprint": "B;120;mg",
+  "way": "large",
+  "print": [
+   "B"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p054",
+  "ndc": "00074304590",
+  "role": "right",
+  "imprint": "B;120;mg",
+  "way": "plain",
+  "print": [
+   "B"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p057",
+  "ndc": "00074258660",
+  "role": "right",
+  "imprint": "a;KL",
+  "way": "fourWays",
+  "print": [
+   "KL"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p057",
+  "ndc": "00074258660",
+  "role": "right",
+  "imprint": "a;KL",
+  "way": "large",
+  "print": [
+   "LK"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p057",
+  "ndc": "00074258660",
+  "role": "right",
+  "imprint": "a;KL",
+  "way": "plain",
+  "print": [
+   "KL"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p059",
+  "ndc": "00069421030",
+  "role": "right",
+  "imprint": "VGR50;Pfizer",
+  "way": "fourWays",
+  "print": [
+   "VGR50"
+  ],
+  "confidence": 0.85,
+  "standing": "side"
+ },
+ {
+  "id": "p059",
+  "ndc": "00069421030",
+  "role": "right",
+  "imprint": "VGR50;Pfizer",
+  "way": "fourWays",
+  "print": [
+   "Pfizer"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p059",
+  "ndc": "00069421030",
+  "role": "right",
+  "imprint": "VGR50;Pfizer",
+  "way": "large",
+  "print": [
+   "AGR 50"
+  ],
+  "confidence": 0.6,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p059",
+  "ndc": "00069421030",
+  "role": "right",
+  "imprint": "VGR50;Pfizer",
+  "way": "large",
+  "print": [
+   "Pfizer"
+  ],
+  "confidence": 0.5,
+  "standing": "side"
+ },
+ {
+  "id": "p059",
+  "ndc": "00069421030",
+  "role": "right",
+  "imprint": "VGR50;Pfizer",
+  "way": "plain",
+  "print": [
+   "VGR50"
+  ],
+  "confidence": 0.5,
+  "standing": "side"
+ },
+ {
+  "id": "p059",
+  "ndc": "00069421030",
+  "role": "right",
+  "imprint": "VGR50;Pfizer",
+  "way": "plain",
+  "print": [
+   "Pfizer"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p063",
+  "ndc": "68180051902",
+  "role": "right",
+  "imprint": "LL;B02",
+  "way": "fourWays",
+  "print": [
+   "77"
+  ],
+  "confidence": 0.45,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p063",
+  "ndc": "68180051902",
+  "role": "right",
+  "imprint": "LL;B02",
+  "way": "large",
+  "print": [
+   "F"
+  ],
+  "confidence": 0.5,
+  "standing": "foreign"
+ },
+ {
+  "id": "p063",
+  "ndc": "68180051902",
+  "role": "right",
+  "imprint": "LL;B02",
+  "way": "plain",
+  "print": [
+   "11"
+  ],
+  "confidence": 0.3,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p064",
+  "ndc": "68180051202",
+  "role": "right",
+  "imprint": "LUPIN;2;5",
+  "way": "fourWays",
+  "print": [
+   "LUPIN"
+  ],
+  "confidence": 0.9,
+  "standing": "side"
+ },
+ {
+  "id": "p064",
+  "ndc": "68180051202",
+  "role": "right",
+  "imprint": "LUPIN;2;5",
+  "way": "large",
+  "print": [
+   "LUPIW"
+  ],
+  "confidence": 0.5,
+  "standing": "nearMiss"
+ },
+ {
+  "id": "p064",
+  "ndc": "68180051202",
+  "role": "right",
+  "imprint": "LUPIN;2;5",
+  "way": "plain",
+  "print": [
+   "LUPIN"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p065",
+  "ndc": "00574025001",
+  "role": "right",
+  "imprint": "PAD;H",
+  "way": "fourWays",
+  "print": [
+   "H"
+  ],
+  "confidence": 0.8,
+  "standing": "side"
+ },
+ {
+  "id": "p065",
+  "ndc": "00574025001",
+  "role": "right",
+  "imprint": "PAD;H",
+  "way": "large",
+  "print": [
+   "H"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p065",
+  "ndc": "00574025001",
+  "role": "right",
+  "imprint": "PAD;H",
+  "way": "plain",
+  "print": [
+   "H"
+  ],
+  "confidence": 0.6,
+  "standing": "side"
+ },
+ {
+  "id": "p066",
+  "ndc": "64679094501",
+  "role": "right",
+  "imprint": "W945",
+  "way": "large",
+  "print": [
+   "W945"
+  ],
+  "confidence": 0.6,
+  "standing": "whole"
+ },
+ {
+  "id": "p066",
+  "ndc": "64679094501",
+  "role": "right",
+  "imprint": "W945",
+  "way": "plain",
+  "print": [
+   "W945"
+  ],
+  "confidence": 0.5,
+  "standing": "whole"
+ }
+]

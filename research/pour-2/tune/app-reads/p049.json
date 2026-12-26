@@ -277,5 +277,45 @@
    "drugName": "Acetaminophen",
    "strength": "325 mg"
   }
+ },
+ "sl:read:eb836aa6a882639f04572b200441718d389ccb876ae8e79479db603d1a0faca1:0": {
+  "imprintSides": [
+   "738"
+  ],
+  "imprintConfidence": 0.6,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.9,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
+ },
+ "sl:read:a26528ba6887901e738c8a11c3c2f949d91611bf69072dd20db1218787ae41f9:0": {
+  "imprintSides": [
+   "3EL"
+  ],
+  "imprintConfidence": 0.4,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.85,
+  "shape": "round",
+  "shapeConfidence": 0.9,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "blur"
+  ],
+  "scored": false,
+  "guess": null
  }
 }

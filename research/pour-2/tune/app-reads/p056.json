@@ -215,5 +215,43 @@
   "photoProblems": [],
   "scored": true,
   "guess": null
+ },
+ "sl:read:73d79caea275f112d9a5790984cac1017d9b4f7ff2eaf00e7ae777686226f047:0": {
+  "imprintSides": [],
+  "imprintConfidence": 0.5,
+  "colors": [
+   "off-white"
+  ],
+  "colorConfidence": 0.7,
+  "shape": "oval",
+  "shapeConfidence": 0.75,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [
+   "imprint side down"
+  ],
+  "guess": null
+ },
+ "sl:read:cc09c13f0502e19ecb653e33b153a77cd9e614fa7a1e1abf866bcdac775964aa:0": {
+  "imprintSides": [
+   "WW 300"
+  ],
+  "imprintConfidence": 0.8,
+  "colors": [
+   "white"
+  ],
+  "colorConfidence": 0.95,
+  "shape": "round",
+  "shapeConfidence": 0.95,
+  "form": "tablet",
+  "pillVisible": true,
+  "multiplePills": false,
+  "photoProblems": [],
+  "scored": true,
+  "guess": {
+   "drugName": "Lithium carbonate",
+   "strength": "300 mg"
+  }
  }
 }

@@ -1,0 +1,334 @@
+{
+ "id": "p041",
+ "sha256": "276da46ee04161aea9ab90a617a0d7825a2b0078302c8f7c062d80c436466dde",
+ "seconds": 2.117,
+ "resumed": true,
+ "usage": [],
+ "failures": [],
+ "tips": [],
+ "decision": "WARNING",
+ "clumps": [],
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.5066137566137566,
+    "y": 0.10317460317460317,
+    "width": 0.11673280423280423,
+    "height": 0.10141093474426807
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "IP;112",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.8472222222222222,
+    "y": 0.08421516754850088,
+    "width": 0.07043650793650794,
+    "height": 0.15828924162257496
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "IP;112",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.7291666666666666,
+    "y": 0.2588183421516755,
+    "width": 0.09523809523809523,
+    "height": 0.14153439153439154
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 112"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "IP;112",
+   "matched": "Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "IP 112"
+    ],
+    "secondImprint": [
+     "IP 112"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.36574074074074076,
+    "y": 0.30864197530864196,
+    "width": 0.11772486772486772,
+    "height": 0.09391534391534391
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 112"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "IP;112",
+   "matched": "Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "IP 112"
+    ],
+    "secondImprint": [
+     "IP 112"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.15079365079365079,
+    "y": 0.4642857142857143,
+    "width": 0.12103174603174603,
+    "height": 0.12698412698412698
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "V"
+   ],
+   "printConfidence": 0.5,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "IP;112",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says V).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": "a different shape",
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.5,
+    "secondConfidence": 0.5,
+    "firstImprint": [
+     "V"
+    ],
+    "secondImprint": [
+     "V"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.333994708994709,
+    "y": 0.5374779541446209,
+    "width": 0.11706349206349206,
+    "height": 0.09700176366843033
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 112"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "IP;112",
+   "matched": "Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "IP 112"
+    ],
+    "secondImprint": [
+     "IP 112"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7457010582010583,
+    "y": 0.6009700176366843,
+    "width": 0.11607142857142858,
+    "height": 0.10361552028218694
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "capsule-shaped",
+   "expected": "IP;112",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.36144179894179895,
+    "y": 0.7729276895943563,
+    "width": 0.09953703703703703,
+    "height": 0.13271604938271606
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "white"
+   ],
+   "shape": "oblong",
+   "expected": "IP;112",
+   "matched": null,
+   "saidToBe": null,
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.83994708994709,
+    "y": 0.7222222222222222,
+    "width": 0.08035714285714286,
+    "height": 0.15123456790123457
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "IP 112"
+   ],
+   "printConfidence": 0.93,
+   "colors": [
+    "white"
+   ],
+   "shape": "oval",
+   "expected": "IP;112",
+   "matched": "Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg",
+   "saidToBe": null,
+   "reasons": [
+    "The letters, color and shape match the FDA record for Acetaminophen 500 mg / hydrocodone bitartrate 7.5 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "fromRegion": false,
+   "fromPile": false,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.93,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "IP 112"
+    ],
+    "secondImprint": [
+     "IP 112"
+    ]
+   }
+  }
+ ]
+}
