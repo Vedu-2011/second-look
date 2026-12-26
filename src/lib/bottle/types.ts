@@ -63,6 +63,8 @@ export type BottleDecision = {
   /** What the next photo is for: flip circled pills, nudge clumps apart, or pour again. */
   next?: "flip" | "nudge" | "flip_and_nudge" | "pour_again";
 };
+/** `red`: a pill there did not match. `question`: a print or a look there is unexplained; `pills` must all match to close it. */
+export type EarlierPhoto = { red: boolean; question: boolean; pills: number };
 export type BottleResult = {
   kind: "bottle";
   label: LabelReading;
@@ -81,6 +83,8 @@ export type BottleResult = {
   unresolvedRegions?: number;
   /** The whole-photo look read a print that is on no numbered pill and not on the label's medicine. Never green. */
   strayPrint?: true;
+  /** What an earlier photo of this bottle left open; a later photo may not quietly undo it. */
+  earlier?: EarlierPhoto;
   usage: { model: string; inputTokens: number; outputTokens: number; estimatedUsd: number | null }[];
 };
 export type BottleEvent =

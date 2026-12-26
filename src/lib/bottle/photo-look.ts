@@ -66,14 +66,25 @@ export function pairPhotoReadings(look: AiPhotoReading | null, boxes: readonly N
     return { ...reading, pillVisible: true };
   });
 }
+type Placed = { pairs: Pair[]; stretch: number };
+/** The stretch of the look's points that fits the pills best, and which reading then belongs to which pill. */
+function place(look: AiPhotoReading, boxes: readonly NormalizedBox[], image: Size): Placed {
+  const cost = ({ pairs }: Placed): number => pairs.reduce((sum, p) => sum + p.far, 0) + (boxes.length - pairs.length) * NEAR;
+  const tried = STRETCHES.map((stretch): Placed => ({ pairs: nearestPairs(look, boxes, image, stretch), stretch }));
+  const best = tried.reduce((kept, next) => (cost(next) < cost(kept) ? next : kept)), plain = tried[0];
+  return cost(best) < cost(plain) - CLEARLY_BETTER ? best : plain;
+}
 /** For each pill, which of the look's readings is about it. */
 export function placeReadings(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], image: Size): (number | null)[] {
   const none = boxes.map(() => null);
   if (!look || !boxes.length) return none;
-  const cost = (pairs: readonly Pair[]): number => pairs.reduce((sum, p) => sum + p.far, 0) + (boxes.length - pairs.length) * NEAR;
-  const best = STRETCHES.map((stretch) => nearestPairs(look, boxes, image, stretch))
-    .reduce((kept, pairs) => (cost(pairs) < cost(kept) ? pairs : kept));
-  const plain = nearestPairs(look, boxes, image, 1), pairs = cost(best) < cost(plain) - CLEARLY_BETTER ? best : plain;
+  const { pairs } = place(look, boxes, image);
   if (pairs.filter((p) => p.far <= CLOSE).length < MOST * boxes.length) return none;
   return boxes.map((_, i) => pairs.find((p) => p.box === i)?.reading ?? null);
+}
+/** How many pills the look saw inside each region. `boxes` (every pill and region) say how its points are stretched. */
+export function readingsInside(look: AiPhotoReading | null, regions: readonly NormalizedBox[], boxes: readonly NormalizedBox[], image: Size): number[] {
+  if (!look || !boxes.length) return regions.map(() => 0);
+  const { stretch } = place(look, boxes, image);
+  return regions.map((b) => look.pills.filter(({ x, y }) => x >= b.x && x <= b.x + b.width && y * stretch >= b.y && y * stretch <= b.y + b.height).length);
 }

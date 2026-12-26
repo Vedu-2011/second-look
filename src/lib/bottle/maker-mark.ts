@@ -30,12 +30,16 @@ const wholePieces = (raw: string, sides: readonly string[]): string[] => {
   return tokenizeImprint(raw).filter((token) => joined.includes(token));
 };
 
+const inOrder = (tokens: readonly string[]): string => [...tokens].sort().join("|");
+
 /** Everything read on this pill could be on another medicine too. */
 function saysTooLittle(pill: BottlePill): boolean {
   const product = pill.result.matchedProduct, sides = pill.result.pill.imprintSides, tokens = tokenizeImprint(sides);
   if (!product?.imprintRaw || saysTheMedicine(pill)) return false;
   const strengths = strengthsIn(`${product.title ?? ""} ${pill.result.label.strength ?? ""}`);
-  if (tokens.every((token) => isMakerNumber(token, product))) return true;
+  if (tokens.every((token) => isMakerNumber(token, product)) || tokens.every((token) => strengths.includes(token))) return true;
+  // With so few characters, how they are split is part of the print: "L1" and "L" + "1" are two medicines.
+  if (tokens.join("").length <= TOO_SHORT && inOrder(tokens) !== inOrder(tokenizeImprint(product.imprintRaw))) return true;
   return compareImprint(product.imprintRaw, sides, false).partial &&
     [...tokens, ...wholePieces(product.imprintRaw, sides)].every((token) => !/\d/.test(token) || token.length <= TOO_SHORT || isMakerNumber(token, product) || strengths.includes(token));
 }

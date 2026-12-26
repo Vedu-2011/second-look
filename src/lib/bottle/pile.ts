@@ -63,8 +63,10 @@ const inside = (p: { x: number; y: number }, b: NormalizedBox) => p.x >= b.x && 
  */
 export function pilePills(group: AiPillGroupReading, clump: number, clumpBox: NormalizedBox, taken: readonly NormalizedBox[]): { pills: PilePill[]; pile: BottlePile } {
   const crop = pileCropBox(clumpBox), seen = [...taken], pills: PilePill[] = [];
+  let listed = 0;
   for (const p of group.pills) {
     const center = { x: crop.x + p.center.x * crop.width, y: crop.y + p.center.y * crop.height };
+    if (!taken.some((b) => inside(center, b))) listed++;
     if (seen.some((b) => inside(center, b))) continue;
     const x = clamp(crop.x + p.box.x * crop.width), y = clamp(crop.y + p.box.y * crop.height);
     let box = { x, y, width: clamp(crop.x + (p.box.x + p.box.width) * crop.width) - x, height: clamp(crop.y + (p.box.y + p.box.height) * crop.height) - y };
@@ -80,7 +82,7 @@ export function pilePills(group: AiPillGroupReading, clump: number, clumpBox: No
       pillVisible: true, multiplePills: false, photoProblems: p.photoProblems, guess: null,
     } });
   }
-  return { pills, pile: { read: pills.length, count: Math.max(group.pileCount, pills.length), countConfidence: group.countConfidence, mayBeHidden: group.somePillsMayBeHidden } };
+  return { pills, pile: { read: pills.length, count: Math.max(group.pileCount, listed), countConfidence: group.countConfidence, mayBeHidden: group.somePillsMayBeHidden } };
 }
 /** Pills in pile order: top to bottom, then left to right, so numbers read naturally after the separate pills. */
 export const readingOrder = (a: { box: NormalizedBox }, b: { box: NormalizedBox }) => {

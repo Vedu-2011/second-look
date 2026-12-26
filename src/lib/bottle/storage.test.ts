@@ -14,3 +14,11 @@ it("shares normalized boxes and readings, never live photograph or crop payloads
   expect(shared?.result.pills[0].box).toEqual(pill.box); expect(shared?.result.image).toEqual({ width: 4000, height: 3000 });
   expect(JSON.stringify(shared)).not.toContain("private"); expect(await getResult(id)).toBeNull();
 });
+it("keeps what a photo left open, so the next photo can't forget it", async () => {
+  const pill = { number: 1, box: { x: .1, y: .1, width: .2, height: .3 }, result: structuredClone(SAMPLE_RESULTS[0].result) };
+  const result: BottleResult = { kind: "bottle", label: pill.result.label, pills: [pill], decision: decideBottle([pill]), image: { width: 4000, height: 3000 }, usage: [], checkedAt: new Date().toISOString(), elapsedMs: 10,
+    strayPrint: true, earlier: { red: true, question: true, pills: 7 } };
+  const kept = (await getBottleResult(await saveBottleResult(result)))?.result;
+  expect(kept?.strayPrint).toBe(true);
+  expect(kept?.earlier).toEqual({ red: true, question: true, pills: 7 });
+});

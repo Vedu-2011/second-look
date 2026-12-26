@@ -14,8 +14,9 @@ import { checkBottlePill } from "./extra-letters";
 import { keepNumbers, planFollowUp } from "./match-positions";
 import { oneRegionsToRead, pileCrop, pilePills, pilesToRead, PILE_READ_UNITS, readingOrder, type PilePill, type PileReader } from "./pile";
 import { oddOnesOut } from "./lookalike";
-import { lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeReadings, type PhotoReader } from "./photo-look";
+import { lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeReadings, readingsInside, type PhotoReader } from "./photo-look";
 import { hasStrayPrint, withStrayPrint } from "./stray-print";
+import { leftOpen, withEarlierPhoto } from "./earlier-photo";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { disagrees, hasPrint, listed, needsSecondLook, settleThree, settleTwo, sureTogether, withUncertainPrint } from "./two-readings";
@@ -121,7 +122,7 @@ function readingBudget(planned: number, reserve: (n: number) => Promise<void>): 
 }
 
 /** The whole-photo reading of each separate pill and of each touching region, by position. Null where it has none. */
-type Look = Promise<{ pills: (PillReading | null)[]; regions: (PillReading | null)[]; stray: boolean }>;
+type Look = Promise<{ pills: (PillReading | null)[]; regions: (PillReading | null)[]; inRegion: number[]; stray: boolean }>;
 /** The look starts the first time a reading needs it, and there is never a second one in a check. */
 type Looker = { started: boolean; take: () => Look };
 function lookOnce(photo: Buffer, segmented: SegmentedBottle, versions: readonly string[], dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"]): Looker {
@@ -134,6 +135,7 @@ function startLook(photo: Buffer, segmented: SegmentedBottle, versions: readonly
   return lookAtPhoto(photo, reader, onUsage).then((look) => {
     const boxes = [...segmented.boxes, ...touching], found = pairPhotoReadings(look, boxes, segmented.image), next = found.slice(segmented.boxes.length);
     return { pills: found.slice(0, segmented.boxes.length), regions: segmented.clumps.map((c) => (c.kind === "touching" ? next.shift() ?? null : null)),
+      inRegion: readingsInside(look, segmented.clumps.map((c) => c.box), boxes, segmented.image),
       stray: hasStrayPrint(look, new Set(placeReadings(look, boxes, segmented.image).flatMap((at) => (at === null ? [] : [at]))), versions) };
   });
 }
@@ -307,7 +309,10 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
     try {
       const reading = await reader({ mediaType: "image/png", base64: crop.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage });
       if (reading.multiplePills || reading.pillVisible === false) return null; // Really touching pills, or nothing: stays "Not read".
-      return { i, crop, ...await settle(reading, (await seen)?.regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
+      const photo = await seen, there = photo?.inRegion[i] ?? 0;
+      // The look at the whole photo sees several pills here, or no single pill shows how big one is: not one pill.
+      if (there > 1 || (!segmented.boxes.length && there !== 1)) return null;
+      return { i, crop, ...await settle(reading, photo?.regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
     } catch (error) { if (stops(error)) throw error; return null; }
   });
   const pills: BottlePill[] = [];
@@ -428,8 +433,8 @@ export async function runBottleFollowUp(
   const note = plan.mode === "fresh" ? `${plan.reason}${numbering.renumbered ? " We numbered the pills again." : ""}`
     : !reread.length ? `No new readings were made. All ${reused} earlier readings remain unconfirmed in this photo.`
     : `We read ${reread.length === 1 ? "pill" : "pills"} ${listNumbers(reread)} again and kept the other ${reused} ${reused === 1 ? "reading" : "readings"} as unconfirmed history from your first photo.`;
-  // The same spread as before: a print nobody could place in the earlier photo is still an open question.
-  const stray = await sawStray(look) || (plan.mode === "reread" && previous.strayPrint === true);
+  const stray = await sawStray(look);
   const decision: BottleResult["decision"] = unresolvedRegions && decideBottle(pills, clumps).verdict !== "MISMATCH" ? { ...decideBottle(pills, clumps), verdict: "UNSURE", title: "A circled region from an earlier photo is still unaccounted for.", instruction: "We cannot finish this bottle check. Put every pill back in view and start a new check.", asks: [], next: undefined } : decideBottle(pills, clumps);
-  return { kind: "bottle", label: previous.label, pills, clumps: clumps, decision: withStrayPrint(decision, stray), unresolvedRegions, ...(stray ? { strayPrint: true as const } : {}), highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } };
+  const settled = withEarlierPhoto(withStrayPrint(decision, stray), leftOpen(previous, printsOf(resolved)), pills.length);
+  return { kind: "bottle", label: previous.label, pills, clumps: clumps, decision: settled.decision, ...(settled.earlier ? { earlier: settled.earlier } : {}), unresolvedRegions, ...(stray ? { strayPrint: true as const } : {}), highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } };
 }
