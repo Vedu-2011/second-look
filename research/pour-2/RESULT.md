@@ -69,6 +69,7 @@ FDA record splits the print into "7;5".
 - **Made pours, not a real towel.** Pills were cut out of NIH photos and placed on a drawn dark towel. No hands, no blur, no touching pills, no
   patient, no real pharmacy error.
 - **Copies.** The right pills in one pour are copies of one or two photos, so the odd one stands out more than in real life.
+- After the run I fixed one line of made-up data in a test file (`maker-mark.test.ts`), because it stopped the build. No app code changed after the freeze.
 - One wrong pill per pour. One try each: I did not measure how much answers change from run to run.
 - The label was typed in, so reading the label is not in the app's time, cost or errors.
 - My network dropped during the app's run. 10 of the 30 app pours were picked up again, as the rules allow. Readings already paid for were

@@ -6,7 +6,7 @@ import type { BottlePill, PillFeatures } from "./types";
 
 const source = SAMPLE_RESULTS[0].result;
 const product = { ...source.expected!, imprintRaw: "VGR50;Pfizer", imprintTokens: ["VGR50", "PFIZER"], title: "Sildenafil 50 mg", brand: "Viagra" };
-const looks: PillFeatures = { relativeArea: 1, aspect: 1.5, lab: [60, 0, -30] };
+const looks: PillFeatures = { length: 60, width: 40, area: 1900, relativeArea: 1, aspect: 1.5, lab: [60, 0, -30] };
 const pill = (number: number, imprintSides: string[], over: Partial<BottlePill> = {}, raw = product.imprintRaw): BottlePill => {
   const own = { ...product, imprintRaw: raw };
   return { number, box: { x: number / 10, y: 0.1, width: 0.05, height: 0.05 }, features: looks,
