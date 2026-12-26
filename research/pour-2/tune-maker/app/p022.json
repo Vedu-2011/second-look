@@ -1,0 +1,323 @@
+{
+ "id": "p022",
+ "sha256": "1cdae93387c9128cc33aa5cd6875a854c77952a7c9363ccfa337bb0cfef8e3fa",
+ "seconds": 0,
+ "resumed": true,
+ "usage": [],
+ "missing": 0,
+ "decision": "WARNING",
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.7549603174603174,
+    "y": 0.10185185185185185,
+    "width": 0.05191798941798942,
+    "height": 0.0718694885361552
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "50"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 50).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "50"
+    ],
+    "secondImprint": [
+     "50"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.48313492063492064,
+    "y": 0.15520282186948853,
+    "width": 0.05357142857142857,
+    "height": 0.07054673721340388
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "50"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 50).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "50"
+    ],
+    "secondImprint": [
+     "50"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.38392857142857145,
+    "y": 0.18738977072310406,
+    "width": 0.05357142857142857,
+    "height": 0.07054673721340388
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7077 V"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 7077 V).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "off-white round vs yellow round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "7077 V"
+    ],
+    "secondImprint": [
+     "TEVA 7044"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.4781746031746032,
+    "y": 0.26631393298059963,
+    "width": 0.05125661375661376,
+    "height": 0.0718694885361552
+   },
+   "state": "faceDown",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": "off-white round vs yellow round",
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.1574074074074074,
+    "y": 0.4351851851851852,
+    "width": 0.05357142857142857,
+    "height": 0.07054673721340388
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7044 V"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 7044 V).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "off-white round vs yellow round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "7044 V"
+    ],
+    "secondImprint": [
+     "TEVA 7044"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.4123677248677249,
+    "y": 0.4109347442680776,
+    "width": 0.05357142857142857,
+    "height": 0.07142857142857142
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "70 A1 ∇"
+   ],
+   "printConfidence": 0.2,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 70 A1 ∇).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "off-white round vs yellow round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.2,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "70 A1 ∇"
+    ],
+    "secondImprint": [
+     "TEVA 7044"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.583994708994709,
+    "y": 0.6331569664902998,
+    "width": 0.05291005291005291,
+    "height": 0.07142857142857142
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "TAV 1071"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says TAV 1071).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "off-white round vs yellow round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "TAV 1071"
+    ],
+    "secondImprint": [
+     "TEVA 7044"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.19411375661375663,
+    "y": 0.7041446208112875,
+    "width": 0.05191798941798942,
+    "height": 0.07054673721340388
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "50"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "yellow"
+   ],
+   "shape": "round",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Clozapine 50 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "50"
+    ],
+    "secondImprint": [
+     "50"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.458994708994709,
+    "y": 0.8042328042328042,
+    "width": 0.05357142857142857,
+    "height": 0.07054673721340388
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "7077 with triangle below"
+   ],
+   "printConfidence": 0.4,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 7077 with triangle below).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "off-white round vs yellow round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.4,
+    "secondConfidence": 0.4,
+    "firstImprint": [
+     "7077 with triangle below"
+    ],
+    "secondImprint": [
+     "TEVA 7044"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "id": "p045",
+ "sha256": "6f1084b57e9be6a6765990d2f886688c203a892bea4da915f7aca3b7a41b4627",
+ "seconds": 0,
+ "resumed": true,
+ "usage": [],
+ "missing": 0,
+ "decision": "MISMATCH",
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.43154761904761907,
+    "y": 0.2019400352733686,
+    "width": 0.056216931216931214,
+    "height": 0.06922398589065255
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "ZOLOFT"
+   ],
+   "printConfidence": 0.2,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says ZOLOFT).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "beige round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.2,
+    "secondConfidence": 0.55,
+    "firstImprint": [
+     "ZOLOFT"
+    ],
+    "secondImprint": [
+     "LUPIN"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.1722883597883598,
+    "y": 0.49206349206349204,
+    "width": 0.05291005291005291,
+    "height": 0.07142857142857142
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "10"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "orange"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 10).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "orange round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "10"
+    ],
+    "secondImprint": [
+     "10"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.06746031746031746,
+    "y": 0.5665784832451499,
+    "width": 0.05191798941798942,
+    "height": 0.07495590828924162
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "N 1"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "orange"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says N 1).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "orange round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.3,
+    "firstImprint": [
+     "N 1"
+    ],
+    "secondImprint": [
+     "N 1 7 ?"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.3382936507936508,
+    "y": 0.5432098765432098,
+    "width": 0.05092592592592592,
+    "height": 0.07495590828924162
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "N L"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "orange"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says N L).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "orange round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.3,
+    "firstImprint": [
+     "N L"
+    ],
+    "secondImprint": [
+     "N 7 1 RPR"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.8607804232804233,
+    "y": 0.5665784832451499,
+    "width": 0.05357142857142857,
+    "height": 0.07495590828924162
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LU NN"
+   ],
+   "printConfidence": 0.35,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says LU NN).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "beige round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.35,
+    "secondConfidence": 0.3,
+    "firstImprint": [
+     "LU NN"
+    ],
+    "secondImprint": [
+     "LUNA"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.6458333333333334,
+    "y": 0.6119929453262787,
+    "width": 0.07605820105820106,
+    "height": 0.09832451499118165
+   },
+   "state": "mismatch",
+   "verdict": "MISMATCH",
+   "print": [
+    "CR 250"
+   ],
+   "printConfidence": 0.9,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "No Lisinopril 10 mg the FDA lists has \"CR 250\" on it. We checked 89 products from every maker.",
+    "We couldn't confirm what this pill is from FDA records.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size and color",
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.9,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "CR 250"
+    ],
+    "secondImprint": [
+     "CR 250"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7863756613756614,
+    "y": 0.6851851851851852,
+    "width": 0.056216931216931214,
+    "height": 0.068342151675485
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "01 0"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "reasons": [
+    "This might say LUPIN 10, but we couldn't read it clearly. Check it with your pharmacist.",
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 01 0).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "beige round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.85,
+    "firstImprint": [
+     "01 0"
+    ],
+    "secondImprint": [
+     "10"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.09556878306878307,
+    "y": 0.7663139329805997,
+    "width": 0.052248677248677246,
+    "height": 0.07495590828924162
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "LU N1"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "beige"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says LU N1).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "beige round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "LU N1"
+    ],
+    "secondImprint": [
+     "LUPIN"
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.6415343915343915,
+    "y": 0.8253968253968254,
+    "width": 0.05191798941798942,
+    "height": 0.07142857142857142
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "L U N"
+   ],
+   "printConfidence": 0.3,
+   "colors": [
+    "beige",
+    "orange"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says L U N).",
+    "The independent second reading did not agree clearly enough; the imprint remains uncertain."
+   ],
+   "odd": null,
+   "warning": "beige / orange round vs pink round",
+   "doubleRead": {
+    "agreed": false,
+    "firstConfidence": 0.3,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "L U N"
+    ],
+    "secondImprint": [
+     "LUPIN"
+    ]
+   }
+  }
+ ]
+}

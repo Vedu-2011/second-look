@@ -1,0 +1,274 @@
+{
+ "id": "p036",
+ "sha256": "05167fee679ddd8aa28b6639df75318693383210b494346ee2df76f1b4343827",
+ "seconds": 0,
+ "resumed": true,
+ "usage": [],
+ "missing": 0,
+ "decision": "LOOKS_RIGHT",
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.6822089947089947,
+    "y": 0.06657848324514991,
+    "width": 0.06977513227513228,
+    "height": 0.09038800705467372
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OP 706"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Disulfiram 250 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "OP 706"
+    ],
+    "secondImprint": [
+     "OP 706"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.1931216931216931,
+    "y": 0.21208112874779542,
+    "width": 0.06878306878306878,
+    "height": 0.0890652557319224
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.2824074074074074,
+    "y": 0.2310405643738977,
+    "width": 0.06779100529100529,
+    "height": 0.09126984126984126
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.3664021164021164,
+    "y": 0.2698412698412698,
+    "width": 0.06779100529100529,
+    "height": 0.09126984126984126
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6749338624338624,
+    "y": 0.3699294532627866,
+    "width": 0.06779100529100529,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OP 706"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Disulfiram 250 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "OP 706"
+    ],
+    "secondImprint": [
+     "OP 706"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.3931878306878307,
+    "y": 0.5564373897707231,
+    "width": 0.06779100529100529,
+    "height": 0.09171075837742504
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OP 706"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Disulfiram 250 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "OP 706"
+    ],
+    "secondImprint": [
+     "OP 706"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.17493386243386244,
+    "y": 0.6340388007054674,
+    "width": 0.06845238095238096,
+    "height": 0.09082892416225749
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.515542328042328,
+    "y": 0.7473544973544973,
+    "width": 0.06779100529100529,
+    "height": 0.09171075837742504
+   },
+   "state": "looksLike",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.6,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.38822751322751325,
+    "y": 0.7918871252204586,
+    "width": 0.0667989417989418,
+    "height": 0.09259259259259259
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "OP 706"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Disulfiram 250 mg.",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "OP 706"
+    ],
+    "secondImprint": [
+     "OP 706"
+    ]
+   }
+  }
+ ]
+}

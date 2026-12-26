@@ -1,0 +1,345 @@
+{
+ "id": "p059",
+ "sha256": "a63c0dc84b9d2d62178b6175f006d358d11b2a839991e6d89128aa39833b2dc0",
+ "seconds": 0,
+ "resumed": true,
+ "usage": [],
+ "missing": 0,
+ "decision": "WARNING",
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.1130952380952381,
+    "y": 0.2588183421516755,
+    "width": 0.06117724867724868,
+    "height": 0.10229276895943562
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "Pfizer"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says Pfizer).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "Pfizer"
+    ],
+    "secondImprint": [
+     "Pfizer"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.3323412698412698,
+    "y": 0.22883597883597884,
+    "width": 0.06613756613756613,
+    "height": 0.11596119929453262
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "Pfizer"
+   ],
+   "printConfidence": 0.85,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Viagra (sildenafil 50 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.85,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "Pfizer"
+    ],
+    "secondImprint": [
+     "Pfizer"
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.4255952380952381,
+    "y": 0.2777777777777778,
+    "width": 0.08630952380952381,
+    "height": 0.08597883597883597
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "Pfizer"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Viagra (sildenafil 50 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "Pfizer"
+    ],
+    "secondImprint": [
+     "Pfizer"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.6081349206349206,
+    "y": 0.38095238095238093,
+    "width": 0.06547619047619048,
+    "height": 0.11022927689594356
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "Pfizer"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says Pfizer).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "Pfizer"
+    ],
+    "secondImprint": [
+     "Pfizer"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.20833333333333334,
+    "y": 0.4532627865961199,
+    "width": 0.08597883597883597,
+    "height": 0.08597883597883597
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "VGR50"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Viagra (sildenafil 50 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "VGR50"
+    ],
+    "secondImprint": [
+     "VGR50"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.3498677248677249,
+    "y": 0.4642857142857143,
+    "width": 0.06117724867724868,
+    "height": 0.10052910052910052
+   },
+   "state": "match",
+   "verdict": "MATCH",
+   "print": [
+    "VGR50"
+   ],
+   "printConfidence": 0.7,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "The letters, color and shape match the FDA record for Viagra (sildenafil 50 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.7,
+    "firstImprint": [
+     "VGR50"
+    ],
+    "secondImprint": [
+     "VGR50"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.7440476190476191,
+    "y": 0.4673721340388007,
+    "width": 0.06779100529100529,
+    "height": 0.068342151675485
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [
+    "Pfizer"
+   ],
+   "printConfidence": 0.8,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "This side shows only letters that can be on more than one medicine, like a maker's name. The other side should say more.",
+    "The letters, color and shape match the FDA record for Viagra (sildenafil 50 mg).",
+    "The FDA lists this exact package as no longer marketed; the pill matches its record.",
+    "Read twice, same normalized imprint. The independent readings agreed."
+   ],
+   "odd": "a different size",
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.8,
+    "secondConfidence": 0.75,
+    "firstImprint": [
+     "Pfizer"
+    ],
+    "secondImprint": [
+     "Pfizer"
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.11144179894179894,
+    "y": 0.8077601410934744,
+    "width": 0.082010582010582,
+    "height": 0.08465608465608465
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "Pfizer"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says Pfizer).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.8,
+    "firstImprint": [
+     "Pfizer"
+    ],
+    "secondImprint": [
+     "Pfizer"
+    ],
+    "partial": true
+   }
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.2566137566137566,
+    "y": 0.7932098765432098,
+    "width": 0.07341269841269842,
+    "height": 0.08686067019400352
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "VGR50"
+   ],
+   "printConfidence": 0.6,
+   "colors": [
+    "blue"
+   ],
+   "shape": "diamond",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says VGR50).",
+    "Read twice, same expected fragment; this is not a complete imprint confirmation."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": {
+    "agreed": true,
+    "firstConfidence": 0.6,
+    "secondConfidence": 0.6,
+    "firstImprint": [
+     "VGR50"
+    ],
+    "secondImprint": [
+     "VGR50"
+    ],
+    "partial": true
+   }
+  }
+ ]
+}

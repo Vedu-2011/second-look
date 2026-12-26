@@ -1,0 +1,221 @@
+{
+ "id": "p017",
+ "sha256": "9ffff95169a631c6be97c9bf620b25a6c3648717cf0c17e9a0ad150c8e6d7a26",
+ "seconds": 0,
+ "resumed": true,
+ "usage": [],
+ "missing": 0,
+ "decision": "WARNING",
+ "pills": [
+  {
+   "number": 1,
+   "box": {
+    "x": 0.8389550264550265,
+    "y": 0.14991181657848324,
+    "width": 0.036044973544973546,
+    "height": 0.056878306878306875
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.2,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 2,
+   "box": {
+    "x": 0.7232142857142857,
+    "y": 0.2654320987654321,
+    "width": 0.04034391534391534,
+    "height": 0.054673721340388004
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 3,
+   "box": {
+    "x": 0.6941137566137566,
+    "y": 0.4497354497354497,
+    "width": 0.041005291005291,
+    "height": 0.05026455026455026
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 4,
+   "box": {
+    "x": 0.533068783068783,
+    "y": 0.47883597883597884,
+    "width": 0.03373015873015873,
+    "height": 0.056878306878306875
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.2,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 5,
+   "box": {
+    "x": 0.6881613756613757,
+    "y": 0.5286596119929453,
+    "width": 0.03373015873015873,
+    "height": 0.05599647266313933
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 6,
+   "box": {
+    "x": 0.35912698412698413,
+    "y": 0.6362433862433863,
+    "width": 0.04265873015873016,
+    "height": 0.04409171075837742
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 7,
+   "box": {
+    "x": 0.5730820105820106,
+    "y": 0.6587301587301587,
+    "width": 0.04298941798941799,
+    "height": 0.04585537918871252
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.3,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  },
+  {
+   "number": 8,
+   "box": {
+    "x": 0.3673941798941799,
+    "y": 0.7932098765432098,
+    "width": 0.06845238095238096,
+    "height": 0.0890652557319224
+   },
+   "state": "odd",
+   "verdict": "UNSURE",
+   "print": [],
+   "printConfidence": 0.5,
+   "colors": [
+    "orange",
+    "pink"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't see any letters or numbers on the pill. Most pills have them on one side, so try the other side."
+   ],
+   "odd": "a different shape, size and color",
+   "warning": "orange / pink round vs white round",
+   "doubleRead": null
+  },
+  {
+   "number": 9,
+   "box": {
+    "x": 0.3115079365079365,
+    "y": 0.8430335097001763,
+    "width": 0.037698412698412696,
+    "height": 0.05731922398589065
+   },
+   "state": "unsure",
+   "verdict": "UNSURE",
+   "print": [
+    "10"
+   ],
+   "printConfidence": 0.2,
+   "colors": [
+    "off-white"
+   ],
+   "shape": "round",
+   "reasons": [
+    "We couldn't read the letters on the pill clearly enough to be sure (we think it says 10)."
+   ],
+   "odd": null,
+   "warning": null,
+   "doubleRead": null
+  }
+ ]
+}
