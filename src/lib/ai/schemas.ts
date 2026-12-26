@@ -85,10 +85,12 @@ export const pillGroupReadingSchema = z.object({
 });
 export type AiPillGroupReading = z.infer<typeof pillGroupReadingSchema>;
 
-// Bottle mode: one reading per pill in the whole photo (prompt photo-v1). x and y are fractions of the photo.
+// Bottle mode: one reading per pill in the whole photo (prompt photo-v1). x and y are fractions of the photo. Some
+// answers stretch one axis past 1; the pairing step undoes that, so a point a little outside is not an error here.
+const photoPoint = z.number().min(0).max(2);
 export const photoReadingSchema = z.object({
   pills: z.array(z.object({
-    x: fraction, y: fraction,
+    x: photoPoint, y: photoPoint,
     imprintSides: z.array(z.string().trim().max(40)).max(4),
     imprintConfidence: confidence,
     colors: z.array(color).max(3),

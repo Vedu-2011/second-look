@@ -106,7 +106,9 @@ function readingVariants(pillRaw: string | readonly string[] | null | undefined)
   const sides = (!pillRaw ? [] : typeof pillRaw === "string" ? [pillRaw] : [...pillRaw]).map((s) => s.replace(READER_NOTES, " "));
   const split = sides.map((s) => tokenizeImprint(s.replace(/[/|\\]/g, " ")));
   const once = split.filter((tokens, i) => split.findIndex((t) => t.join(" ") === tokens.join(" ")) === i);
-  return [tokenizeImprint(sides), split.flat(), once.flat()];
+  // The FDA writes a strength like 2.5 as two pieces ("LUPIN;2;5"). Only a point that was really read splits it: 25 stays 25.
+  const atPoint = sides.flatMap((s) => tokenizeImprint(s.replace(/[/|\\]/g, " ").replace(/(\d)\.(?=\d)/g, "$1 ")));
+  return [tokenizeImprint(sides), split.flat(), once.flat(), atPoint];
 }
 
 /** Pieces this short say nothing about which side came first, so they are never glued together out of order. */

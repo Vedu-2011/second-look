@@ -12,7 +12,7 @@ const MAX_PHOTO_EDGE = 2576;
 /** The second look may never hold up a check: past this it is dropped, and the check goes on without it. */
 const PHOTO_LOOK_MS = 60_000;
 /** A reading belongs to a pill only if its point is this close to the pill's middle, in half-lengths of the pill's box. */
-const NEAR = 1;
+const NEAR = 0.8;
 
 export async function photoImage(photo: Buffer): Promise<ImageInput> {
   const jpeg = await sharp(photo).rotate().resize({ width: MAX_PHOTO_EDGE, height: MAX_PHOTO_EDGE, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer();
@@ -27,24 +27,38 @@ export async function lookAtPhoto(photo: Buffer, reader: PhotoReader, onUsage: R
 }
 
 type Size = { width: number; height: number };
+type Pair = { reading: number; box: number; far: number };
+/** Some looks stretch the whole photo top to bottom. These are the stretches we try, the plain one first. */
+const STRETCHES = [1, ...Array.from({ length: 81 }, (_, i) => 0.65 + i / 100)];
+/** Another stretch must place the pills this much better in all (in half-lengths) before it beats the plain one. */
+const CLEARLY_BETTER = 0.5;
+/** A look is used only when most pills have a point this close. Otherwise its points can't be trusted at all. */
+const CLOSE = 0.4, MOST = 0.75;
+
+/** One reading per pill and one pill per reading, nearest pairs first. */
+function nearestPairs(look: AiPhotoReading, boxes: readonly NormalizedBox[], image: Size, stretch: number): Pair[] {
+  const all = look.pills.flatMap((p, reading) => boxes.map((b, box): Pair => ({ reading, box,
+    far: Math.hypot((p.x - b.x - b.width / 2) * image.width, (p.y * stretch - b.y - b.height / 2) * image.height) / (Math.max(b.width * image.width, b.height * image.height) / 2) })));
+  return all.filter((p) => p.far <= NEAR).sort((a, b) => a.far - b.far).reduce<Pair[]>((kept, p) => (kept.some((k) => k.reading === p.reading || k.box === p.box) ? kept : [...kept, p]), []);
+}
+
 /**
- * Photo reading → the pill it is about. One reading per pill and one pill per reading, nearest pairs first. A pill with
- * no reading close to it gets null.
+ * Photo reading → the pill it is about. A pill with no reading close to it gets null, and so does every pill when the
+ * points as a whole don't land on the pills: a print given to the wrong pill is worse than no second reading.
  */
 export function pairPhotoReadings(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], image: Size): (PillReading | null)[] {
-  const out: (PillReading | null)[] = boxes.map(() => null);
-  if (!look) return out;
-  const pairs = look.pills.flatMap((p, k) => boxes.map((b, i) => {
-    const far = Math.hypot((p.x - b.x - b.width / 2) * image.width, (p.y - b.y - b.height / 2) * image.height);
-    return { k, i, far: far / (Math.max(b.width * image.width, b.height * image.height) / 2) };
-  })).filter((p) => p.far <= NEAR).sort((a, b) => a.far - b.far);
-  const used = new Set<number>();
-  for (const { k, i } of pairs) {
-    if (used.has(k) || out[i]) continue;
-    used.add(k);
-    const { x: _x, y: _y, ...reading } = look.pills[k];
+  const none = boxes.map(() => null);
+  if (!look || !boxes.length) return none;
+  const cost = (pairs: readonly Pair[]): number => pairs.reduce((sum, p) => sum + p.far, 0) + (boxes.length - pairs.length) * NEAR;
+  const best = STRETCHES.map((stretch) => nearestPairs(look, boxes, image, stretch))
+    .reduce((kept, pairs) => (cost(pairs) < cost(kept) ? pairs : kept));
+  const plain = nearestPairs(look, boxes, image, 1), pairs = cost(best) < cost(plain) - CLEARLY_BETTER ? best : plain;
+  if (pairs.filter((p) => p.far <= CLOSE).length < MOST * boxes.length) return none;
+  return boxes.map((_, i) => {
+    const pair = pairs.find((p) => p.box === i);
+    if (!pair) return null;
+    const { x: _x, y: _y, ...reading } = look.pills[pair.reading];
     void _x; void _y;
-    out[i] = { ...reading, pillVisible: true };
-  }
-  return out;
+    return { ...reading, pillVisible: true };
+  });
 }

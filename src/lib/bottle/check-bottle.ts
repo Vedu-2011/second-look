@@ -4,14 +4,19 @@ import { agreeReadings, borderline, expectedFragment, MAX_EXTRA_READS, nearMissS
 import { mergePillViews } from "@/lib/pill-views";
 import { normalizeToken } from "@/lib/match/imprint";
 import { AiUnavailableError, DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
+import * as readers from "@/lib/ai/readers";
 import { readLabel, readPill, readPillGroup } from "@/lib/ai/readers";
 import { earlyExit } from "@/lib/check-input";
 import { resolveLabelData, type ResolvedLabelData } from "@/lib/check-service";
-import type { LabelReading, PillReading } from "@/lib/verdict-engine";
+import { IMPRINT_MIN_CONFIDENCE, type LabelReading, type PillReading } from "@/lib/verdict-engine";
 import { annotatePills, appearanceWarning, decideBottle } from "./decide-bottle";
 import { checkBottlePill } from "./extra-letters";
 import { keepNumbers, planFollowUp } from "./match-positions";
 import { oneRegionsToRead, pileCrop, pilePills, pilesToRead, PILE_READ_UNITS, readingOrder, type PilePill, type PileReader } from "./pile";
+import { oddOnesOut } from "./lookalike";
+import { lookAtPhoto, pairPhotoReadings, type PhotoReader } from "./photo-look";
+import { neighbourSupport } from "./neighbours";
+import { disagrees, hasPrint, settleThree, settleTwo, standing, withUncertainPrint } from "./two-readings";
 import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottle } from "./segment";
 import type { BottleClump, BottleEvent, BottlePill, BottleResult } from "./types";
 
@@ -38,6 +43,8 @@ export type BottleDependencies = {
   readPill?: (image: ImageInput, options: ReadOptions) => Promise<PillReading>;
   /** Pile reader for touching pills (bottle mode only). */
   readPillGroup?: PileReader;
+  /** The whole photo in one look: a second reading of every pill. If it fails, each pill stands on its close-up alone. */
+  readPhoto?: PhotoReader;
   /** The label reader; the API passes a cached one so a retry of the same photos doesn't pay twice. */
   readLabel?: (image: ImageInput, options: ReadOptions) => Promise<LabelReading>;
   /** A label already read: by the server before the pills (phase 12), or a declared one in development smokes. Never a reading the browser sent. */
@@ -88,8 +95,9 @@ export async function runBottleCheck(
   // Fetch expected records ONCE, and deduplicate simultaneous mismatch leads/DailyMed requests.
   const resolved = await resolveLabelData(label);
   const budget = readingBudget(planned, reserveRemaining);
-  const separate = await readAndCheck(label, segmented, segmented.crops.map((_, i) => i), new Map(), resolved, send, dependencies, onUsage, budget);
-  const regions = await readOneRegions(label, segmented, separate.length, resolved, dependencies, onUsage, budget);
+  const look = startLook(bottleImage, segmented, dependencies, onUsage);
+  const separate = await readAndCheck(label, segmented, segmented.crops.map((_, i) => i), new Map(), resolved, send, dependencies, onUsage, budget, look);
+  const regions = await readOneRegions(label, segmented, separate.length, resolved, dependencies, onUsage, budget, look);
   const piled = await readPiles(bottleImage, label, regions.segmented, separate.length + regions.pills.length, resolved, dependencies, onUsage, budget);
   const pills = applyConsensus(annotatePills([...separate, ...regions.pills, ...piled.pills]), piled.clumps);
   return { kind: "bottle", label, pills, clumps: piled.clumps, decision: decideBottle(pills, piled.clumps), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage };
@@ -101,23 +109,38 @@ function readingBudget(planned: number, reserve: (n: number) => Promise<void>): 
   return { planned, extras: 0, reserve(total) { const next = queue.then(() => reserve(total)); queue = next; return next; } };
 }
 
+/** The whole-photo reading of each separate pill and of each touching region, by position. Null where it has none. */
+type Look = Promise<{ pills: (PillReading | null)[]; regions: (PillReading | null)[] }>;
+function startLook(photo: Buffer, segmented: SegmentedBottle, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"]): Look {
+  const reader: PhotoReader = (image, options) => (dependencies.readPhoto ?? readers.readPhoto)(image, options);
+  const touching = segmented.clumps.filter((c) => c.kind === "touching").map((c) => c.box);
+  return lookAtPhoto(photo, reader, onUsage).then((look) => {
+    const found = pairPhotoReadings(look, [...segmented.boxes, ...touching], segmented.image), next = found.slice(segmented.boxes.length);
+    return { pills: found.slice(0, segmented.boxes.length), regions: segmented.clumps.map((c) => (c.kind === "touching" ? next.shift() ?? null : null)) };
+  });
+}
+/** Every FDA print of the labelled medicine, all makers. */
+const printsOf = (resolved: ResolvedLabelData): string[] => [resolved.data?.labelProduct, ...(resolved.data?.sameDrugProducts ?? [])].flatMap((p) => (p?.imprintRaw ? [p.imprintRaw] : []));
+
 /** Reads only the crops in `read`; every other pill keeps the reading it had in the first photo. */
-async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, read: number[], reused: Map<number, BottlePill>, resolved: ResolvedLabelData, send: Send, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, followUp = false, prior = new Map<number, BottlePill>()) {
+async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, read: number[], reused: Map<number, BottlePill>, resolved: ResolvedLabelData, send: Send, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Look, followUp = false, prior = new Map<number, BottlePill>()) {
   send({ type: "step", step: 2, state: "working" });
   let completed = 0;
   send({ type: "progress", completed, total: read.length });
-  const doubleReads = new Map<number, NonNullable<BottlePill["doubleRead"]>>();
-  const readings = new Map<number, PillReading>(await mapFive(read, async (i): Promise<[number, PillReading]> => {
+  const reader = dependencies.readPill ?? readPill;
+  const closeUps = await mapFive(read, async (i): Promise<PillReading> => {
     let reading: PillReading;
-    try {
-      const reader = dependencies.readPill ?? readPill;
-      reading = await reader({ mediaType: "image/png", base64: segmented.crops[i].toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage });
-      const second = await secondRead(reading, segmented.crops[i], reader, budget, resolved, onUsage);
-      if (second) { reading = second.reading; doubleReads.set(i, second.evidence); }
-    } catch (error) { if (stops(error)) throw error; reading = unreadablePill(); } // A failed reader abstains; never turns a partial bottle green.
+    try { reading = await reader({ mediaType: "image/png", base64: segmented.crops[i].toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage }); }
+    catch (error) { if (stops(error)) throw error; reading = unreadablePill(); } // A failed reader abstains; never turns a partial bottle green.
     send({ type: "progress", completed: ++completed, total: read.length });
-    return [i, reading];
-  }));
+    return reading;
+  });
+  const { pills: fromPhoto } = await look;
+  // Extra readings are few, so the pills that look unlike the rest get them first.
+  const odd = oddOnesOut(segmented.features)?.odd, first = read.map((_, n) => n).sort((a, b) => Number(odd?.has(read[b]) ?? false) - Number(odd?.has(read[a]) ?? false));
+  const settled = new Map(await mapFive(first, async (n): Promise<[number, OneSettled]> => [n, await settle(closeUps[n], fromPhoto[read[n]] ?? null, segmented.crops[read[n]], reader, budget, resolved, onUsage, odd?.has(read[n]) ?? false)]));
+  const supported = neighbourSupport(read.map((i, n) => ({ ...settled.get(n)!, features: segmented.features[i], photo: fromPhoto[i] ?? null })), printsOf(resolved));
+  const readings = new Map(read.map((i, n) => [i, supported[n].reading])), notes = new Map(read.map((i, n) => [i, supported[n]]));
   send({ type: "step", step: 2, state: "done" });
   send({ type: "step", step: 3, state: "working" });
   const pills = await mapFive(segmented.boxes, async (box, i): Promise<BottlePill> => {
@@ -129,7 +152,7 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
     // A reverse view cannot erase an already confident mismatch (including an unreadable/conflicting reverse).
     if (before?.result.verdict === "MISMATCH" && result.verdict !== "MISMATCH") result = { ...result, verdict: "MISMATCH", identifiedAs: null, reasons: [...result.reasons, "The first view already showed an imprint that does not match your label. That mismatch still stands."] };
     const pill: BottlePill = { number: i + 1, box, result, features: segmented.features[i], ...(segmented.outlines?.[i] ? { outline: segmented.outlines[i] } : {}), ...(reading && followUp ? { reread: true } : {}), ...(kept && !reading ? { carried: true, previousVerdict: kept.previousVerdict ?? kept.result.verdict } : {}) };
-    const checked = withDoubleRead(pill, doubleReads.get(i));
+    const checked = withDoubleRead(pill, notes.get(i)?.evidence, notes.get(i)?.note);
     // A mismatch carried from the first photo stands; only a fresh reading gets the near-miss second opinion.
     return reading && before?.result.verdict !== "MISMATCH" ? confirmNearMiss(checked, async () => segmented.crops[i], dependencies.readPill ?? readPill, budget, onUsage) : checked;
   });
@@ -138,15 +161,54 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
 }
 
 type DoubleRead = NonNullable<BottlePill["doubleRead"]>;
+/** Below this no reading is clear enough for a third one to be worth asking for. */
+const WORTH_ANOTHER_LOOK = 0.5;
+type OneSettled = { reading: PillReading; evidence?: DoubleRead; note?: string };
+/**
+ * The close-up and the whole photo, put together. When they leave it open, one more close-up reading decides (within the
+ * extra-read cap). With no photo reading this is exactly the older rule: a borderline close-up is read twice.
+ */
+async function settle(close: PillReading, photo: PillReading | null, crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, resolved: ResolvedLabelData, onUsage: ReadOptions["onUsage"], odd = false): Promise<OneSettled> {
+  const versions = printsOf(resolved), onePill = close.pillVisible !== false && !close.multiplePills;
+  if (!hasPrint(photo) || (!hasPrint(close) && photo.imprintConfidence < WORTH_ANOTHER_LOOK)) {
+    const second = await secondRead(close, crop, reader, budget, resolved, onUsage);
+    return second ?? { reading: close };
+  }
+  if (!hasPrint(close)) {
+    // Only the whole photo shows a print. Read the close-up again; until a close-up shows it too, nothing is settled.
+    const third = onePill ? await readAgain(crop, reader, budget, onUsage) : null;
+    if (hasPrint(third)) return settleThree(close, photo, third, versions, odd);
+    return ["whole", "side"].includes(standing(photo, versions)) ? { reading: close } : withUncertainPrint(close, photo);
+  }
+  const two = settleTwo(close, photo, versions, odd);
+  if (two) return two;
+  const against = disagrees(close, photo, versions);
+  if (!against && close.imprintConfidence >= IMPRINT_MIN_CONFIDENCE) return { reading: close };
+  if (Math.max(close.imprintConfidence, photo.imprintConfidence) < WORTH_ANOTHER_LOOK) return withUncertainPrint(close, photo);
+  const third = await readAgain(crop, reader, budget, onUsage);
+  return third ? settleThree(close, photo, third, versions, odd) : withUncertainPrint(close, photo);
+}
+/** An independent reading of the same close-up, enlarged. One attempt only. */
+async function enlargedRead(crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, onUsage: ReadOptions["onUsage"]): Promise<PillReading> {
+  let attempt = 0;
+  const transformed = await secondReadImage(crop);
+  return reader({ mediaType: "image/png", base64: transformed.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, beforeAttempt: async () => { if (++attempt > 1) throw new Error("One independent second read only"); } });
+}
+/** A third reading, when the close-up and the whole photo leave a print open. Null when there is none to have. */
+async function readAgain(crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, onUsage: ReadOptions["onUsage"]): Promise<PillReading | null> {
+  if (budget.extras >= MAX_EXTRA_READS) return null;
+  budget.extras++;
+  await budget.reserve(budget.planned + budget.extras);
+  try { return await enlargedRead(crop, reader, onUsage); }
+  catch (error) { if (stops(error)) throw error; return null; }
+}
 /** One independent second reading of a borderline crop (2x upscale), within the per-request extra-read cap. */
 async function secondRead(reading: PillReading, crop: Buffer, reader: NonNullable<BottleDependencies["readPill"]>, budget: ReadingBudget, resolved: ResolvedLabelData, onUsage: ReadOptions["onUsage"]): Promise<{ reading: PillReading; evidence: DoubleRead } | null> {
   if (!borderline(reading) || budget.extras >= MAX_EXTRA_READS) return null;
   budget.extras++;
   await budget.reserve(budget.planned + budget.extras);
-  let attempt = 0;
   try {
-    const transformed = await secondReadImage(crop);
-    const second = await reader({ mediaType: "image/png", base64: transformed.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, beforeAttempt: async () => { if (++attempt > 1) throw new Error("One independent second read only"); } });
+    const second = await enlargedRead(crop, reader, onUsage);
     const agreed = agreeReadings(reading, second);
     if (agreed.evidence.agreed && expectedFragment(reading, resolved.data?.labelProduct)) { agreed.reading.imprintConfidence = reading.imprintConfidence; agreed.evidence.partial = true; }
     return agreed;
@@ -156,10 +218,10 @@ async function secondRead(reading: PillReading, crop: Buffer, reader: NonNullabl
     return { reading: { ...reading, imprintConfidence: Math.min(reading.imprintConfidence, .69) }, evidence: { agreed: false, failed: true, firstConfidence: reading.imprintConfidence, secondConfidence: 0, firstImprint: reading.imprintSides, secondImprint: [] } };
   }
 }
-function withDoubleRead(pill: BottlePill, doubleRead?: DoubleRead): BottlePill {
+function withDoubleRead(pill: BottlePill, doubleRead?: DoubleRead, note?: string): BottlePill {
   if (doubleRead) {
     pill.doubleRead = doubleRead;
-    pill.result = { ...pill.result, reasons: [...pill.result.reasons, doubleRead.failed ? "We tried to read it a second time but couldn't, so this pill isn't confirmed." : doubleRead.partial ? "Read twice, same expected fragment; this is not a complete imprint confirmation." : doubleRead.agreed ? "Read twice, same normalized imprint. The independent readings agreed." : "The independent second reading did not agree clearly enough; the imprint remains uncertain."] };
+    pill.result = { ...pill.result, reasons: [...pill.result.reasons, note ? note : doubleRead.failed ? "We tried to read it a second time but couldn't, so this pill isn't confirmed." : doubleRead.partial ? "Read twice, same expected fragment; this is not a complete imprint confirmation." : doubleRead.agreed ? "Read twice, same normalized imprint. The independent readings agreed." : "The independent second reading did not agree clearly enough; the imprint remains uncertain."] };
   }
   pill.appearanceWarning = appearanceWarning(pill);
   return pill;
@@ -186,11 +248,9 @@ async function confirmNearMiss(pill: BottlePill, crop: () => Promise<Buffer>, re
   if (budget.extras >= MAX_EXTRA_READS) return unsure("We couldn't double-check this print, so it isn't marked as wrong.");
   budget.extras++;
   await budget.reserve(budget.planned + budget.extras);
-  let second: PillReading, attempt = 0;
-  try {
-    const transformed = await secondReadImage(await crop());
-    second = await reader({ mediaType: "image/png", base64: transformed.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, beforeAttempt: async () => { if (++attempt > 1) throw new Error("One independent second read only"); } });
-  } catch (error) {
+  let second: PillReading;
+  try { second = await enlargedRead(await crop(), reader, onUsage); }
+  catch (error) {
     if (stops(error)) throw error;
     return unsure("We tried to read it a second time but couldn't, so it isn't marked as wrong.", { agreed: false, failed: true, ...first, secondConfidence: 0, secondImprint: [] });
   }
@@ -206,25 +266,22 @@ async function confirmNearMiss(pill: BottlePill, crop: () => Promise<Buffer>, re
  * several pills or no pill, or the read fails, the region stays "Not read". Returns the photo with those regions
  * marked as read and their boxes taken, so the pile reader skips them.
  */
-async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget): Promise<{ pills: BottlePill[]; segmented: SegmentedBottle }> {
+async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Look): Promise<{ pills: BottlePill[]; segmented: SegmentedBottle }> {
   const clumps = segmented.clumps.map((c) => ({ ...c })), reader = dependencies.readPill ?? readPill;
   const read = await mapFive(oneRegionsToRead(clumps, firstNumber), async (i) => {
     const crop = segmented.clumpCrops?.[i];
     if (!crop) return null;
     try {
-      let reading = await reader({ mediaType: "image/png", base64: crop.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage });
+      const reading = await reader({ mediaType: "image/png", base64: crop.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage });
       if (reading.multiplePills || reading.pillVisible === false) return null; // Really touching pills, or nothing: stays "Not read".
-      const second = await secondRead(reading, crop, reader, budget, resolved, onUsage);
-      let doubleRead: DoubleRead | undefined;
-      if (second) { reading = second.reading; doubleRead = second.evidence; }
-      return { i, crop, reading, doubleRead };
+      return { i, crop, ...await settle(reading, (await look).regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
     } catch (error) { if (stops(error)) throw error; return null; }
   });
   const pills: BottlePill[] = [];
   for (const r of read) {
     if (!r) continue;
     const result = await checkBottlePill(label, r.reading, resolved), outline = segmented.clumpOutlines?.[r.i], features = segmented.clumpFeatures?.[r.i];
-    const pill = withDoubleRead({ number: firstNumber + pills.length + 1, box: clumps[r.i].box, result, fromRegion: true, ...(features ? { features } : {}), ...(outline ? { outline } : {}) }, r.doubleRead);
+    const pill = withDoubleRead({ number: firstNumber + pills.length + 1, box: clumps[r.i].box, result, fromRegion: true, ...(features ? { features } : {}), ...(outline ? { outline } : {}) }, r.evidence, r.note);
     pills.push(await confirmNearMiss(pill, async () => r.crop, reader, budget, onUsage));
     clumps[r.i] = { ...clumps[r.i], readAsOne: true };
   }
@@ -309,10 +366,11 @@ export async function runBottleFollowUp(
   await reserveRemaining(planned);
   const budget = readingBudget(planned, reserveRemaining);
   const resolved = await resolveLabelData(previous.label);
-  let pills = await readAndCheck(previous.label, segmented, read, plan.mode === "fresh" ? new Map() : plan.reused, resolved, send, dependencies, onUsage, budget, plan.mode === "reread", plan.mode === "reread" ? plan.prior : new Map());
+  const look = startLook(bottleImage, segmented, dependencies, onUsage);
+  let pills = await readAndCheck(previous.label, segmented, read, plan.mode === "fresh" ? new Map() : plan.reused, resolved, send, dependencies, onUsage, budget, look, plan.mode === "reread", plan.mode === "reread" ? plan.prior : new Map());
   let clumps = segmented.clumps;
   if (plan.mode === "fresh") {
-    const regions = await readOneRegions(previous.label, segmented, pills.length, resolved, dependencies, onUsage, budget);
+    const regions = await readOneRegions(previous.label, segmented, pills.length, resolved, dependencies, onUsage, budget, look);
     const piled = await readPiles(bottleImage, previous.label, regions.segmented, pills.length + regions.pills.length, resolved, dependencies, onUsage, budget);
     pills = annotatePills([...pills, ...regions.pills, ...piled.pills]); clumps = piled.clumps;
   }
@@ -323,7 +381,7 @@ export async function runBottleFollowUp(
     budget.planned += carriedIndices.length;
     await budget.reserve(budget.planned + budget.extras);
     const kept = new Map(pills.flatMap((p, i) => p.carried ? [] : [[i, p] as [number, BottlePill]]));
-    const verified = await readAndCheck(previous.label, segmented, carriedIndices, new Map(), resolved, send, dependencies, onUsage, budget);
+    const verified = await readAndCheck(previous.label, segmented, carriedIndices, new Map(), resolved, send, dependencies, onUsage, budget, look);
     pills = annotatePills(verified.map((p, i) => kept.get(i) ?? { ...p, reread: true }));
     read.push(...carriedIndices);
   }
