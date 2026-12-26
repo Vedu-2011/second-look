@@ -7,7 +7,7 @@ Paste each section into the matching Devpost field. Numbers are from the app/res
 Second Look
 
 ## Tagline (Devpost "elevator pitch", ≤200 chars)
-Snap the pharmacy label and one pill. Second Look checks the pill against every FDA record for that medicine and shows you the proof in about 10 seconds.
+Snap your label, pour out your pills, take one photo. Second Look checks each pill against every FDA record for that medicine and shows you the proof.
 
 ## Inspiration
 Most people never check the pills in their bottle against the label. Pharmacies are careful, but at the scale of
@@ -17,7 +17,7 @@ and some stop taking it. Kesselheim et al. found 34% higher odds of stopping hea
 changed, and 66% after its shape changed. Often it's the same medicine from a different company, but there's no easy
 way to know.
 
-So we asked a simple question: can a phone tell you, in seconds, whether the pill in your hand is the medicine on
+So we asked a simple question: can a phone tell you whether the pill in your hand is the medicine on
 your label, and prove it?
 
 ## What it does

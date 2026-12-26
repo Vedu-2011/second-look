@@ -19,8 +19,9 @@ export const NEXT_ACTION: Record<NonNullable<BottleDecision["next"]>, string> = 
 const TONE: Record<MarkerState, string> = { dimMatch: "bg-ink-soft/55 text-white", dim: "bg-[#a3a8b0]", mismatch: "bg-mismatch text-white", faceDown: "bg-ink text-white", odd: "bg-amber text-ink", unsure: "bg-ink-soft text-white", match: "bg-match text-white", looksLike: "border-2 border-match/45 bg-[#f2fbf4] text-match", matchedEarlier: "border-2 border-match/45 bg-[#f2fbf4] text-match" } as const;
 // Ring colors: red only for the wrong pill; soft green for matches; gray for not fully checked.
 const RING: Record<MarkerState, string> = { mismatch: "border-mismatch", match: "border-match/80", matchedEarlier: "border-match/80", looksLike: "border-match/80", odd: "border-amber", faceDown: "border-[#a3a8b0]", unsure: "border-[#a3a8b0]", dimMatch: "border-match/55", dim: "border-[#a3a8b0]/75" };
-/** A rotated rounded rectangle that follows the pill, grown by `grow` px on every side. */
-const capsule = (s: MarkShape, grow: number) => ({ left: s.cx, top: s.cy, width: s.length + 2 * grow, height: s.width + 2 * grow, transform: `translate(-50%, -50%) rotate(${s.angle}rad)` });
+const percent = (px: number, whole: number) => `${px / whole * 100}%`;
+/** A rotated rounded rectangle that follows the pill, grown by `grow` px on every side. In percent of the photo, so it is on its pill at any width before the photo is measured. */
+const capsule = (s: MarkShape, grow: number, photo: { width: number; height: number }) => ({ left: percent(s.cx, photo.width), top: percent(s.cy, photo.height), width: percent(s.length + 2 * grow, photo.width), height: percent(s.width + 2 * grow, photo.height), transform: `translate(-50%, -50%) rotate(${s.angle}rad)` });
 const box = (b: { x: number; y: number; width: number; height: number }, grow = 0) => ({ left: `${(b.x - b.width * grow) * 100}%`, top: `${(b.y - b.height * grow) * 100}%`, width: `${b.width * (1 + 2 * grow) * 100}%`, height: `${b.height * (1 + 2 * grow) * 100}%` });
 const word = (p: BottlePill) => state(p) === "match" ? VERDICT_COPY[p.result.verdict].word : BOTTLE_WORD[state(p)];
 
@@ -125,14 +126,14 @@ export function BottleResultView({ result, photo, shareId, onRetake, onNext, onM
         : <p id="bottle-photo-help" className="text-lg text-ink-soft">Each shape is a pill, in the spot it was in your photo. We never save photos.</p>}
       <div ref={overlay} data-bottle-overlay className="relative mt-4 w-full overflow-hidden rounded-[var(--radius-photo)] bg-foil" style={{ aspectRatio: `${result.image.width} / ${result.image.height}` }} aria-describedby="bottle-photo-help">
         {photo && <img src={photo} alt="Your photo of the pills, with a ring on each pill we found" className="absolute inset-0 h-full w-full" />}
-        {!photo && result.pills.map((p, i) => marks[i].shape && <div key={`shape-${p.number}`} aria-hidden className={cn("pointer-events-none absolute rounded-full", red && markerState(p, red) !== "mismatch" ? "bg-ink/8" : "bg-ink/15")} style={capsule(marks[i].shape!, 0)} />)}
+        {!photo && result.pills.map((p, i) => marks[i].shape && <div key={`shape-${p.number}`} aria-hidden className={cn("pointer-events-none absolute rounded-full", red && markerState(p, red) !== "mismatch" ? "bg-ink/8" : "bg-ink/15")} style={capsule(marks[i].shape!, 0, size)} />)}
         {clumps.map((c, i) => <div key={`clump-${i}`} role="img" aria-label={c.kind === "touching" ? "Dashed: pills touching, not read" : "Dashed: pill cut off at the edge, not read"} className="pointer-events-none absolute rounded-full border-[3px] border-dashed border-amber shadow-[0_0_0_2px_#fff8]" style={box(c.box, 0.08)} />)}
         {/* The ring is ON the pill and is its button; tapping it opens the row. */}
         {result.pills.map((pill, i) => {
           const shape = marks[i].shape, m = markerState(pill, red), wrong = m === "mismatch";
           if (!shape) return null;
           return <button key={`ring-${pill.number}`} type="button" data-pill-ring={pill.number} data-marker={m} onClick={() => selectPill(pill.number)} aria-label={`Pill ${pill.number}: ${word(pill)}${asks.has(pill.number) ? (red ? ", flip it to identify it" : ", flip this one") : ""}. See reading`}
-            style={capsule(shape, RING_PAD + (wrong ? 3 : 1.5))}
+            style={capsule(shape, RING_PAD + (wrong ? 3 : 1.5), size)}
             className={cn("absolute cursor-pointer rounded-full", wrong ? "border-[5px] shadow-[0_0_0_2px_white,0_0_18px_6px_rgb(214_40_40/0.45)]" : "border-[3px] shadow-[0_0_0_1.5px_#fff9]", RING[m], red && !wrong && "opacity-70", selected === pill.number && "outline-2 outline-offset-2 outline-ink")} />;
         })}
         {result.pills.map((pill, i) => {
@@ -140,7 +141,7 @@ export function BottleResultView({ result, photo, shareId, onRetake, onNext, onM
           if (!at) return null;
           const px = chip ? chipPx : 10;
           return <button key={pill.number} type="button" tabIndex={-1} aria-hidden data-pill-number={pill.number} data-marker={m} data-chip={chip ? "number" : "dot"} onClick={() => selectPill(pill.number)}
-            style={{ left: at.x, top: at.y, width: px, height: px }}
+            style={{ left: percent(at.x, size.width), top: percent(at.y, size.height), width: px, height: px }}
             className={cn("absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full leading-none shadow-[0_0_0_2px_white,0_1px_4px_#0004]", TONE[m])}>
             {chip && <span className={cn("font-mono font-bold tracking-tighter", chipPx < 26 ? "text-[10px]" : "text-[12px]")}>{pill.number}<span aria-hidden>{MARKER_SYMBOL[m]}</span></span>}
           </button>;
