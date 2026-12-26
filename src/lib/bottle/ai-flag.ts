@@ -1,0 +1,90 @@
+// The AI looks at the whole photo, is told the label's medicine, and says which pills don't belong. Here its answer meets
+// the FDA record. A flag makes a pill red only when no look at that pill found the label's own print, and the AI's "matches"
+// never makes anything fine: every change in this file ends in red or "can't tell".
+import type { ImageInput, ReadOptions } from "@/lib/ai/client";
+import { DEFAULT_VISION_MODEL } from "@/lib/ai/client";
+import type { FlagLabel } from "@/lib/ai/prompts/flag-pills";
+import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
+import { tokenizeImprint } from "@/lib/match/imprint";
+import type { LabelReading, PillReading } from "@/lib/verdict-engine";
+import { differencesFrom, FLOORS, referenceOf } from "./lookalike";
+import { pairPhotoReadings, photoImage, placeReadings } from "./photo-look";
+import { hasPrint, standing } from "./two-readings";
+import type { BottlePill } from "./types";
+
+export type FlagReader = (image: ImageInput, options: ReadOptions, label: FlagLabel) => Promise<AiFlags>;
+/** What the question counts for against the limits, in single-pill reads: the same as the other whole-photo look. */
+export const FLAG_READ_UNITS = 5;
+/** The question may never hold up a check: past this it is dropped, and the check goes on without it. */
+const FLAG_MS = 60_000;
+const NAME_MAX = 160;
+
+/** The label's words, as one short plain line. Null when the label names no medicine: then there is nothing to ask about. */
+export function flagLabel({ drugName, strength, ndc }: LabelReading): FlagLabel | null {
+  const line = (text: string | null | undefined): string => (text ?? "").replace(/[^\p{L}\p{N} .,/%()+'-]+/gu, " ").replace(/\s+/g, " ").trim();
+  const name = line(drugName), amount = line(strength);
+  if (!name) return null;
+  const squeezed = (text: string): string => text.toLowerCase().replace(/\s/g, "");
+  const full = amount && !squeezed(name).includes(squeezed(amount)) ? `${name} ${amount}` : name;
+  return { name: full.slice(0, NAME_MAX), ndc: (ndc ?? "").replace(/[^\d-]/g, "").slice(0, 14) };
+}
+
+/** Null when the question failed for any reason: the check then goes on exactly as it does without it. */
+export async function askForFlags(photo: Buffer, label: FlagLabel, reader: FlagReader, onUsage: ReadOptions["onUsage"]): Promise<AiFlags | null> {
+  try { return await reader(await photoImage(photo), { model: DEFAULT_VISION_MODEL, onUsage, maxRetries: 0, deadline: Date.now() + FLAG_MS }, label); }
+  catch { return null; }
+}
+
+const REASON = {
+  red: "The AI compared every pill in the photo with your label and picked this one out as another medicine. We found nothing of your medicine's print on it.",
+  record: "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
+  alike: "The AI picked this pill and others like it out as another medicine. They may just be lying on a side it doesn't know, so we can't be sure of them.",
+  softened: "We read a print that isn't your medicine's, but it is close, and a second AI look said this pill belongs. So we can't be sure of it.",
+} as const;
+
+const asReading = (imprintSides: string[]): PillReading => ({ imprintSides, imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0, pillVisible: true });
+/** Every print any look read on this pill. */
+const printsOn = (pill: BottlePill, look: PillReading | null, flagPrint: string): PillReading[] =>
+  [pill.result.pill.imprintSides, pill.doubleRead?.firstImprint, pill.doubleRead?.secondImprint, look?.imprintSides, [flagPrint]].map((sides) => asReading(sides ?? [])).filter(hasPrint);
+/** On a listed version of the label's medicine, or one slip from it. */
+const nearRecord = (print: PillReading, versions: readonly string[]): boolean => standing(print, versions) !== "foreign";
+const sharesAPiece = (print: PillReading, versions: readonly string[]): boolean => {
+  const read = new Set(tokenizeImprint(print.imprintSides));
+  return versions.some((raw) => tokenizeImprint(raw).some((piece) => read.has(piece)));
+};
+const lookAlike = (a: BottlePill, b: BottlePill): boolean => Boolean(a.features && b.features && !differencesFrom(a.features, referenceOf([b.features]), FLOORS).length);
+/** This many flagged pills that look the same are more likely one side of the right pill than so many wrong ones. */
+const ALIKE = 3;
+
+/** Without anything that could still read as fine: a match, "looks the same", "face-down" or an earlier match. */
+function cleared(pill: BottlePill): BottlePill {
+  const { consensus: _c, faceDown: _f, previousVerdict, ...rest } = pill; void _c; void _f;
+  return { ...rest, ...(previousVerdict === "MISMATCH" ? { previousVerdict } : {}) };
+}
+const cantTell = (pill: BottlePill, reason: string): BottlePill => ({ ...cleared(pill), openPrint: true,
+  result: { ...pill.result, verdict: "UNSURE", matchedProduct: null, matchingListings: null, identifiedAs: null, reasons: [reason, ...pill.result.reasons] } });
+function red(pill: BottlePill): BottlePill {
+  const { carried: _carried, ...now } = cleared(pill); void _carried;
+  return { ...now, aiFlag: true, result: { ...pill.result, verdict: "MISMATCH", matchedProduct: null, matchingListings: null, identifiedAs: null, reasons: [REASON.red, ...pill.result.reasons] } };
+}
+
+type Seen = { flags: AiFlags | null; look: AiPhotoReading | null; image: { width: number; height: number } };
+/**
+ * `earlierRed`: which pills were already red in an earlier photo, by index. `loose`: the AI flagged something that belongs to no numbered pill, so the bottle must not be called fine. A pill that was
+ * red in an earlier photo is left alone: nothing in a later photo undoes that.
+ */
+export function withFlags(pills: readonly BottlePill[], { flags, look, image }: Seen, versions: readonly string[], earlierRed: ReadonlySet<number> = new Set()): { pills: BottlePill[]; loose: boolean } {
+  if (!flags?.pills.length) return { pills: [...pills], loose: false };
+  const boxes = pills.map((p) => p.box), at = placeReadings(flags, boxes, image), looks = pairPhotoReadings(look, boxes, image);
+  const said = at.map((i) => (i === null ? null : flags.pills[i])), placed = new Set(at);
+  const loose = flags.pills.some((f, i) => f.answer === "does_not_match" && !placed.has(i));
+  const raised = pills.map((p, i) => p.result.verdict !== "MISMATCH" && said[i]?.answer === "does_not_match");
+  const held = pills.map((p, i) => raised[i] && printsOn(p, looks[i], said[i]!.print).some((print) => nearRecord(print, versions)));
+  return { loose, pills: pills.map((pill, i) => {
+    if (held[i]) return cantTell(pill, REASON.record);
+    if (raised[i]) return pills.filter((other, j) => raised[j] && lookAlike(pill, other)).length >= ALIKE ? cantTell(pill, REASON.alike) : red(pill);
+    const print = asReading(pill.result.pill.imprintSides);
+    const softer = pill.result.verdict === "MISMATCH" && said[i]?.answer === "matches" && !earlierRed.has(i) && hasPrint(print) && (nearRecord(print, versions) || sharesAPiece(print, versions));
+    return softer ? cantTell(pill, REASON.softened) : pill;
+  }) };
+}

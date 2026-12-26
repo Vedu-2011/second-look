@@ -1,8 +1,9 @@
 import { createHash, randomBytes } from "node:crypto";
 import { connection } from "next/server";
 import { AiUnavailableError, type ImageInput, type ReadOptions } from "@/lib/ai/client";
+import type { FlagLabel } from "@/lib/ai/prompts/flag-pills";
 import { requestReadCache } from "@/lib/ai/read-cache";
-import { readLabel, readPhoto, readPill, readPillGroup } from "@/lib/ai/readers";
+import { readFlags, readLabel, readPhoto, readPill, readPillGroup } from "@/lib/ai/readers";
 import { BottleQuotaError, runBottleCheck, runBottleFollowUp } from "@/lib/bottle/check-bottle";
 import { captureCoaching } from "@/lib/bottle/coaching";
 import { keepFailedLook } from "@/lib/bottle/photo-look";
@@ -120,7 +121,9 @@ export async function POST(request: Request) {
   const deadline = Date.now() + READ_DEADLINE_MS;
   // No read may outlast the check; a reader with a shorter limit of its own (the whole-photo look) keeps it.
   const timed = <T,>(reader: (image: ImageInput, options: ReadOptions) => Promise<T>) => (image: ImageInput, options: ReadOptions = {}) => reader(image, { ...options, deadline: Math.min(options.deadline ?? deadline, deadline) });
-  const readers = { readLabel: cache("label", timed(readLabel)), readPill: cache("pill", timed(readPill)), readPillGroup: cache("group", timed(readPillGroup)), readPhoto: cache("photo", keepFailedLook(timed(readPhoto))) };
+  const readers = { readLabel: cache("label", timed(readLabel)), readPill: cache("pill", timed(readPill)), readPillGroup: cache("group", timed(readPillGroup)), readPhoto: cache("photo", keepFailedLook(timed(readPhoto))),
+    // Kept by the label's words too: the same photo with another label is another question.
+    readFlags: (image: ImageInput, options: ReadOptions, asked: FlagLabel) => cache(`flags:${JSON.stringify(asked)}`, keepFailedLook(timed((i, o) => readFlags(i, o, asked))))(image, options) };
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
       const send = (event: BottleEvent) => { if (!canceled) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`)); };

@@ -37,6 +37,8 @@ export type BottlePill = {
   odd?: string;
   /** Some look at this pill saw a print, a color or a shape that isn't the label's medicine's, and the pill ended up unsure. */
   openPrint?: true;
+  /** Red because the AI picked this pill out of the photo, not because we read a print. */
+  aiFlag?: true;
   /** Blank face up, label medicine has writing, and it looks like the imprint-confirmed pills. Not confirmed. */
   faceDown?: boolean;
   /** Re-read after "Flip and snap again". */

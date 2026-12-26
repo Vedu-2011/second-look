@@ -11,6 +11,7 @@ export function bottleDisplayState(p: BottlePill): BottleDisplayState {
 }
 /** A wrong pill's row leads with what its print says (phase 11b). Words only; the verdict is the engine's. */
 export function mismatchLead(p: BottlePill): string | null {
+  if (p.aiFlag && p.result.verdict === 'MISMATCH') return "The AI looked at all the pills together and picked this one out as another medicine. We couldn't read a print that says which one.";
   const print = p.result.pill.imprintSides.join(' / ');
   if (p.result.verdict !== 'MISMATCH' || !print) return null;
   const drug = (p.result.label.drugName ?? '').split(/\s+/)[0] ?? '';

@@ -21,14 +21,13 @@ export async function photoImage(photo: Buffer): Promise<ImageInput> {
   return { mediaType: "image/jpeg", base64: jpeg.toString("base64") };
 }
 
-const SAW_NOTHING: AiPhotoReading = { pills: [] };
 /**
  * A look that failed may have been billed all the same. As an answer with no pills in it, it can be kept like any other,
  * so a retry of the check does not ask (and pay) again. A used-up limit still fails: that one never reached the reader.
  */
-export const keepFailedLook = (reader: PhotoReader): PhotoReader => async (image, options) => {
+export const keepFailedLook = <A extends { pills: unknown[] }>(reader: (image: ImageInput, options: ReadOptions) => Promise<A>) => async (image: ImageInput, options: ReadOptions): Promise<A | { pills: [] }> => {
   try { return await reader(image, options); }
-  catch (error) { if (error instanceof AiUnavailableError) throw error; return SAW_NOTHING; }
+  catch (error) { if (error instanceof AiUnavailableError) throw error; return { pills: [] }; }
 };
 
 /** Null when the look failed for any reason: every pill then stands on its own crop reading, as before. */
@@ -48,7 +47,7 @@ const CLEARLY_BETTER = 0.5;
 const CLOSE = 0.4, MOST = 0.75;
 
 /** One reading per pill and one pill per reading, nearest pairs first. */
-function nearestPairs(look: AiPhotoReading, boxes: readonly NormalizedBox[], image: Size, stretch: number): Pair[] {
+function nearestPairs(look: Points, boxes: readonly NormalizedBox[], image: Size, stretch: number): Pair[] {
   const all = look.pills.flatMap((p, reading) => boxes.map((b, box): Pair => ({ reading, box,
     far: Math.hypot((p.x - b.x - b.width / 2) * image.width, (p.y * stretch - b.y - b.height / 2) * image.height) / (Math.max(b.width * image.width, b.height * image.height) / 2) })));
   return all.filter((p) => p.far <= NEAR).sort((a, b) => a.far - b.far).reduce<Pair[]>((kept, p) => (kept.some((k) => k.reading === p.reading || k.box === p.box) ? kept : [...kept, p]), []);
@@ -63,16 +62,18 @@ export function pairPhotoReadings(look: AiPhotoReading | null, boxes: readonly N
     return look && at !== null ? asReading(look.pills[at]) : null;
   });
 }
+/** Anything with a list of points on the photo can be placed. */
+type Points = { pills: readonly { x: number; y: number }[] };
 type Placed = { pairs: Pair[]; stretch: number };
 /** The stretch of the look's points that fits the pills best, and which reading then belongs to which pill. */
-function place(look: AiPhotoReading, boxes: readonly NormalizedBox[], image: Size): Placed {
+function place(look: Points, boxes: readonly NormalizedBox[], image: Size): Placed {
   const cost = ({ pairs }: Placed): number => pairs.reduce((sum, p) => sum + p.far, 0) + (boxes.length - pairs.length) * NEAR;
   const tried = STRETCHES.map((stretch): Placed => ({ pairs: nearestPairs(look, boxes, image, stretch), stretch }));
   const best = tried.reduce((kept, next) => (cost(next) < cost(kept) ? next : kept)), plain = tried[0];
   return cost(best) < cost(plain) - CLEARLY_BETTER ? best : plain;
 }
 /** For each pill, which of the look's readings is about it. */
-export function placeReadings(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], image: Size): (number | null)[] {
+export function placeReadings(look: Points | null, boxes: readonly NormalizedBox[], image: Size): (number | null)[] {
   const none = boxes.map(() => null);
   if (!look || !boxes.length) return none;
   const { pairs } = place(look, boxes, image);

@@ -86,9 +86,12 @@ export type ReadOptions = {
   cacheSystem?: boolean;
 };
 
+const STRUCTURED = "Use the tool and return only the structured reading.";
+/** `system` holds a reader's standing instructions. `question` is for a call with none: the photo and one question. */
 export async function toolRead<T>({
   image,
   system,
+  question = STRUCTURED,
   tool,
   model = visionModel(),
   validate,
@@ -100,7 +103,8 @@ export async function toolRead<T>({
   cacheSystem = false,
 }: {
   image: ImageInput;
-  system: string;
+  system?: string;
+  question?: string;
   tool: { name: string; description: string; input_schema: Record<string, unknown> };
   model?: string;
   validate: (input: unknown) => T;
@@ -117,14 +121,14 @@ export async function toolRead<T>({
       const response = await client.messages.create({
         model,
         max_tokens: maxTokens,
-        system: cacheSystem ? [{ type: "text", text: system, cache_control: { type: "ephemeral" } }] : system,
+        ...(system === undefined ? {} : { system: cacheSystem ? [{ type: "text" as const, text: system, cache_control: { type: "ephemeral" as const } }] : system }),
         tools: [tool as Anthropic.Tool],
         tool_choice: { type: "auto" },
         messages: [{
           role: "user",
           content: [
             { type: "image", source: { type: "base64", media_type: image.mediaType, data: image.base64 } },
-            { type: "text", text: "Use the tool and return only the structured reading." },
+            { type: "text", text: question },
           ],
         }],
       }, { timeout: Math.min(timeout, left) });

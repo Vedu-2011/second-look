@@ -2,7 +2,8 @@ import { readLabelPrompt, readLabelTool } from "@/lib/ai/prompts/read-label";
 import { readPillPrompt, readPillTool, turnedSheetNote } from "@/lib/ai/prompts/read-pill";
 import { readPillGroupPrompt, readPillGroupTool } from "@/lib/ai/prompts/read-pill-group";
 import { readPhotoPrompt, readPhotoTool } from "@/lib/ai/prompts/read-photo";
-import { labelReadingSchema, photoReadingSchema, pillGroupReadingSchema, pillReadingSchema, toLabelReading, toPillReading, type AiPhotoReading, type AiPillGroupReading } from "@/lib/ai/schemas";
+import { FLAG_MAX_TOKENS, flagPillsPrompt, flagPillsTool, type FlagLabel } from "@/lib/ai/prompts/flag-pills";
+import { flagsSchema, labelReadingSchema, photoReadingSchema, pillGroupReadingSchema, pillReadingSchema, toLabelReading, toPillReading, type AiFlags, type AiPhotoReading, type AiPillGroupReading } from "@/lib/ai/schemas";
 import { toolRead, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { cleanPillReading } from './clean-pill';
 import { turnedSheet } from "@/lib/ai/turned-sheet";
@@ -27,6 +28,11 @@ export async function readPillGroup(image: ImageInput, options: ReadOptions = {}
 /** Bottle mode only: every pill in the whole photo, by position. A second look beside the single crops, never a verdict. */
 export async function readPhoto(image: ImageInput, options: ReadOptions = {}): Promise<AiPhotoReading> {
   return toolRead({ ...options, maxTokens: options.maxTokens ?? 4000, image, system: readPhotoPrompt, tool: readPhotoTool, validate: (input) => photoReadingSchema.parse(cleanEachPill(input)) });
+}
+
+/** Bottle mode only: which pills in the photo don't belong to the label's medicine. ai-flag.ts checks it against the FDA record. */
+export async function readFlags(image: ImageInput, options: ReadOptions, label: FlagLabel): Promise<AiFlags> {
+  return toolRead({ ...options, maxTokens: options.maxTokens ?? FLAG_MAX_TOKENS, image, question: flagPillsPrompt(label), tool: flagPillsTool, validate: (input) => flagsSchema.parse(input) });
 }
 
 function cleanEachPill(input: unknown): Record<string, unknown> {

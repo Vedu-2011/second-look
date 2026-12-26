@@ -100,3 +100,9 @@ export const photoReadingSchema = z.object({
   })).max(40),
 });
 export type AiPhotoReading = z.infer<typeof photoReadingSchema>;
+
+// Bottle mode: which pills the AI says don't belong to the label's medicine (prompt plain-v1).
+export const flagsSchema = z.object({
+  pills: z.array(z.object({ x: photoPoint, y: photoPoint, print: z.string().trim().max(80).default(""), answer: z.enum(["does_not_match", "matches", "cant_tell"]) })).max(40),
+});
+export type AiFlags = z.infer<typeof flagsSchema>;
