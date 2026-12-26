@@ -1,6 +1,7 @@
 import { tokenizeImprint, normalizeToken } from '@/lib/match/imprint';
 import { isConfirmed } from './decide-bottle';
 import { oddOnesOut } from './lookalike';
+import { hasStrangeMark, pointDiffers } from './print-proof';
 import type { BottleClump, BottlePill } from './types';
 
 /** Appearance support, never a new engine MATCH. All references must be current imprint confirmations. */
@@ -22,7 +23,10 @@ export function applyConsensus(input: readonly BottlePill[], clumps: readonly Bo
   const targets = [...tokens, tokens.join(''), ...turnedRound];
   // Literal contiguous fragments only, with NO look-alike-character folding. IB1 cannot support IB200.
   const consistent = (p: BottlePill) => p.result.pill.imprintSides.map(normalizeToken).filter(Boolean).every(s => targets.some(t => t.includes(s)));
-  if (pills.some(p => p.doubleRead?.agreed === false || !consistent(p))) return pills;
+  const raw = imprintOf(confirmed[0]), title = (confirmed[0].result.matchedProduct ?? confirmed[0].result.expected)?.title ?? '';
+  // "1.2" and "12½" are other prints than "12", although their plain letters and numbers fit.
+  const otherNumber = ({ result: { pill } }: BottlePill): boolean => pointDiffers(raw, title, pill.imprintSides) || hasStrangeMark(raw, pill.imprintSides);
+  if (pills.some(p => p.doubleRead?.agreed === false || !consistent(p) || otherNumber(p))) return pills;
   for (const p of pills) {
     if (p.carried || p.openPrint || isConfirmed(p) || p.result.verdict !== 'UNSURE' || p.result.pill.pillVisible === false || p.result.pill.multiplePills) continue;
     p.consensus = { confirmedNumbers: confirmed.map(c => c.number), partialConsistent: tokenizeImprint(p.result.pill.imprintSides).length > 0 };

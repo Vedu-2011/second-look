@@ -1,7 +1,7 @@
 // "Check one pill" and the typed form look at one pill, with nothing beside it to back it up. Half of a print fits many
 // medicines ("93" is a whole maker), so there a match needs every piece the FDA record lists. In a whole bottle the other
 // pills and the bottle's own rules decide that instead. This can only ever take a match away.
-import { alikeOnly, nearlyReason, pointDiffers } from "./bottle/print-proof";
+import { alikeOnly, hasStrangeMark, nearlyReason, pointDiffers } from "./bottle/print-proof";
 import type { CheckResult } from "./check-service";
 import { compareImprint, normalizeToken } from "./match/imprint";
 import { isPositive, withoutMatch } from "./no-match";
@@ -17,7 +17,7 @@ const distinctSides = (raw: string): string[] => raw.split(";").filter((side, i,
 function doubtAbout(raw: string, { matchedProduct, pill }: CheckResult): string | null {
   const needed = pill.viewCount === BOTH_SIDES ? distinctSides(raw) : raw;
   if (pointDiffers(raw, matchedProduct?.title ?? "", pill.imprintSides)) return POINT_DIFFERS;
-  if (alikeOnly(raw, pill.imprintSides)) return nearlyReason(raw, pill.imprintSides);
+  if (alikeOnly(raw, pill.imprintSides) || hasStrangeMark(raw, pill.imprintSides)) return nearlyReason(raw, pill.imprintSides);
   return compareImprint(needed, pill.imprintSides).partial ? HALF_SEEN : null;
 }
 

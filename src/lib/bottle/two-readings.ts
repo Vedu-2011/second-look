@@ -124,6 +124,8 @@ export function settleTwo(close: PillReading, photo: PillReading, versions: read
 
 /** How sure another look must be before it argues with this print. */
 const arguesFrom = (p: PillReading, versions: readonly string[]): number => (standing(p, versions) === "side" ? CAN_DISAGREE_WITH_A_SIDE : CAN_DISAGREE);
+/** The whole print of a listed version was read, not one side of it. */
+export const listedWhole = (p: PillReading, versions: readonly string[]): boolean => standing(p, versions) === "whole";
 /** What was read fits a listed version, so agreeing on it leads towards green. */
 export const listed = (p: PillReading, versions: readonly string[]): boolean => ["whole", "side"].includes(standing(p, versions));
 /** `more` holds every piece of `less`, so nothing in `less` argues with it. */

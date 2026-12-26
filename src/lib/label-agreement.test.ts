@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { DrugConcept, Product } from "@/lib/fda/types";
 import type { DrugGroup } from "@/lib/fda/rxnav";
 import type { BottleDecision } from "./bottle/types";
+import type { LabelReading } from "./verdict-engine";
 
 const resolves = vi.hoisted(() => vi.fn<(term: string) => Promise<unknown>>());
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -52,6 +53,40 @@ describe("the label's name and its NDC", () => {
     resolves.mockResolvedValue(found ? concept(found) : null);
     expect(await labelDoubt({ ndc: "70010-065-01", ...label, confidence: { ...sure, ndc: 0.1 } }, metformin, metforminGroup)).toMatch(/don't agree/);
     expect(await labelDoubt({ ndc: "70010-065-01", ...label }, metformin, metforminGroup)).toMatch(/don't agree/);
+  });
+  it.each([
+    ["a bare number in the name", { drugName: "Metformin 500" }],
+    ["a bare number inside the name", { drugName: "Metformin HCl 500 Tablet" }],
+    ["a number stuck to the name", { drugName: "Metformin500" }],
+    ["a smudged strength", { drugName: "Metformin", strength: "500 mg", confidence: { ...sure, strength: 0.5 } }],
+    ["a plural unit", { drugName: "Metformin", strength: "500mgs" }],
+    ["a unit stuck to the form", { drugName: "Metformin", strength: "500MGTAB" }],
+    ["another kind of unit", { drugName: "Metformin", strength: "1000 units" }],
+    ["a strength without a name", { strength: "500 mg" }],
+    ["a strength with only the form for a name", { drugName: "Tablets", strength: "500 mg" }],
+    ["a smudged name", { drugName: "Amoxicillin", confidence: { ...sure, drugName: 0.4 } }],
+    ["a name in another alphabet", { drugName: "Амоксициллин", strength: "1000 mg" }],
+    ["the late kind", { drugName: "Metformin DR", strength: "1000 mg" }],
+    ["the slow kind in the form", { drugName: "Metformin", strength: "1000 mg", form: "extended-release tablet" }],
+    ["the slow kind in full", { drugName: "Metformin extended release", strength: "1000 mg" }],
+  ])("don't agree: %s", async (_name, label: LabelReading) => {
+    resolves.mockResolvedValue(/amox|\u0410/i.test(label.drugName ?? "") ? null : concept("metformin hydrochloride 1000 MG Oral Tablet"));
+    expect(await labelDoubt({ ndc: "70010-065-01", confidence: sure, ...label }, metformin, metforminGroup)).toMatch(/don't agree/);
+  });
+  it.each([
+    ["the late kind", named("Omeprazole 20 mg", "omeprazole 20 MG Delayed Release Oral Capsule"), { drugName: "Omeprazole DR", strength: "20 mg", form: "delayed-release capsule" }],
+    ["the slow kind", named("Metoprolol succinate 50 mg", "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet"), { drugName: "Metoprolol Succinate ER", strength: "50 mg" }],
+    ["units", named("Ergocalciferol 50,000 units", "ergocalciferol 50000 UNT Oral Capsule"), { drugName: "Ergocalciferol", strength: "50,000 units" }],
+    ["mEq", named("Potassium chloride 10 mEq"), { drugName: "Potassium chloride", strength: "10 mEq" }],
+  ] as const)("agree: %s", async (_name, [product, group], label) => {
+    expect(await labelDoubt({ ndc: "1", ...label, confidence: sure }, product, group)).toBeNull();
+  });
+  it("without an NDC, the record that was found must have the label's own strength", async () => {
+    const label = { drugName: "Metformin", strength: "1000 mg", confidence: sure };
+    expect(await labelDoubt(label, null, metforminGroup)).toBeNull();
+    expect(await labelDoubt({ ...label, strength: "850 mg" }, null, metforminGroup)).toMatch(/exact strength/);
+    expect(await labelDoubt({ ...label, drugName: "Metformin ER" }, null, metforminGroup)).toMatch(/exact strength/);
+    expect(await labelDoubt({ ...label, confidence: { ...sure, strength: 0.4 } }, null, metforminGroup)).toMatch(/couldn't read the strength/);
   });
   it("don't agree when the NDC's medicine has one more ingredient, or another salt", async () => {
     resolves.mockResolvedValueOnce(concept("lisinopril 20 MG Oral Tablet"));

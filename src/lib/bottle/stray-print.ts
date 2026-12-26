@@ -4,7 +4,7 @@ import type { AiPhotoReading } from "@/lib/ai/schemas";
 import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
 import { looksUnlike } from "./look-differs";
-import { hasPrint, listed, MATCH_LOOK } from "./two-readings";
+import { hasPrint, listed, listedWhole, MATCH_LOOK } from "./two-readings";
 import type { BottleDecision } from "./types";
 
 const GREEN: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
@@ -22,9 +22,9 @@ export function hasStrayPrint(look: AiPhotoReading | null, placed: ReadonlySet<n
   });
 }
 
-/** Seen where no pill has a number. Only a fair look at the label's own print, in its own color and shape, can be let go. */
+/** Seen where no pill has a number. Only a fair look at the label's own print, all of it and in its own color and shape, can be let go. */
 export const missedPill = (reading: PillReading, versions: readonly string[], products: readonly Product[]): boolean =>
-  !hasPrint(reading) || reading.imprintConfidence < MATCH_LOOK || !listed(reading, versions) || looksUnlike(reading, products);
+  !hasPrint(reading) || reading.imprintConfidence < MATCH_LOOK || !listedWhole(reading, versions) || looksUnlike(reading, products);
 
 export function withStrayPrint(decision: BottleDecision, stray: boolean): BottleDecision {
   if (!stray || !GREEN.has(decision.verdict)) return decision;

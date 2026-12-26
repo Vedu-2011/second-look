@@ -91,9 +91,14 @@ export function readingsInside(look: AiPhotoReading | null, regions: readonly No
 }
 /** Past the end of a pill, in half-lengths of its box: a point out here is about something else. */
 const PAST_THE_PILL = 1;
+/** Its points land on the pills, or at least most of what it saw does (it may have left some pills out). */
+function pointsHold(look: AiPhotoReading, boxes: readonly NormalizedBox[], image: Size): boolean {
+  if (placeReadings(look, boxes, image).some((at) => at !== null)) return true;
+  return place(look, boxes, image).pairs.filter((p) => p.far <= CLOSE).length > look.pills.length / 2;
+}
 /** What the look saw where no box and no region is: a pill the box finder missed. Empty when its points can't be trusted. */
 export function readingsOutside(look: AiPhotoReading | null, boxes: readonly NormalizedBox[], regions: readonly NormalizedBox[], image: Size): PillReading[] {
-  if (!look || placeReadings(look, boxes, image).every((at) => at === null)) return [];
+  if (!look || !pointsHold(look, boxes, image)) return [];
   const { stretch } = place(look, boxes, image);
   const onPill = (x: number, y: number): boolean => boxes.some((b) =>
     Math.hypot((x - b.x - b.width / 2) * image.width, (y - b.y - b.height / 2) * image.height) <= PAST_THE_PILL * Math.max(b.width * image.width, b.height * image.height) / 2);

@@ -116,7 +116,18 @@ describe("3: a pill with no number", () => {
     const result = await check({ close: all(GOOD), photo: all(GOOD), stray: { reading: BLANK, x: spot(0).cx / 980 + 0.03, y: 0.32 } });
     expect(FINE).not.toContain(result.decision.verdict);
   });
+  it.each([["blank", BLANK], ["a foreign print, hardly read", says(0.49, "IP", "190")], ["half of the label's print", says(0.9, "93")]])("counts when the look left some pills out: %s", async (_name, reading) => {
+    for (const photo of [all(GOOD).slice(0, 4), all(GOOD)]) {
+      const result = await check({ close: all(GOOD), photo, stray: { reading, x: 0.97, y: 0.97 } });
+      expect(result).toMatchObject({ strayPrint: true, decision: { verdict: "UNSURE" } });
+    }
+  });
   it("a look that doesn't line up but saw just these pills changes nothing", async () => {
     expect((await check({ close: all(GOOD), photo: all(GOOD), shift: SHIFT })).decision.verdict).toBe("MATCH");
   });
+});
+
+it("4: half a number more than the label's print is another print", async () => {
+  const half = says(0.9, "93", "2263½");
+  expect(FINE).not.toContain((await check({ close: oneOdd(GOOD, half), photo: oneOdd(GOOD, half) })).decision.verdict);
 });

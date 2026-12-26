@@ -60,7 +60,7 @@ describe("one pill, checked by itself", () => {
     expect(result.matchedProduct).toBeNull();
     if (result.verdict === "UNSURE") expect(result.reasons.join(" ")).toMatch(/look alike|too few|short|clear/i);
   });
-  it.each([[".12"], ["1,2"], ["1/2"]])("can't tell from %s when the record says 12", async (typed) => {
+  it.each([[".12"], ["1,2"], ["1/2"], ["12½"], ["½ 12"], ["1½2"], ["1-2"], ["1·2"], ["1:2"], ["1 .2"], ["12 é"], ["12Ω"], ["12 中"]])("can't tell from %s when the record says 12", async (typed) => {
     fda.product = { ...amoxicillin, imprintRaw: "G;12", imprintTokens: ["G", "12"] };
     expect(["MATCH", "SAME_MEDICINE_DIFFERENT_MAKER"]).not.toContain((await runCheck(LABEL, reads(["G", typed]))).verdict);
     expect((await runCheck(LABEL, reads(["G/12"]))).verdict).toBe("MATCH");

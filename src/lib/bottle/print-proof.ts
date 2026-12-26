@@ -23,11 +23,16 @@ const splitDecimals = (raw: string): string[] => tokenizeImprint(raw).flatMap((t
 function markInNumber(raw: string, sides: readonly string[]): boolean {
   const listed = tokenizeImprint(raw), joins = (text: string): boolean => listed.includes(text.replace(/\D/g, ""));
   return sides.some((side) => (side.match(/(?<!\d)\.\d+/g) ?? []).some((d) => !raw.includes(d) && joins(d))
-    || (side.match(/\d+(?:[,/]\d+)+/g) ?? []).some((d) => joins(d) && !d.split(/[,/]/).every((piece) => listed.includes(piece))));
+    || (side.match(/\d+(?:\s*[,/:·•'’-]\s*\d+)+/g) ?? []).some((d) => joins(d) && !d.split(/\D+/).every((piece) => listed.includes(piece))));
 }
 
+/** A half ("12½") or a letter of another alphabet that the record doesn't have: more was stamped than the record says. */
+export const hasStrangeMark = (raw: string, sides: readonly string[]): boolean =>
+  sides.some((side) => (side.match(/[^\p{ASCII}\P{L}]|\p{No}/gu) ?? []).some((mark) => !raw.includes(mark)));
+
 /** One of the two says 2.5 where the other says 25: ten times the strength. */
-export function pointDiffers(raw: string, title: string, sides: readonly string[]): boolean {
+export function pointDiffers(raw: string, title: string, asRead: readonly string[]): boolean {
+  const sides = asRead.map((side) => side.replace(/(\d)\s*\.\s*(?=\d)/g, "$1."));
   const read = sides.join(" ; "), listed = tokenizeImprint(raw.replace(DECIMAL, " ")), seen = tokenizeImprint(sides), strengths = decimalsIn(title);
   const pointOnlyOnPill = decimalsIn(read).some((d) => !listsDecimal(raw, d) && !strengths.includes(d) && listed.some((token) => token.endsWith(withoutPoint(d))));
   const pointOnlyInRecord = [...new Set([...decimalsIn(raw), ...splitDecimals(raw), ...strengths])].some((d) =>
@@ -44,6 +49,6 @@ export const nearlyReason = (raw: string, sides: readonly string[]): string =>
 export function withoutNearlyMatches(result: CheckResult): CheckResult {
   const matched = result.matchedProduct, sides = result.pill.imprintSides;
   if (!CONFIRMED.has(result.verdict) || !matched?.imprintRaw) return result;
-  if (!alikeOnly(matched.imprintRaw, sides) && !pointDiffers(matched.imprintRaw, matched.title ?? "", sides)) return result;
+  if (!alikeOnly(matched.imprintRaw, sides) && !pointDiffers(matched.imprintRaw, matched.title ?? "", sides) && !hasStrangeMark(matched.imprintRaw, sides)) return result;
   return { ...result, verdict: "UNSURE", matchedProduct: null, highlight: undefined, reasons: [nearlyReason(matched.imprintRaw, sides)] };
 }

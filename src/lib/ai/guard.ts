@@ -20,6 +20,8 @@ function factWords(result: EngineResult) {
 
 const CLAIMS_FINE = /\b(?:match(?:es|ed|ing)?|right|correct|fine|ok|okay|same|expected)\b/i;
 const NEGATED = /\b(?:not|no|never|cannot|isn['’]?t|aren['’]?t|doesn['’]?t|don['’]?t|didn['’]?t|can['’]?t|couldn['’]?t|wasn['’]?t)\b/i;
+/** Words that would talk someone out of a red answer. */
+const PLAYS_DOWN = /\b(?:ignore|keep|continue|swallow|worry|extra|harmless)\b/i;
 /** True when some part of the text says the pill is fine without a "not" in that same part. */
 const saysFine = (text: string): boolean => text.split(/[.,;:!?]|\b(?:but|and|so|yet|though)\b/i).some((part) => CLAIMS_FINE.test(part) && !NEGATED.test(part));
 
@@ -34,7 +36,7 @@ export function guardExplanation(raw: unknown, result: EngineResult): Explanatio
   if (!summary || !pharmacyScript || summary.length > 500 || pharmacyScript.length > 500) return fallback;
   const rawCombined = `${summary} ${pharmacyScript}`;
   const combined = rawCombined.toLowerCase();
-  if (result.verdict === "MISMATCH" && saysFine(rawCombined)) return fallback;
+  if (result.verdict === "MISMATCH" && (saysFine(rawCombined) || PLAYS_DOWN.test(rawCombined))) return fallback;
   const facts = factWords(result);
   const forbidden = [/\b(?:take|taking|dose|dosage|mg|ml|tablet|capsule)\b.*\b(?:daily|twice|once|every|hours?)\b/i, /\b(?:diagnos|prescri|treat|safe|unsafe)\w*\b/i];
   if (forbidden.some((pattern) => pattern.test(combined))) return fallback;
