@@ -52,13 +52,14 @@ it("a failed weighted reservation doesn't partially spend the hourly allowance",
   expect((await consumeCheckLimit("no-partial")).allowed).toBe(true);
   clearRateLimitForTests();
 });
-it("accepts the maximum nine-unit bottle but still atomically enforces the thirty-unit allowance", async()=>{
+it("accepts the maximum ten-unit bottle but still atomically enforces the thirty-unit allowance", async()=>{
   clearRateLimitForTests();
-  for(let i=0;i<3;i++)expect((await consumeCheckLimit('pile-budget',9)).allowed).toBe(true);
-  expect((await consumeCheckLimit('pile-budget',9)).allowed).toBe(false);
-  expect((await consumeCheckLimit('pile-budget',3)).allowed).toBe(true);
+  for(let i=0;i<2;i++)expect((await consumeCheckLimit('pile-budget',10)).allowed).toBe(true);
+  expect((await consumeCheckLimit('pile-budget',9)).allowed).toBe(true);
+  expect((await consumeCheckLimit('pile-budget',10)).allowed).toBe(false);
+  expect((await consumeCheckLimit('pile-budget',1)).allowed).toBe(true);
   expect((await consumeCheckLimit('pile-budget')).allowed).toBe(false);
-  for(const n of [0,-1,1.2,10,NaN,Infinity])await expect(consumeCheckLimit('invalid',n)).rejects.toThrow('Invalid check reservation');
+  for(const n of [0,-1,1.2,11,NaN,Infinity])await expect(consumeCheckLimit('invalid',n)).rejects.toThrow('Invalid check reservation');
   clearRateLimitForTests();
 });
 

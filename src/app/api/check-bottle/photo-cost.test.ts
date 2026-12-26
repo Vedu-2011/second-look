@@ -1,4 +1,4 @@
-// What the whole-photo look may cost. The real route, readers and limits; only the network and the FDA lookup are stood in.
+// What the two whole-photo questions (the look, and which pills the AI flags) may cost. The real route, readers and limits; only the network and the FDA lookup are stood in.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { layout, scene } from "@/lib/bottle/test-scenes";
@@ -27,7 +27,7 @@ type Answer = (tool: string, attempt: number) => unknown;
 let calls: Call[] = [], answer: Answer;
 const count = (tool: string): number => calls.filter((c) => c.tool === tool).length;
 const pill = (sure: number): object => ({ imprintSides: source.pill.imprintSides, imprintConfidence: sure, colors: source.pill.colors, colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9, form: "tablet", pillVisible: true, multiplePills: false, photoProblems: [], scored: false, guess: null });
-const good = (sure: number): Answer => (tool) => tool === "record_photo" ? { pills: [] } : tool === "record_pill" ? pill(sure)
+const good = (sure: number): Answer => (tool) => tool === "record_photo" || tool === "report" ? { pills: [] } : tool === "record_pill" ? pill(sure)
   : tool === "record_label" ? { drugName: "Metformin", strength: "1,000 mg", dosageForm: "tablet", ndc: "70010-065", pharmacyName: null, directions: null, isPrescriptionLabel: true, confidence: { drugName: 0.95, strength: 0.95, ndc: 0.95, dosageForm: 0.95 } }
   : { pills: [], pileCount: 0, countConfidence: 0.9, somePillsMayBeHidden: false };
 
@@ -38,7 +38,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (_url: unknown, init: { body: string }) => {
     const body = JSON.parse(init.body), tool: string = body.tools[0].name, image: string = body.messages[0].content[0].source.data;
     calls.push({ tool, image, at: Date.now() });
-    const input = answer(tool, calls.filter((c) => c.image === image).length);
+    const input = answer(tool, calls.filter((c) => c.image === image && c.tool === tool).length);
     if (input instanceof Error) throw input;
     return new Response(JSON.stringify({ id: "m", type: "message", role: "assistant", model: body.model, stop_reason: "tool_use", stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: "tool_use", id: "t", name: tool, input }] }), { status: 200, headers: { "content-type": "application/json" } });
   }));
@@ -57,18 +57,16 @@ const used = (): number => hourlyUsedForTests("unknown");
 const CHECK = { checkId: "d".repeat(32) };
 
 describe("the whole-photo look is counted, bounded and paid once", () => {
-  it("is one request and counts as five reads", async () => {
+  it("each question is one request and counts as five reads", async () => {
     expect((await last(request(six))).type).toBe("result");
-    expect(count("record_photo")).toBe(1);
-    expect(used()).toBe(3); // 6 pills + 5 = 11 reads
+    expect([count("record_photo"), count("report")]).toEqual([1, 1]);
+    expect(used()).toBe(4); // 6 pills + 5 + 5 = 16 reads
   });
   it("a visitor without enough units left never starts it", async () => {
-    for (let i = 0; i < 9; i++) await last(request(six)); // 27 of the 30 units an hour
+    for (let i = 0; i < 7; i++) await last(request(six)); // 28 of the 30 units an hour
     calls = [];
     await last(request(six));
-    expect(used()).toBe(30); expect(count("record_photo")).toBe(1); calls = [];
-    expect((await POST(request(six))).status).toBe(429);
-    expect(calls).toHaveLength(0);
+    expect([count("record_photo"), count("report")]).toEqual([0, 0]);
   });
   it("a retry of the same check does not ask again, whether the look worked or failed", async () => {
     for (const fails of [false, true]) {
@@ -77,20 +75,20 @@ describe("the whole-photo look is counted, bounded and paid once", () => {
       vi.mocked(runResolvedCheck).mockRejectedValueOnce(new Error("socket hang up"));
       expect(await last(request(six, CHECK))).toMatchObject({ type: "error", retryable: true });
       const paid = calls.length, units = used();
-      expect(count("record_photo")).toBe(fails ? 2 : 1);
+      expect(count("record_photo")).toBe(fails ? 2 : 1); expect(count("report")).toBe(1);
       expect((await last(request(six, CHECK))).type).toBe("result");
       expect(calls).toHaveLength(paid); expect(used()).toBe(units);
     }
   });
   it("two copies of one check running together share one look", async () => {
     await Promise.all([last(request(six, CHECK)), last(request(six, CHECK))]);
-    expect(count("record_photo")).toBe(1); expect(used()).toBe(3);
+    expect([count("record_photo"), count("report")]).toEqual([1, 1]); expect(used()).toBe(4);
   });
   it("a photo of nothing but a pile has no single pill to compare, so there is no look", async () => {
     const real = await segmentBottle(six), none: SegmentedBottle = { ...real, boxes: [], crops: [], features: [], outlines: [], clumps: [{ kind: "touching", relativeArea: 4, box: { x: 0.1, y: 0.1, width: 0.3, height: 0.3 } }], clumpCrops: [null], clumpOutlines: [null], clumpFeatures: [null] };
     vi.mocked(segmentBottle).mockResolvedValueOnce(none);
     await last(request(six));
-    expect(count("record_photo")).toBe(0); expect(count("record_pill_group")).toBe(1); expect(used()).toBe(1);
+    expect([count("record_photo"), count("report")]).toEqual([0, 0]); expect(count("record_pill_group")).toBe(1); expect(used()).toBe(1);
   });
 });
 
@@ -111,11 +109,11 @@ describe("snapping the pills again", () => {
     const { before, ...again } = await first(0);
     const out = await last(request(six, again));
     expect(out.result.followUp.reread).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(count("record_photo")).toBe(1); expect(used() - before).toBe(3);
+    expect([count("record_photo"), count("report")]).toEqual([1, 1]); expect(used() - before).toBe(4);
   });
 });
 
-it("the most AI requests one check can cause is 55, for 9 units", async () => {
+it("the most AI requests one check can cause is 57, for 10 units", async () => {
   const twenty = await layout(Array.from({ length: 20 }, (_, i) => ({ cx: 120 + (i % 5) * 230, cy: 90 + Math.floor(i / 5) * 190, rx: 50, ry: 28 })), { gradient: true });
   const real = await segmentBottle(twenty);
   expect(real.crops).toHaveLength(20);
@@ -123,7 +121,7 @@ it("the most AI requests one check can cause is 55, for 9 units", async () => {
   // The dearest answers there are: the first try of everything is useless, and what comes back is always half sure.
   answer = (tool, attempt) => (attempt === 1 ? { nonsense: true } : good(0.6)(tool, attempt));
   await last(request(twenty));
-  // label 2 · photo 2 · 20 pills × 2 · 3 piles × 2 · 5 extra looks × 1
-  expect([count("record_label"), count("record_photo"), count("record_pill_group"), count("record_pill")]).toEqual([2, 2, 6, 45]);
-  expect(calls).toHaveLength(55); expect(used()).toBe(9);
+  // label 2 · photo 2 · flags 2 · 20 pills × 2 · 3 piles × 2 · 5 extra looks × 1
+  expect([count("record_label"), count("record_photo"), count("report"), count("record_pill_group"), count("record_pill")]).toEqual([2, 2, 2, 6, 45]);
+  expect(calls).toHaveLength(57); expect(used()).toBe(10);
 });

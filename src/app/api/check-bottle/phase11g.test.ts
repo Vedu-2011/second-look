@@ -48,7 +48,7 @@ describe("phase 11g: retrying the same photos", () => {
     const first = (await events(await POST(request()))).at(-1);
     expect(first).toMatchObject({ type: "error", retryable: true });
     const reads = vi.mocked(readLabel).mock.calls.length + vi.mocked(readPill).mock.calls.length, quota = used();
-    expect(reads).toBe(1 + 9); expect(quota).toBe(3); // 9 pills and the whole-photo look (5) = 3 units
+    expect(reads).toBe(1 + 9); expect(quota).toBe(4); // 9 pills and the two whole-photo questions (5 each) = 4 units
 
     const second = (await events(await POST(request()))).at(-1);
     expect(second.type).toBe("result"); expect(second.result.pills).toHaveLength(9); expect(second.result.decision.verdict).toBe("MATCH");
@@ -59,7 +59,7 @@ describe("phase 11g: retrying the same photos", () => {
     await events(await POST(request()));
     vi.mocked(readPill).mockClear(); const before = used();
     const out = (await events(await POST(request(other)))).at(-1);
-    expect(out.type).toBe("result"); expect(readPill).toHaveBeenCalledTimes(8); expect(used() - before).toBe(3);
+    expect(out.type).toBe("result"); expect(readPill).toHaveBeenCalledTimes(8); expect(used() - before).toBe(4);
   });
   it("a retry that dies halfway resumes: only the reads it never finished are paid", async () => {
     let n = 0;
@@ -78,7 +78,7 @@ describe("phase 11g: retrying the same photos", () => {
     await events(await POST(request()));
     for (let i = 0; i < 3; i++) await events(await POST(request()));
     const before = used();
-    expect(before).toBe(3);
+    expect(before).toBe(4);
     await events(await POST(request()));
     expect(used()).toBeGreaterThan(before);
   });
@@ -87,7 +87,7 @@ describe("phase 11g: retrying the same photos", () => {
       await events(await POST(request(bottle, "c".repeat(32))));
       vi.mocked(readPill).mockClear(); const before = used();
       expect((await events(await POST(request(bottle, id)))).at(-1).type).toBe("result");
-      expect(readPill).toHaveBeenCalledTimes(9); expect(used() - before).toBe(3);
+      expect(readPill).toHaveBeenCalledTimes(9); expect(used() - before).toBe(4);
     }
   });
   it("a result the phone never received: resending that check is free, from cache, at most 3 times", async () => {
@@ -123,7 +123,7 @@ describe("phase 11g: retrying the same photos", () => {
   });
   it("a retry overlapping the still-running original never pays for the same units twice", async () => {
     await Promise.all([events(await POST(request())), events(await POST(request()))]);
-    expect(used()).toBe(3);
+    expect(used()).toBe(4);
   });
   it("a photo the segmenter rejects is a retake, never a retryable error", async () => {
     const out = (await events(await POST(request(await scene(0))))).at(-1);

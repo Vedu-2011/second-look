@@ -129,7 +129,7 @@ describe("more pills from the same bottle", () => {
     expect(readLabel).not.toHaveBeenCalled();
     expect(second.result.photos).toEqual([first.shareId]);
     expect(second.result.pills.map((p: { number: number }) => p.number)).toEqual([1, 2, 3, 4, 5, 6]); // numbers restart per photo
-    expect(hourlyUsedForTests("unknown") - before).toBe(3); // 6 pills and the whole-photo look (5) = 3 units, like any check
+    expect(hourlyUsedForTests("unknown") - before).toBe(4); // 6 pills and the two whole-photo questions (5 each) = 4 units, like any check
     const third = (await events(await POST(checkRequest({ morePillsOf: second.shareId, continuationToken: second.continuationToken }, more)))).at(-1);
     expect(third.result.photos).toEqual([first.shareId, second.shareId]);
     expect((await POST(checkRequest({ morePillsOf: third.shareId, continuationToken: third.continuationToken }, more))).status).toBe(400); // 3 photos at most

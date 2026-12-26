@@ -38,7 +38,7 @@ it('reserves a synthetic 11-separate +3-pile bottle with real quota validation, 
  prepared.clumps=[0,1,2].map(i=>({kind:'touching',relativeArea:2,box:{x:.1+i*.3,y:.7,width:.15,height:.15}}));
  vi.mocked(segmentBottle).mockResolvedValueOnce(prepared);
  const output=await events(await POST(await input()));
- expect(consumeCheckLimit).toHaveBeenNthCalledWith(2,'unknown',6); // ceil((11+3*5+5)/5)-1, the last 5 for the whole-photo look
+ expect(consumeCheckLimit).toHaveBeenNthCalledWith(2,'unknown',7); // ceil((11+3*5+5+5)/5)-1, the last two 5s for the two whole-photo questions
  expect(output.at(-1).type).toBe('result');
  expect(resolveLabelData).toHaveBeenCalledTimes(1);
  expect(readPill).toHaveBeenCalledTimes(11);

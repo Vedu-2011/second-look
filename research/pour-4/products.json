@@ -1,0 +1,947 @@
+{
+ "seed": 20261227,
+ "usable": 82,
+ "used": 48,
+ "pours": [
+  {
+   "id": "p131",
+   "kind": "none",
+   "label": {
+    "ndc": "00093022506",
+    "generic": "312829",
+    "title": "Risperidone 0.5 mg",
+    "imprint": "93;225",
+    "colorCodes": [
+     "C48326"
+    ],
+    "colorText": "RED(red-brown)",
+    "shape": "round",
+    "sizeMm": 7,
+    "productCode": "000930225",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc17/images/B1GX__B6IMRAXFC!6DFEX9EWZV9ZKNR.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc55/images/B_ZH7U!7NFKG70OF5!LYQYKM01Y6V9B.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p132",
+   "kind": "alike",
+   "label": {
+    "ndc": "00603333921",
+    "generic": "1049909",
+    "title": "Diphenhydramine hydrochloride 25 mg",
+    "imprint": "AP;020",
+    "colorCodes": [
+     "C48328"
+    ],
+    "colorText": "PINK",
+    "shape": "capsule",
+    "sizeMm": 14,
+    "productCode": "006033339",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc13/images/B!!K!P-YVFL7VA-9AN-EYA8EBUK8HJN.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc60/images/CD0J8W9KNZZ7QS1VKI0WK3JTW6KLYKY.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "65597010730",
+    "generic": "403855",
+    "title": "Hydrochlorothiazide 25 mg / olmesartan medoxomil 40 mg",
+    "imprint": "Sankyo;C25",
+    "colorCodes": [
+     "C48328"
+    ],
+    "colorText": "PINK",
+    "shape": "oval",
+    "sizeMm": 15,
+    "productCode": "655970107",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc90/images/HWC-U-PWQUZUCF-UTGUOXY1EV_B1NV.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc94/images/L6TY3ST00S2E-HPH06PE_SL2KTXHA.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p133",
+   "kind": "none",
+   "label": {
+    "ndc": "49884006601",
+    "generic": "197739",
+    "title": "Glycopyrrolate 2 mg",
+    "imprint": "K;401",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "white",
+    "shape": "round",
+    "sizeMm": 10,
+    "productCode": "498840066",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc14/images/B-0Z1G835XP4TY!KC1J_Q8ORJTY-E-E.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc48/images/BUWDTZ6YU9GEJ_F7WKWWUTU6KW4P76A.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p134",
+   "kind": "alike",
+   "label": {
+    "ndc": "00781107910",
+    "generic": "197321",
+    "title": "Alprazolam 1 mg",
+    "imprint": "GG258",
+    "colorCodes": [
+     "C48333"
+    ],
+    "colorText": "BLUE(BLUE)",
+    "shape": "oval",
+    "sizeMm": 9,
+    "productCode": "007811079",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc65/images/CH_BLWHZ-PLYO1Z4IN3OEYQ7HD6I_VL.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc9/images/5U61H8AEEE6ESG2EI3DG2MYK576-EP.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00093803601",
+    "generic": "310539",
+    "title": "Glyburide 6 mg",
+    "imprint": "6;036;N",
+    "colorCodes": [
+     "C48333"
+    ],
+    "colorText": "blue(dark-blue)",
+    "shape": "oval",
+    "sizeMm": 10,
+    "productCode": "000938036",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc110/images/_9D5R_2F87HFVEO3DHKM94-B4G-PRE.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc55/images/C067FYPM5KXT602OYO3BJ_RX_IJO2AG.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p135",
+   "kind": "alike",
+   "label": {
+    "ndc": "57664050713",
+    "generic": "283672",
+    "title": "Citalopram 10 mg",
+    "imprint": "c",
+    "colorCodes": [
+     "C48328"
+    ],
+    "colorText": "pink(PEACH)",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "576640507",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc108/images/YZKCZHE1308-F4Z0K7CS741D-6C54R.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc46/images/BSPQTUTXD9FL0PRH8LW1PPZHQOYJZTC.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "59762669005",
+    "generic": "1812011",
+    "title": "Osmotic 24 HR nifedipine 30 mg",
+    "imprint": "G;30",
+    "colorCodes": [
+     "C48328"
+    ],
+    "colorText": "PINK(rose-pink)",
+    "shape": "round",
+    "sizeMm": 9,
+    "productCode": "597626690",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc106/images/WIDTRKHI5WC-B628A3ADV-B39P9HZ6.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc77/images/CSU_C5I613F_WU3A!C_R2J2XK5NIGN-.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p136",
+   "kind": "different",
+   "label": {
+    "ndc": "68462018901",
+    "generic": "198012",
+    "title": "Naproxen 375 mg",
+    "imprint": "G;32;375",
+    "colorCodes": [
+     "C48331"
+    ],
+    "colorText": "ORANGE(Light orange)",
+    "shape": "oval",
+    "sizeMm": 14,
+    "productCode": "684620189",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc41/images/BNVFRBLZLW9NS41L45S!3TQUW007!7Y.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc86/images/EA9222BM_R21H2FA-O_3KO3Y0A!HN4.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "65862001801",
+    "generic": "309112",
+    "title": "Cephalexin 250 mg",
+    "imprint": "A;42;250;mg",
+    "colorCodes": [
+     "C48329",
+     "C48325"
+    ],
+    "colorText": "GREEN(Dark Green Opaque),WHITE",
+    "shape": "capsule",
+    "sizeMm": 18,
+    "productCode": "658620018",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc36/images/BJ3F3G89OETTL6IZ2M!SWZ_PXS45VSE.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc57/images/CAJOC0IHVTFWNPEQ9QUREV_W!BUFMUA.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p137",
+   "kind": "none",
+   "label": {
+    "ndc": "50111032401",
+    "generic": "857321",
+    "title": "Bethanechol chloride 10 mg",
+    "imprint": "PLIVA;324",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "white",
+    "shape": "round",
+    "sizeMm": 11,
+    "productCode": "501110324",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc110/images/_8SU2SOHDQRQ5IXMZ2H!--HE76XL73.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc41/images/BO04G0UGPDOBJ1OHZCEZ!AG!6G-RX7A.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p138",
+   "kind": "different",
+   "label": {
+    "ndc": "16252057350",
+    "generic": "261962",
+    "title": "Ramipril 10 mg",
+    "imprint": "RP;10",
+    "colorCodes": [
+     "C48333",
+     "C48325"
+    ],
+    "colorText": "BLUE(blue opaque cap),WHITE(white opaque body)",
+    "shape": "capsule",
+    "sizeMm": 14,
+    "productCode": "162520573",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/SX_D4P1TQ39904N104N03!VM3J28W!.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc107/images/XDSU18I0XUX7PEOOETE80K5X6O_B6K.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "23155011210",
+    "generic": "856519",
+    "title": "Propranolol hydrochloride 40 mg",
+    "imprint": "P;40",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "231550112",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc58/images/CB-UB6NZ1DPRLRT_!IJ6T_QH9O9OMKG.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc92/images/JLDRWSSR_2WIK031_A9YAYAXS1CMKR.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p139",
+   "kind": "none",
+   "label": {
+    "ndc": "00172266246",
+    "generic": "199047",
+    "title": "Famotidine 10 mg",
+    "imprint": "10;2662",
+    "colorCodes": [
+     "C48331"
+    ],
+    "colorText": "ORANGE(PEACH)",
+    "shape": "round",
+    "sizeMm": 9,
+    "productCode": "001722662",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/SQXSSDMI7NSLQQZP1BL6TSHISJC2AW.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc41/images/BNID31WCDAVBO0IKHHN98RKPX87GLXS.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p140",
+   "kind": "different",
+   "label": {
+    "ndc": "54092018981",
+    "generic": "314092",
+    "title": "Mesalamine 250 mg",
+    "imprint": "2010;S429;250;mg",
+    "colorCodes": [
+     "C48329",
+     "C48333"
+    ],
+    "colorText": "GREEN(green),BLUE(blue)",
+    "shape": "capsule",
+    "sizeMm": 22,
+    "productCode": "540920189",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc34/images/BH3QDBEL8BO2K58AYLGNB2FMO-I48QL.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc64/images/CGY!21JWBN3-E48!-VRFQEZ5!EMDF!X.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "68382019716",
+    "generic": "859040",
+    "title": "Pramipexole dihydrochloride 0.25 mg",
+    "imprint": "P2",
+    "colorCodes": [
+     "C48333"
+    ],
+    "colorText": "BLUE(BLUE)",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "683820197",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/SRUSWZD1V92KMY3EBYE9X_NW-DV13D.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc73/images/CPBQH84TQRT0QUGJVE!S!-OOUDTB2IS.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p141",
+   "kind": "alike",
+   "label": {
+    "ndc": "50111039301",
+    "generic": "885219",
+    "title": "Benztropine mesylate 0.5 mg",
+    "imprint": "b;1114",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "501110393",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc53/images/BZGG-0O4AO1IOWZ0!2S1CI7GE3DYUSB.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc54/images/B_MNJUUOS2WSKIQ!U6UQ0KANBIZPXM8.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00378623301",
+    "generic": "309314",
+    "title": "Citalopram 40 mg",
+    "imprint": "MX33",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "round",
+    "sizeMm": 9,
+    "productCode": "003786233",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc67/images/CJMQROVQ-4JQG-6T1OX!9U76TNKGX2G.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc79/images/CV4FTA572CQ-J1COX0A48V2PEVON0WG.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p142",
+   "kind": "none",
+   "label": {
+    "ndc": "50111047001",
+    "generic": "856556",
+    "title": "Propranolol hydrochloride 60 mg",
+    "imprint": "PLIVA;470",
+    "colorCodes": [
+     "C48328"
+    ],
+    "colorText": "PINK",
+    "shape": "round",
+    "sizeMm": 10,
+    "productCode": "501110470",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc25/images/B9976B!47A-P8T!YU57E7N-ZHTCW-U4.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc30/images/BD5PE2G786-FS_2W__51R0EQWQKWNOG.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p143",
+   "kind": "alike",
+   "label": {
+    "ndc": "00591060501",
+    "generic": "896758",
+    "title": "Labetalol hydrochloride 100 mg",
+    "imprint": "WATSON;605",
+    "colorCodes": [
+     "C48332"
+    ],
+    "colorText": "brown(beige)",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "005910605",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc50/images/BWWUBQR-2T6SMZUE!87WE2475XCH1D9.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc70/images/CMV7E-PM7E71QVO09-RD2QAP2EK6UA4.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00456046001",
+    "generic": "313393",
+    "title": "Thyroid (USP) 90 mg",
+    "imprint": "A;TJ",
+    "colorCodes": [
+     "C48332"
+    ],
+    "colorText": "brown(light tan)",
+    "shape": "round",
+    "sizeMm": 9,
+    "productCode": "004560460",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!J_H83RPC!TDZFTMQ84JR2TC141VC5.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/PJB1R5C!E18Z71VI5O1-R2PK7_W8BX.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p144",
+   "kind": "different",
+   "label": {
+    "ndc": "00378037201",
+    "generic": "197507",
+    "title": "Cimetidine 400 mg",
+    "imprint": "M;372",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN",
+    "shape": "pentagon",
+    "sizeMm": 11,
+    "productCode": "003780372",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc82/images/CXOMRLMJDEQ7O49P0468N7!-5VKA84F.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc98/images/OZ_UJ0K-L!R08ND14Y_UT9HUWL8MV-.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "64764080530",
+    "generic": "577348",
+    "title": "Ramelteon 8 mg",
+    "imprint": "TAK;RAM;8",
+    "colorCodes": [
+     "C48331"
+    ],
+    "colorText": "ORANGE(pale orange-yellow)",
+    "shape": "round",
+    "sizeMm": 7,
+    "productCode": "647640805",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc19/images/B3M5KWA-1NLIR6!39YTFM0LXSQ8UB!C.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc82/images/CXFPLBYRBIB-GGJCDNW5SM8972NUR9V.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p145",
+   "kind": "none",
+   "label": {
+    "ndc": "00781501701",
+    "generic": "855942",
+    "title": "Diclofenac potassium 50 mg",
+    "imprint": "GG977",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(WHITE)",
+    "shape": "round",
+    "sizeMm": 10,
+    "productCode": "007815017",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc18/images/B2LALLHGR1V!UZFQR9U8L55C3TPUQ6A.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc59/images/CC3D!ZKRH82!85BNER6ZG8ZAPHN!YRV.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p146",
+   "kind": "none",
+   "label": {
+    "ndc": "00832108000",
+    "generic": "885219",
+    "title": "Benztropine mesylate 0.5 mg",
+    "imprint": "832;BM05",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "008321080",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc109/images/ZODZ00K4C40OCH4KC2MA1URB5!2JJ.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc93/images/KOKP57!5JU0JPY!VIF0XXF!U6OQDOX.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p147",
+   "kind": "different",
+   "label": {
+    "ndc": "00591324830",
+    "generic": "313565",
+    "title": "Valacyclovir 500 mg",
+    "imprint": "WPI;3248",
+    "colorCodes": [
+     "C48333"
+    ],
+    "colorText": "BLUE",
+    "shape": "capsule",
+    "sizeMm": 18,
+    "productCode": "005913248",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc105/images/VRWCM3WQHF4P7X91IQJGNH7NPWZ5SW.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc2/images/--Z5EWVN1V_B3OOIBLW!!B18AUR87_.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00406117003",
+    "generic": "1483744",
+    "title": "Naltrexone hydrochloride 50 mg",
+    "imprint": "5;0;1170",
+    "colorCodes": [
+     "C48330"
+    ],
+    "colorText": "yellow",
+    "shape": "oval",
+    "sizeMm": 13,
+    "productCode": "004061170",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc44/images/BQQLD-0G-_BU49TRWZ6WSS3Z1UW2LCY.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc82/images/CXU-AR2LXGEH7KA0FZ1T6HDIH9SSEP2.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p148",
+   "kind": "alike",
+   "label": {
+    "ndc": "00054418425",
+    "generic": "197582",
+    "title": "Dexamethasone 4 mg",
+    "imprint": "54;892",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "000544184",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc1/images/!CH-J5H5171-G2!4D54ZID8LHIU!1-.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc66/images/CJ74WWSKW7PGA08AINA72Z3NI_KY_D.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00591222801",
+    "generic": "311668",
+    "title": "Metoclopramide 5 mg",
+    "imprint": "WPI;2228",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN(light green)",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "005912228",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc29/images/BCG0H5PFZ-5KEB1ZTHWNP!NYAR6HJVX.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc33/images/BGLGEHUTYH-M7VLJGJDF4Z_2JIC7H7F.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p149",
+   "kind": "none",
+   "label": {
+    "ndc": "65862019201",
+    "generic": "310384",
+    "title": "Fluoxetine 10 mg",
+    "imprint": "E;88",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN(Opaque Green)",
+    "shape": "capsule",
+    "sizeMm": 16,
+    "productCode": "658620192",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc28/images/BBZ3QG605QN9ILBPWV8X12CN2603Q7D.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc74/images/CQET!ZKZ_D6O023TSEQ48_UKTR28DE1.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p150",
+   "kind": "different",
+   "label": {
+    "ndc": "00115052201",
+    "generic": "310288",
+    "title": "Fenofibrate 134 mg",
+    "imprint": "G;0522",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "white",
+    "shape": "capsule",
+    "sizeMm": 19,
+    "productCode": "001150522",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc104/images/UP1YCORVH_6X1M1S2MBH9KT201WHFK.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc2/images/-QS_15J6J!AGTH4BSF-JYW1X5VW0TU.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00591046010",
+    "generic": "310490",
+    "title": "Glipizide 5 mg",
+    "imprint": "Watson;460",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "white",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "005910460",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc63/images/CFS-J20672OOQU0-!NQN434CU4IQBW7.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc88/images/G20IOQ3GT0E2SCA5JQKTQSCZ-4J0_!.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p151",
+   "kind": "alike",
+   "label": {
+    "ndc": "00093053601",
+    "generic": "849398",
+    "title": "Naproxen sodium 275 mg",
+    "imprint": "93;536",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "oval",
+    "sizeMm": 15,
+    "productCode": "000930536",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc106/images/WAEACHW8IOENCVW9!VCARTQR4UFHSX.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc40/images/BMN_C!_-D89U0MNN3NPYM19NE24KWU9.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "43547024950",
+    "generic": "861010",
+    "title": "Metformin hydrochloride 850 mg",
+    "imprint": "I46",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(White to off white)",
+    "shape": "oval",
+    "sizeMm": 18,
+    "productCode": "435470249",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc22/images/B68HD622SV-Y2CEI0TDLU9ZKU4!VU8A.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc99/images/PV0KR!A8CH-YQ9ERDKOZLF6D8P9J97.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p152",
+   "kind": "none",
+   "label": {
+    "ndc": "00093506205",
+    "generic": "995281",
+    "title": "Hydroxyzine hydrochloride 50 mg",
+    "imprint": "TV;309",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "white",
+    "shape": "round",
+    "sizeMm": 7,
+    "productCode": "000935062",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc44/images/BR1QFDPIQEF3EBIO7HMUWU!DKSFP6WU.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc53/images/BZBQ3UQ45BTU72SV2KJ2R4DQ83EH4P8.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p153",
+   "kind": "different",
+   "label": {
+    "ndc": "64764045124",
+    "generic": "312441",
+    "title": "Pioglitazone 45 mg",
+    "imprint": "ACTOS;45",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(white to off-white)",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "647640451",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc20/images/B4RSD3_45ZNH1AI1!LJ4AMD9GGET5KO.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc97/images/OA6XHL_GPWXCPILTW_XWPT6B_M3581.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "62175048537",
+    "generic": "897584",
+    "title": "24 HR verapamil hydrochloride 100 mg",
+    "imprint": "KU;485;100;mg",
+    "colorCodes": [
+     "C48325",
+     "C48327"
+    ],
+    "colorText": "WHITE(opaque),PURPLE(amethyst)",
+    "shape": "capsule",
+    "sizeMm": 18,
+    "productCode": "621750485",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc46/images/BSSWXEUYCBNVG812YBRGT2CMH8OOIVE.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc49/images/BVQX7PDP3GJ7V!MTS-O2EXBUNE-6HS2.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p154",
+   "kind": "alike",
+   "label": {
+    "ndc": "53489021610",
+    "generic": "884185",
+    "title": "Clonidine hydrochloride 0.2 mg",
+    "imprint": "MP;658",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "round",
+    "sizeMm": 7,
+    "productCode": "534890216",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc38/images/BLK_-9-RKC-904I2X-X1UZS5WL13S6B.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc48/images/BUDHIMW7K!2AUD2668AHE-MH3_!JEX8.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00143177110",
+    "generic": "381056",
+    "title": "Isosorbide dinitrate 10 mg",
+    "imprint": "WW;771",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE(WHITE)",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "001431771",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc11/images/85SPOVY4BW8RT13O1U3BT7VL1NLOBU.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc42/images/BP9F57XFWI_YHO12_XJJ82C3K55!8XN.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p155",
+   "kind": "different",
+   "label": {
+    "ndc": "00093005405",
+    "generic": "866083",
+    "title": "Buspirone hydrochloride 10 mg",
+    "imprint": "TEVA;54",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "white(white to off-white)",
+    "shape": "round",
+    "sizeMm": 8,
+    "productCode": "000930054",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc13/images/9_IT5KZZW7GMI-KR-8QTB_XQ51WHXS.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc35/images/BIJKQ1HN9EBT8HMLMVCK74RHFBBQR3W.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00093762056",
+    "generic": "200064",
+    "title": "Letrozole 2.5 mg",
+    "imprint": "TEVA;B1",
+    "colorCodes": [
+     "C48330"
+    ],
+    "colorText": "yellow(dark-yellow)",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "000937620",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc12/images/8LSJ865IFLUBEH902XXO9KXXCU3QP1.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc26/images/BA9!W691QL9_4I4R1XJQL9M6Z-KNQ5.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p156",
+   "kind": "none",
+   "label": {
+    "ndc": "00037225010",
+    "generic": "730794",
+    "title": "Carisoprodol 250 mg",
+    "imprint": "SOMA;250",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "round",
+    "sizeMm": 10,
+    "productCode": "000372250",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc47/images/BTYNISQJNJ33NO4_70RZ1XUZ!-Q1DA6.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc72/images/CO2U!DVMU4LDBVC2XNQYPIU2JNFVCR8.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p157",
+   "kind": "none",
+   "label": {
+    "ndc": "00527153730",
+    "generic": "1650444",
+    "title": "Doxycycline monohydrate 150 mg",
+    "imprint": "LCI;1537",
+    "colorCodes": [
+     "C48330"
+    ],
+    "colorText": "yellow",
+    "shape": "round",
+    "sizeMm": 11,
+    "productCode": "005271537",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc69/images/CM!X09YRKVYZL9RPPK6_Q9GZMVIAM1K.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc79/images/CUNWMEO65NLVX-_D75ZMVEI9KUBKABC.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p158",
+   "kind": "none",
+   "label": {
+    "ndc": "00591354060",
+    "generic": "993503",
+    "title": "12 HR bupropion hydrochloride 100 mg",
+    "imprint": "WPI;858",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "white(white to off-white)",
+    "shape": "round",
+    "sizeMm": 10,
+    "productCode": "005913540",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc109/images/_4AJ2CA5UQ5EQEFZ8TV6R!7KPJIOAK.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc70/images/CMFZR7R!!JCTJYT1260ZSXKG6W8VJ6D.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p159",
+   "kind": "alike",
+   "label": {
+    "ndc": "00228263611",
+    "generic": "310433",
+    "title": "Gabapentin 600 mg",
+    "imprint": "R;636",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN(light green)",
+    "shape": "oval",
+    "sizeMm": 17,
+    "productCode": "002282636",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc12/images/8IS9SGA_R4EW0CO_P5VXX44CO2PEJK.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc87/images/ES1BP1QE5_GAGE5!7DX25XKDX0GE84.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00603568820",
+    "generic": "314211",
+    "title": "Risperidone 4 mg",
+    "imprint": "5688;V",
+    "colorCodes": [
+     "C48329"
+    ],
+    "colorText": "GREEN",
+    "shape": "oval",
+    "sizeMm": 15,
+    "productCode": "006035688",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc7/images/47G-7!B2HE_HQ1BSCIVKSBFB246RRO.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc72/images/COHD_F8!U6M!FUQBIG3TKCXNMN1S1QT.JPG"
+    ]
+   }
+  },
+  {
+   "id": "p160",
+   "kind": "different",
+   "label": {
+    "ndc": "00378020801",
+    "generic": "310429",
+    "title": "Furosemide 20 mg",
+    "imprint": "M2",
+    "colorCodes": [
+     "C48325"
+    ],
+    "colorText": "WHITE",
+    "shape": "round",
+    "sizeMm": 6,
+    "productCode": "003780208",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc102/images/T5FERONW4Y2064C2HJPB95I8EAR8-I.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc4/images/151NLM3J72OZ-NG3V1AC3YS41_YUKL.JPG"
+    ]
+   },
+   "wrong": {
+    "ndc": "00591321060",
+    "generic": "314215",
+    "title": "Rivastigmine 4.5 mg",
+    "imprint": "WATSON;3210",
+    "colorCodes": [
+     "C48332"
+    ],
+    "colorText": "BROWN(light brown)",
+    "shape": "capsule",
+    "sizeMm": 18,
+    "productCode": "005913210",
+    "photos": [
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc48/images/BU_8J_XN582XWRVDA7BQF!!MJPGRDVA.JPG",
+     "https://data.lhncbc.nlm.nih.gov/public/Pills/PillProjectDisc78/images/CUDJ0VJY6ENMOC0HCC_6S5GE32W2YKP.JPG"
+    ]
+   }
+  }
+ ]
+}

@@ -13,7 +13,7 @@ that the AI didn't know, and a blank or worn side that many pills in the photo s
 
 The app asks one more question: the same one plain AI gets, word for word, about the whole photo, with the medicine name and NDC from
 the label. Its answer is "doesn't match", "matches" or "can't tell" for each pill, tied to our numbered pills by position. If the question fails, or
-its points don't land on the pills, nothing changes.
+it gives no pills, nothing changes. A point that lands on no pill only counts under part 6.
 
 1. **Flag.** A pill the AI says doesn't match goes red, unless 2 or 3 holds it back.
 2. **The record holds it back.** If any look at that pill (close-up, whole photo, second close-up, or the print the AI itself gave)
@@ -25,6 +25,8 @@ its points don't land on the pills, nothing changes.
    writing in a photo can't switch off a red.
 5. **Never toward fine.** Every change ends in red or "can't tell". A pill that was "matches" or "looks the same" and gets flagged loses
    that answer. The AI saying "matches" never makes a pill fine, and never closes an open question.
+6. **A flag with no pill.** (Added while coding, before any paid call.) If the AI flags a spot that belongs to none of our numbered
+   pills, no pill goes red, but the bottle as a whole can't be called fine.
 
 **A limit I know about.** These pours hold one wrong pill at most. In a bottle where many pills are the same wrong medicine with no
 readable print, part 3 says "can't tell", not "doesn't match".

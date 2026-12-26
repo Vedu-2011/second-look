@@ -1,4 +1,5 @@
 // Phase 11e (a): a "touching" region about one pill in size is read with the single-pill reader (1 unit).
+import { FLAG_READ_UNITS } from "./ai-flag";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readFile } from "node:fs/promises";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
@@ -39,7 +40,7 @@ async function run(regions: { relativeArea: number }[], single: (n: number) => P
 describe("one-pill 'touching' regions", () => {
   it("are read as one pill (1 unit), numbered after the separate pills, and can make the bottle green", async () => {
     const { result, readPillGroup, reserved } = await run([{ relativeArea: 1.1 }], () => read());
-    expect(reserved[0]).toBe(3 + 1 + PHOTO_READ_UNITS); expect(readPillGroup).not.toHaveBeenCalled();
+    expect(reserved[0]).toBe(3 + 1 + PHOTO_READ_UNITS + FLAG_READ_UNITS); expect(readPillGroup).not.toHaveBeenCalled();
     expect(result.pills).toHaveLength(4); expect(result.pills[3]).toMatchObject({ number: 4, fromRegion: true });
     expect(result.clumps![0].readAsOne).toBe(true);
     expect(result.decision.verdict).toBe("MATCH");
@@ -56,7 +57,7 @@ describe("one-pill 'touching' regions", () => {
     expect(pilesToRead(clumps)).toEqual([4, 2, 3]);
     expect(pilesToRead(clumps.filter((c) => c.relativeArea! !== 4 && c.relativeArea! !== 3))).toEqual([2, 0]);
     const { readPillGroup, reserved } = await run([{ relativeArea: 2 }, { relativeArea: 1.2 }], () => read());
-    expect(readPillGroup).toHaveBeenCalledTimes(1); expect(reserved[0]).toBe(3 + 1 + 5 + PHOTO_READ_UNITS);
+    expect(readPillGroup).toHaveBeenCalledTimes(1); expect(reserved[0]).toBe(3 + 1 + 5 + PHOTO_READ_UNITS + FLAG_READ_UNITS);
   });
   it("the segmenter measures every touching region and crops only the one-pill-sized ones (real user-test pour)", async () => {
     const r = await segmentBottle(await readFile("test-images/real/extra/user-test-ibuprofen-tylenol.jpg"));
