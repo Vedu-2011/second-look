@@ -1,4 +1,5 @@
-// Shows that a red answer stays on /check when the second photo doesn't work. Runs against a LOCAL build, with made-up
+// Shows that a red answer stays on /check when the second photo doesn't work, on the one-pill tab, and after a reload, and that a
+// check that stopped after it read something wrong says so. Runs against a LOCAL build, with made-up
 // server answers: node scripts/second-photo-screens.mjs <base url> <saved red answer .json> <pills photo> <out folder>
 import fs from "node:fs";
 import { chromium } from "playwright-core";
@@ -11,15 +12,17 @@ let bad = 0;
 const check = (name, ok) => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name); };
 await Promise.all([[375, 812], [1440, 1000]].map(async ([width, height]) => {
   const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
-  let n = 0;
+  let n = 0, doubt = false;
+  const unfinished = [];
   await page.route("**/api/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/api/read-label") return route.fulfill({ status: 502, json: { error: "We'll read your label together with the pills.", retryable: true } });
     if (path !== "/api/check-bottle") return route.fulfill({ status: 204 });
     n++;
+    if (doubt) unfinished.push((route.request().postDataBuffer()?.toString("latin1") ?? "").includes('name="unfinished"'));
     if (n === 1) return route.fulfill({ status: 200, contentType: "application/x-ndjson", body: JSON.stringify(saved) + "\n" });
     await new Promise((r) => setTimeout(r, 1200));
-    return route.fulfill({ status: 200, contentType: "application/x-ndjson", body: JSON.stringify({ type: "error", retryable: true, message: "That took too long on our side." }) + "\n" });
+    return route.fulfill({ status: 200, contentType: "application/x-ndjson", body: JSON.stringify({ type: "error", retryable: true, message: "That took too long on our side.", ...(doubt ? { doubt: true } : {}) }) + "\n" });
   });
   const pick = async (file) => { await page.locator("input[type=file]").last().setInputFiles(file); await page.locator("main img").first().waitFor(); };
   const shown = async () => (await page.locator("main").innerText()).includes(title);
@@ -37,6 +40,21 @@ await Promise.all([[375, 812], [1440, 1000]].map(async ([width, height]) => {
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); check(`${width}: nothing sticks out sideways`, wide <= 0);
   await page.getByRole("button", { name: "Back to my result" }).click();
   await page.getByRole("heading", { name: "Your whole-bottle photo check" }).waitFor(); check(`${width}: back to the red result`, await shown());
+  await page.getByRole("button", { name: "Check one pill", exact: true }).click();
+  check(`${width}: red shows on the one-pill tab`, await shown()); await shot("one-pill");
+  await page.getByRole("button", { name: "Check my pills", exact: true }).first().click();
+  check(`${width}: the red result is still there`, await shown() && await page.getByRole("heading", { name: "Your whole-bottle photo check" }).isVisible());
+  await page.getByRole("link", { name: "Check one pill" }).click(); await page.waitForTimeout(500);
+  check(`${width}: red shows after the result's own one-pill link`, (await page.locator("main").innerText()).includes(title));
+  await page.reload({ waitUntil: "networkidle" });
+  const kept = async () => (await page.locator("main").innerText()).includes("Your last check of a bottle ended in red.");
+  check(`${width}: a reload keeps the red`, await kept() && (await page.getByRole("link", { name: "See that result" }).getAttribute("href")) === `/result/${saved.shareId}`); await shot("reloaded");
+  await page.goto("about:blank"); await page.goto(`${base}/check`, { waitUntil: "networkidle" }); check(`${width}: a fresh visit says nothing`, !(await kept()));
+  doubt = true; await pick(label); await page.getByRole("button", { name: "Next: photo of the pills" }).click();
+  await pick(pills); await page.getByRole("button", { name: "Check my pills", exact: true }).last().click();
+  await page.getByText("We stopped before this check was done.").waitFor({ timeout: 20000 });
+  await page.getByRole("button", { name: "Try again" }).waitFor({ timeout: 20000 }); await shot("stopped");
+  check(`${width}: the doubt is sent along with the next try`, unfinished.at(-1) && !unfinished[0]);
 }));
 await browser.close();
 if (bad) process.exit(1);

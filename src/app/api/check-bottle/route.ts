@@ -10,6 +10,7 @@ import { keepFailedLook } from "@/lib/bottle/photo-look";
 import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
 import { openElsewhere } from "@/lib/bottle/earlier-photo";
+import { STOPPED } from "@/lib/bottle/stopped";
 import type { BottleEvent, EarlierPhoto } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
 import { friendlyFdaMessage } from "@/lib/fda/http";
@@ -20,7 +21,7 @@ import { crossSite, errorKind } from "@/lib/request-guard";
 import { labelJpeg } from "@/lib/still-photo";
 import { visitorKey } from "@/lib/visitor";
 import type { LabelReading } from "@/lib/verdict-engine";
-import { canContinueBottle, canUseLabelSession, getBottleResult, getLabelSession, noteBottlePhoto, saveBottleResult, type BottlePlace, type StoredBottleResult } from "@/lib/result-store";
+import { canContinueBottle, canUseLabelSession, getBottleResult, getLabelSession, noteBottlePhoto, saveBottleResult, bottleNotes, type BottlePlace, type StoredBottleResult } from "@/lib/result-store";
 
 // Hobby allows up to 300 s. A 17-pill photo measures ~6–7 rounds of reads (phase 11g); this is headroom, not the plan.
 export const maxDuration = 300;
@@ -39,11 +40,13 @@ export async function POST(request: Request) {
   // Counted before the photos are even received, so a refused visitor costs us nothing more.
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "";
+  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false;
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "";
   try {
     const form = await boundedBottleForm(request);
     checkAnyway = form.get("checkAnyway") === "1";
+    // The browser saw an earlier try stop after something wrong was read. It can only take a green answer away.
+    unfinished = form.get("unfinished") === "1";
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";
@@ -121,7 +124,14 @@ export async function POST(request: Request) {
   };
   const initial = await reserveUnits(1);
   if (initial) return Response.json({ error: initial.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let canceled = false;
+  let canceled = false, doubt = false, ended = false;
+  /** A check that stopped keeps its doubt on the bottle, and on these same photos if they are tried again. The storage may be what failed, so this tries a few times. */
+  const keepDoubt = async () => {
+    const note = { id, pile: place.pile, after: [], open: STOPPED };
+    await Promise.all([place.first, `try-${photoHash}`].map(async (name) => {
+      for (let wait = 250; !(await noteBottlePhoto(name, note)).complete && wait <= 2000; wait *= 2) await new Promise((next) => setTimeout(next, wait));
+    }));
+  };
   // Readings (never photos) are cached by image hash, so a retry of the same photos doesn't pay for them again.
   const cache = requestReadCache(photoHash);
   const deadline = Date.now() + READ_DEADLINE_MS;
@@ -136,7 +146,8 @@ export async function POST(request: Request) {
       const watchdog = setTimeout(() => {
         if (canceled) return;
         console.error("Bottle check failed", { name: "Watchdog", message: `Still running after ${Number(process.env.BOTTLE_WATCHDOG_MS) || WATCHDOG_MS} ms` });
-        send({ type: "error", retryable: true, message: "That took too long on our side." });
+        send({ type: "error", retryable: true, message: "That took too long on our side.", ...(doubt ? { doubt: true as const } : {}) });
+        if (doubt) void keepDoubt();
         canceled = true; controller.close();
       }, Number(process.env.BOTTLE_WATCHDOG_MS) || WATCHDOG_MS);
       void (async () => {
@@ -147,14 +158,17 @@ export async function POST(request: Request) {
             const denied = await reserveUnits(bottleCheckUnits(count));
             if (denied) throw new BottleQuotaError(denied.message);
           };
-          const sameBottle = place.first === id ? undefined : async (open: EarlierPhoto | null) => {
+          const sameBottle = async (open: EarlierPhoto | null) => {
+            const stopped = unfinished || (shared && (await bottleNotes(`try-${photoHash}`)).length) ? [STOPPED] : [];
+            if (place.first === id) return stopped;
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open });
             const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);
             // Without the other photos' notes this one may not be called fine.
-            return complete ? others : [...others, { red: false, question: false, held: true as const, pills: 0 }];
+            return complete ? [...stopped, ...others] : [...others, STOPPED];
           };
-          const result = previous ? await runBottleFollowUp(previous.result, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, ...readers })
-            : await runBottleCheck(label ?? { mediaType: "image/jpeg", base64: "" }, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, ...readers, ...(declaredLabel ? { label: declaredLabel } : {}) });
+          const onDoubt = () => { doubt = true; if (ended) void keepDoubt(); };
+          const result = previous ? await runBottleFollowUp(previous.result, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, onDoubt, ...readers })
+            : await runBottleCheck(label ?? { mediaType: "image/jpeg", base64: "" }, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, onDoubt, ...readers, ...(declaredLabel ? { label: declaredLabel } : {}) });
           if (result && photos) result.photos = photos;
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
@@ -163,9 +177,11 @@ export async function POST(request: Request) {
         } catch (error) {
           // The kind of error only: its message could quote what was on the label.
           console.error("Bottle check failed", errorKind(error));
+          ended = true;
           // Quota and "AI isn't set up" won't fix themselves; anything else on our side is worth one more try.
           const retryable = !(error instanceof BottleQuotaError) && !(error instanceof AiUnavailableError);
-          send({ type: "error", retryable, message: error instanceof BottleQuotaError ? error.message : error instanceof AiUnavailableError ? "Photo reading is unavailable right now. Try one pill or a saved sample." : friendlyFdaMessage(error) });
+          send({ type: "error", retryable, message: error instanceof BottleQuotaError ? error.message : error instanceof AiUnavailableError ? "Photo reading is unavailable right now. Try one pill or a saved sample." : friendlyFdaMessage(error), ...(doubt ? { doubt: true as const } : {}) });
+          if (doubt) await Promise.race([keepDoubt(), new Promise((next) => setTimeout(next, 4000))]); // The error is already on its way.
         } finally { clearTimeout(watchdog); if (!canceled) controller.close(); }
       })();
     },

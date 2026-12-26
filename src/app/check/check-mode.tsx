@@ -9,8 +9,8 @@ import { BottleFlow } from "./bottle-flow";
 export function CheckMode() {
   const hash = useSyncExternalStore(onHashChange, () => window.location.hash, () => "");
   const [chosen, setMode] = useState<"one" | "bottle" | null>(null);
-  const mode = chosen ?? (hash === "#one" ? "one" : "bottle");
-  return <><div role="group" aria-label="Choose how many pills to check" className="mb-8 flex flex-col gap-2 rounded-[var(--radius-card)] bg-foil p-2 sm:flex-row"><Button className="flex-1 text-lg" variant={mode === "bottle" ? "ink" : "ghost"} aria-pressed={mode === "bottle"} onClick={() => setMode("bottle")}>Check my pills</Button><Button className="flex-1 text-lg" variant={mode === "one" ? "ink" : "ghost"} aria-pressed={mode === "one"} onClick={() => setMode("one")}>Check one pill</Button></div>{mode === "one" ? <CheckFlow /> : <BottleFlow />}</>;
+  const mode = chosen ?? (hash.startsWith("#one") ? "one" : "bottle");
+  return <><div role="group" aria-label="Choose how many pills to check" className="mb-8 flex flex-col gap-2 rounded-[var(--radius-card)] bg-foil p-2 sm:flex-row"><Button className="flex-1 text-lg" variant={mode === "bottle" ? "ink" : "ghost"} aria-pressed={mode === "bottle"} onClick={() => setMode("bottle")}>Check my pills</Button><Button className="flex-1 text-lg" variant={mode === "one" ? "ink" : "ghost"} aria-pressed={mode === "one"} onClick={() => setMode("one")}>Check one pill</Button></div>{/* The bottle check stays in place while you look at one pill, so a red answer about the bottle can't get lost. */}<BottleFlow aside={mode === "one"} />{mode === "one" && <CheckFlow />}</>;
 }
 function onHashChange(change: () => void) {
   window.addEventListener("hashchange", change);

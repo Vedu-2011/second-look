@@ -104,5 +104,6 @@ export type BottleEvent =
   | { type: "progress"; completed: number; total: number }
   | { type: "retake"; message: string; code: string }
   /** retryable: our side failed (not the photo): the browser retries the SAME photos once, then offers "Try again". */
-  | { type: "error"; message: string; retryable?: boolean }
+  /** doubt: before it stopped, something was read that doesn't fit the label. The browser says so and sends it on. */
+  | { type: "error"; message: string; retryable?: boolean; doubt?: true }
   | { type: "result"; result: BottleResult; shareId: string; continuationToken?: string };

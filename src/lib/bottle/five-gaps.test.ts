@@ -2,7 +2,7 @@
 // failed before its fix. The readings and answers are made up; the FDA records are real recorded ones. The odd pill is number 4 of 6.
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ReadOptions } from "@/lib/ai/client";
+import { AiUnavailableError, type ReadOptions } from "@/lib/ai/client";
 import { cleanPillReading } from "@/lib/ai/clean-pill";
 import { parseFlags, parsePhotoReading } from "@/lib/ai/salvage";
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
@@ -320,4 +320,31 @@ describe("a print that differs from the label's in more than one place, or in mo
   it("one slip in one look still is", async () => {
     for (const print of ["93 2283", "93 226", "98 2263", "932283", "E6 2263", "2263", "93 93 2263"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
   });
+  it("the same slip on several pills is another print, not a slip", async () => {
+    for (const which of [[0, 1, 2, 3, 4, 5], [2, ODD]]) notFine(await check({ close: all(GOOD), flags: flagged().map((f, i) => (which.includes(i) ? { answer: "cant_tell", print: "93 2283" } : f)) }));
+    notFine(await check({ close: all(GOOD), photo: oneOdd(GOOD, says(0.45, "93", "2283")), flags: flagOn({ answer: "matches", print: "98 2263" }, 1) }));
+  });
+  it("blank pills beside them don't look the same as the rest either", async () => {
+    notFine(await check({ close: all(GOOD).map((g, i) => (i < 3 ? g : BLANK)), flags: flagged().map(() => ({ answer: "matches", print: "93 2283" })) }));
+  });
+});
+
+describe("a check that stops half-way after it read something wrong", () => {
+  const stop = async (close: PillReading[], photo: PillReading[] = close, flags: Said[] = flagged()) => {
+    const { image, prepared, at } = await scene(); let doubts = 0, next = 0;
+    const seen = photo.map((r, i) => ({ ...at(i), imprintSides: r.imprintSides, imprintConfidence: r.imprintConfidence, colors: r.colors, colorConfidence: r.colorConfidence, shape: r.shape ?? "", shapeConfidence: r.shapeConfidence }));
+    await expect(runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared: { ...prepared, clumps: structuredClone(prepared.clumps) }, onDoubt: () => { doubts++; },
+      readPill: async () => { if (next === PILLS - 1) throw new AiUnavailableError(); return structuredClone(close[next++]); },
+      readPhoto: async () => parsePhotoReading({ pills: seen }), readFlags: async () => parseFlags({ pills: flags.map((f, i) => ({ ...at(i), print: f.print ?? "", answer: f.answer })) }) })).rejects.toThrow();
+    return doubts > 0;
+  };
+  it("says so, whichever look read it", async () => {
+    const TEVA = says(0.9, "TEVA", "5728");
+    expect(await stop(oneOdd(GOOD, TEVA))).toBe(true);
+    expect(await stop(all(GOOD), oneOdd(GOOD, TEVA))).toBe(true);
+    expect(await stop(all(GOOD), all(GOOD), flagged(ODD))).toBe(true);
+    expect(await stop(all(GOOD), all(GOOD), flagOn({ answer: "matches", print: "TEVA 5728" }, ODD))).toBe(true);
+    expect(await stop(all(GOOD), oneOdd(GOOD, { ...BLANK, colors: ["blue"], colorConfidence: 0.95 }))).toBe(true);
+  });
+  it("says nothing when all it read was the label's own print", async () => { expect(await stop(all(GOOD))).toBe(false); });
 });

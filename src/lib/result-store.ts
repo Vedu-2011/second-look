@@ -126,6 +126,12 @@ export async function noteBottlePhoto(first: string, note: BottleNote): Promise<
     return { notes: Object.values({ ...saved, ...mine }), complete: Boolean(saved?.[note.id]) };
   } catch { return { notes: Object.values(mine), complete: false }; }
 }
+/** Every note under this name, or none when the database doesn't answer. */
+export async function bottleNotes(first: string): Promise<BottleNote[]> {
+  const mine = noteMemory.get(first), local = mine && Date.now() - mine.at < RESULT_TTL_MS ? mine.notes : {}, redis = getRedis();
+  if (!redis) return Object.values(local);
+  try { return Object.values({ ...await redis.hgetall<Record<string, BottleNote>>(key(`bottle-notes:${first}`)), ...local }); } catch { return Object.values(local); }
+}
 export function clearBottleNotesForTests() { noteMemory.clear(); }
 
 // Phase 12: the label readings of one check (up to three photos), held until the pills are checked. Readings only,

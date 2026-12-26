@@ -18,7 +18,8 @@ vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})
 const { POST } = await import("./route");
 const { POST: READ } = await import("../read-label/route");
 const { readLabel, readPill } = await import("@/lib/ai/readers");
-const { runResolvedCheck } = await import("@/lib/check-service");
+const { resolveLabelData, runResolvedCheck } = await import("@/lib/check-service");
+const { AiUnavailableError } = await import("@/lib/ai/client");
 const { clearNotesForTests, clearPaidForTests, clearRateLimitForTests, hourlyUsedForTests } = await import("@/lib/rate-limit");
 const { clearReadCacheForTests } = await import("@/lib/ai/read-cache");
 const { clearBottleNotesForTests, clearLabelSessionsForTests } = await import("@/lib/result-store");
@@ -199,5 +200,29 @@ describe("one bottle, several photos that each start from the same earlier one",
     const spy = vi.spyOn(store, "getRedis").mockImplementation(() => (new Error().stack?.includes("result-store") ? { hset: down, expire: down, hgetall: down, get: async () => null, set: async () => "OK" } as never : null)); // the limits keep their own memory
     try { expect(verdictOf(await next("previousId", a, FINE))).toBe("UNSURE"); expect(verdictOf(await next("morePillsOf", a, FINE))).toBe("UNSURE"); }
     finally { spy.mockRestore(); }
+  });
+  // The check stopped after a look had read something wrong: the limit was used up, or the storage went away.
+  async function stopped(request: () => Request, notesDown = false) {
+    answer(FINE); clearReadCacheForTests();
+    vi.mocked(resolveLabelData).mockResolvedValue({ data: { labelProduct: { imprintRaw: "IB;200" }, sameDrugProducts: [] } } as never);
+    vi.mocked(readPill).mockResolvedValueOnce({ ...source.pill, imprintSides: ["TEVA", "5728"], imprintConfidence: 0.95 }).mockRejectedValue(new AiUnavailableError());
+    const store = await import("@/lib/redis"), down = async () => { throw new Error("down"); };
+    const spy = notesDown ? vi.spyOn(store, "getRedis").mockImplementation(() => (new Error().stack?.includes("result-store") ? { hset: down, expire: down, hgetall: down, get: async () => null, set: async () => "OK" } as never : null)) : null;
+    const last = (await events(await POST(request()))).at(-1); spy?.mockRestore();
+    vi.mocked(readPill).mockReset().mockResolvedValue(source.pill); vi.mocked(resolveLabelData).mockResolvedValue({} as never);
+    return last;
+  }
+  it.each([false, true])("a stopped check that read another print is remembered for the bottle (storage gone: %s)", async (gone) => {
+    const a = await start(), b = await stopped(() => checkRequest({ previousId: a.shareId, continuationToken: a.continuationToken }, more), gone);
+    expect(b).toMatchObject({ type: "error", doubt: true });
+    expect(verdictOf(await next("previousId", a, FINE))).toBe("UNSURE"); expect(verdictOf(await next("morePillsOf", a, FINE))).toBe("UNSURE");
+  }, 20_000);
+  it("the same first photo tried again, or sent on by the browser that saw it stop, isn't fine either", async () => {
+    const first = (extra: Record<string, string> = {}) => { const r = new FormData(); r.set("labelImage", blob(labelPhoto), "label.png"); r.set("bottleImage", blob(bottle), "bottle.png"); for (const [k, v] of Object.entries(extra)) r.set(k, v); return new Request("http://localhost/api/check-bottle", { method: "POST", body: r }); };
+    const checkId = "a".repeat(32), once = async (r: Request) => { clearReadCacheForTests(); return (await events(await POST(r))).at(-1); };
+    expect(await stopped(() => first({ checkId }))).toMatchObject({ type: "error", doubt: true });
+    expect(verdictOf(await once(first({ checkId })))).toBe("UNSURE");
+    expect(verdictOf(await once(first({ checkId: "b".repeat(32) })))).toBe("MATCH"); // a new check
+    expect(verdictOf(await once(first({ unfinished: "1" })))).toBe("UNSURE");
   });
 });

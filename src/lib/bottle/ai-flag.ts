@@ -102,6 +102,11 @@ const onlyDrawing = (sides: readonly string[], here: readonly string[]): boolean
 /** A mark none of these prints has: a letter of another alphabet, a half, or 2.5 where they say 25. */
 const hasMarkOf = ({ imprintSides }: PillReading, here: readonly string[]): boolean =>
   here.length ? here.every((raw) => hasOtherMark(raw, "", imprintSides)) : hasStrangeMark("", imprintSides);
+/** A print, or a mark, that is on none of these versions of the label's medicine. Not even one slip is let go. */
+export function foreignPrint(sides: readonly string[], versions: readonly string[]): boolean {
+  const print = printOf(sides);
+  return hasMarkOf(print, versions) || (hasPrint(print) && !listed(print, versions)) || onlyDrawing(sides, versions);
+}
 /**
  * What this photo's own pills say the print is: the records we matched, or every listed version when none was. A print another
  * maker uses is no wrong medicine, but beside these pills it is not theirs either.
@@ -126,8 +131,11 @@ export function withFlags(pills: readonly BottlePill[], { flags, look, image }: 
   const here = printsHere(pills, versions), unchecked = lost || !told.length || !look?.pills.length ? everyPill : new Set([...everyPill].filter((i) => !said[i] || !looks[i]));
   const foreign = (print: PillReading): boolean => hasMarkOf(print, here) || (hasPrint(print) && !listed(print, here));
   const loose = lost || told.some((f, i) => !placed.has(i) && (f.answer === "does_not_match" || foreign(flagPrint(f.print))));
-  // Our own clear reading of the label's print outweighs one letter read wrong here, but not another print.
-  const otherPrint = (pill: BottlePill, print: PillReading): boolean => hasMarkOf(print, here) || (hasPrint(print) && !listed(print, here) && !(isConfirmed(pill) && oneSlipOff(print, here)));
+  // Our own clear reading of the label's print outweighs one letter read wrong here, but not another print. And only once in
+  // a photo: a print that is one letter off on several pills is what those pills say.
+  const slip = (pill: BottlePill, print: PillReading): boolean => hasPrint(print) && !listed(print, here) && isConfirmed(pill) && oneSlipOff(print, here);
+  const slips = pills.filter((p, i) => [looks[i]?.imprintSides ?? [], [said[i]?.print ?? ""]].some((sides) => slip(p, printOf(sides)))).length;
+  const otherPrint = (pill: BottlePill, print: PillReading): boolean => hasMarkOf(print, here) || (hasPrint(print) && !listed(print, here) && !(slips === 1 && slip(pill, print)));
   const raised = pills.map((p, i) => p.result.verdict !== "MISMATCH" && said[i]?.answer === "does_not_match");
   const held = pills.map((p, i) => raised[i] && printsOn(p, looks[i], said[i]!.print).some((print) => nearRecord(print, versions)));
   return { loose, unchecked, pills: pills.map((pill, i) => {
