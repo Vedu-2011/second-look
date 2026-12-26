@@ -98,8 +98,31 @@ describe("the label's name and its NDC", () => {
     resolves.mockRejectedValue(new Error("offline"));
     expect(await labelDoubt({ ndc: "1", drugName: "Amox", strength: "1000 mg" }, metformin, metforminGroup)).toMatch(/don't agree/);
   });
-  it("an NDC that was hardly read, with no name beside it, is no proof", async () => {
-    expect(await labelDoubt({ ndc: "70010-065-01", confidence: { ...sure, ndc: 0.1 } }, metformin, metforminGroup)).toMatch(/couldn't read/);
+  it.each([
+    ["no name beside it", {}],
+    ["only a name", { drugName: "Metformin" }],
+    ["a name and a strength that agree", { drugName: "Metformin", strength: "1000 mg", form: "tablet" }],
+  ])("an NDC that was hardly read is no proof: %s", async (_name, label) => {
+    expect(await labelDoubt({ ndc: "70010-065-01", ...label, confidence: { ...sure, ndc: 0.54 } }, metformin, metforminGroup)).toMatch(/couldn't read the NDC/);
+    expect(await labelDoubt({ ndc: "70010-065-01", ...label, confidence: { ...sure, ndc: 0.1 } }, { ...metformin, title: undefined }, metforminGroup)).toMatch(/couldn't read the NDC/);
+  });
+  it.each([
+    ["a capsule", { form: "capsule" }], ["a chewable tablet", { form: "chewable tablet" }], ["a liquid", { form: "oral solution", strength: "1000 mg/5 mL" }],
+    ["a capsule in the name", { drugName: "Metformin caps" }], ["a softgel", { form: "softgel" }], ["one that melts", { drugName: "Metformin ODT" }],
+    ["modified release", { form: "modified release tablet" }], ["long acting", { form: "long-acting tablet" }], ["controlled release", { drugName: "Metformin controlled-release" }],
+    ["the slow kind in the strength", { strength: "1000 mg ER" }],
+    ["micrograms with their sign", { strength: "1000 \u00b5g" }], ["micrograms with the Greek letter", { strength: "1000 \u03bcg" }], ["micrograms in full", { strength: "1000 micrograms" }],
+    ["a strength in words", { strength: "five hundred mg" }], ["wide letters", { strength: "\uff15\uff10\uff10 \uff4d\uff47" }],
+  ])("don't agree, the record is a plain 1000 mg tablet: %s", async (_name, label) => {
+    resolves.mockResolvedValue(concept("metformin hydrochloride 1000 MG Oral Tablet"));
+    expect(await labelDoubt({ ndc: "70010-065-01", drugName: "Metformin", strength: "1000 mg", confidence: sure, ...label }, metformin, metforminGroup)).toMatch(/don't agree/);
+  });
+  it.each([
+    ["caplet", metformin, metforminGroup, { drugName: "Metformin caplet", strength: "1000 milligrams", form: "film-coated caplet" }],
+    ["softgel", amoxicillin, { ...amoxicillinGroup, generic: concept("amoxicillin 500 MG Oral Capsule") }, { drugName: "Amoxicillin", strength: "500 mg", form: "softgel" }],
+    ["a strength that is only words", metformin, metforminGroup, { drugName: "Metformin", strength: "extra strength", form: "tablet" }],
+  ] as const)("agree: %s", async (_name, product, group, label) => {
+    expect(await labelDoubt({ ndc: "1", ...label, confidence: sure }, product, group)).toBeNull();
   });
   it("without a product from the NDC there is nothing to compare", async () => {
     expect(await labelDoubt({ drugName: "Amoxicillin", strength: "500 mg" }, null, amoxicillinGroup)).toBeNull();
