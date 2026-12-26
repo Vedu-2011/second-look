@@ -69,6 +69,18 @@ Earlier tests used other photos, so compare with care: the version in test 3 rin
 
 **On p136 the app got it backwards**: it ringed three right pills and missed the wrong one. The answer for the whole pour was still "doesn't match".
 
+## Changed after the run
+
+A break-in test of the rule, with made-up answers, found two ways a pill the AI had softened from red to "can't tell" could later look fine: in
+a second photo, or by letting a blank pill beside it count as "looks the same". Both are closed. The change can only take a "matches" or a "looks
+the same" away, which the rules allow. I ran the app's own saved answers through the
+changed code with a $0 cap. For 27 of the 30 pours every pill and every pour came out exactly as in the run. The other three (p145, p146, p158) had
+a broken answer that was never saved, so they cannot be replayed this way. With plain AI's saved flags in place of the app's, all 30 came out the
+same before and after the change. The table above is the real run.
+
+The app's softening touched 16 right pills and no wrong pill in the replays of all 160 pours. If the AI ever says "matches" about a wrong pill whose
+print shares a piece with the right one, that pill is only "can't tell". It never becomes fine.
+
 ## Limits
 
 - **18 wrong pills is a small number.** The ranges are wide. A run of 0 in 18 does not mean it can never happen.

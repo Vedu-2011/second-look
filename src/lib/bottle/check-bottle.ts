@@ -1,5 +1,5 @@
 import { captureCoaching } from "./coaching";
-import { askForFlags, FLAG_READ_UNITS, flagLabel, withFlags, type FlagReader } from "./ai-flag";
+import { askForFlags, FLAG_READ_UNITS, flagLabel, stillSoftened, withFlags, type FlagReader } from "./ai-flag";
 import { applyConsensus } from "./consensus";
 import { agreeReadings, borderline, expectedFragment, MAX_EXTRA_READS, nearMissSide, secondReadImage, spacedImprint } from "./double-read";
 import { mergePillViews } from "@/lib/pill-views";
@@ -479,7 +479,7 @@ export async function runBottleFollowUp(
   const earlierRed = new Set(plan.mode === "reread" ? [...plan.prior, ...plan.reused].flatMap(([i, p]) => ([p.result.verdict, p.previousVerdict].includes("MISMATCH") ? [i] : [])) : []);
   pills = withPeerDoubt(annotatePills(withoutMakerOnlyMatches(pills)), await looksAt(look));
   const flagged = await flagsOn(pills, look, segmented.image, printsOf(resolved), earlierRed);
-  pills = flagged.pills;
+  pills = stillSoftened(flagged.pills, new Set(plan.mode === "reread" ? [...plan.prior, ...plan.reused].flatMap(([i, p]) => (p.softened ? [i] : [])) : []));
   // Pills found again keep their first-photo numbers; the list reads in number order.
   const numbering = keepNumbers(previous, { image: segmented.image, boxes: pills.map((p) => p.box) });
   pills = applyConsensus(pills.map((p, i) => ({ ...p, number: numbering.numbers[i] })).sort((a, b) => a.number - b.number), clumps, unresolvedRegions);

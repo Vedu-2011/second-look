@@ -71,7 +71,7 @@ The builder applies orientation, resizes to 1600px, strips EXIF, runs the same l
 
 ## Pour and snap (whole-bottle check)
 
-`/check` opens on **Check my pills**. Photograph the label, then pour the pills onto something dark, like a towel or plate, and spread them out. Code finds and numbers every pill (no AI), the Sonnet reader transcribes a close-up of each pill and takes one look at the whole photo (up to 5 unclear pills get one more look), and the deterministic FDA engine checks each one. If the looks disagree in a way that matters, the answer is "can't tell".
+`/check` opens on **Check my pills**. Photograph the label, then pour the pills onto something dark, like a towel or plate, and spread them out. Code finds and numbers every pill (no AI), the Sonnet reader transcribes a close-up of each pill and takes one look at the whole photo (up to 5 unclear pills get one more look), and the deterministic FDA engine checks each one. The AI is also asked which pills don't fit the label: that can make a pill "doesn't match" or "can't tell", never a match. If the looks disagree in a way that matters, the answer is "can't tell".
 
 - **Red** if any pill doesn't match. One side is enough for that. Naming what the wrong pill is needs both sides.
 - **Can't tell** when the print could also be on another medicine: only the maker's name or number ("93" on its own), one or two characters, only a strength, or a print that is just nearly the label's ("850" for "B50", "25" for "2.5").

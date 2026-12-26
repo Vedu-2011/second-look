@@ -76,7 +76,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
     ...(value.photos?.length ? { photos: value.photos.filter((p) => /^[0-9a-f-]{36}$/i.test(p)).slice(0, 2) } : {}),
     image: { width: value.image.width, height: value.image.height },
     ...(value.strayPrint ? { strayPrint: true as const } : {}),
-    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
+    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const } : {}), ...(value.earlier.held ? { held: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
     ...(value.unresolvedRegions ? { unresolvedRegions: value.unresolvedRegions } : {}),
     pills: value.pills.map((p) => ({ number: p.number, box: safeBox(p.box), result: safeCheck(p.result), ...(p.appearanceWarning ? { appearanceWarning: p.appearanceWarning } : {}),
       // Silhouette numbers only (size, shape, average color): needed to match pills after "Flip and snap again".
@@ -86,7 +86,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
       ...(p.features ? { features: { length: p.features.length, width: p.features.width, aspect: p.features.aspect, area: p.features.area, relativeArea: p.features.relativeArea, lab: [p.features.lab[0], p.features.lab[1], p.features.lab[2]] as [number, number, number] } } : {}),
       ...(p.consensus ? { consensus: { confirmedNumbers: p.consensus.confirmedNumbers, partialConsistent: p.consensus.partialConsistent } } : {}),
       ...(p.doubleRead ? { doubleRead: { agreed: p.doubleRead.agreed, ...(p.doubleRead.partial ? { partial: true } : {}), ...(p.doubleRead.failed ? { failed: true } : {}), firstConfidence: p.doubleRead.firstConfidence, secondConfidence: p.doubleRead.secondConfidence, firstImprint: p.doubleRead.firstImprint, secondImprint: p.doubleRead.secondImprint } } : {}),
-      ...(p.carried ? { carried: true } : {}), ...(p.previousVerdict ? { previousVerdict: p.previousVerdict } : {}), ...(p.odd ? { odd: p.odd } : {}), ...(p.faceDown ? { faceDown: true } : {}), ...(p.reread ? { reread: true } : {}), ...(p.fromPile ? { fromPile: true } : {}), ...(p.openPrint ? { openPrint: true as const } : {}), ...(p.aiFlag ? { aiFlag: true as const } : {}), ...(p.shapeNote ? { shapeNote: true } : {}) })),
+      ...(p.carried ? { carried: true } : {}), ...(p.previousVerdict ? { previousVerdict: p.previousVerdict } : {}), ...(p.odd ? { odd: p.odd } : {}), ...(p.faceDown ? { faceDown: true } : {}), ...(p.reread ? { reread: true } : {}), ...(p.fromPile ? { fromPile: true } : {}), ...(p.openPrint ? { openPrint: true as const } : {}), ...(p.aiFlag ? { aiFlag: true as const } : {}), ...(p.softened ? { softened: true as const } : {}), ...(p.shapeNote ? { shapeNote: true } : {}) })),
     checkedAt: value.checkedAt, elapsedMs: value.elapsedMs, usage: value.usage.map((u) => ({ model: u.model, inputTokens: u.inputTokens, outputTokens: u.outputTokens, estimatedUsd: u.estimatedUsd })),
   };
   const stored: StoredBottleResult = JSON.parse(JSON.stringify({ kind: "bottle", result, createdAt: new Date().toISOString(), ...(continuationToken ? { continuationHash: createHash("sha256").update(continuationToken).digest("hex") } : {}) }));

@@ -40,6 +40,7 @@ const REASON = {
   record: "The AI picked this pill out as another medicine, but what we read on it is close to your medicine's print, so we can't be sure of it.",
   alike: "The AI picked this pill and others like it out as another medicine. They may just be lying on a side it doesn't know, so we can't be sure of them.",
   softened: "We read a print that isn't your medicine's, but it is close, and a second AI look said this pill belongs. So we can't be sure of it.",
+  stands: "In an earlier photo we read a print on this pill that isn't your medicine's. This photo can't settle that, so show it to your pharmacist.",
 } as const;
 
 const asReading = (imprintSides: string[]): PillReading => ({ imprintSides, imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0, pillVisible: true });
@@ -85,6 +86,10 @@ export function withFlags(pills: readonly BottlePill[], { flags, look, image }: 
     if (raised[i]) return pills.filter((other, j) => raised[j] && lookAlike(pill, other)).length >= ALIKE ? cantTell(pill, REASON.alike) : red(pill);
     const print = asReading(pill.result.pill.imprintSides);
     const softer = pill.result.verdict === "MISMATCH" && said[i]?.answer === "matches" && !earlierRed.has(i) && hasPrint(print) && (nearRecord(print, versions) || sharesAPiece(print, versions));
-    return softer ? cantTell(pill, REASON.softened) : pill;
+    return softer ? { ...cantTell(pill, REASON.softened), softened: true } : pill;
   }) };
 }
+
+/** A pill whose red was softened in an earlier photo: whatever this photo shows on it, it stays "can't tell" or goes red. */
+export const stillSoftened = (pills: readonly BottlePill[], before: ReadonlySet<number>): BottlePill[] =>
+  pills.map((pill, i) => (!before.has(i) || pill.softened || pill.result.verdict === "MISMATCH" ? pill : { ...cantTell(pill, REASON.stands), softened: true }));

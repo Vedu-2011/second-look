@@ -41,7 +41,7 @@ export default function OnePager() {
           <ol>{["Label photo", "Pills photo", "AI reads", "FDA records", "Code decides"].map((step, i) => (
             <li key={step}><span>{step}</span>{i < 4 && <b aria-hidden>→</b>}</li>
           ))}</ol>
-          <p>Claude reads the label and the letters on each pill. Then plain code, not the AI, compares the imprint, color and shape with every maker&apos;s FDA record for that medicine and picks the answer: Matches, Same medicine from another maker, Doesn&apos;t match, or Can&apos;t tell. Every answer links to the FDA record it used.</p>
+          <p>Claude reads the label and the letters on each pill. Then plain code, not the AI, compares the imprint, color and shape with every maker&apos;s FDA record for that medicine and picks the answer: Matches, Same medicine from another maker, Doesn&apos;t match, or Can&apos;t tell. The AI can point out a pill that doesn&apos;t fit, but can&apos;t call one a match. Every answer links to the FDA record it used.</p>
         </section>
        </div>
 

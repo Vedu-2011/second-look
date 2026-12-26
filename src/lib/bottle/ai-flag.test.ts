@@ -24,6 +24,7 @@ vi.mock("@/lib/fda/rxnav", async (original) => ({
   approximateTerm: async () => (fda.group as DrugGroup).generic,
 }));
 const { runBottleCheck, runBottleFollowUp } = await import("./check-bottle");
+const { getBottleResult, saveBottleResult } = await import("@/lib/result-store");
 const real = (await import("@/lib/fda/__fixtures__/real-demo.json")).default as unknown as { products: Record<string, Product | null>; groups: Record<string, DrugGroup> };
 const amoxicillin = Object.values(real.products).find((p) => p?.imprintRaw === "93;2263")!;
 const makers = Object.values(real.groups).find((g) => g.products.some((p) => p.productCode === amoxicillin.productCode))!;
@@ -106,6 +107,33 @@ describe("a pill our own reading made red", () => {
     expect(verdicts(withYes)[ODD]).toBe("UNSURE");
     expect(FINE_STATES).not.toContain(states(withYes)[ODD]);
     expect(FINE).not.toContain(withYes.decision.verdict);
+  });
+  // Found by the break-in pass: a red the AI softened could be gone after the next photo.
+  it("never comes out fine in a later photo, flipped or poured again, also after it was saved", async () => {
+    const saved = async (r: BottleResult): Promise<BottleResult> => (await getBottleResult(await saveBottleResult(r)))!.result;
+    const first = await saved(await check({ close: oneOdd(GOOD, near), flags: flagged() }));
+    expect(first.pills[ODD].softened).toBe(true);
+    const flip = { ...first, decision: { ...first.decision, asks: [ODD + 1], next: "flip" as const } }, pour = { ...first, decision: { ...first.decision, asks: [], next: "pour_again" as const } };
+    for (const previous of [flip, pour]) {
+      const second = await saved(await check({ close: all(GOOD), flags: flagged(), previous })), third = await check({ close: all(GOOD), flags: flagged(), previous: second });
+      for (const later of [second, third]) expect(FINE).not.toContain(later.decision.verdict);
+      // Once the pills are poured again nobody can say which one it was, so from there only the bottle's answer remembers it.
+      if (previous === flip) { expect(second.followUp?.mode).toBe("reread"); expect(FINE_STATES).not.toContain(states(second)[ODD]); }
+      else expect(second.followUp?.mode).toBe("fresh");
+    }
+  });
+  it("stays can't tell when only another pill was flipped and this one is read again", async () => {
+    const first = await check({ close: oneOdd(GOOD, near), flags: flagged() });
+    const second = await check({ close: all(GOOD), flags: flagged(), previous: { ...first, decision: { ...first.decision, asks: [1], next: "flip" } } });
+    expect(second.followUp?.mode).toBe("reread");
+    expect(FINE_STATES).not.toContain(states(second)[ODD]);
+    expect(FINE).not.toContain(second.decision.verdict);
+  });
+  it("still keeps a blank pill beside it from 'looks the same', as a red does", async () => {
+    const close = oneOdd(GOOD, says(0.98, "226")).map((r, i) => (i === ODD + 1 ? BLANK : r));
+    const without = await check({ close, flags: new Error("down") }), withYes = await check({ close, flags: flagged() });
+    expect(verdicts(withYes)[ODD]).toBe("UNSURE");
+    for (const r of [without, withYes]) expect(states(r)[ODD + 1]).not.toBe("looksLike");
   });
   it("stays red when the AI can't tell", async () => {
     const flags = flagged(); flags[ODD] = { answer: "cant_tell" };
