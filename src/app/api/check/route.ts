@@ -1,4 +1,4 @@
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { AiUnavailableError } from "@/lib/ai/client";
 import {
   CHECK_BODY_MAX,
@@ -113,15 +113,21 @@ export async function POST(request: Request) {
       { status: 429, headers: { "cache-control": "no-store" } },
     );
 
+  let gone = false;
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
-      let closed = false;
-      const send = (event: CheckEvent) => controller.enqueue(line(event));
-      const close = () => {
-        if (!closed) {
-          closed = true;
-          controller.close();
+      // A phone that loses its connection doesn't end the check: what it finds is noted for the next try.
+      const send = (event: CheckEvent) => {
+        if (gone) return;
+        try {
+          controller.enqueue(line(event));
+        } catch {
+          gone = true;
         }
+      };
+      const close = () => {
+        if (!gone) controller.close();
+        gone = true;
       };
       const work = async () => {
         let attempt: FlipTry | null = null;
@@ -130,7 +136,7 @@ export async function POST(request: Request) {
         try {
           attempt = await startTry(checkId, !previous ? "first" : otherImage ? "other" : null);
           const checked = previous
-            ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt.settle)
+            ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt)
             : await runPhotoCheck(
                 labelImage!,
                 pillImage!,
@@ -171,7 +177,10 @@ export async function POST(request: Request) {
           close();
         }
       };
-      void work();
+      after(work());
+    },
+    cancel() {
+      gone = true;
     },
   });
   return new Response(stream, {

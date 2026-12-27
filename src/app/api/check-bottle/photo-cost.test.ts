@@ -6,7 +6,7 @@ import { allMatch, inPhoto } from "@/lib/bottle/test-witness";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import type { SegmentedBottle } from "@/lib/bottle/segment";
 
-vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("next/server", () => ({ connection: async () => {}, after: () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
 vi.mock("@/lib/bottle/segment", async (original) => {
   const real = await original<typeof import("@/lib/bottle/segment")>();

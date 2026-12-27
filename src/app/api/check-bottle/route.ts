@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { AiUnavailableError, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import type { FlagLabel } from "@/lib/ai/prompts/flag-pills";
 import { requestReadCache } from "@/lib/ai/read-cache";
@@ -176,7 +176,8 @@ export async function POST(request: Request) {
         if (doubt) void keepDoubt();
         canceled = true; controller.close();
       }, Number(process.env.BOTTLE_WATCHDOG_MS) || WATCHDOG_MS);
-      void (async () => {
+      // A phone that loses its connection doesn't take the notes of this check with it.
+      after((async () => {
         try {
           await noteTry({ running: true });
           // Two photos of one bottle can be checked at the same moment. Neither may be called fine before the other has ended, whatever it hears.
@@ -192,8 +193,9 @@ export async function POST(request: Request) {
             // A label photo added while this check ran isn't in it.
             const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
             const asked = await Promise.all(tried.map((one) => bottleNotes(triedKey(one)))), heard = asked.every((one) => one.complete);
-            const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id), all = withLooks(looks, ...tries.map((note) => note.looks ?? []));
-            const single = onePill ? await onePillLeft(onePill) : null, redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
+            const single = onePill ? await onePillLeft(onePill) : null;
+            const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id), all = withLooks(looks, ...tries.map((note) => note.looks ?? []), single?.looks ?? []);
+            const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
             const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : []))], waiting = stillRunning(tries, { id, photos: photoHash }) || Boolean(single?.running);
             await noteTry({ open, looks: all });
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
@@ -225,7 +227,7 @@ export async function POST(request: Request) {
           send({ type: "error", retryable, message: error instanceof BottleQuotaError ? error.message : error instanceof AiUnavailableError ? "Photo reading is unavailable right now. Try one pill or a saved sample." : friendlyFdaMessage(error), ...(doubt ? { doubt: true as const } : {}) });
           if (doubt || !noted) await Promise.race([keepDoubt(), new Promise((next) => setTimeout(next, 4000))]); // The error is already on its way.
         } finally { clearTimeout(watchdog); if (!canceled) controller.close(); }
-      })();
+      })());
     },
     cancel() { canceled = true; },
   });

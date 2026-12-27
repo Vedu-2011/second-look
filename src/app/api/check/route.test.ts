@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("next/server", () => ({ connection: async () => {}, after: () => {} }));
 const { consumeCheckLimit, consumePreparationLimit, readLabel } = vi.hoisted(() => ({
   consumeCheckLimit: vi.fn(async (): Promise<unknown> => ({ allowed: true, count: 1 })),
   consumePreparationLimit: vi.fn(async (): Promise<unknown> => ({ allowed: true, count: 1 })),

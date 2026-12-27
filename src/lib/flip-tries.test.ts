@@ -75,7 +75,7 @@ it("the notes outlive the reading they belong to", async () => {
 });
 it("the answer is weighed before anything is said about it", async () => {
   const said: string[] = [];
-  const checked = await finishPhotoCheck(as("MISMATCH"), null, () => {}, { explain: async (result) => { said.push(result.verdict); return { summary: "", pharmacyScript: "" }; } }, async (result) => ({ ...result, verdict: "UNSURE" }));
+  const checked = await finishPhotoCheck(as("MISMATCH"), null, () => {}, { explain: async (result) => { said.push(result.verdict); return { summary: "", pharmacyScript: "" }; } }, { reads: async () => {}, settle: async (result) => ({ ...result, verdict: "UNSURE" }) });
   expect(checked.result.verdict).toBe("UNSURE"); expect(said).toEqual(["UNSURE"]);
 });
 
@@ -100,10 +100,23 @@ it("a first side that got lost is made up for by the next one, so the other side
   expect((await tryOnce("MATCH", false)).verdict).toBe("MATCH");
 });
 it("what a pour hears of a single pill without an answer", async () => {
-  expect(await onePillLeft(id)).toEqual({ red: false, running: false, complete: true });
+  expect(await onePillLeft(id)).toEqual({ red: false, running: false, complete: true, looks: [] });
   const first = await startTry(id, "first"); expect(await onePillLeft(id)).toMatchObject({ red: false, running: true });
   await first.settle(as("MISMATCH")); expect(await onePillLeft(id)).toMatchObject({ red: true, running: false });
   redis.on = true; redis.down = true;
   const store = redis.store; redis.store = new Proxy(store, { get: () => { throw new Error("down"); } });
   expect(await onePillLeft(id)).toMatchObject({ complete: false }); redis.store = {};
+});
+
+it("a check that was cut off before anyone knew what it saw is a doubt, for the next try and for a pour", async () => {
+  vi.useFakeTimers(); await startTry(id, "first"); vi.advanceTimersByTime(80_000);
+  expect(await onePillLeft(id)).toMatchObject({ running: false, complete: false });
+  const next = await startTry(id, "first"); expect((await next.settle(as("MATCH"))).verdict).toBe("UNSURE"); expect(next.waits()).toBe(false);
+});
+it("a photo that couldn't be judged now is judged by the try after", async () => {
+  const pill = SAMPLE_RESULTS[0].result.pill, first = await startTry(id, "first"); await first.reads(pill); await first.lost();
+  const second = await startTry(id, "first");
+  expect((await second.settle(as("MATCH"), async () => { throw new Error("FDA down"); })).verdict).toBe("UNSURE"); expect(second.waits()).toBe(true);
+  expect((await (await startTry(id, "first")).settle(as("MATCH"), async () => ({ red: as("MISMATCH") }))).verdict).toBe("MISMATCH");
+  expect((await tryOnce("MATCH")).verdict).toBe("MISMATCH");
 });

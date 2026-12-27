@@ -60,7 +60,8 @@ What that means in the code:
 - **Doubt is never proof.** A pill that was doubted once can't be used as proof later, and a look from an earlier photo that doesn't fit the version of the pill a later
   photo proves holds the bottle.
 - **Lost answers.** The server writes down what each photo showed before it answers. If the answer never reaches the phone, the next photo in that check still
-  knows. A check that started and never finished counts as open, not as nothing.
+  knows. The check also runs to its end when the phone is gone, and a reading that never got its answer is judged by the next photo in that check. A check
+  that started and never finished counts as open, not as nothing.
 - **Both screens.** One pill and a poured pile are the same bottle. A red on one is shown on the other, and holds it.
 - **The label.** Photos checked against different labels are never added up. If two label photos disagree, or an amount or a name is only partly
   read, the person is asked.

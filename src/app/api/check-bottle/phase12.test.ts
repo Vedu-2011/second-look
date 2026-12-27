@@ -7,7 +7,7 @@ import { agrees, sees } from "@/lib/bottle/test-witness";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import { openElsewhere, stillRunning, waitsForOther, withOtherPhotos } from "@/lib/bottle/earlier-photo";
 
-vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("next/server", () => ({ connection: async () => {}, after: () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
 vi.mock("@/lib/rate-limit", async (original) => {
   const real = await original<typeof import("@/lib/rate-limit")>();
@@ -288,6 +288,8 @@ describe("one bottle, several photos that each start from the same earlier one",
       expect(verdictOf(await anew({ onePill: one }))).toBe("UNSURE");
       await attempt.settle({ ...sample, verdict: WRONG }); expect(verdictOf(await anew({ onePill: one }))).toBe(WRONG);
       const fine = crypto.randomUUID(); await (await startTry(fine, "first")).asks(); expect(verdictOf(await anew({ onePill: fine }))).toBe(FINE);
+      const lost = crypto.randomUUID(), cut = await startTry(lost, "first"); await cut.reads({ ...sample.pill, imprintSides: ["TEVA", "5728"], imprintConfidence: 0.95 }); await cut.lost();
+      expect(verdictOf(await anew({ onePill: lost }))).toBe("UNSURE");
     });
     it("the label photo can come along with the pills", async () => {
       const a = await start(WRONG); answer(FINE); clearReadCacheForTests();

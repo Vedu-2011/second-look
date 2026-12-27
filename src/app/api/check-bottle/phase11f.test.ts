@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { SAMPLE_RESULTS } from '@/lib/sample-results';
 import { scene } from '@/lib/bottle/test-scenes';
 import { FdaError } from '@/lib/fda/http';
-vi.mock('next/server', () => ({ connection: async () => {} }));
+vi.mock('next/server', () => ({ connection: async () => {}, after: () => {} }));
 vi.mock('@/lib/redis', () => ({ getRedis: () => null, key: (v:string) => 'sl:'+v }));
 vi.mock('@/lib/rate-limit', async original => {
   const real=await original<typeof import('@/lib/rate-limit')>();

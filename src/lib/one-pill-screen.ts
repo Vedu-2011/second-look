@@ -64,7 +64,7 @@ export function onePill(state: OnePillState, action: OnePillAction): OnePillStat
   }
   // From here on it is about one check. An older one, or one that already said how it ended, changes nothing.
   if (action.run !== state.run || state.ended) return state;
-  if (action.type === "gone") return { ...state, continuation: null };
+  if (action.type === "gone") return { ...state, continuation: null, photos: { ...state.photos, otherSide: undefined } };
   if (action.type === "failed") return { ...state, ended: true, error: action.message, phase: "error", steps: stopped(state.steps) };
   const event = action.event;
   switch (event.type) {

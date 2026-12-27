@@ -14,7 +14,9 @@ vi.mock("./ai/readers", () => ({
 vi.mock("./check-service", () => ({ runCheck: mocks.check }));
 vi.mock("./ai/explain", () => ({ explain: mocks.explain }));
 import { runPhotoCheck, finishPhotoCheck } from "./photo-check";
+import { judgeOnePhoto } from "./one-pill-judge";
 const sample = SAMPLE_RESULTS[0].result;
+const own2 = sample.labelProduct!.imprintRaw.split(";");
 const image = { mediaType: "image/jpeg" as const, base64: "fixture" };
 beforeEach(() => {
   vi.clearAllMocks();
@@ -132,16 +134,33 @@ describe("optional second-side flow", () => {
       }
     });
     it("letters without a pill are asked for again, and leave a doubt on the check", async () => {
-      const asks = vi.fn(async () => null), attempt = { settle: async (r: typeof sample) => r, asks };
+      const asks = vi.fn(async () => null), attempt = { reads: async () => {}, settle: async (r: typeof sample) => r, asks };
       two(["TEVA", "5728"], { pillVisible: false, multiplePills: false });
       expect(await runPhotoCheck(image, image, () => {}, true, {}, attempt)).toMatchObject({ ok: false, exit: { code: "no_pill" } });
-      expect(asks).toHaveBeenLastCalledWith(true);
-      two([], { pillVisible: false });
-      await runPhotoCheck(image, image, () => {}, true, {}, attempt); expect(asks).toHaveBeenLastCalledWith(false);
+      expect(asks).toHaveBeenCalledOnce();
+      expect(await judgeOnePhoto(sample.label, { ...sample.pill, pillVisible: false, imprintSides: ["TEVA", "5728"] })).toBe("doubt");
+      expect(await judgeOnePhoto(sample.label, { ...sample.pill, pillVisible: false, imprintSides: [] })).toBeNull();
     });
   });
+  it("a wrong print on the other side is told, however unclear the rest of that photo is", async () => {
+    const faint = { ...sample, verdict: "UNSURE" as const, pill: { ...sample.pill, pillVisible: true, multiplePills: false, imprintSides: ["H"], imprintConfidence: 0.3 } };
+    for (const more of [{}, { multiplePills: true }]) {
+      mocks.pill.mockResolvedValue({ ...sample.pill, pillVisible: true, multiplePills: false, imprintSides: ["TEVA", "5728"], imprintConfidence: 0.95, ...more });
+      expect((await finishPhotoCheck(faint, image)).result.verdict).toBe("MISMATCH");
+    }
+    mocks.pill.mockResolvedValue({ ...sample.pill, pillVisible: false, imprintSides: ["TEVA", "5728"], imprintConfidence: 0.95 });
+    expect((await finishPhotoCheck(faint, image)).result.verdict).toBe("UNSURE");
+  });
+  it("two pills with the label's own print are no red, however the letters were written down", async () => {
+    const [a, b] = own2;
+    for (const imprintSides of [[a + b + a + b], [`${a}${b} (x2)`], [`${a} ${b}`, a + b], [b, a]])
+      expect(await judgeOnePhoto(sample.label, { ...sample.pill, multiplePills: true, imprintSides }), imprintSides.join()).toBeNull();
+    expect(await judgeOnePhoto(sample.label, { ...sample.pill, multiplePills: true, imprintSides: [a, b, "ZI"] })).toBe("doubt");
+    for (const imprintSides of [["H", "H"], [a, b, "TEVA"], [a, b, "H"], [a, b, "77"], ["5728"]])
+      expect(await judgeOnePhoto(sample.label, { ...sample.pill, multiplePills: true, imprintSides }), imprintSides.join()).toMatchObject({ red: { verdict: "MISMATCH" } });
+  });
   it("a red another try had is told instead of a question or a photo to take again", async () => {
-    const red = { ...sample, verdict: "MISMATCH" as const }, attempt = { settle: async () => red, asks: async () => red };
+    const red = { ...sample, verdict: "MISMATCH" as const }, attempt = { reads: async () => {}, settle: async () => red, asks: async () => red };
     for (const pill of [{}, { imprintSides: [], imprintConfidence: 0 }, { pillVisible: false }, { multiplePills: true }]) {
       mocks.pill.mockResolvedValue({ ...sample.pill, pillVisible: true, multiplePills: false, ...pill });
       expect(await runPhotoCheck(image, image, () => {}, true, {}, attempt)).toMatchObject({ ok: true, result: { verdict: "MISMATCH" } });

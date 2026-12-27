@@ -45,7 +45,7 @@ describe("the one-pill screen: an answer belongs to its own check and photos", (
     const now = play([...first, { type: "event", run: 1, event: { type: "flip", continuationId: "c", reason: "r" } }, { type: "photo", which: "otherSide", photo: photo("back") }, { type: "start", run: 2, photos: { label: photo("label"), pill: photo("right pill"), otherSide: photo("back") } }, { type: "failed", run: 2, message: "lost" }, { type: "tryAgain" }]);
     expect(now).toMatchObject({ phase: "flip", continuation: { id: "c" }, photos: { otherSide: { preview: "back" } } });
     const gone = play([{ type: "start", run: 3, photos: now.photos }, { type: "gone", run: 3 }, { type: "failed", run: 3, message: "old" }, { type: "tryAgain" }], now);
-    expect(gone).toMatchObject({ phase: "pill", continuation: null });
+    expect(gone).toMatchObject({ phase: "pill", continuation: null }); expect(gone.photos.otherSide).toBeUndefined();
   });
   it("a photo that was still being prepared when its step was left isn't shown", () => {
     const now = play([...first, { type: "photo", which: "pill", photo: photo("late") }]);

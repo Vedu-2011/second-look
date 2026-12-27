@@ -5,23 +5,12 @@ import { earlyExit, type CheckEvent } from "@/lib/check-input";
 import { runCheck } from "@/lib/check-service";
 import type { CheckResult } from "./check-service";
 import type { FlipTry } from "./flip-tries";
-import { tokenizeImprint } from "./match/imprint";
-import type { LabelReading, PillReading } from "./verdict-engine";
+import { isPositive, withoutMatch } from "./no-match";
+import { judgeOnePhoto, type Judge } from "./one-pill-judge";
 import { proveOnePill } from "./bottle/green-gate";
 import { flipReason, mergePillViews } from "./pill-views";
 
 export type PhotoCheckDependencies = Partial<{ readLabel: typeof readLabel; readPill: typeof readPill; explain: typeof explain }>;
-
-/**
- * The photo is asked for again, but a print was already read on it. With two pills in one photo the letters of both come as
- * one reading, so each is looked up once more without its repeats, and only then does it speak against the label.
- */
-async function wrongPrint(label: LabelReading, pill: PillReading): Promise<CheckResult | null> {
-  const once = [...new Set(tokenizeImprint(pill.imprintSides))];
-  if (!once.length) return null;
-  const one = { ...pill, pillVisible: true, multiplePills: false }, result = await runCheck(label, one);
-  return result.verdict === "MISMATCH" && (await runCheck(label, { ...one, imprintSides: once })).verdict === "MISMATCH" ? result : null;
-}
 
 /** Shared by uploaded checks and the real-photo sample recorder. AI reads; runCheck decides. */
 export async function runPhotoCheck(
@@ -31,15 +20,19 @@ export async function runPhotoCheck(
   askFlip = false,
   deps: PhotoCheckDependencies = {},
   /** The other tries at this check (flip-tries.ts): heard before this one says anything. */
-  attempt?: Pick<FlipTry, "settle" | "asks">,
+  attempt?: Pick<FlipTry, "reads" | "settle" | "asks">,
 ) {
   const started = performance.now();
   send({ type: "step", step: 0, state: "working" });
   send({ type: "step", step: 1, state: "working" });
-  const [label, pill] = await Promise.all([
+  // What the pill's photo showed is noted the moment it is read: the label, the FDA or the connection may still fail.
+  const [labelRead, pillRead] = await Promise.allSettled([
     (deps.readLabel ?? readLabel)(labelImage),
-    (deps.readPill ?? readPill)(pillImage),
+    (deps.readPill ?? readPill)(pillImage).then(async (read) => { await attempt?.reads(read); return read; }),
   ]);
+  if (labelRead.status === "rejected") throw labelRead.reason;
+  if (pillRead.status === "rejected") throw pillRead.reason;
+  const label = labelRead.value, pill = pillRead.value, judge: Judge = (read) => judgeOnePhoto(label, read);
   send({ type: "reading", kind: "label", value: label });
   send({ type: "reading", kind: "pill", value: pill });
   send({ type: "step", step: 0, state: "done" });
@@ -56,9 +49,9 @@ export async function runPhotoCheck(
     };
   };
   if (exit && !(askFlip && exit.code === "imprint_down")) {
-    const wrong = exit.kind === "pill" ? await wrongPrint(label, pill) : null;
-    // More than one pill, and one of them is not the label's: that is an answer. Letters without a pill may be the label itself, so those are only a doubt.
-    const red = wrong && exit.code === "multiple_pills" ? await (attempt?.settle(wrong) ?? wrong) : await attempt?.asks(Boolean(wrong));
+    // The photo is asked for again, but a print that isn't the label's was already read on it: that is an answer.
+    const judged = exit.kind === "pill" ? await judge(pill) : null, wrong = judged && judged !== "doubt" ? judged.red : null;
+    const red = wrong ? await (attempt?.settle(wrong, judge) ?? wrong) : await attempt?.asks(judge);
     if (red) {
       send({ type: "step", step: 2, state: "done" });
       return say(red);
@@ -77,10 +70,10 @@ export async function runPhotoCheck(
   // A side that already shows another print is told at once. The other side couldn't undo it, and a photo that fails would hide it.
   const reason = askFlip && result.verdict !== "MISMATCH" ? flipReason(pill, result.expected) : null;
   if (reason) {
-    const red = await attempt?.asks();
+    const red = await attempt?.asks(judge);
     return red ? say(red) : { ok: false as const, flip: result, reason };
   }
-  return say(await (attempt?.settle(result) ?? result));
+  return say(await (attempt?.settle(result, judge) ?? result));
 }
 
 export async function finishPhotoCheck(
@@ -89,22 +82,26 @@ export async function finishPhotoCheck(
   send: (event: CheckEvent) => void = () => {},
   deps: PhotoCheckDependencies = {},
   /** Weighs this answer against the other tries at the same first photo (flip-tries.ts), before anything is said about it. */
-  settle: (result: CheckResult) => Promise<CheckResult> = async (result) => result,
+  attempt?: Pick<FlipTry, "reads" | "settle">,
 ) {
+  const judge: Judge = (read) => judgeOnePhoto(previous.label, read);
   let result = proveOnePill(previous, [previous.pill]);
   if (otherImage) {
     send({ type: "step", step: 1, state: "working" });
     const other = await (deps.readPill ?? readPill)(otherImage);
+    await attempt?.reads(other);
     const pill = mergePillViews([previous.pill, other]);
     send({ type: "reading", kind: "pill", value: pill });
     send({ type: "step", step: 1, state: "done" });
     send({ type: "step", step: 2, state: "working" });
     const both = proveOnePill(await runCheck(previous.label, pill), [previous.pill, other]);
-    // A red stays red: the other side of the pill can't undo what the first photo showed.
-    result = previous.verdict === "MISMATCH" && both.verdict !== "MISMATCH" ? previous : both;
+    // Each photo also speaks for itself: a clear wrong print isn't softened by an unclear one, and a red stays red.
+    const judged = await judge(other);
+    result = both.verdict === "MISMATCH" ? both : previous.verdict === "MISMATCH" ? previous
+      : judged === "doubt" ? (isPositive(both) ? withoutMatch(both, "The photo of the other side left a doubt, so we can't be sure of this pill.") : both) : judged?.red ?? both;
     send({ type: "step", step: 2, state: "done" });
   }
-  result = await settle(result);
+  result = await (attempt?.settle(result, judge) ?? result);
   send({ type: "step", step: 3, state: "working" });
   return {
     ok: true as const,
