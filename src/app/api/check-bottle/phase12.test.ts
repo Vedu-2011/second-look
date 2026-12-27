@@ -212,6 +212,17 @@ describe("one bottle, several photos that each start from the same earlier one",
     await next("morePillsOf", b, WRONG);
     expect(verdictOf(await next("previousId", a, FINE))).toBe("MISMATCH");
   });
+  // A break-in round found that the first photo never left a note, so "more pills" beside a red one came out fine.
+  it("a red first photo holds more pills from its bottle", async () => {
+    const a = await start(WRONG); expect(verdictOf(a)).toBe("MISMATCH");
+    const b = await next("morePillsOf", a, FINE); expect(verdictOf(b)).toBe("MISMATCH");
+    expect(verdictOf(await next("previousId", b, FINE))).toBe("MISMATCH");
+    expect(verdictOf(await next("morePillsOf", b, FINE))).toBe("MISMATCH");
+  });
+  it("and it still does when the first photo's note was lost", async () => {
+    const a = await start(WRONG); clearBottleNotesForTests();
+    expect(verdictOf(await next("morePillsOf", a, FINE))).toBe("MISMATCH");
+  });
   it("other bottles, and good photos of the same bottle, change nothing", async () => {
     const red = await start(WRONG); expect(verdictOf(red)).toBe("MISMATCH");
     const a = await start(), b = await next("morePillsOf", a, FINE), c = await next("previousId", a, FINE);

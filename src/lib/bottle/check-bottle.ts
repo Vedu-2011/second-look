@@ -63,8 +63,8 @@ export type BottleDependencies = {
   onUsage?: ReadOptions["onUsage"];
   prepared?: SegmentedBottle;
   checkAnyway?: boolean;
-  /** Notes what this photo leaves open, and returns what the other photos of the same bottle left open. */
-  sameBottle?: (open: EarlierPhoto | null) => Promise<EarlierPhoto[]>;
+  /** Notes what this photo leaves open, and returns what the other photos of the same bottle left open. `versions`: every listed print of the label's medicine. */
+  sameBottle?: (open: EarlierPhoto | null, versions: readonly string[]) => Promise<EarlierPhoto[]>;
   /** Called once, the moment any answer doesn't fit the label's medicine, so a check that stops can't hide it. */
   onDoubt?: () => void;
   /** What each pill and the bottle still lacked for a green answer, for measuring what each rule costs. */
@@ -72,7 +72,7 @@ export type BottleDependencies = {
 };
 /** The finished answer, with what every other photo of the same bottle left open. */
 async function withSameBottle(result: BottleResult, versions: readonly string[], sameBottle: BottleDependencies["sameBottle"]): Promise<BottleResult> {
-  const others = await sameBottle?.(leftOpen(result, versions));
+  const others = await sameBottle?.(leftOpen(result, versions), versions);
   if (!others?.length) return result;
   const { decision, earlier } = withOtherPhotos({ decision: result.decision, earlier: result.earlier ?? null }, others, result.pills.length);
   return { ...result, decision, ...(earlier ? { earlier } : {}) };

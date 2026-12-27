@@ -9,7 +9,7 @@ import { captureCoaching } from "@/lib/bottle/coaching";
 import { keepFailedLook } from "@/lib/bottle/photo-look";
 import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
-import { openElsewhere } from "@/lib/bottle/earlier-photo";
+import { leftOpen, openElsewhere } from "@/lib/bottle/earlier-photo";
 import { STOPPED } from "@/lib/bottle/stopped";
 import type { BottleEvent, EarlierPhoto } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     if (!canContinueBottle(previous, continuationToken)) return Response.json({ error: "Continue from the browser that made this check, or start a new check with your label photo." }, { status: 403, headers: { "cache-control": "no-store" } });
   }
   // A label read before the pills: only readings this server made, merged with the person's picks.
-  let declaredLabel: LabelReading | undefined, photos: string[] | undefined, labelPhotos = 0;
+  let declaredLabel: LabelReading | undefined, photos: string[] | undefined, labelPhotos = 0, besides: StoredBottleResult | null = null;
   // Where this photo sits among the photos of its bottle: every photo counts, whichever one the next starts from.
   const id = randomUUID();
   let place: BottlePlace = { first: id, pile: id, after: [] };
@@ -99,7 +99,7 @@ export async function POST(request: Request) {
     if (!canContinueBottle(earlier, continuationToken)) return Response.json({ error: "Continue from the browser that made this check, or start a new check with your label photo." }, { status: 403, headers: { "cache-control": "no-store" } });
     photos = [...(earlier.result.photos ?? []), morePillsOf];
     if (photos.length >= MAX_PILL_PHOTOS) return Response.json({ error: `You can check up to ${MAX_PILL_PHOTOS} photos of pills from one bottle.` }, { status: 400, headers: { "cache-control": "no-store" } });
-    declaredLabel = earlier.result.label;
+    declaredLabel = earlier.result.label; besides = earlier;
     place = { first: earlier.bottle?.first ?? morePillsOf, pile: id, after: [] };
   }
   let prepared;
@@ -160,11 +160,14 @@ export async function POST(request: Request) {
             const denied = await reserveUnits(bottleCheckUnits(count));
             if (denied) throw new BottleQuotaError(denied.message);
           };
-          const sameBottle = async (open: EarlierPhoto | null) => {
+          const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[]) => {
             // A label photo added while this check ran isn't in it.
             const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
             const stopped = unfinished || labelMoved || (shared && (await bottleNotes(`try-${photoHash}`)).length) ? [STOPPED] : [];
-            if (place.first === id) return stopped;
+            // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
+            if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open }); return stopped; }
+            // That note may have been lost: the photo these pills belong beside is saved, so what it left open is read from there again.
+            if (besides) await noteBottlePhoto(place.first, { id: morePillsOf, pile: besides.bottle?.pile ?? morePillsOf, after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions) });
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open });
             const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);
             // Without the other photos' notes this one may not be called fine.

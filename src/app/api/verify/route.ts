@@ -1,11 +1,19 @@
 import { connection } from "next/server";
-import { runCheck } from "@/lib/check-service";
+import { proveOnePill } from "@/lib/bottle/green-gate";
+import { runCheck, type CheckResult } from "@/lib/check-service";
 import { friendlyFdaMessage } from "@/lib/fda/http";
+import { isPositive, withoutMatch } from "@/lib/no-match";
 import { allowRecordLookup } from "@/lib/rate-limit";
 import { BodyError, boundedJson, crossSite } from "@/lib/request-guard";
 import { visitorKey } from "@/lib/visitor";
-import { firstProblem, verifyInputSchema } from "@/lib/verify-schema";
+import { firstProblem, verifyInputSchema, type VerifyInput } from "@/lib/verify-schema";
 import { recordedLead } from "@/lib/recorded-lead";
+
+/** The same proof a photographed pill needs. What somebody left out isn't proof, so we ask for it. */
+function provenTyped(result: CheckResult, pill: VerifyInput["pill"]): CheckResult {
+  if (isPositive(result) && !(pill.colors.length && pill.shape)) return withoutMatch(result, "The print fits, but that alone isn't enough. Add the pill's color and shape too, then check again.");
+  return proveOnePill(result, [{ ...pill, pillVisible: true, multiplePills: false }]);
+}
 
 // POST { label, pill } → full, FDA-backed result. Phase 2 sends what Claude read off the photos; /dev/check sends typed values.
 export async function POST(request: Request) {
@@ -27,7 +35,7 @@ export async function POST(request: Request) {
   try {
     const pill = parsed.data.pill;
     const result = await runCheck(parsed.data.label, { ...pill, guess: pill.guess ?? recordedLead(pill) });
-    return Response.json(result, { headers: { "cache-control": "no-store" } });
+    return Response.json(provenTyped(result, pill), { headers: { "cache-control": "no-store" } });
   } catch (err) {
     return Response.json({ error: friendlyFdaMessage(err) }, { status: 502 });
   }
