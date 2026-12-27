@@ -79,6 +79,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
     image: { width: value.image.width, height: value.image.height },
     ...(value.strayPrint ? { strayPrint: true as const } : {}),
     ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const } : {}), ...(value.earlier.held ? { held: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
+    ...(value.looks ? { looks: value.looks.map(({ imprintSides, imprintConfidence, colors, shape, guess, odd }) => ({ imprintSides, imprintConfidence, colors, shape, ...(guess ? { guess: { drugName: guess.drugName, strength: guess.strength } } : {}), ...(odd ? { odd: true as const } : {}) })) } : {}),
     ...(value.unresolvedRegions ? { unresolvedRegions: value.unresolvedRegions } : {}),
     pills: value.pills.map((p) => ({ number: p.number, box: safeBox(p.box), result: safeCheck(p.result), ...(p.appearanceWarning ? { appearanceWarning: p.appearanceWarning } : {}),
       // Silhouette numbers only (size, shape, average color): needed to match pills after "Flip and snap again".
@@ -126,11 +127,11 @@ export async function noteBottlePhoto(first: string, note: BottleNote): Promise<
     return { notes: Object.values({ ...saved, ...mine }), complete: Boolean(saved?.[note.id]) };
   } catch { return { notes: Object.values(mine), complete: false }; }
 }
-/** Every note under this name, or none when the database doesn't answer. */
-export async function bottleNotes(first: string): Promise<BottleNote[]> {
+/** Every note under this name. Not `complete` when the database didn't answer. */
+export async function bottleNotes(first: string): Promise<{ notes: BottleNote[]; complete: boolean }> {
   const mine = noteMemory.get(first), local = mine && Date.now() - mine.at < RESULT_TTL_MS ? mine.notes : {}, redis = getRedis();
-  if (!redis) return Object.values(local);
-  try { return Object.values({ ...await redis.hgetall<Record<string, BottleNote>>(key(`bottle-notes:${first}`)), ...local }); } catch { return Object.values(local); }
+  if (!redis) return { notes: Object.values(local), complete: true };
+  try { return { notes: Object.values({ ...await redis.hgetall<Record<string, BottleNote>>(key(`bottle-notes:${first}`)), ...local }), complete: true }; } catch { return { notes: Object.values(local), complete: false }; }
 }
 export function clearBottleNotesForTests() { noteMemory.clear(); }
 

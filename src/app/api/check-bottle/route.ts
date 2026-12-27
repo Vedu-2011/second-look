@@ -9,9 +9,10 @@ import { captureCoaching } from "@/lib/bottle/coaching";
 import { keepFailedLook } from "@/lib/bottle/photo-look";
 import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
-import { leftOpen, openElsewhere, stillRunning } from "@/lib/bottle/earlier-photo";
+import { leftOpen, openElsewhere, stillRunning, type BottleNote } from "@/lib/bottle/earlier-photo";
 import { STOPPED } from "@/lib/bottle/stopped";
-import type { BottleEvent, EarlierPhoto } from "@/lib/bottle/types";
+import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
+import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import { bottleCheckUnits, consumeCheckLimit, consumePreparationLimit, joinCheck } from "@/lib/rate-limit";
@@ -30,6 +31,8 @@ const WATCHDOG_MS = 270_000, READ_DEADLINE_MS = 262_000;
 const MAX_BODY = BOTTLE_BODY_BYTES;
 const supported = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const encoder = new TextEncoder();
+/** This check and the ones before it that never gave an answer. */
+const MAX_TRIED = 12;
 
 const TOO_LARGE = "Those photos are too large. Use a bottle photo under 3 MB and a label under 0.7 MB.";
 const boundedBottleForm = (request: Request) => boundedForm(request, MAX_BODY, TOO_LARGE, "Choose a label photo and a whole-bottle photo.");
@@ -40,7 +43,7 @@ export async function POST(request: Request) {
   // Counted before the photos are even received, so a refused visitor costs us nothing more.
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false;
+  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, tried: string[] = [];
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "";
   try {
     const form = await boundedBottleForm(request);
@@ -50,6 +53,9 @@ export async function POST(request: Request) {
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";
+    // Checks of this bottle whose answer never reached the browser. What they saw still counts, and can only take a green answer away.
+    const all = [...new Set([checkId, ...String(form.get("tried") ?? "").split(",")])].filter((one) => /^[a-f0-9]{32}$/.test(one));
+    tried = all.slice(0, MAX_TRIED); unfinished ||= all.length > MAX_TRIED;
     const labelFile = form.get("labelImage"), bottleFile = form.get("bottleImage"), previous = form.get("previousId");
     // "Flip and snap again" sends only the new pills photo plus the first check's saved id; the label is reused.
     continuationToken = typeof form.get("continuationToken") === "string" ? String(form.get("continuationToken")) : "";
@@ -126,13 +132,16 @@ export async function POST(request: Request) {
   };
   const initial = await reserveUnits(1);
   if (initial) return Response.json({ error: initial.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let canceled = false, doubt = false;
+  let canceled = false, doubt = false, stoppedLooks: readonly SeenLook[] = [];
   /** "noted": the bottle knows everything this photo saw, a red too, so a later error may not write over that. */
   let ended = "" as "" | "noted" | "failed";
-  /** A check that stopped keeps its doubt on the bottle, and on these same photos if they are tried again. The storage may be what failed, so this tries a few times. */
+  const triedKey = (one: string): string => `tried-${one}`;
+  /** What this check comes to, under the id the browser gave it: the browser may never hear the answer, and then its next photo asks for this. */
+  const noteTry = async (note: Partial<BottleNote>) => { if (checkId) await noteBottlePhoto(triedKey(checkId), { id, pile: place.pile, after: [], open: null, photos: photoHash, ...note }); };
+  /** A check that stopped keeps its doubt and what it saw on the bottle, and under its own id. The storage may be what failed, so this tries a few times. */
   const keepDoubt = async () => {
-    const note = { id, pile: place.pile, after: [], open: STOPPED };
-    await Promise.all([...(ended === "noted" ? [] : [place.first]), `try-${photoHash}`].map(async (name) => {
+    const note = { id, pile: place.pile, after: [], open: doubt ? STOPPED : null, looks: stoppedLooks, photos: photoHash };
+    await Promise.all([...(ended === "noted" || place.first === id ? [] : [place.first]), ...(checkId && ended !== "noted" ? [triedKey(checkId)] : [])].map(async (name) => {
       for (let wait = 250; !(await noteBottlePhoto(name, note)).complete && wait <= 2000; wait *= 2) await new Promise((next) => setTimeout(next, wait));
     }));
   };
@@ -156,6 +165,7 @@ export async function POST(request: Request) {
       }, Number(process.env.BOTTLE_WATCHDOG_MS) || WATCHDOG_MS);
       void (async () => {
         try {
+          await noteTry({ running: true });
           // Two photos of one bottle can be checked at the same moment. Neither may be called fine before the other has ended, whatever it hears.
           if (place.first !== id) await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open: null, photos: photoHash, running: true });
           // A re-snap counts like a check of what it reads again: max(1, ceil(reads / 5)), the whole-photo look counting as 5.
@@ -164,24 +174,28 @@ export async function POST(request: Request) {
             const denied = await reserveUnits(bottleCheckUnits(count));
             if (denied) throw new BottleQuotaError(denied.message);
           };
-          const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[]) => {
+          const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[]) => {
             ended = "noted";
             // A label photo added while this check ran isn't in it.
             const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
-            const stopped = unfinished || labelMoved || (shared && (await bottleNotes(`try-${photoHash}`)).length) ? [STOPPED] : [];
+            const asked = await Promise.all(tried.map((one) => bottleNotes(triedKey(one)))), heard = asked.every((one) => one.complete);
+            const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id), all = withLooks(looks, ...tries.map((note) => note.looks ?? []));
+            const stopped = [...(unfinished || labelMoved || !heard ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : []))], waiting = stillRunning(tries, { id, photos: photoHash });
+            await noteTry({ open, looks: all });
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
-            if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open }); return { open: stopped, running: false }; }
+            if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open, looks: all }); return { open: stopped, running: waiting, looks: all }; }
             // That note may have been lost: the photo these pills belong beside is saved, so what it left open is read from there again.
-            if (besides) await noteBottlePhoto(place.first, { id: morePillsOf, pile: besides.bottle?.pile ?? morePillsOf, after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions) });
-            const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, photos: photoHash });
+            if (besides) await noteBottlePhoto(place.first, { id: morePillsOf, pile: besides.bottle?.pile ?? morePillsOf, after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) });
+            const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
             const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);
             // Without the other photos' notes this one may not be called fine.
-            return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: stillRunning(notes, { id, photos: photoHash }) };
+            return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: waiting || stillRunning(notes, { id, photos: photoHash }), looks: withLooks(all, ...notes.map((note) => note.looks ?? [])) };
           };
+          const onStopped = (looks: readonly SeenLook[]) => { stoppedLooks = looks; };
           const onDoubt = () => { doubt = true; if (ended === "failed") void keepDoubt(); };
-          const result = previous ? await runBottleFollowUp(previous.result, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, onDoubt, ...readers })
-            : await runBottleCheck(label ?? { mediaType: "image/jpeg", base64: "" }, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, onDoubt, ...readers, ...(declaredLabel ? { label: declaredLabel } : {}) });
-          if (!ended && place.first !== id) await noteBottlePhoto(place.first, { id, pile: place.pile, after: [], open: doubt ? STOPPED : null });
+          const result = previous ? await runBottleFollowUp(previous.result, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, onDoubt, onStopped, ...readers })
+            : await runBottleCheck(label ?? { mediaType: "image/jpeg", base64: "" }, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, onDoubt, onStopped, ...readers, ...(declaredLabel ? { label: declaredLabel } : {}) });
+          if (!ended) await keepDoubt();
           if (result && photos) result.photos = photos;
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
@@ -195,8 +209,7 @@ export async function POST(request: Request) {
           // Quota and "AI isn't set up" won't fix themselves; anything else on our side is worth one more try.
           const retryable = !(error instanceof BottleQuotaError) && !(error instanceof AiUnavailableError);
           send({ type: "error", retryable, message: error instanceof BottleQuotaError ? error.message : error instanceof AiUnavailableError ? "Photo reading is unavailable right now. Try one pill or a saved sample." : friendlyFdaMessage(error), ...(doubt ? { doubt: true as const } : {}) });
-          if (place.first !== id && !doubt && !noted) await noteBottlePhoto(place.first, { id, pile: place.pile, after: [], open: null });
-          if (doubt) await Promise.race([keepDoubt(), new Promise((next) => setTimeout(next, 4000))]); // The error is already on its way.
+          if (doubt || !noted) await Promise.race([keepDoubt(), new Promise((next) => setTimeout(next, 4000))]); // The error is already on its way.
         } finally { clearTimeout(watchdog); if (!canceled) controller.close(); }
       })();
     },

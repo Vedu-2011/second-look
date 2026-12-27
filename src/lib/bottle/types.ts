@@ -79,6 +79,8 @@ export type BottleDecision = {
  * `held`: a pill there was held at "can't tell" against something that spoke for red; no later photo closes that, only a new check.
  */
 export type EarlierPhoto = { red: boolean; question: boolean; unread?: true; held?: true; pills: number };
+/** What one look at a pill said, kept for as long as the bottle is checked (seen-looks.ts). */
+export type SeenLook = Pick<PillReading, "imprintSides" | "imprintConfidence" | "colors" | "shape" | "guess" | "odd">;
 export type BottleResult = {
   kind: "bottle";
   label: LabelReading;
@@ -99,6 +101,8 @@ export type BottleResult = {
   strayPrint?: true;
   /** What an earlier photo of this bottle left open; a later photo may not quietly undo it. */
   earlier?: EarlierPhoto;
+  /** Every different look at a pill of this bottle so far, this photo's and those of the photos it follows. */
+  looks?: SeenLook[];
   usage: { model: string; inputTokens: number; outputTokens: number; estimatedUsd: number | null }[];
 };
 export type BottleEvent =

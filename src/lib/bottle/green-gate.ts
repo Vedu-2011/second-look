@@ -199,6 +199,9 @@ export function onlyOnProof(decision: BottleDecision, missing: readonly BottleMi
   return { ...decision, ...words, verdict: "UNSURE", asks: [], next: "pour_again" };
 }
 
+/** A look at another photo of the bottle doesn't fit the pills in this one. */
+export const nowAgainst = (decision: BottleDecision): BottleDecision => onlyOnProof(decision, ["against"]);
+
 /** Something in this photo spoke against the label, so no later photo of the bottle can make it fine. */
 export const stillHeld = (earlier: EarlierPhoto | null | undefined, against: boolean, pills: number): EarlierPhoto | null =>
   !against ? earlier ?? null : { red: false, question: false, pills, ...earlier, held: true };

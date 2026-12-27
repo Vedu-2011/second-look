@@ -305,4 +305,44 @@ describe("one bottle, several photos that each start from the same earlier one",
     expect(verdictOf(await once(first({ checkId: "b".repeat(32) })))).toBe("MATCH"); // a new check
     expect(verdictOf(await once(first({ unfinished: "1" })))).toBe("UNSURE");
   });
+  // The browser never got an answer to a first photo. It only knows the id it gave that check, and sends it along with the next photo.
+  describe("a first photo whose answer never arrived", () => {
+    const A = "a".repeat(32), first = (id: string, tried = "", photo = more) => { const r = new FormData(); r.set("labelImage", blob(labelPhoto), "label.png"); r.set("bottleImage", blob(photo), "bottle.png"); r.set("checkId", id); r.set("tried", tried); return new Request("http://localhost/api/check-bottle", { method: "POST", body: r }); };
+    const once = async (r: Request) => { clearReadCacheForTests(); return (await events(await POST(r))).at(-1); };
+    const PINK = { ...source.pill, imprintSides: [], imprintConfidence: 0.2, colors: ["pink"] };
+    const breaksOff = async (pill: PillReading) => {
+      vi.mocked(readPill).mockResolvedValueOnce(pill).mockRejectedValue(new AiUnavailableError());
+      const last = await once(first(A, "", bottle)); vi.mocked(readPill).mockReset().mockResolvedValue(source.pill); return last;
+    };
+    it("it had read something else: the next photo knows, and so does the one after that", async () => {
+      expect((await stopped(() => first(A, "", bottle))).type).toBe("error");
+      const second = await once(first("b".repeat(32), A)); expect(verdictOf(second)).toBe("UNSURE");
+      expect(verdictOf(await next("previousId", second, FINE))).toBe("UNSURE");
+    }, 20_000);
+    it("it had seen a color that only the next photo can judge", async () => {
+      expect(await breaksOff(PINK)).toMatchObject({ type: "error" });
+      const second = await once(first("b".repeat(32), A)); expect(verdictOf(second)).toBe("UNSURE"); expect(second.result.earlier.held).toBe(true);
+    }, 20_000);
+    it("it had a red answer that got lost on the way", async () => {
+      answer(WRONG); expect(verdictOf(await once(first(A, "", bottle)))).toBe(WRONG); answer(FINE);
+      expect(verdictOf(await once(first("b".repeat(32), A)))).toBe(WRONG);
+    });
+    it("it saw nothing wrong: the next photo can be fine", async () => {
+      expect((await breaksOff(source.pill)).type).toBe("error");
+      expect(verdictOf(await once(first("b".repeat(32), A)))).toBe("MATCH");
+      expect(verdictOf(await once(first("c".repeat(32), "d".repeat(32))))).toBe("MATCH"); // it never got here
+    }, 20_000);
+    it("it is still running, too many are listed, or they can't be looked up: not fine", async () => {
+      let release = () => {}, waiting = 0; const gate = new Promise<void>((r) => { release = r; }); clearReadCacheForTests();
+      vi.mocked(readPill).mockImplementation(async () => { waiting++; await gate; return source.pill; });
+      const slow = POST(first(A, "", bottle)).then(events); await vi.waitFor(() => expect(waiting).toBeGreaterThan(0), { timeout: 20_000 });
+      vi.mocked(readPill).mockResolvedValue(source.pill);
+      expect((await once(first("b".repeat(32), A))).result.decision).toMatchObject({ verdict: "UNSURE", title: "Another photo of this bottle isn't finished." });
+      release(); await slow; expect(verdictOf(await once(first("c".repeat(32), A)))).toBe("MATCH");
+      expect(verdictOf(await once(first("d".repeat(32), Array.from({ length: 20 }, (_, i) => String(i).padStart(32, "0")).join(","))))).toBe("UNSURE");
+      const store = await import("@/lib/redis"), down = async () => { throw new Error("down"); };
+      const spy = vi.spyOn(store, "getRedis").mockImplementation(() => (new Error().stack?.includes("result-store") ? { hset: down, expire: down, hgetall: down, get: async () => null, set: async () => "OK" } as never : null));
+      try { expect(verdictOf(await once(first("e".repeat(32), A)))).toBe("UNSURE"); } finally { spy.mockRestore(); }
+    }, 40_000);
+  });
 });

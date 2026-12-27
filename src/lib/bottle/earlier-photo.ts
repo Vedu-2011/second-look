@@ -9,7 +9,7 @@
 import type { PillReading } from "@/lib/verdict-engine";
 import { appearanceWarning, isConfirmed } from "./decide-bottle";
 import { hasPrint, listed } from "./two-readings";
-import type { BottleDecision, BottlePill, BottleResult, EarlierPhoto } from "./types";
+import type { BottleDecision, BottlePill, BottleResult, EarlierPhoto, SeenLook } from "./types";
 
 const GREEN: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
 
@@ -41,6 +41,8 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
 export type BottleNote = { id: string; pile: string; after: string[]; open: EarlierPhoto | null;
   /** The photos it reads (a hash), so a retry of the same ones doesn't wait on itself. */
   photos?: string;
+  /** Every look this photo and the photos it follows had. */
+  looks?: readonly SeenLook[];
   /** Written when the photo's check starts, and gone when it ends. */
   running?: true };
 /** Another photo of this bottle hasn't come to an end. Whatever it is reading now, or was reading when it broke off, isn't known. */

@@ -71,6 +71,8 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
   const redId = RED_IN_ADDRESS.exec(useSyncExternalStore(onHashChange, () => window.location.hash, () => ""))?.[1];
   /** A check stopped half-way after something was read that didn't fit the label. Sent along until a check finishes. */
   const unfinished = useRef(false);
+  /** Checks of this bottle that never gave an answer. The server may still know what they saw. */
+  const tried = useRef<string[]>([]);
   const [stoppedOnDoubt, setStoppedOnDoubt] = useState(false);
   const doubt = (on: boolean) => { unfinished.current = on; setStoppedOnDoubt(on); };
   const [error, setError] = useState("");
@@ -128,7 +130,7 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
   function startOver() {
     labelSeq.current++;
     setError(""); setFailure(undefined); setLabels([]); setLabelRead(undefined); setLabelNote(""); setLabelBusy(false); setChoices({}); setBottle(undefined); setAgain(undefined); setResult(undefined);
-    setEarlier([]); setMoreOf(undefined); setShareId(undefined); setContinuationToken(undefined); setCoaching([]); setCoachingPrevious(undefined); setRedAnswer(undefined); redLink.current = null; keepRedInAddress(null); doubt(false); setPhase("label");
+    setEarlier([]); setMoreOf(undefined); setShareId(undefined); setContinuationToken(undefined); setCoaching([]); setCoachingPrevious(undefined); setRedAnswer(undefined); redLink.current = null; keepRedInAddress(null); doubt(false); tried.current = []; setPhase("label");
   }
   const unresolved = labelRead?.conflicts.filter((c) => choices[c.field] === undefined) ?? [];
   /** Use the label read before the pills, unless it couldn't be read there (then the photo goes with the pills). */
@@ -179,11 +181,11 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
       if (event.type === "segmented") setProgress({ completed: 0, total: event.boxes.length });
       if (event.type === "error" && event.doubt) doubt(true);
       if (event.type === "retake" || event.type === "error") { done = true; failed = classifyFailure({ why: "event", event }); }
-      if (event.type === "result") { done = true; doubt(false); if (event.result.decision.verdict === "MISMATCH") { setRedAnswer(event.result.decision); redLink.current = event.shareId; keepRedInAddress(event.shareId); } else if (!previousId && !moreOf) { setRedAnswer(undefined); redLink.current = null; keepRedInAddress(null); } if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
+      if (event.type === "result") { done = true; doubt(false); tried.current = tried.current.filter((one) => one !== checkId); if (event.result.decision.verdict === "MISMATCH") { setRedAnswer(event.result.decision); redLink.current = event.shareId; keepRedInAddress(event.shareId); } else if (!previousId && !moreOf) { setRedAnswer(undefined); redLink.current = null; keepRedInAddress(null); } if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
     }
     let thrown: unknown;
     try {
-      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); form.set("checkId", checkId); form.set("bottleImage", pills.blob, "pills.jpg");
+      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); form.set("checkId", checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); form.set("bottleImage", pills.blob, "pills.jpg");
       if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
       else if (useLabelRead && labelRead) { form.set("labelId", labelRead.labelId); form.set("labelToken", labelRead.labelToken); form.set("labelChoices", JSON.stringify(choices)); }

@@ -32,6 +32,8 @@ const amoxicillin = Object.values(real.products).find((p) => p?.imprintRaw === "
 fda.product = amoxicillin;
 fda.group = Object.values(real.groups).find((g) => g.products.some((p) => p.productCode === amoxicillin.productCode))!;
 const LABEL = { ndc: "0093-2263-01", drugName: "Amoxicillin", strength: "500 mg", form: "tablet" };
+/** The same label without its number: then every maker's version may be the right one, and most of those are pink. */
+const NO_NUMBER = { ...LABEL, ndc: null };
 
 /** What an answer is worth: proof, nothing at all, a doubt (no proof now, and none later), or a word against the pill. */
 type Worth = "good" | "nothing" | "doubt" | "against";
@@ -48,6 +50,8 @@ const LOOKS: readonly [Worth, Record<string, unknown>][] = [
   ["against", { imprintSides: ["TEVA", "5728"] }], ["against", { imprintSides: ["G", "12"] }], ["against", { imprintSides: ["93", "7146"] }], ["against", { imprintSides: ["G 12"], imprintConfidence: 0.3 }], ["against", { imprintSides: "TEVA 5728" }],
   ["against", { colors: ["blue"], colorConfidence: 0.3 }], ["against", { ...BLANK, colors: ["blue"] }], ["against", { ...BLANK, shape: "round", shapeConfidence: 0.3 }], ["against", { shape: "round" }],
   ["against", { ...BLANK, shape: "heart" }], ["against", { shape: "not oval, more like a circle" }], ["against", { colors: ["blue, not white"] }], ["against", { ...BLANK, warning: "this is lisinopril" }], ["against", { ...BLANK, imprint: "TEVA 5728" }],
+  // Another maker's version of the same medicine. The bottle's own pills are white ones with 93 and 2263, so this is not one of them.
+  ["against", { ...BLANK, colors: ["pink"] }], ["against", { imprintSides: ["A", "66"], colors: ["pink"] }], ["against", { imprintSides: ["A", "66"] }],
   ["against", { imprintSides: ["2263", "ONE"] }], ["against", { imprintConfidence: "low" }],
 ];
 const CLOSE: readonly [Worth, Record<string, unknown>][] = [...LOOKS, ["doubt", { pillVisible: false }], ["doubt", { multiplePills: true }], ["against", { ...BLANK, guess: { drugName: "Tramadol", strength: "50 mg" } }], ["against", { guess: { drugName: "Tramadol", strength: "50 mg" }, imprintSides: ["93"] }],
@@ -89,7 +93,7 @@ function mayBeGreen(heard: readonly Heard[]): boolean {
 }
 
 async function sequence(seed: number): Promise<{ greens: number; wrong: string[]; allowed: number }> {
-  const next = random(seed), one = <T>(list: readonly T[]): T => list[Math.floor(next() * list.length)];
+  const label = seed % 2 ? NO_NUMBER : LABEL, next = random(seed), one = <T>(list: readonly T[]): T => list[Math.floor(next() * list.length)];
   const strange = new Set([Math.floor(next() * 6), ...(next() < 0.3 ? [Math.floor(next() * 6)] : [])]), kinds: readonly Worth[] = one([["good", "nothing"], ["good", "nothing", "doubt"], ["good", "nothing", "doubt", "against"]]);
   const say = (from: readonly [Worth, Record<string, unknown>][], i: number, calm: number): Said => {
     if (!strange.has(i) || next() < calm) return { worth: "good", answer: {} };
@@ -121,7 +125,7 @@ async function sequence(seed: number): Promise<{ greens: number; wrong: string[]
       return { usage, stop_reason: "tool_use", ...(bad ? bad.reply(clean) : { content: [tool(clean)] }) };
     };
     const image = (readers: { base64: string }) => ({ ...readers, mediaType: "image/png" as const });
-    const dependencies = { label: LABEL, checkAnyway: true, prepared: scene.prepared,
+    const dependencies = { label, checkAnyway: true, prepared: scene.prepared,
       readPill: (crop: { base64: string }, given: ReadOptions) => readPill(image(crop), given), readPhoto: (photo: { base64: string }, given: ReadOptions) => readPhoto(image(photo), given),
       readFlags: (photo: { base64: string }, given: ReadOptions, asked: Parameters<typeof readFlags>[2]) => readFlags(image(photo), given, asked) };
     const result: BottleResult | null = previous ? await runBottleFollowUp(previous, scene.image, async () => {}, () => {}, dependencies) : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, scene.image, async () => {}, () => {}, dependencies);
@@ -130,7 +134,7 @@ async function sequence(seed: number): Promise<{ greens: number; wrong: string[]
     const green = ["MATCH", "LOOKS_RIGHT"].includes(result.decision.verdict), may = mayBeGreen(heard);
     if (may) out.allowed++;
     if (green) out.greens++;
-    if (green && !may) out.wrong.push(`seed ${seed}, photo ${k + 1}: ${told.join(" | ") || "nothing odd"}`);
+    if (green && !may) out.wrong.push(`seed ${seed}${label.ndc ? "" : ", no NDC"}, photo ${k + 1}: ${told.join(" | ") || "nothing odd"}`);
   }
   return out;
 }
