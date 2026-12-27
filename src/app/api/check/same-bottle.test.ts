@@ -15,6 +15,8 @@ vi.mock("@/lib/ai/explain", () => ({ explain: vi.fn(async () => ({ summary: "", 
 vi.mock("@/lib/check-service", () => ({ runCheck: vi.fn(), runResolvedCheck: vi.fn(), resolveLabelData: vi.fn() }));
 const { POST: ONE } = await import("./route");
 const { POST: POUR } = await import("../check-bottle/route");
+const { POST: TYPED } = await import("../verify/route");
+const { clearRateLimitForTests } = await import("@/lib/rate-limit");
 const { readLabel, readPill, readPhoto, readFlags } = await import("@/lib/ai/readers");
 const { runCheck, runResolvedCheck, resolveLabelData } = await import("@/lib/check-service");
 const { clearReadCacheForTests } = await import("@/lib/ai/read-cache");
@@ -49,6 +51,7 @@ const verdict = (all: { type: string }[]) => { const last = answer(all); return 
 const said = (all: { type: string }[]) => all.some((event) => event.type === "held");
 
 beforeEach(() => {
+  clearRateLimitForTests();
   vi.mocked(getRedis).mockReturnValue(null); clearReadCacheForTests();
   vi.mocked(readLabel).mockResolvedValue(label as never); vi.mocked(readFlags).mockImplementation(agrees);
   vi.mocked(resolveLabelData).mockResolvedValue({ data } as never);
@@ -144,4 +147,32 @@ it("when the bottle's notes can't be read, nothing is called fine", async () => 
 it("a made-up bottle number is refused, or counts as an open question", async () => {
   expect((await post({ labelImage: photo, pillImage: photo, bottleId: "../x" })).status).toBe(400);
   expect(verdict(await pour("../x", right))).toBe("UNSURE");
+});
+
+describe("typed on /type", () => {
+  const type = async (bottleId: string | undefined, sides: string[], more: object = {}) => {
+    const pill = { imprintSides: sides, imprintConfidence: 1, colors: right.colors, colorConfidence: 1, shape: right.shape, shapeConfidence: 1, guess: null };
+    const response = await TYPED(new Request("http://localhost/api/verify", { method: "POST", body: JSON.stringify({ label: { drugName: label.drugName, strength: label.strength }, pill, ...(bottleId ? { bottleId } : {}), ...more }), headers: { "content-type": "application/json" } }));
+    return (await response.json() as { verdict: string }).verdict;
+  };
+  it("the right print is fine, with and without a bottle, and for a bottle whose photos were fine", async () => {
+    const id = crypto.randomUUID();
+    expect(await type(undefined, right.imprintSides)).toBe("MATCH");
+    expect(await type(id, right.imprintSides)).toBe("MATCH");
+    expect(verdict(await one(id, right))).toBe("MATCH");
+    expect(await type(id, right.imprintSides)).toBe("MATCH");
+  });
+  it.each([["a red", wrong], ["a doubt", faint]])("%s from a photo of this bottle: the typed pill isn't fine", async (_name, pill) => {
+    const id = crypto.randomUUID();
+    await one(id, pill);
+    expect(await type(id, right.imprintSides)).toBe("UNSURE");
+    expect(await type(crypto.randomUUID(), right.imprintSides)).toBe("MATCH");
+  });
+  it("the page knows of a red: the typed pill isn't fine", async () => { expect(await type(crypto.randomUUID(), right.imprintSides, { foundRed: true })).toBe("UNSURE"); });
+  it("a typed red counts for the photos after it, on both screens", async () => {
+    const id = crypto.randomUUID();
+    expect(await type(id, wrong.imprintSides)).toBe("MISMATCH");
+    expect(verdict(await one(id, right))).toBe("UNSURE");
+    expect(verdict(await pour(id, right))).toBe("MISMATCH");
+  });
 });

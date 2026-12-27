@@ -8,6 +8,11 @@ describe("public typed check", () => {
     const request = typedRequest({ ...EMPTY_TYPED, ndc: " 0113-0517 ", drugName: "Wrong", side1: " I2 ", colors: ["orange"], shape: "oval" });
     expect(request.label).toEqual({ ndc: "0113-0517", form: "tablet" }); expect(request.pill.imprintSides).toEqual(["I2"]); expect(verifyInputSchema.safeParse(request).success).toBe(true);
   });
+  it("says which bottle the pill is from, and whether that one was red; a saved sample is nobody's bottle", () => {
+    const number = crypto.randomUUID(), request = typedRequest(EMPTY_TYPED, { number, red: true });
+    expect(request).toMatchObject({ bottleId: number, foundRed: true }); expect(verifyInputSchema.safeParse({ ...request, label: { ndc: "0113-0517" } }).data?.bottleId).toBe(number);
+    expect(typedRequest(EMPTY_TYPED)).not.toHaveProperty("bottleId"); expect(typedRequest(EMPTY_TYPED, { number, red: false })).not.toHaveProperty("foundRed");
+  });
   it("sends the medicine name without a stale NDC", () => {
     expect(typedRequest({ ...EMPTY_TYPED, mode: "name", ndc: "0113-0517", drugName: "Ibuprofen", strength: "200 mg" }).label).toEqual({ drugName: "Ibuprofen", strength: "200 mg", form: "tablet" });
   });

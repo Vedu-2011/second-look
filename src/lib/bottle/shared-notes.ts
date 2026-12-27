@@ -18,7 +18,7 @@ export const bottleShelf = (bottle: string): string => `bottle-${bottle.toLowerC
 const RED: EarlierPhoto = { red: true, question: false, held: true, pills: 0 };
 const WHY = {
   red: "Another check of this bottle found a pill that doesn't match your label. This photo can't undo that, so call your pharmacy.",
-  held: "Another photo of this bottle showed something that doesn't fit your label, so we can't be sure of this pill. Show it to your pharmacist.",
+  held: "Another check of this bottle showed something that doesn't fit your label, so we can't be sure of this pill. Show it to your pharmacist.",
   running: "Another photo of this bottle was never checked to the end, so we can't be sure of this pill yet.",
   storage: "We couldn't look up your other photos of this bottle, so we can't be sure of this pill. Try again in a minute.",
 } as const;

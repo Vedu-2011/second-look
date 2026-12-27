@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { FoundRedNotice, useFoundRed } from "@/app/check/found-red";
 import { Button } from "@/components/button";
 import { ResultView } from "@/components/result-view";
 import { COLOR_CODES, SHAPE_CODES } from "@/lib/fda/codes";
@@ -18,18 +19,29 @@ export function TypeForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<CheckResult | null>(null);
+  /** The fields are those of a saved sample, so they say nothing about the bottle in front of the person. */
+  const [sample, setSample] = useState(false);
+  const red = useFoundRed();
   const resultRef = useRef<HTMLDivElement>(null);
-  const set = <K extends keyof TypedFields>(key: K, value: TypedFields[K]) => { setFields(f => ({ ...f, [key]: value })); setResult(null); };
+  const set = <K extends keyof TypedFields>(key: K, value: TypedFields[K]) => { setFields(f => ({ ...f, [key]: value })); setResult(null); setSample(false); };
   async function submit(event: React.FormEvent) {
-    event.preventDefault(); setLoading(true); setError(""); setResult(null);
+    event.preventDefault(); const bottle = red.bottle(); setLoading(true); setError(""); setResult(null);
     try {
-      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields)) });
-      setResult(await typedAnswer(response));
+      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields, sample ? undefined : { number: red.number(), red: red.counts })) });
+      const answer = await typedAnswer(response);
+      setResult(answer);
+      if (!sample && answer.verdict === "MISMATCH") red.keep({ title: "The pill you typed in doesn't match your label.", instruction: "Don't take any pills from that bottle; call your pharmacy." }, undefined, bottle);
       requestAnimationFrame(() => resultRef.current?.focus());
     } catch (error) { setError(typedProblem(error)); }
     finally { setLoading(false); }
   }
-  return <div className="space-y-10"><section aria-label="Real demo bottle prefills"><p className="text-base text-ink-soft">Try the real demo bottles with typed readings:</p><div className="mt-3 flex flex-wrap gap-2">{SCENARIOS.map(s=><Button key={s.id} variant="secondary" disabled={loading} onClick={()=>{setFields({...EMPTY_TYPED,ndc:s.label.ndc??"",form:s.label.form??"tablet",side1:s.pill.imprintSides[0]??"",side2:s.pill.imprintSides[1]??"",colors:s.pill.colors,shape:s.pill.shape});setResult(null);setError("");}}>{s.title}</Button>)}</div></section><form onSubmit={submit} className="space-y-8" aria-busy={loading}>
+  return <div className="space-y-10">
+    <FoundRedNotice red={red} besideRed={!sample && result?.verdict === "MISMATCH"} />
+    {(red.counts || red.begun) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
+      <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts.</p>
+      <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" disabled={loading} onClick={() => { red.clear(); setResult(null); setError(""); }}>Check a different bottle</Button>
+    </section>}
+    <section aria-label="Real demo bottle prefills"><p className="text-base text-ink-soft">Try the real demo bottles with typed readings:</p><div className="mt-3 flex flex-wrap gap-2">{SCENARIOS.map(s=><Button key={s.id} variant="secondary" disabled={loading} onClick={()=>{setFields({...EMPTY_TYPED,ndc:s.label.ndc??"",form:s.label.form??"tablet",side1:s.pill.imprintSides[0]??"",side2:s.pill.imprintSides[1]??"",colors:s.pill.colors,shape:s.pill.shape});setResult(null);setError("");setSample(true);}}>{s.title}</Button>)}</div></section><form onSubmit={submit} className="space-y-8" aria-busy={loading}>
     <fieldset disabled={loading} className="rounded-[var(--radius-photo)] bg-foil p-5 sm:p-7"><legend className="sr-only">Your bottle label</legend><h2 className="text-2xl font-bold">1. Your bottle label</h2>
       <div className="mt-5 flex flex-wrap gap-2"><Chip selected={fields.mode === "ndc"} onClick={() => set("mode", "ndc")}>Use the NDC</Chip><Chip selected={fields.mode === "name"} onClick={() => set("mode", "name")}>Use medicine name</Chip></div>
       <div className="mt-5">{fields.mode === "ndc" ? <Field label="NDC on the label" hint="The medicine's code, often near the bottom. Keep the dashes if printed."><input className={cn(input,"font-mono")} required value={fields.ndc} onChange={e => set("ndc", e.target.value)} placeholder="e.g. 70010-065" maxLength={20} /></Field> : <div className="grid gap-4 sm:grid-cols-2"><Field label="Medicine name"><input className={input} required value={fields.drugName} onChange={e => set("drugName", e.target.value)} placeholder="e.g. Metformin" maxLength={120} /></Field><Field label="Strength"><input className={cn(input,"font-mono")} required value={fields.strength} onChange={e => set("strength", e.target.value)} placeholder="e.g. 1,000 mg" maxLength={40} /></Field></div>}</div>

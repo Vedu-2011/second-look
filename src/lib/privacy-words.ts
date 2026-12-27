@@ -20,14 +20,14 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
   { id: "results", title: "What is kept from a photo check", points: [
     "The result is saved for 7 days, then deleted by itself. It holds the medicine name, strength, form and code read from the label, what the pills looked like, where they were in the photo, the answer and the time. It also holds how much AI text the check used and what that cost. It does not hold your photos.",
     "Notes of what each photo showed are kept for 7 days too, under random codes. They are there so a red answer that got lost on its way, or came from an earlier photo, still counts when you check again.",
-    "When you start a photo check, the page makes up a random number for the bottle. The notes are kept under that number too, so “Check my pills” and “Check one pill” know about each other. It says nothing about you.",
+    "When you start a check, the page makes up a random number for the bottle. The notes are kept under that number too, so “Check my pills”, “Check one pill” and what you type know about each other. It says nothing about you.",
     "The AI also reads the pharmacy name and directions. Those are thrown away right after.",
     "The result has its own link with a long random code. Anyone who has the link can open it, so share it only with people you trust.",
     "To finish a check, a few things are kept for a shorter time: the label reading for 1 hour after your last label photo, a check waiting for the pill's other side for 10 minutes, and the AI's readings for 15 minutes so a retry doesn't start over. A scrambled code made from your photos is kept for 15 minutes too, so a retry isn't counted twice. It can't be turned back into a photo.",
     "These are kept in a database run by Upstash.",
   ] },
   { id: "typed", title: "When you type what's on your pill", points: [
-    "What you type goes to this site's server to be compared with the records. No AI is used, and I don't save your result.",
+    "What you type goes to this site's server to be compared with the records. No AI is used, and I don't save your result. A note of what the typed pill looks like, and whether it fits your label, is kept for 7 days under the bottle's random number.",
   ] },
   { id: "records", title: "Looking up the FDA records", points: [
     "The server asks two public services of the National Library of Medicine, RxNav and DailyMed, about the medicine. They get the medicine's name, strength and form, its code, or both. If a pill looks like a different medicine, that medicine's name can go to them too. The question comes from the server, so they don't get your internet address or your photos.",

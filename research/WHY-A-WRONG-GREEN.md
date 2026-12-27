@@ -66,6 +66,7 @@ What that means in the code:
 - **Both screens, and after a reload.** One pill and a poured pile are the same bottle. The page gives the bottle a random number, and every check leaves its note under it: a red, a doubt, or only
   what the pill looked like. So a red or a doubt on one screen holds the other, also after "Start over", after the page was opened again, and while a check from before is still
   running. If the notes can't be read, nothing is called fine. The number is in the page address, because the site stores nothing in the browser. "Check a different bottle" takes it out.
+- **Typed pills too.** What somebody types on "Type what's on your pill" leaves a note like a photo does, and is held by what the photos showed.
 - **Without a print, too.** In "Check one pill", another medicine's name, or a color or shape that no version of the label's medicine has, now leaves a doubt. It did so in a pour already.
 - **The label.** Photos checked against different labels are never added up. If two label photos disagree, or an amount or a name is only partly
   read, the person is asked.
