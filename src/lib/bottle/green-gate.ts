@@ -91,7 +91,10 @@ export function namesAnother(r: PillReading, product: Product, labelName: string
  * pill was never matched, because a later clean photo may show another pill. False when there is no record to compare with.
  */
 export const speaksAgainstAll = (r: PillReading, products: readonly Product[], labelName: string | null | undefined): boolean =>
-  products.length > 0 && (Boolean(r.odd) || products.every((p) => namesAnother(r, p, labelName) || colorAgainst(r, p) || shapeAgainst(r, p)));
+  products.length > 0 && (Boolean(r.odd) || (products.some(against(r, labelName)) && !products.some((p) => !against(r, labelName)(p) && looksLike(r, p))));
+const against = (r: PillReading, labelName: string | null | undefined) => (p: Product): boolean => namesAnother(r, p, labelName) || colorAgainst(r, p) || shapeAgainst(r, p);
+/** The record has the color or the shape that was seen. One with neither on file fits everything, so it can't speak for the pill. */
+const looksLike = (r: PillReading, p: Product): boolean => fits(compareFdaColors(p, colorsOf(r))) || fits(compareShapes(shapeFromCode(p.shapeCode), normalizeShape(r.shape)));
 
 type PhotoEntry = AiPhotoReading["pills"][number];
 type Answer = AiFlags["pills"][number];

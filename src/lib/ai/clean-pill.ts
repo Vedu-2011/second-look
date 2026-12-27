@@ -12,8 +12,10 @@ function hasLittleWords(side: string): boolean {
   const words = side.split(/[\s;,]+/).map(normalizeToken).filter(Boolean);
   return words.some((w) => LITTLE.has(w)) && !words.some((w) => IMPRINT_STOPWORDS.has(w) && !LITTLE.has(w)) && side.search(WHERE) < 0 && !/\([a-z ,-]*\)/.test(side);
 }
-/** "12?" and "...12": the reader wasn't sure of it, or saw only a part. */
-export const isDoubtful = (print: string): boolean => /\?|\.\.|\u2026/.test(plainText(print));
+/** A note in brackets with one of these in it says how badly the print was seen, or that it is something else. "(logo)" doesn't. */
+const DOUBT_NOTE = /\([^)]*\b(?:not|no|maybe|perhaps|possibl[ey]|probabl[ey]|likely|unsure|uncertain|unclear|illegible|unreadable|invisible|hidden|covered|obscured|part|partly|partial|partially|cut|blurr?y|blurred|faint|fainter|worn|faded|glare|shadow|guess|white|yellow|orange|pink|red|green|blue|purple|brown|black|gr[ae]y|beige|tan|turquoise)\b/i;
+/** "12?", "...12" and "12 (unclear)": the reader wasn't sure of it, or saw only a part. */
+export const isDoubtful = (print: string): boolean => /\?|\.\.|\u2026/.test(plainText(print)) || DOUBT_NOTE.test(plainText(print));
 /** Every field we ask for, or the app itself adds. Any other one can hold anything, also a warning. */
 const ASKED: ReadonlySet<string> = new Set(["imprintSides", "imprintConfidence", "colors", "colorConfidence", "shape", "shapeConfidence", "form", "pillVisible", "multiplePills", "photoProblems", "scored", "guess",
   "center", "box", "partlyHidden", "unclear", "odd"]);

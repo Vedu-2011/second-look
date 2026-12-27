@@ -75,31 +75,45 @@ const cleanEntry = (entry: Entry): { pill: Entry; lost: boolean } => {
 };
 
 const NAME_MAX = 120, STRENGTH_MAX = 40;
+/** What a field is worth that the answer left out. */
+const LEFT_OUT = { imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0, form: "", pillVisible: true, multiplePills: false, photoProblems: [], scored: null, guess: null };
+const isSaid = (value: unknown): boolean => value !== null && value !== undefined;
 /**
  * One close-up. A badly formed answer used to be thrown away and asked again, and with it whatever it said against the pill.
  * Now what can be read of it is kept and still counts against the pill, `unclear` keeps it from ever being proof, and `odd` makes the bottle remember it.
+ * With a field only left out, nothing was said that we can't take in: then it is no proof, and no more than that.
  */
 export function parsePill(input: unknown): AiPillReading {
   const whole = pillReadingSchema.safeParse(cleanPillReading(input));
   if (whole.success) return whole.data;
   if (!isEntry(input) || !Object.keys(input).some((key) => PILL_KEYS.includes(key) || key === "guess")) throw whole.error;
+  const short = pillReadingSchema.safeParse(cleanPillReading({ ...LEFT_OUT, ...Object.fromEntries(Object.entries(input).filter(([, value]) => isSaid(value))) }));
+  if (short.success) return { ...short.data, unclear: true };
   const { fields } = readFields(input), guess = isEntry(input.guess) ? input.guess : { drugName: input.guess };
   const name = textIn(guess.drugName).texts.join(" ").slice(0, NAME_MAX), strength = textIn(guess.strength).texts.join(" ").slice(0, STRENGTH_MAX);
   return pillReadingSchema.parse({ ...fields, shape: String(fields.shape).slice(0, 30), form: line(input.form).slice(0, 20), pillVisible: input.pillVisible !== false, multiplePills: input.multiplePills === true, photoProblems: [], scored: null,
     guess: name ? { drugName: name, strength: strength || null } : null, unclear: true, odd: true });
 }
 
+/** An answer about one pill that we couldn't take in, or only the second time. It is kept like an odd one. */
+export const unreadPill = (value: AiPillReading = LEFT_OUT as unknown as AiPillReading): AiPillReading => ({ ...value, unclear: true, odd: true });
+/** The same for a list of pills: part of what was said about them is lost. */
+export const unreadList = <P>(value: { pills: P[]; lost?: true } = { pills: [] }): { pills: P[]; lost: true } => ({ ...value, lost: true });
+export const unreadPillGroup = (value: AiPillGroupReading = { pills: [], pileCount: 0, countConfidence: 0, somePillsMayBeHidden: true }): AiPillGroupReading => ({ ...value, lost: true });
+
 const MIDDLE = { x: 0.5, y: 0.5 }, EVERYWHERE = { x: 0, y: 0, width: 1, height: 1 }, GROUP_MAX = 20;
+const GROUP_KEYS = ["pills", "pileCount", "countConfidence", "somePillsMayBeHidden"];
 /** The pills in a pile, the same way. An entry without a usable place is put in the middle; a pile is never called fine, so all that matters is what was read. */
 export function parsePillGroup(input: unknown): AiPillGroupReading {
   const raw = isEntry(input) ? input : {}, whole = pillGroupReadingSchema.safeParse({ ...raw, pills: Array.isArray(raw.pills) ? raw.pills.map((p) => cleanPillReading(p)) : raw.pills });
-  if (whole.success) return whole.data;
+  const extra = !hasOnly(input, GROUP_KEYS);
+  if (whole.success) return extra ? unreadPillGroup(whole.data) : whole.data;
   const shape = pillGroupReadingSchema.shape.pills.element.shape, pills = listOf(input).filter(isEntry).map((entry) => {
     const { fields } = readFields(entry), center = shape.center.safeParse(entry.center), box = shape.box.safeParse(entry.box);
     return { ...fields, shape: String(fields.shape).slice(0, 30), form: line(entry.form).slice(0, 20), center: center.success ? center.data : MIDDLE, box: box.success ? box.data : EVERYWHERE, partlyHidden: true, photoProblems: [], unclear: true, odd: true };
   });
   const printed = (e: Entry): boolean => (e.imprintSides as string[]).length > 0;
-  return pillGroupReadingSchema.parse({ pills: [...pills.filter(printed), ...pills.filter((p) => !printed(p))].slice(0, GROUP_MAX), pileCount: Math.min(40, pills.length), countConfidence: 0, somePillsMayBeHidden: true });
+  return pillGroupReadingSchema.parse({ pills: [...pills.filter(printed), ...pills.filter((p) => !printed(p))].slice(0, GROUP_MAX), pileCount: Math.min(40, pills.length), countConfidence: 0, somePillsMayBeHidden: true, ...(extra || pills.length < listOf(input).length ? { lost: true } : {}) });
 }
 
 export function parsePhotoReading(input: unknown): AiPhotoReading {

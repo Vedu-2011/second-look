@@ -73,6 +73,9 @@ export function toPillReading(value: AiPillReading): PillReading {
   };
 }
 
+/** Part of the answer couldn't be read (src/lib/ai/salvage.ts), so what it doesn't say proves nothing. */
+const lost = z.literal(true).optional();
+
 // Bottle mode: one reading per pill visible in a pile crop (prompt pill-group-v1). Boxes are fractions of the crop.
 const fraction = z.number().min(0).max(1);
 export const pillGroupReadingSchema = z.object({
@@ -94,6 +97,7 @@ export const pillGroupReadingSchema = z.object({
   pileCount: z.number().int().min(0).max(40),
   countConfidence: confidence,
   somePillsMayBeHidden: z.boolean(),
+  lost,
 });
 export type AiPillGroupReading = z.infer<typeof pillGroupReadingSchema>;
 
@@ -102,8 +106,6 @@ export type AiPillGroupReading = z.infer<typeof pillGroupReadingSchema>;
 const photoPoint = z.number().min(0).max(2);
 /** Far more pills than one photo can hold. A longer list is cut here. */
 export const MAX_ON_PHOTO = 200;
-/** Part of the answer couldn't be read (src/lib/ai/salvage.ts), so what it doesn't say proves nothing. */
-const lost = z.literal(true).optional();
 export const photoReadingSchema = z.object({
   pills: z.array(z.object({
     x: photoPoint, y: photoPoint,

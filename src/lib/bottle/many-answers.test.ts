@@ -7,14 +7,18 @@ import { expect, it, vi } from "vitest";
 import type { DrugGroup } from "@/lib/fda/rxnav";
 import type { Product } from "@/lib/fda/types";
 import type { ReadOptions } from "@/lib/ai/client";
-import { parseFlags, parsePhotoReading, parsePill } from "@/lib/ai/salvage";
-import { toPillReading } from "@/lib/ai/schemas";
+import { readFlags, readPhoto, readPill } from "@/lib/ai/readers";
 import { secondReadImage } from "./double-read";
 import { segmentBottle, type SegmentedBottle } from "./segment";
 import { layout } from "./test-scenes";
 import type { BottleResult } from "./types";
 
 const fda = vi.hoisted(() => ({ product: null as unknown, group: null as unknown }));
+/** The AI's raw reply, before the app has taken anything of it in. */
+const ai = vi.hoisted(() => ({ reply: async (body: unknown): Promise<unknown> => body }));
+vi.mock("@anthropic-ai/sdk", () => ({ default: class { messages = { create: (body: unknown) => ai.reply(body) }; } }));
+vi.mock("@/lib/ai/turned-sheet", () => ({ turnedSheet: async (image: unknown) => image }));
+process.env.ANTHROPIC_API_KEY = "test";
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
 vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
 vi.mock("@/lib/fda/rxnav", async (original) => ({
@@ -51,16 +55,28 @@ const CLOSE: readonly [Worth, Record<string, unknown>][] = [...LOOKS, ["doubt", 
 const FLAGS: readonly [Worth, Record<string, unknown>][] = [["good", {}], ["good", { print: "93 2263" }], ["doubt", { answer: "cant_tell" }],
   ["against", { answer: "does_not_match" }], ["against", { print: "TEVA 5728" }], ["against", { answer: "cant_tell", print: "G 12" }], ["against", { answer: "No, another pill" }], ["against", { note: "this one is odd" }], ["against", { print: "2263?" }]];
 
+type Reply = { content: Record<string, unknown>[]; stop_reason?: string };
+const tool = (input: unknown): Record<string, unknown> => ({ type: "tool_use", input }), words = (text: string): Record<string, unknown> => ({ type: "text", text });
+/** A reply that goes wrong. `heard`: it did say something, so whatever comes after it the bottle can't be called fine. Null is a request that failed. */
+const BROKEN: readonly { heard: boolean; again: boolean; reply: (clean: unknown) => Reply | null }[] = [
+  { heard: false, again: true, reply: () => null }, { heard: false, again: true, reply: () => ({ content: [tool({})] }) }, { heard: false, again: true, reply: () => ({ content: [words("  ")], stop_reason: "end_turn" }) },
+  { heard: true, again: true, reply: () => ({ content: [words("One of these is TEVA 5728")], stop_reason: "end_turn" }) }, { heard: true, again: true, reply: () => ({ content: [tool({ warning: "this is lisinopril" })] }) },
+  { heard: true, again: true, reply: () => ({ content: [tool("TEVA 5728")] }) }, { heard: true, again: true, reply: () => ({ content: [tool(["TEVA 5728"])] }) },
+  { heard: true, again: true, reply: () => ({ content: [tool({ answer: "does_not_match" })] }) }, { heard: true, again: true, reply: () => ({ content: [tool({ pills: "[{\"print\":\"TEVA 5728\"}]" })] }) },
+  { heard: true, again: false, reply: (clean) => ({ content: [words("Careful, one of these is another pill"), tool(clean)] }) }, { heard: true, again: false, reply: (clean) => ({ content: [tool(clean), tool({ note: "or is it TEVA 5728" })] }) },
+  { heard: true, again: false, reply: (clean) => ({ content: [tool(clean)], stop_reason: "max_tokens" }) }, { heard: true, again: false, reply: (clean) => ({ content: [tool(clean)], stop_reason: "refusal" }) },
+];
+
 type Spot = { cx: number; cy: number };
 const SPOTS: readonly (readonly Spot[])[] = [Array.from({ length: 6 }, (_, i) => ({ cx: 160 + (i % 3) * 330, cy: 300 + Math.floor(i / 3) * 360 })),
   [{ cx: 120, cy: 130 }, { cx: 520, cy: 190 }, { cx: 910, cy: 420 }, { cx: 300, cy: 520 }, { cx: 640, cy: 700 }, { cx: 150, cy: 860 }]];
-type Scene = { image: Buffer; prepared: SegmentedBottle; whose: Map<string, number>; at: { x: number; y: number }[] };
+type Scene = { image: Buffer; prepared: SegmentedBottle; whose: Map<string, number>; larger: Set<string>; at: { x: number; y: number }[] };
 const scenes = await Promise.all(SPOTS.map(async (spots): Promise<Scene> => {
   const image = await layout(spots.map((s) => ({ ...s, rx: 60, ry: 33 })), { gradient: true }), { width = 1, height = 1 } = await sharp(image).metadata(), prepared = await segmentBottle(image);
   const nearest = (b: { x: number; y: number; width: number; height: number }): number => { const far = spots.map((s) => Math.hypot(s.cx - (b.x + b.width / 2) * width, s.cy - (b.y + b.height / 2) * height)); return far.indexOf(Math.min(...far)); };
   // The extra look gets the same close-up enlarged.
   const larger = await Promise.all(prepared.crops.map((crop) => secondReadImage(crop)));
-  return { image, prepared, whose: new Map([prepared.crops, larger].flatMap((crops) => crops.map((crop, i): [string, number] => [crop.toString("base64"), nearest(prepared.boxes[i])]))), at: spots.map((s) => ({ x: s.cx / width, y: s.cy / height })) };
+  return { image, prepared, larger: new Set(larger.map((crop) => crop.toString("base64"))), whose: new Map([prepared.crops, larger].flatMap((crops) => crops.map((crop, i): [string, number] => [crop.toString("base64"), nearest(prepared.boxes[i])]))), at: spots.map((s) => ({ x: s.cx / width, y: s.cy / height })) };
 }));
 
 const random = (seed: number) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -86,16 +102,28 @@ async function sequence(seed: number): Promise<{ greens: number; wrong: string[]
     heard.push(now);
     const note = (what: string, { worth, answer }: Said): void => { if (worth === "against") now.against = true; if (worth !== "good") told.push(`${k + 1}${"ab"[place]} ${what} ${worth} ${JSON.stringify(answer)}`); };
     const closeOf = (i: number): Said => say(CLOSE, i, calm);
+    // Every try at one question goes wrong with this chance, and the app asks at most twice.
+    const trouble = one([0, 0, 0.02, 0.1]), tries = new Map<string, number>();
+    const answerTo = (kind: "close" | "photo" | "flags", i: number): { clean: unknown; worths: Worth[] } => {
+      if (kind === "close") { const said = closeOf(i); note(`close ${i}`, said); return { clean: { ...LOOK, form: "tablet", pillVisible: true, multiplePills: false, photoProblems: [], scored: null, guess: null, ...said.answer }, worths: [said.worth] }; }
+      const said = scene.at.map((_, at) => say(kind === "photo" ? LOOKS : FLAGS, at, calm)); said.forEach((one, at) => note(`${kind} ${at}`, one));
+      return { clean: { pills: scene.at.map((at, k) => ({ ...(kind === "photo" ? LOOK : { print: "", answer: "matches" }), ...at, ...said[k].answer })) }, worths: said.map((one) => one.worth) };
+    };
+    ai.reply = async (body) => {
+      const { tools, messages } = body as { tools: { name: string }[]; messages: { content: { source?: { data: string } }[] }[] }, crop = messages[0].content[0].source!.data, i = scene.whose.get(crop);
+      const kind = i !== undefined ? "close" as const : /photo/.test(tools[0].name) ? "photo" as const : "flags" as const, into = kind === "close" ? now.close[i!] : now[kind], ask = `${kind} ${crop.length} ${i}`, attempt = (tries.get(ask) ?? 0) + 1;
+      tries.set(ask, attempt);
+      const usage = { input_tokens: 1, output_tokens: 1 }, bad = next() < trouble ? one(BROKEN) : null;
+      if (bad) { if (bad.heard) now.against = true; told.push(`${k + 1} ${ask} try ${attempt} broken ${JSON.stringify(bad.reply("CLEAN"))}`); }
+      // Never answered in a form we can read: no proof in this photo, and nothing said against a pill unless `heard`.
+      if (bad?.again) { if (attempt === 2 || scene.larger.has(crop)) into.push(...(kind === "close" ? ["doubt" as const] : scene.at.map(() => "doubt" as const))); const reply = bad.reply(null); if (!reply) throw new Error("The request failed"); return { usage, ...reply }; }
+      const { clean, worths } = answerTo(kind, i ?? 0); into.push(...worths);
+      return { usage, stop_reason: "tool_use", ...(bad ? bad.reply(clean) : { content: [tool(clean)] }) };
+    };
+    const image = (readers: { base64: string }) => ({ ...readers, mediaType: "image/png" as const });
     const dependencies = { label: LABEL, checkAnyway: true, prepared: scene.prepared,
-      readPill: async (crop: { base64: string }, given: ReadOptions) => {
-        const i = scene.whose.get(crop.base64), extra = given.maxRetries === 0;
-        if (i === undefined) throw new Error("Not a pill of this photo");
-        if (extra && next() < 0.3) { now.close[i].push("doubt"); throw new Error("The extra look failed"); }
-        const said = closeOf(i); note(`close ${i}`, said); now.close[i].push(said.worth);
-        return toPillReading(parsePill({ ...LOOK, form: "tablet", pillVisible: true, multiplePills: false, photoProblems: [], scored: null, guess: null, ...said.answer }));
-      },
-      readPhoto: async () => parsePhotoReading({ pills: scene.at.map((at, i) => { const said = say(LOOKS, i, calm); note(`photo ${i}`, said); now.photo.push(said.worth); return { ...LOOK, ...at, ...said.answer }; }) }),
-      readFlags: async () => parseFlags({ pills: scene.at.map((at, i) => { const said = say(FLAGS, i, calm); note(`flags ${i}`, said); now.flags.push(said.worth); return { ...at, print: "", answer: "matches", ...said.answer }; }) }) };
+      readPill: (crop: { base64: string }, given: ReadOptions) => readPill(image(crop), given), readPhoto: (photo: { base64: string }, given: ReadOptions) => readPhoto(image(photo), given),
+      readFlags: (photo: { base64: string }, given: ReadOptions, asked: Parameters<typeof readFlags>[2]) => readFlags(image(photo), given, asked) };
     const result: BottleResult | null = previous ? await runBottleFollowUp(previous, scene.image, async () => {}, () => {}, dependencies) : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, scene.image, async () => {}, () => {}, dependencies);
     if (!result) throw new Error("No result");
     previous = (await getBottleResult(await saveBottleResult(result)))!.result;

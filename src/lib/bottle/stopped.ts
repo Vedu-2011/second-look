@@ -36,7 +36,7 @@ export async function hearDoubts<T>(dependencies: BottleDependencies, run: (depe
   });
   const heardReaders = {
     readPill: listen(readPill, wrong),
-    readPillGroup: listen(readPillGroup, (group) => group.pills.filter((p) => wrong({ ...p, pillVisible: true } as PillReading)).length > 0),
+    readPillGroup: listen(readPillGroup, (group) => says(Boolean(group.lost)) || group.pills.filter((p) => wrong({ ...p, pillVisible: true } as PillReading)).length > 0),
     readPhoto: listen(readPhoto, (look) => says(Boolean(look.lost)) || look.pills.filter((p) => wrong({ ...p, pillVisible: true } as PillReading)).length > 0),
     readFlags: listen(readFlags, (flags) => says(Boolean(flags.lost) || flags.pills.some((f) => f.answer === "does_not_match" || Boolean(f.unclear) || foreign([f.print])))),
   };

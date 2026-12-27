@@ -86,8 +86,23 @@ export type ReadOptions = {
   cacheSystem?: boolean;
 };
 
+/** `{}`, `[]`, `""`: an answer with nothing in it. */
+const isEmpty = (value: unknown): boolean => value === null || value === undefined || (typeof value === "string" ? !value.trim() : typeof value === "object" && !Object.keys(value).length);
+/** How an answer ends when the reader said all it had to say. Cut off or refused, there may have been more. */
+const FINISHED: ReadonlySet<unknown> = new Set([undefined, null, "tool_use", "end_turn"]);
+type Said = { input: unknown; more: boolean };
+/** The first tool answer, and whether the reply said anything beside it: words, another answer, or an end that came too soon. */
+function saidIn({ content, stop_reason }: Pick<Anthropic.Message, "content" | "stop_reason">): Said {
+  const answers = content.flatMap((item) => (item.type === "tool_use" ? [item.input] : [])), words = content.some((item) => item.type === "text" && !isEmpty(item.text));
+  return { input: answers[0], more: words || answers.slice(1).some((a) => !isEmpty(a)) || (!FINISHED.has(stop_reason) && (words || answers.length > 0)) };
+}
+
 const STRUCTURED = "Use the tool and return only the structured reading.";
-/** `system` holds a reader's standing instructions. `question` is for a call with none: the photo and one question. */
+/**
+ * `system` holds a reader's standing instructions. `question` is for a call with none: the photo and one question.
+ * `unread` says what an answer is worth that we couldn't take in as a whole: it may have held a word against a pill, so it is
+ * never just dropped, not even when asking again gives a clean one (`value`). Without it such an answer is a failed one.
+ */
 export async function toolRead<T>({
   image,
   system,
@@ -95,6 +110,7 @@ export async function toolRead<T>({
   tool,
   model = visionModel(),
   validate,
+  unread,
   onUsage,
   beforeAttempt,
   maxRetries,
@@ -108,15 +124,18 @@ export async function toolRead<T>({
   tool: { name: string; description: string; input_schema: Record<string, unknown> };
   model?: string;
   validate: (input: unknown) => T;
-} & ReadOptions) {
+  unread?: (value?: T) => T | null;
+} & ReadOptions): Promise<T> {
   // A per-request timeout so one stuck read can't hang. With a deadline (bottle checks), the SDK doesn't retry on its own:
   // our two attempts each get only the time left, and none starts after the deadline. Without one: one SDK retry each.
   const client = getAnthropic(maxRetries ?? (deadline ? 0 : 1)), timeout = maxTokens > 1200 ? 90_000 : 45_000;
-  let lastError: unknown;
+  let lastError: unknown, missed: boolean = false;
+  const take = (value: T): T => (missed ? unread?.(value) ?? value : value);
   for (let attempt = 0; attempt < 2; attempt++) {
     const left = deadline === undefined ? timeout : deadline - Date.now();
     if (left < 3_000) { lastError ??= new Error("No time left for this reading."); break; }
-    await beforeAttempt?.();
+    try { await beforeAttempt?.(); }
+    catch (error) { if (!missed) throw error; lastError = error; break; }
     try {
       const response = await client.messages.create({
         model,
@@ -133,15 +152,23 @@ export async function toolRead<T>({
         }],
       }, { timeout: Math.min(timeout, left) });
       recordUsage(model, response.usage, onUsage, cacheSystem);
-      const block = response.content.find((item) => item.type === "tool_use");
-      if (!block || block.type !== "tool_use") throw new Error("Claude did not return the reading tool.");
-      return validate(block.input);
+      const { input, more } = saidIn(response);
+      // Heard before it is taken in: whatever goes wrong from here on, this answer said something.
+      const before: boolean = missed;
+      missed = before || more || !isEmpty(input);
+      if (input === undefined) throw new Error("Claude did not return the reading tool.");
+      const value = validate(input);
+      missed = before || more;
+      return take(value);
     } catch (error) {
       const stop = unavailable(error);
-      if (stop) throw stop;
+      if (stop && !missed) throw stop;
       lastError = error;
+      if (stop) break;
     }
   }
+  const kept = missed ? unread?.() : null;
+  if (kept) return kept;
   throw new Error(`The AI reading was not valid after one retry: ${lastError instanceof Error ? lastError.message : "unknown error"}`);
 }
 
