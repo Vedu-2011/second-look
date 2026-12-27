@@ -66,6 +66,7 @@ vi.mock("@/lib/result-store", () => ({
 vi.mock("@/lib/flip-store", () => ({
   getFlip: vi.fn(async () => null),
   saveFlip: async () => "11111111-1111-4111-8111-111111111111",
+  noteFlip: async (_id: string, note: unknown) => ({ notes: [note], complete: true }),
 }));
 
 const square = sharp({

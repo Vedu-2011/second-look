@@ -41,6 +41,8 @@ export type PillReading = {
   scored?: boolean;
   viewCount?: number;
   viewConflict?: string;
+  /** The answer said more than we keep of it, so it can speak against a pill but never prove one right. */
+  unclear?: true;
 };
 
 export type EngineData = {

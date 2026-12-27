@@ -44,6 +44,15 @@ export function normalizeShape(input: string | null | undefined): ShapeWord | nu
   return word ? (SYNONYMS[word] ?? (word as ShapeWord)) : null;
 }
 
+const SAID_WITH_SHAPE = new Set("shaped shape rounded slightly small large long flat biconvex convex film coated tablet pill like".split(" "));
+/** One shape and nothing else, or several words for the same long pill ("oval/capsule"). "not round" or "round or oval" says more than the one word we keep of it. */
+export function isPlainShape(input: string): boolean {
+  const text = input.toLowerCase().trim();
+  if (!text || SYNONYMS[text] || SHAPES.has(text)) return true;
+  const words = text.split(/[^a-z]+/).filter((w) => w && !SAID_WITH_SHAPE.has(w)), known = words.map((w) => SYNONYMS[w] ?? (SHAPES.has(w) ? (w as ShapeWord) : null));
+  return known.length > 0 && known.every((k): k is ShapeWord => k !== null) && (new Set(known).size === 1 || known.every((k) => LONG.has(k)));
+}
+
 export function shapeFromCode(code: string | null | undefined): ShapeWord | null {
   return code ? (shapeFor(code)?.shape ?? null) : null;
 }

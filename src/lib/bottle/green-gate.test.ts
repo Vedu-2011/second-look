@@ -94,6 +94,42 @@ describe("the bottle", () => {
   });
 });
 
+it("a short print is made of whole pieces, side by side or glued, and nothing else", () => {
+  for (const sides of [["G", "12"], ["G 12"], ["G12"], ["12", "G"], ["G/12"]]) expect(printNamesIt("G;12", sides), sides.join()).toBe(true);
+  for (const sides of [["G1", "2"], ["G", "1", "2"], ["G", "1 2 2"], ["G", "12", "2"]]) expect(printNamesIt("G;12", sides), sides.join()).toBe(false);
+  expect(printNamesIt("I2", ["I 2"])).toBe(true); expect(printNamesIt("I2", ["I", "2"])).toBe(false);
+  expect(proveOnePill({ ...match(read({ imprintSides: ["G1", "2"] })), matchedProduct: { ...PRODUCT, imprintRaw: "G;12" } }, [read({ imprintSides: [] })]).verdict).toBe("UNSURE");
+});
+
+it("one word in common is not the same medicine", () => {
+  const says = (title: string, drugName: string, strength?: string, label = "") => namesAnother(read({ imprintSides: ["12"], guess: { drugName, strength } }), { ...PRODUCT, title, imprintRaw: "G;12" } as Product, label);
+  const METFORMIN = "metformin hydrochloride 500 mg", ZESTORETIC = "hydrochlorothiazide 12.5 mg / lisinopril 20 mg";
+  for (const [title, name, strength] of [[METFORMIN, "Tramadol hydrochloride", "50 mg"], [METFORMIN, "Tramadol hydrochloride"], [METFORMIN, "Metformin hydrochloride", "1000 mg"], [METFORMIN, "Metformin 850 mg"], [METFORMIN, "Metformin ER"], [METFORMIN, "Glipizide and metformin"],
+    [ZESTORETIC, "Hydrochlorothiazide"], [ZESTORETIC, "Lisinopril", "20 mg"], [METFORMIN, "Метформин"]]) expect(says(title!, name!, strength), `${name} ${strength}`).toBe(true);
+  for (const [title, name, strength] of [[METFORMIN, "Metformin"], [METFORMIN, "metformin HCl", "500 mg"], [METFORMIN, "Metformin hydrochloride tablet", "500 mg"], [ZESTORETIC, "Lisinopril and hydrochlorothiazide", "20 mg/12.5 mg"], [ZESTORETIC, "lisinopril / hydrochlorothiazide 20-12.5 mg"]]) expect(says(title!, name!, strength), `${name} ${strength}`).toBe(false);
+  expect(says(METFORMIN, "Glucophage", undefined, "Glucophage")).toBe(false);
+});
+
+it("an answer that says more than we keep of it proves nothing", () => {
+  expect(missingFor(pill(looks(read(), read({ unclear: true }))), seen(), YES)).toContain("closeUp");
+  expect(missingFor(pill(), { ...seen(), unclear: true }, YES)).toContain("photo");
+  expect(proveOnePill(match(), [read({ unclear: true })]).verdict).toBe("UNSURE");
+});
+
+it("what one look said against a pill holds the bottle, also when that pill was never matched", () => {
+  const held = (p: BottlePill, look = seen(), answer: typeof YES = YES) => provePills([p], { flags: { pills: [answer] }, look: { pills: [look] } }, { width: 1000, height: 1000 }).proofs[0].against ?? false;
+  const wrongName = { guess: { drugName: "Tramadol", strength: "50 mg" } }, unsure = (r: PillReading): CheckResult => ({ ...match(r), verdict: "UNSURE", matchedProduct: null });
+  expect(held(pill())).toBe(false);
+  expect(held(pill(looks(read({ imprintSides: ["2263"], ...wrongName }))))).toBe(true);
+  expect(held(pill(looks(read(), read({ colors: ["blue"], colorConfidence: 0.1 }))))).toBe(true);
+  expect(held(pill(), seen({ shape: "round", shapeConfidence: 0.2 }))).toBe(true);
+  expect(held(pill(), seen(), { ...YES, print: "TEVA 5728" })).toBe(true);
+  expect(held(pill({ result: unsure(read({ imprintSides: ["93"] })), ...looks(read({ imprintSides: ["93"], ...wrongName })) }))).toBe(true);
+  // Half a print, or a blank side with a guess, says nothing against the bottle.
+  expect(held(pill({ result: unsure(read({ imprintSides: ["93"] })), ...looks(read({ imprintSides: ["93"] })) }))).toBe(false);
+  expect(held(pill({ result: unsure(read({ imprintSides: [] })), ...looks(read({ imprintSides: [], ...wrongName })) }))).toBe(false);
+});
+
 it("a piece of the print counts only when it names the medicine", () => {
   expect(printNamesIt("93;2263", ["93", "2263"])).toBe(true); expect(printNamesIt("93;2263", ["2263"])).toBe(true);
   for (const sides of [["93"], [], ["226"], ["2264"], ["93", "2264"]]) expect(printNamesIt("93;2263", sides), sides.join()).toBe(false);

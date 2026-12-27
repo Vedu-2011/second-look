@@ -7,6 +7,7 @@ import { compareImprint, tokenizeImprint } from "@/lib/match/imprint";
 import { compareShapes, normalizeShape, shapeFromCode } from "@/lib/match/shape";
 import type { CheckResult } from "@/lib/check-service";
 import type { Product } from "@/lib/fda/types";
+import { namesMedicine } from "@/lib/label-agreement";
 import { isPositive, withoutMatch } from "@/lib/no-match";
 import { COLOR_MIN_CONFIDENCE, SHAPE_MIN_CONFIDENCE, type PillReading } from "@/lib/verdict-engine";
 import { foreignPrint } from "./ai-flag";
@@ -22,48 +23,61 @@ export type BottleMissing = "pills" | "pill" | "touching" | "unnumbered" | "coun
 
 type Size = { width: number; height: number };
 type Asked = { flags: AiFlags | null; look: AiPhotoReading | null };
-export type Proof = { number: number; missing: Missing[] };
+/** `against`: a look at this pill saw something that isn't the label's medicine. It lacks proof like any other, and no later photo makes up for it. */
+export type Proof = { number: number; missing: Missing[]; against?: boolean };
 
 const isShare = (n: unknown): boolean => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 1;
 const isTexts = (list: unknown): list is string[] => Array.isArray(list) && list.every((t) => typeof t === "string");
 /** An answer with every field we compare there and in the right form. */
 const isFormed = (r: PillReading): boolean =>
   isTexts(r.imprintSides) && isTexts(r.colors) && typeof r.shape === "string" && [r.imprintConfidence, r.colorConfidence, r.shapeConfidence].every(isShare);
-/** The same, about one pill that was really seen. */
-const isWhole = (r: PillReading): boolean => isFormed(r) && r.pillVisible === true && r.multiplePills === false;
+/** The same, about one pill that was really seen, and nothing in it that we had to leave out. */
+const isWhole = (r: PillReading): boolean => isFormed(r) && r.pillVisible === true && r.multiplePills === false && !r.unclear;
 
 const colorsOf = (r: PillReading): ColorWord[] => r.colors.map(normalizeColor).filter((c): c is ColorWord => Boolean(c));
-const colorAgainst = (r: PillReading, product: Product): boolean => r.colorConfidence >= COLOR_MIN_CONFIDENCE && compareFdaColors(product, colorsOf(r)) === "different";
-const shapeAgainst = (r: PillReading, product: Product): boolean => r.shapeConfidence >= SHAPE_MIN_CONFIDENCE && compareShapes(shapeFromCode(product.shapeCode), normalizeShape(r.shape)) === "different";
+/** Another color or shape speaks against the pill however unsure the reader was. It takes a sure look to speak for it. */
+const colorAgainst = (r: PillReading, product: Product): boolean => compareFdaColors(product, colorsOf(r)) === "different";
+const shapeAgainst = (r: PillReading, product: Product): boolean => compareShapes(shapeFromCode(product.shapeCode), normalizeShape(r.shape)) === "different";
 const fits = (result: string): boolean => result !== "different" && result !== "unknown";
 const colorFits = (r: PillReading, product: Product): boolean => r.colorConfidence >= COLOR_MIN_CONFIDENCE && fits(compareFdaColors(product, colorsOf(r)));
 const shapeFits = (r: PillReading, product: Product): boolean => r.shapeConfidence >= SHAPE_MIN_CONFIDENCE && fits(compareShapes(shapeFromCode(product.shapeCode), normalizeShape(r.shape)));
+
+/** A whole print this long outweighs a name from the AI's memory. */
+const SAYS_ENOUGH = 4;
+const joined = (text: string | readonly string[]): string => tokenizeImprint(text).join("");
+/**
+ * A print of three characters or fewer is one slip away from many others, so each side must be made of whole pieces of the record:
+ * "G 12" and "G" / "12" are, "G1" / "2" isn't.
+ */
+export function shortPrintWhole(raw: string, sides: readonly string[]): boolean {
+  if (joined(raw).length >= SAYS_ENOUGH) return true;
+  const spelled = (word: string, left: readonly string[]): string[][] => !word ? [[...left]] : left.flatMap((piece, i) => (word.startsWith(piece) ? spelled(word.slice(piece.length), left.filter((_, k) => k !== i)) : []));
+  const words = [...new Set(sides.map((side) => joined([side])).filter(Boolean))];
+  const fits = ([first, ...rest]: readonly string[], left: readonly string[]): boolean => first === undefined || spelled(first, left).some((l) => fits(rest, l));
+  return fits(words, tokenizeImprint(raw));
+}
 
 /** A piece this long with a number in it says which medicine it is. "93" is a whole maker. */
 const NAMES_IT = 3;
 /** The print read is on this record as it is, and it is all of it or the piece that tells this medicine from the maker's others. */
 export function printNamesIt(raw: string, sides: readonly string[]): boolean {
   const { result, partial } = compareImprint(raw, sides, false);
-  if (result !== "exact") return false;
+  if (result !== "exact" || !shortPrintWhole(raw, sides)) return false;
   if (!partial) return true;
   const longest = Math.max(...tokenizeImprint(raw).map((t) => t.length));
   return tokenizeImprint([...sides]).some((t) => t.length >= NAMES_IT && t.length === longest && /\d/.test(t));
 }
 
-/** A whole print this long outweighs a name from the AI's memory. */
-const SAYS_ENOUGH = 4;
-const wordsOf = (text: string | null | undefined): string[] => (text ?? "").toLowerCase().match(/[a-z]{4,}/g) ?? [];
 /**
- * The reader itself took this pill for another medicine: its name shares no word with the record we matched or the label.
+ * The reader itself took this pill for another medicine: its name, strength or kind isn't the one on the record we matched or the label.
  * That name is only the AI's memory, so it can't argue with a whole print the FDA has on this record: on the saved pours
  * it did so 14 times, always about a right pill (PLIVA 324 is bethanechol; it said trazodone). With part of a print it counts,
  * and with a print of three characters or fewer too: "G 12" says less about one medicine than "PLIVA 324".
  */
 export function namesAnother(r: PillReading, product: Product, labelName: string | null | undefined): boolean {
-  const said = wordsOf(r.guess?.drugName), ours = new Set([...wordsOf(product.title), ...wordsOf(labelName)]);
-  if (!said.length || said.some((word) => ours.has(word))) return false;
+  if (!r.guess || namesMedicine(r.guess, product, labelName)) return false;
   const print = compareImprint(product.imprintRaw ?? "", isTexts(r.imprintSides) ? r.imprintSides : [], false);
-  return print.result !== "exact" || print.partial || tokenizeImprint(r.imprintSides).join("").length < SAYS_ENOUGH;
+  return print.result !== "exact" || print.partial || joined(r.imprintSides).length < SAYS_ENOUGH;
 }
 
 type PhotoEntry = AiPhotoReading["pills"][number];
@@ -85,10 +99,18 @@ export function missingFor(pill: BottlePill, look: PhotoEntry | undefined, answe
     color: !colorFits(result.pill, product),
     shape: !shapeFits(result.pill, product),
     otherLook: looks.some((r) => colorAgainst(r, product) || shapeAgainst(r, product)),
-    photo: !inPhoto,
+    photo: !inPhoto || Boolean(inPhoto.unclear),
     answer: answer?.answer !== "matches" || Boolean(answer.unclear) || foreignPrint([answer.print], own),
   };
   return (Object.keys(lacks) as Missing[]).filter((key) => lacks[key]);
+}
+
+const AGAINST_IT: ReadonlySet<Missing> = new Set(["otherPrint", "otherName", "otherLook"]);
+/** Something one look said about this pill that no later photo can unsay. A pill that isn't matched yet counts when some of its print was read. */
+function speaksAgainst({ result, heard }: BottlePill, missing: readonly Missing[], answer: Answer | undefined): boolean {
+  const product = result.matchedProduct ?? result.expected;
+  if (missing[0] === "match") return Boolean(product) && (heard?.readings ?? []).some((r) => isFormed(r) && joined(r.imprintSides) !== "" && namesAnother(r, product!, result.label.drugName));
+  return missing.some((m) => AGAINST_IT.has(m)) || (Boolean(product?.imprintRaw) && Boolean(answer) && foreignPrint([answer!.print], [product!.imprintRaw]));
 }
 
 const WHY: Record<Exclude<Missing, "match">, string> = {
@@ -108,7 +130,10 @@ const WHY: Record<Exclude<Missing, "match">, string> = {
 /** Each pill keeps its match only with full proof. The notes the proof was made from stay out of the result. */
 export function provePills(pills: readonly BottlePill[], { flags, look }: Asked, image: Size): { pills: BottlePill[]; proofs: Proof[] } {
   const boxes = pills.map((p) => p.box), inLook = placeReadings(look, boxes, image), inFlags = placeReadings(flags, boxes, image);
-  const proofs = pills.map((p, i): Proof => ({ number: p.number, missing: missingFor(p, look?.pills[inLook[i] ?? -1], flags?.pills[inFlags[i] ?? -1]) }));
+  const proofs = pills.map((p, i): Proof => {
+    const answer = flags?.pills[inFlags[i] ?? -1], missing = missingFor(p, look?.pills[inLook[i] ?? -1], answer);
+    return { number: p.number, missing, ...(speaksAgainst(p, missing, answer) ? { against: true } : {}) };
+  });
   return { proofs, pills: pills.map((pill, i) => {
     const { heard: _heard, consensus: _consensus, ...kept } = pill, [first] = proofs[i].missing; void _heard; void _consensus;
     return !first || first === "match" ? kept : { ...kept, result: withoutMatch(kept.result, WHY[first]) };
@@ -128,7 +153,7 @@ export function proveOnePill(result: CheckResult, views: readonly PillReading[])
     : views.some((r) => foreignPrint(r.imprintSides, [raw])) ? WHY.otherPrint
     : views.some((r) => namesAnother(r, product, result.label.drugName)) ? WHY.otherName
     : views.some((r) => colorAgainst(r, product) || shapeAgainst(r, product)) ? WHY.otherLook
-    : !colorFits(result.pill, product) ? WHY.color : !shapeFits(result.pill, product) ? WHY.shape : null;
+    : !shortPrintWhole(raw, result.pill.imprintSides) ? WHY.print : !colorFits(result.pill, product) ? WHY.color : !shapeFits(result.pill, product) ? WHY.shape : null;
   return why ? withoutMatch(result, why) : result;
 }
 

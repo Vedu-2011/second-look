@@ -58,6 +58,8 @@ export async function finishPhotoCheck(
   otherImage: ImageInput | null,
   send: (event: CheckEvent) => void = () => {},
   deps: PhotoCheckDependencies = {},
+  /** Weighs this answer against the other tries at the same first photo (flip-tries.ts), before anything is said about it. */
+  settle: (result: CheckResult) => Promise<CheckResult> = async (result) => result,
 ) {
   let result = proveOnePill(previous, [previous.pill]);
   if (otherImage) {
@@ -72,6 +74,7 @@ export async function finishPhotoCheck(
     result = previous.verdict === "MISMATCH" && both.verdict !== "MISMATCH" ? previous : both;
     send({ type: "step", step: 2, state: "done" });
   }
+  result = await settle(result);
   send({ type: "step", step: 3, state: "working" });
   return {
     ok: true as const,

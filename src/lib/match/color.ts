@@ -48,6 +48,13 @@ export function normalizeColor(input: string | null | undefined): ColorWord | nu
   return known.length ? known[known.length - 1] : null;
 }
 
+const SAID_WITH_COLOR = new Set("light dark pale bright deep very mottled speckled opaque translucent transparent clear medium solid".split(" "));
+/** One color and nothing else: "light orange", "pinkish brown", "off-white". "blue and white" or "not blue" says more than the one word we keep of it. */
+export function isPlainColor(input: string): boolean {
+  const words = input.toLowerCase().replace(/\boff[\s_-]?white\b/g, "cream").split(/[^a-z]+/).filter((w) => w && !SAID_WITH_COLOR.has(w) && !/ish$/.test(w));
+  return new Set(words.map((w) => SYNONYMS[w] ?? w)).size === 1 && normalizeColor(words[0]) !== null;
+}
+
 /** FDA codes ("C48325;C48331" or array) → color words. */
 export function colorsFromCodes(codes: string | readonly string[] | null | undefined): ColorWord[] {
   return splitCodes(codes)

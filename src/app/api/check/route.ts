@@ -8,6 +8,7 @@ import {
 } from "@/lib/check-input";
 import { runPhotoCheck, finishPhotoCheck } from "@/lib/photo-check";
 import { saveFlip, getFlip } from "@/lib/flip-store";
+import { startTry, type FlipTry } from "@/lib/flip-tries";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import { consumeCheckLimit, consumePreparationLimit } from "@/lib/rate-limit";
 import { BodyError, boundedJson, crossSite } from "@/lib/request-guard";
@@ -123,9 +124,12 @@ export async function POST(request: Request) {
         }
       };
       const work = async () => {
+        let attempt: FlipTry | null = null;
         try {
+          if (previous && "continuationId" in parsed.data)
+            attempt = await startTry(parsed.data.continuationId, Boolean(otherImage));
           const checked = previous
-            ? await finishPhotoCheck(previous, otherImage, send)
+            ? await finishPhotoCheck(previous, otherImage, send, {}, attempt?.settle)
             : await runPhotoCheck(
                 labelImage!,
                 pillImage!,
@@ -153,6 +157,7 @@ export async function POST(request: Request) {
             timings,
           });
         } catch (error) {
+          await attempt?.lost();
           const message =
             error instanceof AiUnavailableError
               ? "Photo reading is unavailable right now. Try a saved sample or type what's on your pill."

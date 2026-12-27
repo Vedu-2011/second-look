@@ -4,6 +4,8 @@ import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
 const confidence = z.number().min(0).max(1);
 const printSides = z.array(z.string().trim().max(SIDE_MAX)).max(SIDES_MAX);
+/** The answer said more than we keep of it (clean-pill.ts), so it is no proof that a pill is right. */
+const unclear = z.literal(true).optional();
 const nullableText = (max: number) => z.string().trim().max(max).nullable();
 
 export const labelReadingSchema = z.object({
@@ -39,6 +41,7 @@ export const pillReadingSchema = z.object({
   photoProblems: z.array(z.enum(["blur", "glare", "too far", "imprint side down"])).max(4),
   scored: z.boolean().nullable(),
   guess: z.object({ drugName: z.string().trim().min(1).max(120), strength: z.string().trim().max(40).nullable() }).nullable(),
+  unclear,
 });
 
 export type AiLabelReading = z.infer<typeof labelReadingSchema>;
@@ -103,6 +106,7 @@ export const photoReadingSchema = z.object({
     colorConfidence: confidence,
     shape: z.string().trim().max(30),
     shapeConfidence: confidence,
+    unclear,
   })).max(MAX_ON_PHOTO),
   lost,
 });
@@ -112,7 +116,7 @@ export type AiPhotoReading = z.infer<typeof photoReadingSchema>;
 export const flagsSchema = z.object({
   pills: z.array(z.object({ x: photoPoint, y: photoPoint, print: z.string().trim().max(SIDE_MAX).default(""), answer: z.enum(["does_not_match", "matches", "cant_tell"]),
     /** The answer was in words we didn't ask for, so it may have been a "does not match". */
-    unclear: z.literal(true).optional() })).max(MAX_ON_PHOTO),
+    unclear })).max(MAX_ON_PHOTO),
   lost,
 });
 export type AiFlags = z.infer<typeof flagsSchema>;

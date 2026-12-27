@@ -1,7 +1,26 @@
-import { normalizeColor } from "../match/color";
+import { isPlainColor, normalizeColor } from "../match/color";
+import { IMPRINT_STOPWORDS, normalizeToken } from "../match/imprint";
+import { isPlainShape } from "../match/shape";
 /** Words for "nothing written here", which some answers give in place of an empty print. */
 export const isNoPrint = (side: string): boolean =>
   /^(blank|none|plain|no (visible )?(imprint|markings?|text)|unreadable|illegible|unknown|n\/?a)[.!]?$/i.test(side.trim());
+/** "Something is there, but I can't read it" is not the same as nothing there. */
+const isUnread = (side: string): boolean => /^(unreadable|illegible|unknown|n\/?a)[.!]?$/i.test(side.trim());
+/** Little words we skip in a print, because a reader's note is full of them. By themselves they could be stamped on the pill ("ONE"). */
+const LITTLE = new Set(["AND", "THE", "WITH", "ON", "OF", "ONE", "OTHER"]);
+function hasLittleWords(side: string): boolean {
+  const words = side.split(/[\s;,]+/).map(normalizeToken).filter(Boolean);
+  return words.some((w) => LITTLE.has(w)) && !words.some((w) => IMPRINT_STOPWORDS.has(w) && !LITTLE.has(w)) && !/\bon (?:the )?(?:cap|body|top|bottom|left|right)\b|\([a-z ,-]*\)/.test(side);
+}
+/** Every field we ask for, or the app itself adds. Any other one can hold anything, also a warning. */
+const ASKED: ReadonlySet<string> = new Set(["imprintSides", "imprintConfidence", "colors", "colorConfidence", "shape", "shapeConfidence", "form", "pillVisible", "multiplePills", "photoProblems", "scored", "guess",
+  "center", "box", "partlyHidden", "unclear"]);
+const isGuess = (guess: unknown): boolean => guess === null || guess === undefined || (typeof guess === "object" && Object.keys(guess).every((key) => key === "drugName" || key === "strength"));
+const every = (list: unknown, ok: (text: string) => boolean): boolean => !Array.isArray(list) || list.every((t) => typeof t !== "string" || ok(plainText(t)));
+/** The answer says more than, or something else than, what we keep of it. It still counts against a pill, but never as proof for one. */
+const saysMore = (raw: Record<string, unknown>): boolean =>
+  !Object.keys(raw).every((key) => ASKED.has(key)) || !isGuess(raw.guess) || !every(raw.imprintSides, (side) => !isUnread(side) && !hasLittleWords(side))
+  || !every(raw.colors, isPlainColor) || (typeof raw.shape === "string" && !isPlainShape(plainText(raw.shape)));
 /** Longer than any real print. A long answer is kept whole up to here, because its end can be the part that speaks against the pill. */
 export const SIDE_MAX = 1000, SIDES_MAX = 50;
 /** Past these a print was read badly, so it is kept but no longer counted as a sure one. */
@@ -12,7 +31,8 @@ export const plainText = (text: string): string => text.replace(/[\uff01-\uff5e]
 export function cleanPillReading(input: unknown): unknown {
   if (!input || typeof input !== "object" || Array.isArray(input)) return input;
   const raw = input as Record<string, unknown>,
-    out = { ...raw };
+    out: Record<string, unknown> = { ...raw, ...(saysMore(raw) ? { unclear: true } : {}) };
+  if (out.unclear !== true) delete out.unclear;
   let trimmedImprint = false;
   const text = (value: unknown, max: number, onTrim: () => void) => {
     if (typeof value !== "string") return value;

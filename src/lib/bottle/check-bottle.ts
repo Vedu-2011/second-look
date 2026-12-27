@@ -129,7 +129,7 @@ async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveR
   const settled = annotatePills(withoutMakerOnlyMatches([...separate, ...regions.pills, ...piled.pills]));
   const flagged = await flagsOn(withPeerDoubt(settled, await looksAt(look)), look, segmented.image, printsOf(resolved));
   const stray = piled.stray || flagged.loose || await sawStray(look, piled.clumps, printsOf(resolved), flagged.pills);
-  const asked = await look.asked(), { pills, proofs } = provePills(flagged.pills, asked, segmented.image), spoke = against(productsIn(flagged.pills));
+  const asked = await look.asked(), { pills, proofs } = provePills(flagged.pills, asked, segmented.image), spoke = against(productsIn(flagged.pills)) || proofs.some((p) => p.against);
   const missing = missingForBottle({ ...asked, proofs, clumps: piled.clumps, stray, unresolved: 0, labelDoubt: Boolean(resolved.labelConflict), against: spoke });
   dependencies.onProof?.(proofs, missing);
   const decision = onlyOnProof(withLabelDoubt(withStrayPrint(decideBottle(pills, piled.clumps), stray), resolved.labelConflict), missing), earlier = stillHeld(null, spoke, pills.length);
@@ -520,9 +520,10 @@ async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRema
   // Pills found again keep their first-photo numbers; the list reads in number order.
   const numbering = keepNumbers(previous, { image: segmented.image, boxes: pills.map((p) => p.box) });
   const stray = piledStray || flagged.loose || await sawStray(look, clumps, printsOf(resolved), pills);
-  const spoke = against(productsIn(pills)), asked = await look.asked();
+  const spokeNow = against(productsIn(pills)), asked = await look.asked();
   const proven = provePills(pills.map((p, i) => ({ ...p, number: numbering.numbers[i] })).sort((a, b) => a.number - b.number), asked, segmented.image);
   pills = proven.pills;
+  const spoke = spokeNow || proven.proofs.some((p) => p.against);
   const missing = missingForBottle({ ...asked, proofs: proven.proofs, clumps, stray, unresolved: unresolvedRegions, labelDoubt: Boolean(resolved.labelConflict), against: spoke });
   dependencies.onProof?.(proven.proofs, missing);
   const reread = [...new Set(read)].map((i) => numbering.numbers[i]).sort((a, b) => a - b), reused = segmented.boxes.length - reread.length;

@@ -87,6 +87,25 @@ function sameInWords(words: readonly string[], medicine: Medicine, brands: reado
   return words.every((w) => known.some((k) => isShortFor(w, k))) && (wholeBrand || allNamed);
 }
 
+/** The salt a medicine is made with ("hydrochloride") says nothing about which medicine it is. */
+const SALTS: ReadonlySet<string> = new Set(("hydrochloride dihydrochloride hydrobromide sodium disodium potassium calcium magnesium sulfate succinate tartrate bitartrate maleate besylate mesylate tosylate phosphate acetate "
+  + "citrate fumarate hemifumarate hyclate nitrate mononitrate dinitrate bromide chloride pamoate gluconate lactate monohydrate dihydrate trihydrate anhydrous hydrate medoxomil axetil").split(" "));
+/** Unless the salt is the medicine itself ("potassium chloride"). */
+const withoutSalts = (words: readonly string[]): string[] => { const core = words.filter((w) => !SALTS.has(w)); return core.length ? core : [...words]; };
+/**
+ * Does a name from the reader's memory mean this medicine: every ingredient, no other word, and no other strength or kind?
+ * One word in common is not enough ("hydrochlorothiazide" is not "lisinopril / hydrochlorothiazide"). No name at all says nothing.
+ */
+export function namesMedicine(guess: { drugName?: string; strength?: string | null } | null | undefined, product: Pick<Product, "title" | "brand">, labelName: string | null | undefined): boolean {
+  const read = readFrom({ drugName: guess?.drugName, strength: guess?.strength ?? undefined }), said = withoutSalts(read.words);
+  if (!read.words.length && !read.amounts.length) return true;
+  const medicine = medicineOf(product.title ?? ""), brand = wordsOf(product.brand ?? ""), onLabel = withoutSalts(readFrom({ drugName: labelName ?? "" }).words);
+  if ((medicine.amounts.length > 0 && !sameAmounts(read, medicine)) || !sameKind(read, `${product.title} ${product.brand ?? ""} ${labelName ?? ""}`)) return false;
+  if (!read.words.length) return true;
+  const recorded = { ...medicine, ingredients: medicine.ingredients.map(withoutSalts) };
+  return sameInWords(said, recorded, [brand]) || (onLabel.length > 0 && onLabel.every((w) => said.includes(w)) && said.every((w) => onLabel.includes(w)));
+}
+
 const names = ({ ingredients }: Medicine): string => ingredients.map((words) => words.join(" ")).sort().join("|");
 /** For short names ("HCTZ", "VK"): what RxNorm says the label's own words mean, compared with the NDC's medicine. */
 function sameLookedUp({ amounts }: OnLabel, medicine: Medicine, found: DrugConcept | null): boolean {

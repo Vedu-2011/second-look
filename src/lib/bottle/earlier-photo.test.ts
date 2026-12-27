@@ -146,9 +146,10 @@ describe("what the whole-photo look saw", () => {
     expect(FINE).not.toContain(result.decision.verdict);
     expect(FINE).not.toContain((await snap(MOVED, with4(BLANK), result)).decision.verdict);
   });
-  it("a color it wasn't sure of changes nothing", async () => {
+  it("a color it wasn't sure of can't make a pill red, but no pill is fine with it either", async () => {
     const result = await snap(FIRST, with4(GOOD), undefined, { photo: with4({ ...BLUE, colorConfidence: 0.49, shapeConfidence: 0.49 }) });
-    expect(result.decision.verdict).toBe("MATCH");
+    expect(result.pills[3].result.verdict).toBe("UNSURE");
+    expect(result.decision.verdict).toBe("UNSURE");
   });
   it.each([["a blank blue one", BLUE], ["a blank white one", BLANK], ["a poor look at another print", says(0.45, "I", "2")], ["a poor look at the right print", says(0.4, "93", "2263")]])("a pill with no number: %s", async (_name, reading) => {
     const result = await snap(FIRST, with4(GOOD), undefined, { stray: { reading, x: 0.5, y: 0.93 } });
