@@ -63,7 +63,10 @@ What that means in the code:
   knows. The check also runs to its end when the phone is gone, and a reading that never got its answer is judged by the next photo in that check. A check
   that started and never finished counts as open, not as nothing. If the same photo is sent twice, neither copy is called fine
   while the other is still being read. If one of them never came to an end, the check stays open, also when the photo is read again.
-- **Both screens.** One pill and a poured pile are the same bottle. A red on one is shown on the other, and holds it.
+- **Both screens, and after a reload.** One pill and a poured pile are the same bottle. The page gives the bottle a random number, and every check leaves its note under it: a red, a doubt, or only
+  what the pill looked like. So a red or a doubt on one screen holds the other, also after "Start over", after the page was opened again, and while a check from before is still
+  running. If the notes can't be read, nothing is called fine. The number is in the page address, because the site stores nothing in the browser. "Check a different bottle" takes it out.
+- **Without a print, too.** In "Check one pill", another medicine's name, or a color or shape that no version of the label's medicine has, now leaves a doubt. It did so in a pour already.
 - **The label.** Photos checked against different labels are never added up. If two label photos disagree, or an amount or a name is only partly
   read, the person is asked.
 - **Half a print.** In a pour, one photo has to prove each pill by itself. Two photos that each show half of a print are never added up to green,
@@ -87,7 +90,8 @@ fails if a wrong pill ever comes out fine (`src/lib/bottle/many-answers.test.ts`
 
 ## What it costs, and what it can't do
 
-More right pills get "can't tell". The counts are in `research/pour-5/RESULT.md`.
+More right pills get "can't tell". The counts are in `research/pour-5/RESULT.md`. That was before a doubt held the whole bottle on both screens. One badly
+read color now means "can't tell" until the person starts with a different bottle. How often that happens to right pills is not measured (`research/POUR-6-PLAN.md`).
 
 It can't catch a wrong pill when every look makes the same mistake and reads the label's own print, color and shape on it. That is a
 reading error, not a rule error, and only a test on new photos can say how often it happens. It also can't know about a pill that is not in the photo.
