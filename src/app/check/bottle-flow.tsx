@@ -166,6 +166,8 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
     if ((!previousId && !moreOf && !label) || !pills || running.current) return;
     // One id per check; only a retry of THIS check resends it, so the server can reuse what it already read and reserved.
     const checkId = retryOf ?? crypto.randomUUID().replace(/-/g, "");
+    // The photo shown with the answer is the one that is sent, whatever was chosen in the same moment.
+    if (previousId) setAgain(pills); else setBottle(pills);
     running.current = true; lastCheck.current = { previousId, checkAnyway, checkId };
     setCoaching([]); setError(""); setFailure(undefined); if (!previousId) { setResult(undefined); setShareId(undefined); setContinuationToken(undefined); } setPhase("checking");
     try {

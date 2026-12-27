@@ -99,7 +99,8 @@ export function CheckFlow() {
   async function checkPhotos(skipFlip = false) {
     if (!photos.label || !photos.pill) return;
     openStep.current = "checking";
-    if (skipFlip) setPhotos((p) => ({ ...p, otherSide: undefined }));
+    // Exactly the photos that are sent, whatever was chosen in the same moment.
+    setPhotos(skipFlip ? { ...photos, otherSide: undefined } : photos);
     setPhase("checking");
     setError(null);
     setEarlyMessage(null);
