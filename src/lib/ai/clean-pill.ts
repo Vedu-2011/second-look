@@ -16,13 +16,24 @@ function hasLittleWords(side: string): boolean {
 export const isDoubtful = (print: string): boolean => /\?|\.\.|\u2026/.test(plainText(print));
 /** Every field we ask for, or the app itself adds. Any other one can hold anything, also a warning. */
 const ASKED: ReadonlySet<string> = new Set(["imprintSides", "imprintConfidence", "colors", "colorConfidence", "shape", "shapeConfidence", "form", "pillVisible", "multiplePills", "photoProblems", "scored", "guess",
-  "center", "box", "partlyHidden", "unclear"]);
+  "center", "box", "partlyHidden", "unclear", "odd"]);
 const isGuess = (guess: unknown): boolean => guess === null || guess === undefined || (typeof guess === "object" && Object.keys(guess).every((key) => key === "drugName" || key === "strength"));
 const every = (list: unknown, ok: (text: string) => boolean): boolean => !Array.isArray(list) || list.every((t) => typeof t !== "string" || ok(plainText(t)));
-/** The answer says more than, or something else than, what we keep of it. It still counts against a pill, but never as proof for one. */
-const saysMore = (raw: Record<string, unknown>): boolean =>
-  !Object.keys(raw).every((key) => ASKED.has(key)) || !isGuess(raw.guess) || !every(raw.imprintSides, (side) => !isUnread(side) && !isDoubtful(side) && !hasLittleWords(side))
-  || !every(raw.colors, isPlainColor) || (typeof raw.shape === "string" && !isPlainShape(plainText(raw.shape)));
+/** "I couldn't tell the shape" is no answer, and says nothing odd. */
+const NOT_SEEN = /^(unknown|unclear|unsure|uncertain|other|none|n\/?a|not (visible|clear|sure)|can('|no)?t tell)[.!]?$/i;
+/** Every way to name something you swallow whole. A "suppository" or a "patch" is another thing than the pill on the record. */
+const PILL_FORM: ReadonlySet<string> = new Set("oral film coated enteric chewable extended delayed release hard soft gelatin solid round oval tab tablet cap capsule caplet softgel gelcap geltab gel pill".split(" "));
+const isPillForm = (form: string): boolean => form.toLowerCase().split(/[^a-z]+/).every((word) => !word || PILL_FORM.has(word.replace(/s$/, "")));
+/** Fields that are never text. Text in one of them is a remark. */
+const NOT_TEXT = ["center", "box", "partlyHidden", "unclear", "odd"];
+const isText = (value: unknown, ok: (text: string) => boolean): boolean => typeof value !== "string" || !plainText(value) || NOT_SEEN.test(plainText(value)) || ok(plainText(value));
+/** It says something about the pill that we can't take in as it stands: a "heart" shape, "not white", a warning in a field of its own. */
+const saysOdd = (raw: Record<string, unknown>): boolean =>
+  !Object.keys(raw).every((key) => ASKED.has(key)) || !isGuess(raw.guess) || !every(raw.imprintSides, (side) => !hasLittleWords(side))
+  || !every(raw.colors, (color) => NOT_SEEN.test(color) || isPlainColor(color)) || !isText(raw.shape, isPlainShape) || !isText(raw.form, isPillForm) || NOT_TEXT.some((key) => typeof raw[key] === "string");
+/** The reader itself wasn't sure: "12?", "unreadable", an unknown shape. A clear photo may answer that. */
+const isUnsure = (raw: Record<string, unknown>): boolean =>
+  !every(raw.imprintSides, (side) => !isUnread(side) && !isDoubtful(side)) || !every(raw.colors, isPlainColor) || (typeof raw.shape === "string" && !isPlainShape(plainText(raw.shape)));
 /** Longer than any real print. A long answer is kept whole up to here, because its end can be the part that speaks against the pill. */
 export const SIDE_MAX = 1000, SIDES_MAX = 50;
 /** Past these a print was read badly, so it is kept but no longer counted as a sure one. */
@@ -33,8 +44,9 @@ export const plainText = (text: string): string => text.replace(/[\uff01-\uff5e]
 export function cleanPillReading(input: unknown): unknown {
   if (!input || typeof input !== "object" || Array.isArray(input)) return input;
   const raw = input as Record<string, unknown>,
-    out: Record<string, unknown> = { ...raw, ...(saysMore(raw) ? { unclear: true } : {}) };
+    out: Record<string, unknown> = { ...raw, ...(isUnsure(raw) || saysOdd(raw) ? { unclear: true } : {}), ...(saysOdd(raw) ? { odd: true } : {}) };
   if (out.unclear !== true) delete out.unclear;
+  if (out.odd !== true) delete out.odd;
   let trimmedImprint = false;
   const text = (value: unknown, max: number, onTrim: () => void) => {
     if (typeof value !== "string") return value;

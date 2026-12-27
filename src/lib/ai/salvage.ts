@@ -77,7 +77,7 @@ const cleanEntry = (entry: Entry): { pill: Entry; lost: boolean } => {
 const NAME_MAX = 120, STRENGTH_MAX = 40;
 /**
  * One close-up. A badly formed answer used to be thrown away and asked again, and with it whatever it said against the pill.
- * Now what can be read of it is kept and still counts against the pill, and `unclear` keeps it from ever being proof.
+ * Now what can be read of it is kept and still counts against the pill, `unclear` keeps it from ever being proof, and `odd` makes the bottle remember it.
  */
 export function parsePill(input: unknown): AiPillReading {
   const whole = pillReadingSchema.safeParse(cleanPillReading(input));
@@ -86,7 +86,7 @@ export function parsePill(input: unknown): AiPillReading {
   const { fields } = readFields(input), guess = isEntry(input.guess) ? input.guess : { drugName: input.guess };
   const name = textIn(guess.drugName).texts.join(" ").slice(0, NAME_MAX), strength = textIn(guess.strength).texts.join(" ").slice(0, STRENGTH_MAX);
   return pillReadingSchema.parse({ ...fields, shape: String(fields.shape).slice(0, 30), form: line(input.form).slice(0, 20), pillVisible: input.pillVisible !== false, multiplePills: input.multiplePills === true, photoProblems: [], scored: null,
-    guess: name ? { drugName: name, strength: strength || null } : null, unclear: true });
+    guess: name ? { drugName: name, strength: strength || null } : null, unclear: true, odd: true });
 }
 
 const MIDDLE = { x: 0.5, y: 0.5 }, EVERYWHERE = { x: 0, y: 0, width: 1, height: 1 }, GROUP_MAX = 20;
@@ -96,7 +96,7 @@ export function parsePillGroup(input: unknown): AiPillGroupReading {
   if (whole.success) return whole.data;
   const shape = pillGroupReadingSchema.shape.pills.element.shape, pills = listOf(input).filter(isEntry).map((entry) => {
     const { fields } = readFields(entry), center = shape.center.safeParse(entry.center), box = shape.box.safeParse(entry.box);
-    return { ...fields, shape: String(fields.shape).slice(0, 30), form: line(entry.form).slice(0, 20), center: center.success ? center.data : MIDDLE, box: box.success ? box.data : EVERYWHERE, partlyHidden: true, photoProblems: [] };
+    return { ...fields, shape: String(fields.shape).slice(0, 30), form: line(entry.form).slice(0, 20), center: center.success ? center.data : MIDDLE, box: box.success ? box.data : EVERYWHERE, partlyHidden: true, photoProblems: [], unclear: true, odd: true };
   });
   const printed = (e: Entry): boolean => (e.imprintSides as string[]).length > 0;
   return pillGroupReadingSchema.parse({ pills: [...pills.filter(printed), ...pills.filter((p) => !printed(p))].slice(0, GROUP_MAX), pileCount: Math.min(40, pills.length), countConfidence: 0, somePillsMayBeHidden: true });

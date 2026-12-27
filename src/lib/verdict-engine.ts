@@ -45,6 +45,8 @@ export type PillReading = {
   viewConflict?: string;
   /** The answer said more than we keep of it, so it can speak against a pill but never prove one right. */
   unclear?: true;
+  /** What we couldn't take in may be a word against the pill, so it counts as one. */
+  odd?: true;
 };
 
 export type EngineData = {

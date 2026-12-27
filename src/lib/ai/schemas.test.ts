@@ -13,6 +13,7 @@ describe("AI reading schemas", () => {
     expect(toLabelReading(parseLabel(answer))).not.toHaveProperty("unclear");
     expect(toLabelReading(parseLabel({ ...answer, otherLabel: "Warfarin 5 mg" })).unclear).toBe(true);
     expect(toLabelReading(parseLabel({ ...answer, confidence: { ...answer.confidence, other: 1 } })).unclear).toBe(true);
+    for (const doubt of [{ drugName: "Ibuprofen?" }, { strength: "200 mg?" }, { ndc: "0573-01.." }]) expect(toLabelReading(parseLabel({ ...answer, ...doubt })).unclear).toBe(true);
   });
 
   it("rejects invalid confidence and pill colors", () => {

@@ -120,12 +120,22 @@ describe("every answer that was heard counts, for every photo after it", () => {
     ["another medicine's name on every pill", all({ ...BLANK, ...TRAMADOL }), undefined],
     ["a faint other color on a blank pill", with4({ ...BLANK, colors: ["blue"], colorConfidence: 0.4 }), undefined],
     ["a faint other shape on a blank pill", with4({ ...BLANK, shape: "round", shapeConfidence: 0.4 }), undefined],
+    ["a shape we have no word for", with4({ ...BLANK, unclear: true, odd: true }), undefined],
+    ["a remark beside the label's own print", with4({ ...GOOD, unclear: true, odd: true }), undefined],
     ["a faint other color that only the whole photo shows", with4(BLANK), with4({ ...BLANK, colors: ["blue"], colorConfidence: 0.4 })],
   ])("%s", async (_name, close, photo) => {
     const first = await snap(FIRST, close, undefined, photo ? { photo } : {});
     expect(FINE).not.toContain(first.decision.verdict);
     const second = await snap(MOVED, all(GOOD), first), third = await snap(FIRST, all(GOOD), second);
     expect(FINE).not.toContain(second.decision.verdict); expect(FINE).not.toContain(third.decision.verdict);
+  });
+  it("a print the reader itself doubted proves nothing later, when the pill lies blank in the same place", async () => {
+    const doubted: PillReading = { ...says(0.69, "93", "2263?"), unclear: true };
+    const first = await snap(FIRST, with4(doubted)), blank = await snap(FIRST, with4(BLANK), first);
+    expect(FINE).not.toContain(first.decision.verdict); expect(FINE).not.toContain(blank.decision.verdict);
+    // It was only a doubt, so a photo that shows the whole print by itself answers it.
+    expect((await snap(FIRST, with4(GOOD), blank)).decision.verdict).toBe("MATCH");
+    expect((await snap(MOVED, all(GOOD), first)).decision.verdict).toBe("MATCH");
   });
   it("only an empty entry for a pill in the whole photo: not fine", async () => {
     expect((await snap(FIRST, all(GOOD))).decision.verdict).toBe("MATCH");

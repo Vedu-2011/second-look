@@ -19,6 +19,10 @@ describe("a close-up answer that says more than we keep", () => {
   it("keeps everything that could speak against the pill", () => {
     expect(pillReadingSchema.parse(cleanPillReading(answer({ imprintSides: ["TEVA", "ONE"], extra: 1 })))).toMatchObject({ imprintSides: ["TEVA", "ONE"], unclear: true });
   });
+  const odd = (change: Record<string, unknown>) => pillReadingSchema.parse(cleanPillReading(answer(change)));
+  it.each([{ shape: "heart" }, { shape: "not oval, more like a circle" }, { form: "suppository" }, { form: "patch" }, { warning: "looks like lisinopril" }, { unclear: "not metformin" }, { imprintSides: ["2263", "ONE"] }] as Record<string, unknown>[])("%j may be a word against the pill", (change) => { expect(odd(change)).toMatchObject({ odd: true, unclear: true }); });
+  it.each([{ imprintSides: ["2263?"] }, { imprintSides: ["93", "unreadable"] }, { shape: "unknown" }] as Record<string, unknown>[])("%j is only a doubt", (change) => { expect(odd(change).unclear).toBe(true); expect(odd(change)).not.toHaveProperty("odd"); });
+  it.each(["tablet", "Tablets", "film-coated tablet", "caplet", "softgel capsule", "", "unknown"])("a pill of the form '%s' is no surprise", (form) => { expect(odd({ form })).not.toHaveProperty("unclear"); });
   it("the same in the look at the whole photo", () => {
     const { imprintSides, imprintConfidence, colors, colorConfidence, shape, shapeConfidence } = answer(), entry = { x: 0.1, y: 0.1, imprintSides, imprintConfidence, colors, colorConfidence, shape, shapeConfidence };
     expect(parsePhotoReading({ pills: [entry] }).pills[0]).not.toHaveProperty("unclear");

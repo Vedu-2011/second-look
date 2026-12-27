@@ -85,12 +85,13 @@ export function namesAnother(r: PillReading, product: Product, labelName: string
 }
 
 /**
- * This answer fits none of these records: it names another medicine, or it saw another color or shape, however unsure it was.
+ * This answer fits none of these records: it names another medicine, it saw another color or shape, however unsure it was, or it
+ * says something we can't take in, so nobody knows that it isn't a word against the pill.
  * The one rule for every close-up and every look at the whole photo. What it hits is remembered for the bottle, also when that
  * pill was never matched, because a later clean photo may show another pill. False when there is no record to compare with.
  */
 export const speaksAgainstAll = (r: PillReading, products: readonly Product[], labelName: string | null | undefined): boolean =>
-  products.length > 0 && products.every((p) => namesAnother(r, p, labelName) || colorAgainst(r, p) || shapeAgainst(r, p));
+  products.length > 0 && (Boolean(r.odd) || products.every((p) => namesAnother(r, p, labelName) || colorAgainst(r, p) || shapeAgainst(r, p)));
 
 type PhotoEntry = AiPhotoReading["pills"][number];
 type Answer = AiFlags["pills"][number];
@@ -99,7 +100,7 @@ export function missingFor(pill: BottlePill, look: PhotoEntry | undefined, answe
   const { result, heard } = pill, product = result.matchedProduct, raw = product?.imprintRaw;
   if (!isPositive(result) || !isConfirmed(pill)) return ["match"];
   if (!product || !raw) return ["record"];
-  if (!isFormed(result.pill)) return ["closeUp"];
+  if (!isWhole(result.pill)) return ["closeUp"];
   const own = [raw], closeUps = heard?.readings ?? [], seen = look ? { ...look, pillVisible: true } as PillReading : null, inPhoto = seen && isFormed(seen) ? seen : null, looks = [...closeUps.filter(isFormed), ...(inPhoto ? [inPhoto] : [])];
   const lacks: Record<Missing, boolean> = {
     match: false, record: false,

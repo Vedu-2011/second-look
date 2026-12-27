@@ -5,14 +5,16 @@ import { readPhotoPrompt, readPhotoTool } from "@/lib/ai/prompts/read-photo";
 import { FLAG_MAX_TOKENS, flagPillsPrompt, flagPillsTool, type FlagLabel } from "@/lib/ai/prompts/flag-pills";
 import { labelReadingSchema, toLabelReading, toPillReading, type AiLabelReading, type AiFlags, type AiPhotoReading, type AiPillGroupReading } from "@/lib/ai/schemas";
 import { toolRead, type ImageInput, type ReadOptions } from "@/lib/ai/client";
+import { isDoubtful } from "./clean-pill";
 import { parseFlags, parsePhotoReading, parsePill, parsePillGroup } from "./salvage";
 import { turnedSheet } from "@/lib/ai/turned-sheet";
 
 const LABEL_FIELDS: ReadonlySet<string> = new Set(Object.keys(labelReadingSchema.shape)), SURE_FIELDS: ReadonlySet<string> = new Set(Object.keys(labelReadingSchema.shape.confidence.shape));
-/** An answer with something in it that we didn't ask for ("otherLabel") may say something about this label that we would drop. */
+/** An answer with something in it that we didn't ask for ("otherLabel") may say something about this label that we would drop. "Metformin?" is a doubt too. */
 export function parseLabel(input: unknown): AiLabelReading {
   const { unclear: _own, ...read } = labelReadingSchema.parse(input), raw = input as { confidence: object }; void _own;
-  const more = Object.keys(raw).some((k) => !LABEL_FIELDS.has(k)) || Object.keys(raw).includes("unclear") || Object.keys(raw.confidence).some((k) => !SURE_FIELDS.has(k));
+  const more = Object.keys(raw).some((k) => !LABEL_FIELDS.has(k)) || Object.keys(raw).includes("unclear") || Object.keys(raw.confidence).some((k) => !SURE_FIELDS.has(k))
+    || [read.drugName, read.strength, read.dosageForm, read.ndc].some((text) => text !== null && isDoubtful(text));
   return more ? { ...read, unclear: true } : read;
 }
 

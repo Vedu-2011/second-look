@@ -56,6 +56,8 @@ export function mergePillViews(views: readonly PillReading[]): PillReading {
           : undefined,
     photoProblems: [...new Set(views.flatMap((v) => v.photoProblems ?? []))],
     guess: textViews.find((v) => v.guess)?.guess ?? null,
+    ...(views.some((v) => v.unclear) ? { unclear: true as const } : {}),
+    ...(views.some((v) => v.odd) ? { odd: true as const } : {}),
   };
 }
 export function flipReason(

@@ -14,7 +14,7 @@ export async function secondReadImage(crop: Buffer) {
 export function agreeReadings(first: PillReading, second: PillReading): { reading: PillReading; evidence: NonNullable<BottlePill['doubleRead']> } {
   const a = compareImprint(first.imprintSides, second.imprintSides, false), b = compareImprint(second.imprintSides, first.imprintSides, false);
   const colors = (p: PillReading) => p.colors.map(normalizeColor).filter((c): c is NonNullable<typeof c> => !!c);
-  const agrees = borderline(first) && second.imprintConfidence >= .5 && second.pillVisible !== false && !second.multiplePills && !first.viewConflict && !second.viewConflict && a.result === 'exact' && !a.partial && b.result === 'exact' && !b.partial && compareColors(colors(first), colors(second)) !== 'different' && compareShapes(normalizeShape(first.shape), normalizeShape(second.shape)) !== 'different';
+  const agrees = borderline(first) && second.imprintConfidence >= .5 && second.pillVisible !== false && !second.multiplePills && !first.viewConflict && !second.viewConflict && !first.unclear && !second.unclear && a.result === 'exact' && !a.partial && b.result === 'exact' && !b.partial && compareColors(colors(first), colors(second)) !== 'different' && compareShapes(normalizeShape(first.shape), normalizeShape(second.shape)) !== 'different';
   return { reading: { ...first, imprintConfidence: agrees ? .7 : Math.min(first.imprintConfidence, .69), colorConfidence: Math.min(first.colorConfidence, second.colorConfidence), shapeConfidence: Math.min(first.shapeConfidence, second.shapeConfidence) }, evidence: { agreed: agrees, firstConfidence: first.imprintConfidence, secondConfidence: second.imprintConfidence, firstImprint: first.imprintSides, secondImprint: second.imprintSides } };
 }
 

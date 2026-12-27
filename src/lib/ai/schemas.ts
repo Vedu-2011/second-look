@@ -6,6 +6,8 @@ const confidence = z.number().min(0).max(1);
 const printSides = z.array(z.string().trim().max(SIDE_MAX)).max(SIDES_MAX);
 /** The answer said more than we keep of it (clean-pill.ts), so it is no proof that a pill is right. */
 const unclear = z.literal(true).optional();
+/** It said something we can't take in, and that may be a word against the pill. It is remembered like one. */
+const odd = z.literal(true).optional();
 const nullableText = (max: number) => z.string().trim().max(max).nullable();
 
 export const labelReadingSchema = z.object({
@@ -43,6 +45,7 @@ export const pillReadingSchema = z.object({
   scored: z.boolean().nullable(),
   guess: z.object({ drugName: z.string().trim().min(1).max(120), strength: z.string().trim().max(40).nullable() }).nullable(),
   unclear,
+  odd,
 });
 
 export type AiLabelReading = z.infer<typeof labelReadingSchema>;
@@ -85,6 +88,8 @@ export const pillGroupReadingSchema = z.object({
     form: z.string().trim().max(20),
     partlyHidden: z.boolean(),
     photoProblems: z.array(z.enum(["blur", "glare", "too far", "imprint side down"])).max(4),
+    unclear,
+    odd,
   })).max(20),
   pileCount: z.number().int().min(0).max(40),
   countConfidence: confidence,
@@ -109,6 +114,7 @@ export const photoReadingSchema = z.object({
     shape: z.string().trim().max(30),
     shapeConfidence: confidence,
     unclear,
+    odd,
   })).max(MAX_ON_PHOTO),
   lost,
 });

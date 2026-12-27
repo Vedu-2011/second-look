@@ -2,6 +2,7 @@ import { captureCoaching } from "./coaching";
 import { askForFlags, FLAG_READ_UNITS, flagLabel, printsHere, stillSoftened, withFlags, type FlagReader } from "./ai-flag";
 import { agreeReadings, borderline, expectedFragment, MAX_EXTRA_READS, nearMissSide, secondReadImage, spacedImprint } from "./double-read";
 import { mergePillViews } from "@/lib/pill-views";
+import { isPositive } from "@/lib/no-match";
 import { normalizeToken } from "@/lib/match/imprint";
 import { AiUnavailableError, DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
@@ -247,6 +248,11 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
     let result = kept && !reading ? { ...kept.result, verdict: "UNSURE" as const, matchedProduct: null, identifiedAs: null,
       reasons: ["Earlier photo only. Position cannot confirm the pill in this photo; a new green result requires reading it again."] }
       : await checkBottlePill(label, combined ?? unreadablePill(), resolved);
+    // What was no proof in the earlier photo is none now: then this photo has to prove the pill by itself.
+    if (reading && before?.result.pill.unclear && isPositive(result)) result = await checkBottlePill(label, reading, resolved);
+    // One doubtful look among the close-ups is remembered with the pill, whichever of them its print came from.
+    const doubts = heard.get(i)?.readings ?? [];
+    if (doubts.some((r) => r.unclear)) result = { ...result, pill: { ...result.pill, unclear: true, ...(doubts.some((r) => r.odd) ? { odd: true as const } : {}) } };
     // A reverse view cannot erase an already confident mismatch (including an unreadable/conflicting reverse).
     if (before?.result.verdict === "MISMATCH" && result.verdict !== "MISMATCH") result = { ...result, verdict: "MISMATCH", identifiedAs: null, reasons: [before.aiFlag ? FLAG_STANDS : "The first view already showed an imprint that does not match your label. That mismatch still stands.", ...result.reasons] };
     const pill: BottlePill = { number: i + 1, box, result, ...(heard.has(i) ? { heard: heard.get(i)! } : {}), ...(before?.aiFlag && result.verdict === "MISMATCH" && !result.identifiedAs ? { aiFlag: true as const } : {}), features: segmented.features[i], ...(segmented.outlines?.[i] ? { outline: segmented.outlines[i] } : {}), ...(reading && followUp ? { reread: true } : {}), ...(kept && !reading ? { carried: true, previousVerdict: kept.previousVerdict ?? kept.result.verdict } : {}) };
