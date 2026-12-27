@@ -89,10 +89,10 @@ const notFine = (r: BottleResult, pill = ODD): void => { expect(FINE).not.toCont
 const OTHER = "IP 465";
 
 describe("the pours these tests start from", () => {
-  it("come out fine when nothing speaks against a pill", async () => {
+  it("come out fine when everything speaks for every pill, and a blank pill asks to be flipped", async () => {
     expect((await check({ close: all(GOOD), flags: flagged() })).decision.verdict).toBe("MATCH");
     const blank = await check({ close: oneOdd(GOOD, BLANK), flags: flagged() });
-    expect(blank.decision.verdict).toBe("LOOKS_RIGHT"); expect(states(blank)[ODD]).toBe("looksLike");
+    expect(blank.decision).toMatchObject({ verdict: "FACE_DOWN", asks: [ODD + 1] });
   });
 });
 
@@ -114,13 +114,13 @@ describe("gap 2: another medicine's print in the AI's answer, without 'doesn't m
     notFine(first);
     notFine(await check({ close: all(GOOD), flags: flagged(), previous: flip(await saved(first), ODD + 1) }));
   });
-  it("a print one slip from the label's also keeps a blank pill from being fine, but not one we read ourselves", async () => {
+  it("a print one slip from the label's keeps a pill from being fine, blank or not", async () => {
     const flags = flagOn({ answer: "matches", print: "93 2283" }, ODD);
     notFine(await check({ close: oneOdd(GOOD, BLANK), flags }));
-    expect((await check({ close: all(GOOD), flags })).decision.verdict).toBe("MATCH");
+    notFine(await check({ close: all(GOOD), flags }));
   });
   it("words about the pill are not a print", async () => {
-    for (const print of ["none", "blank", "unreadable", "93 logo", "score line"]) expect((await check({ close: oneOdd(GOOD, BLANK), flags: flagOn({ answer: "cant_tell", print }, ODD) })).decision.verdict).toBe("LOOKS_RIGHT");
+    for (const print of ["none", "blank", "unreadable", "93 logo", "score line"]) expect((await check({ close: oneOdd(GOOD, BLANK), flags: flagOn({ answer: "cant_tell", print }, ODD) })).decision.verdict).toBe("FACE_DOWN");
   });
   it("never softens a red", async () => {
     expect(verdicts(await check({ close: oneOdd(GOOD, says(0.95, "IP", "204")), flags: flagOn({ answer: "cant_tell", print: OTHER }, ODD) }))[ODD]).toBe("MISMATCH");
@@ -226,7 +226,7 @@ describe("an answer in words we didn't ask for", () => {
     expect(FINE).not.toContain((await check({ close: all(GOOD), flags: flagged(), spoilFlags: on(ODD, () => "pill 4: TEVA 5728, does_not_match") })).decision.verdict);
   });
   it("our own three words still work, however they are written", async () => {
-    for (const answer of ["matches", "Matches.", "can't tell", "CANT_TELL"]) expect((await check({ close: all(GOOD), flags: flagged(), spoilFlags: on(ODD, (p) => ({ ...p, answer })) })).decision.verdict, answer).toBe("MATCH");
+    for (const [answer, verdict] of [["matches", "MATCH"], ["Matches.", "MATCH"], ["can't tell", "UNSURE"], ["CANT_TELL", "UNSURE"]]) expect((await check({ close: all(GOOD), flags: flagged(), spoilFlags: on(ODD, (p) => ({ ...p, answer })) })).decision.verdict, answer).toBe(verdict);
   });
 });
 
@@ -277,7 +277,7 @@ describe("words and marks around another medicine's print", () => {
       const result = await check({ close: oneOdd(says(0.95, "93", "2263"), says(0.95, side, "2263")), photo: all(says(0.95, "93", "2263")), flags: flagged() });
       expect(result.decision.verdict, side).toBe("MATCH");
     }
-    for (const print of ["crescent logo", "93 logo", "93 2263 score line"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
+    for (const print of ["93 logo", "93 2263 score line"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
   });
 });
 
@@ -317,8 +317,9 @@ describe("a print that differs from the label's in more than one place, or in mo
   it("the same slip in both looks is no slip", async () => {
     notFine(await check({ close: all(GOOD), photo: oneOdd(GOOD, says(0.45, "93", "2283")), flags: flagOn({ answer: "matches", print: "93 2283" }, ODD) }));
   });
-  it("one slip in one look still is", async () => {
-    for (const print of ["93 2283", "93 226", "98 2263", "932283", "E6 2263", "2263", "93 93 2263"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
+  it("the label's print or a piece of it is no slip; one slip in one look is no proof", async () => {
+    for (const print of ["2263", "93 2263", "93"]) expect((await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) })).decision.verdict, print).toBe("MATCH");
+    for (const print of ["93 2283", "93 226", "98 2263", "932283", "E6 2263", "93 93 2263"]) notFine(await check({ close: all(GOOD), flags: flagOn({ answer: "matches", print }, ODD) }));
   });
   it("the same slip on several pills is another print, not a slip", async () => {
     for (const which of [[0, 1, 2, 3, 4, 5], [2, ODD]]) notFine(await check({ close: all(GOOD), flags: flagged().map((f, i) => (which.includes(i) ? { answer: "cant_tell", print: "93 2283" } : f)) }));

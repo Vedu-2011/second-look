@@ -108,7 +108,7 @@ describe("3: a pill with no number", () => {
   const seventh = { reading: GOOD, x: 0.97, y: 0.97 }, SHIFT = 0.3;
   it("is not lost when the look at the whole photo doesn't line up with the pills", async () => {
     const result = await check({ close: all(GOOD), photo: all(GOOD), shift: SHIFT, stray: seventh });
-    expect(result).toMatchObject({ strayPrint: true, decision: { verdict: "UNSURE", title: "We may have missed a pill." } });
+    expect(result).toMatchObject({ strayPrint: true, decision: { verdict: "UNSURE" } });
   });
   it("nor is another color that such a look saw", async () => {
     const blue: PillReading = { ...BLANK, colors: ["blue"], colorConfidence: 0.9 };

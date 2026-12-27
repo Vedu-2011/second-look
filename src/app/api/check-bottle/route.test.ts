@@ -1,27 +1,31 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { scene } from "@/lib/bottle/test-scenes";
+import { agrees, sees } from "@/lib/bottle/test-witness";
 import { BOTTLE_BODY_BYTES } from "@/lib/bottle/upload";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
 vi.mock("next/server", () => ({ connection: async () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
 vi.mock("@/lib/rate-limit", async (original) => ({ ...(await original<typeof import("@/lib/rate-limit")>()), consumePreparationLimit: vi.fn(async () => ({ allowed: true, count: 1 })), consumeCheckLimit: vi.fn(async () => ({ allowed: true, count: 1 })) }));
-vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(async () => ({ pills: [] })) }));
+vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(), readFlags: vi.fn() }));
 vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})), runResolvedCheck: vi.fn() }));
 
 const { POST } = await import("./route");
-const { readLabel, readPill, readPillGroup } = await import("@/lib/ai/readers");
+const { readLabel, readPill, readPillGroup, readPhoto, readFlags } = await import("@/lib/ai/readers");
 const { resolveLabelData, runResolvedCheck } = await import("@/lib/check-service");
 const { consumeCheckLimit } = await import("@/lib/rate-limit");
 const { getBottleResult } = await import("@/lib/result-store");
 const { clearReadCacheForTests } = await import("@/lib/ai/read-cache");
 const { clearPaidForTests } = await import("@/lib/rate-limit");
-const source = SAMPLE_RESULTS[0].result;
+const sample = SAMPLE_RESULTS[0].result;
+/** The saved sample, with the two fields every real close-up answer has. */
+const source = { ...sample, pill: { ...sample.pill, pillVisible: true, multiplePills: false } };
 let active = 0, peak = 0;
 beforeEach(() => {
   vi.clearAllMocks(); active = 0; peak = 0; clearReadCacheForTests(); clearPaidForTests();
   vi.mocked(consumeCheckLimit).mockResolvedValue({ allowed: true, count: 1 });
+  vi.mocked(readPhoto).mockImplementation(sees(source.pill)); vi.mocked(readFlags).mockImplementation(agrees);
   vi.mocked(readLabel).mockResolvedValue(source.label);
   vi.mocked(readPill).mockImplementation(async (_image, options) => {
     active++; peak = Math.max(active, peak);
@@ -65,7 +69,7 @@ describe("POST /api/check-bottle", () => {
   it.each([0,25])("rejects %i detected pills before pill AI", async (n) => {
     const output = await events(await POST(await request(n))); expect(output.at(-1).type).toBe("retake"); expect(readPill).not.toHaveBeenCalled();
   });
-  it("reads a touching pair with ONE pile read, counts it as five reads, and is never solid green", async () => {
+  it("reads a touching pair with ONE pile read, counts it as five reads, and is never called fine", async () => {
     const entry = (x: number) => ({ center: { x, y: 0.5 }, box: { x: x - 0.12, y: 0.35, width: 0.24, height: 0.3 }, imprintSides: source.pill.imprintSides, imprintConfidence: 0.9, colors: source.pill.colors as never, colorConfidence: 0.9, shape: source.pill.shape, shapeConfidence: 0.9, form: "tablet", partlyHidden: false, photoProblems: [] });
     vi.mocked(readPillGroup).mockResolvedValueOnce({ pills: [entry(0.38), entry(0.62)], pileCount: 2, countConfidence: 0.9, somePillsMayBeHidden: false });
     const terminal = (await events(await POST(await request(9, true)))).at(-1);
@@ -73,8 +77,7 @@ describe("POST /api/check-bottle", () => {
     expect(terminal.result.pills).toHaveLength(9);
     expect(terminal.result.pills.slice(7).every((p: { fromPile?: boolean }) => p.fromPile)).toBe(true);
     expect(terminal.result.clumps).toEqual([expect.objectContaining({ kind: "touching", pile: { read: 2, count: 2, countConfidence: 0.9, mayBeHidden: false } })]);
-    expect(terminal.result.decision).toMatchObject({ verdict: "LOOKS_RIGHT", title: "The 9 pills we read match your label." });
-    expect(terminal.result.decision.instruction).toContain("We read 2 in the pile; a pill hidden under another can't be seen.");
+    expect(terminal.result.decision).toMatchObject({ verdict: "UNSURE" });
     // 7 pill reads + 5 for the pile + 5 for each whole-photo question = 22 → 5 check units, reserved before reading.
     expect(vi.mocked(consumeCheckLimit).mock.calls.at(-1)?.[1]).toBe(4);
     expect((await getBottleResult(terminal.shareId))?.result.clumps?.[0].pile).toEqual({ read: 2, count: 2, countConfidence: 0.9, mayBeHidden: false });
@@ -175,6 +178,7 @@ describe("POST /api/check-bottle", () => {
 });
 
 it('charges all five independent retries and never starts a sixth', async () => {
+  vi.mocked(readPhoto).mockResolvedValue({ pills: [] }); // A clear look at the whole photo would settle these without a retry.
   vi.mocked(readPill).mockResolvedValue({ ...source.pill, imprintConfidence: .6 });
   const out = await events(await POST(await request(10)));
   const r = out.at(-1).result;
@@ -184,6 +188,7 @@ it('charges all five independent retries and never starts a sixth', async () => 
   expect(r.pills.filter((p: { doubleRead?: { agreed: boolean } }) => p.doubleRead?.agreed)).toHaveLength(5);
 });
 it('extra-read quota denial starts no secondary readers and emits no success', async () => {
+  vi.mocked(readPhoto).mockResolvedValue({ pills: [] }); // A clear look at the whole photo would settle these without a retry.
   vi.mocked(readPill).mockResolvedValue({ ...source.pill, imprintConfidence: .6 });
   vi.mocked(consumeCheckLimit).mockResolvedValueOnce({ allowed:true,count:1 }).mockResolvedValueOnce({ allowed:true,count:2 }).mockResolvedValue({ allowed:false,count:30,message:'No extra quota' });
   const out=await events(await POST(await request(10)));
@@ -212,6 +217,7 @@ describe("one letter off the label's imprint", () => {
     });
   }
   beforeEach(() => {
+    vi.mocked(readPhoto).mockResolvedValue({ pills: [] }); // The close-ups are what is tested here.
     vi.mocked(runResolvedCheck).mockImplementation(async (label: LabelReading, pill: PillReading) => {
       const text = pill.imprintSides.join("").replace(/[^A-Z0-9]/gi, "").toUpperCase();
       const verdict = pill.imprintConfidence < 0.7 ? "UNSURE" : text === "IB200" ? "MATCH" : "MISMATCH";
@@ -285,7 +291,8 @@ describe("one letter off the label's imprint", () => {
     vi.mocked(readPillGroup).mockResolvedValueOnce({ pills: [entry(0.38, "IB 200"), entry(0.62, "TB 200")], pileCount: 2, countConfidence: 0.9, somePillsMayBeHidden: false });
     const terminal = await run(9, true);
     const pile = terminal.result.pills.filter((p: { fromPile?: boolean }) => p.fromPile);
-    expect(pile.map((p: { result: { verdict: string } }) => p.result.verdict).sort()).toEqual(["MATCH", "UNSURE"]);
+    expect(pile.map((p: { result: { verdict: string } }) => p.result.verdict)).toEqual(["UNSURE", "UNSURE"]); // Nobody saw a pill of a pile by itself.
+    expect(pile.filter((p: { result: { reasons: string[] } }) => p.result.reasons[0] === MIGHT)).toHaveLength(1);
     expect(secondReads()).toBe(1);
     expect(terminal.result.decision.verdict).not.toBe("MISMATCH");
   });

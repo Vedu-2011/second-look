@@ -40,14 +40,14 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
 export type BottleNote = { id: string; pile: string; after: string[]; open: EarlierPhoto | null };
 /**
  * What the bottle's OTHER photos left open, for a new photo of `pile`. A photo that a later one already takes in, or
- * that is in `seen` (this photo carries it, or it is shown beside it), says nothing more. For photos of other pills,
- * how many pills were read there doesn't matter here, and good pills here can't settle a question about those.
+ * that is in `seen` (this photo carries it), says nothing more. For photos of other pills, how many pills were read there
+ * doesn't matter here, and good pills here can't settle a question about those, not even when that photo is shown beside this one.
  */
 export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: readonly string[]): EarlierPhoto[] {
-  const done = new Set([...seen, ...notes.flatMap((n) => n.after)]);
+  const later = new Set(notes.flatMap((n) => n.after)), carried = new Set(seen);
   return notes.flatMap(({ id, pile: from, open }) => {
-    if (!open || done.has(id)) return [];
-    if (from === pile) return [open];
+    if (!open || later.has(id)) return [];
+    if (from === pile) return carried.has(id) ? [] : [open];
     return open.red || open.question || open.held ? [{ red: open.red, question: false, held: true as const, pills: 0 }] : [];
   });
 }

@@ -7,7 +7,7 @@ import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { layout, type ScenePill } from "./test-scenes";
-import { agrees, sees } from "./test-witness";
+import { agrees, inPhoto, sees } from "./test-witness";
 
 vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
 vi.mock("@/lib/fda/rxnav", async (original) => {
@@ -123,13 +123,13 @@ describe("fresh review regressions", () => {
     readings[FACE_DOWN] = { ...(recorded.g12 as PillReading), imprintSides: [], imprintConfidence: 0 };
     const first = await check(await spread({ 4: { color: FACE_DOWN } }));
     reads.mockClear();
-    // Pill 2 replaced by an indistinguishable silhouette, but its actual imprint differs, in the close-up and in the extra look at it.
-    const replaced = structuredClone(recorded.amoxicillin93 as PillReading), normal = reads.getMockImplementation()!;
-    reads.mockImplementationOnce(async () => structuredClone(recorded.g12 as PillReading)).mockImplementationOnce(async () => replaced);
-    for (let pill = 3; pill <= 10; pill++) reads.mockImplementationOnce(normal);
-    reads.mockImplementationOnce(async () => replaced);
-    const second = await runBottleFollowUp(first, await spread(), async () => {}, () => {}, deps());
-    expect(reads).toHaveBeenCalledTimes(11); // Ten pills, and one more look at the 93: one maker's print is close to it.
+    // Pill 2 replaced by one nobody could tell apart by eye, but with another print, in the close-up and in the extra looks at it.
+    // (Its color is one step off in blue, so the stand-in reader knows it whatever order the pills are read in.)
+    const TWIN = "#f2f0e9", replaced = structuredClone(recorded.amoxicillin93 as PillReading);
+    readings[TWIN] = replaced;
+    const second = await runBottleFollowUp(first, await spread({ 2: { color: TWIN } }), async () => {}, () => {}, { ...deps(),
+      readPhoto: async (image) => { const { pills } = await readPhoto(image); return { pills: pills.map((p, i) => (i === 1 ? inPhoto(replaced, p) : p)) }; } });
+    expect(reads).toHaveBeenCalledTimes(10); // Ten pills: the look at the whole photo reads the same 93, so no extra close-up is needed.
     expect(second!.decision.verdict).toBe("MISMATCH");
     expect(second!.pills[1].result.verdict).toBe("MISMATCH");
   });

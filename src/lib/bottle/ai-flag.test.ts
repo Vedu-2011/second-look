@@ -150,9 +150,9 @@ describe("what the AI's answer can never do", () => {
   it("'matches' leaves a red pill red when its print is nothing like the label's", async () => {
     expect(verdicts(await check({ close: oneOdd(GOOD, says(0.95, "IP", "204")), flags: flagged() }))[ODD]).toBe("MISMATCH");
   });
-  it("a failed or empty answer changes nothing", async () => {
+  it("a failed or empty answer is no proof: nothing is red, and nothing is fine", async () => {
     const failed = await check({ close: all(GOOD), flags: new Error("down") }), empty = await check({ close: all(GOOD), flags: [] });
-    for (const r of [failed, empty]) { expect(verdicts(r)).toEqual(Array(PILLS).fill("MATCH")); expect(r.decision.verdict).toBe("MATCH"); }
+    for (const r of [failed, empty]) { expect(verdicts(r)).toEqual(Array(PILLS).fill("UNSURE")); expect(r.decision.verdict).toBe("UNSURE"); }
   });
   it("a flag on something that has no number keeps the bottle from being called fine", async () => {
     const result = await check({ close: all(GOOD), flags: flagged(), extra: [{ x: 0.97, y: 0.97, print: "", answer: "does_not_match" }] });

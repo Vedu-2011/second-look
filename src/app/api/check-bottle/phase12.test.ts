@@ -3,6 +3,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { scene } from "@/lib/bottle/test-scenes";
+import { agrees, sees } from "@/lib/bottle/test-witness";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import { openElsewhere, withOtherPhotos } from "@/lib/bottle/earlier-photo";
 
@@ -12,19 +13,21 @@ vi.mock("@/lib/rate-limit", async (original) => {
   const real = await original<typeof import("@/lib/rate-limit")>();
   return { ...real, consumePreparationLimit: vi.fn(async () => ({ allowed: true, count: 1 })) };
 });
-vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(async () => ({ pills: [] })) }));
+vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(), readFlags: vi.fn() }));
 vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})), runResolvedCheck: vi.fn() }));
 
 const { POST } = await import("./route");
 const { POST: READ } = await import("../read-label/route");
-const { readLabel, readPill } = await import("@/lib/ai/readers");
+const { readLabel, readPill, readPhoto, readFlags } = await import("@/lib/ai/readers");
 const { resolveLabelData, runResolvedCheck } = await import("@/lib/check-service");
 const { AiUnavailableError } = await import("@/lib/ai/client");
 const { clearNotesForTests, clearPaidForTests, clearRateLimitForTests, hourlyUsedForTests } = await import("@/lib/rate-limit");
 const { clearReadCacheForTests } = await import("@/lib/ai/read-cache");
 const { clearBottleNotesForTests, clearLabelSessionsForTests } = await import("@/lib/result-store");
 const { LABEL_UPLOAD_BYTES: LABEL_LIMIT } = await import("@/lib/bottle/upload");
-const source = SAMPLE_RESULTS[0].result;
+const sample = SAMPLE_RESULTS[0].result;
+/** The saved sample, with the two fields every real close-up answer has. */
+const source = { ...sample, pill: { ...sample.pill, pillVisible: true, multiplePills: false } };
 const labelPhoto = await scene(1), sidePhoto = await scene(2), bottle = await scene(9), more = await scene(6);
 const FRONT: LabelReading = { drugName: "Metformin HCl", strength: "1,000 mg", ndc: null, isPrescriptionLabel: true, confidence: { drugName: 0.9, strength: 0.9, ndc: 0, form: 0.8 } };
 const SIDE: LabelReading = { drugName: "Metformin", strength: "", ndc: "70010-065", isPrescriptionLabel: false, confidence: { drugName: 0.7, strength: 0, ndc: 0.9, form: 0 } };
@@ -44,6 +47,7 @@ let seenLabels: LabelReading[] = [];
 
 beforeEach(() => {
   vi.clearAllMocks(); clearReadCacheForTests(); clearPaidForTests(); clearRateLimitForTests(); clearNotesForTests(); clearLabelSessionsForTests(); clearBottleNotesForTests(); seenLabels = [];
+  vi.mocked(readPhoto).mockImplementation(sees(source.pill)); vi.mocked(readFlags).mockImplementation(agrees);
   vi.mocked(readLabel).mockResolvedValue(FRONT);
   vi.mocked(readPill).mockResolvedValue(source.pill);
   vi.mocked(runResolvedCheck).mockImplementation(async (l: LabelReading, p: PillReading) => { seenLabels.push(l); return { ...structuredClone(source), label: l, pill: p, verdict: "MATCH" as const }; });
@@ -188,7 +192,7 @@ describe("one bottle, several photos that each start from the same earlier one",
     expect(openElsewhere([note("b", "a", ["a"], open)], "a", ["c", "a"])).toEqual([open]);
     expect(openElsewhere([note("b", "a", ["a"], open), note("d", "a", ["a", "b"], null)], "a", ["c", "a"])).toEqual([]);
     expect(openElsewhere([note("m", "m", [], open)], "a", ["c", "a"])).toEqual([{ red: false, question: false, held: true, pills: 0 }]);
-    expect(openElsewhere([note("m", "m", [], open)], "n", ["n", "a", "m"])).toEqual([]); // shown beside it
+    expect(openElsewhere([note("m", "m", [], open)], "n", ["n", "a", "m"])).toEqual([{ red: false, question: false, held: true, pills: 0 }]); // shown beside it, and still open
     const fine = { verdict: "MATCH" as const, title: "", instruction: "", matched: 5, unreadable: 0, flagged: [] };
     expect(withOtherPhotos({ decision: fine, earlier: null }, [open], 5).decision.verdict).toBe("MATCH"); // same pills, all shown again and fine
     expect(withOtherPhotos({ decision: fine, earlier: null }, [open], 4).decision.verdict).toBe("UNSURE");

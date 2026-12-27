@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { layout, scene } from "@/lib/bottle/test-scenes";
+import { allMatch, inPhoto } from "@/lib/bottle/test-witness";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import type { SegmentedBottle } from "@/lib/bottle/segment";
 
@@ -27,7 +28,8 @@ type Answer = (tool: string, attempt: number) => unknown;
 let calls: Call[] = [], answer: Answer;
 const count = (tool: string): number => calls.filter((c) => c.tool === tool).length;
 const pill = (sure: number): object => ({ imprintSides: source.pill.imprintSides, imprintConfidence: sure, colors: source.pill.colors, colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9, form: "tablet", pillVisible: true, multiplePills: false, photoProblems: [], scored: false, guess: null });
-const good = (sure: number): Answer => (tool) => tool === "record_photo" || tool === "report" ? { pills: [] } : tool === "record_pill" ? pill(sure)
+const good = (sure: number): Answer => (tool) => tool === "record_photo" ? { pills: at.map((p) => inPhoto({ ...source.pill, shape: "oval" }, p)) } : tool === "report" ? allMatch(at)
+  : tool === "record_pill" ? pill(sure)
   : tool === "record_label" ? { drugName: "Metformin", strength: "1,000 mg", dosageForm: "tablet", ndc: "70010-065", pharmacyName: null, directions: null, isPrescriptionLabel: true, confidence: { drugName: 0.95, strength: 0.95, ndc: 0.95, dosageForm: 0.95 } }
   : { pills: [], pileCount: 0, countConfidence: 0.9, somePillsMayBeHidden: false };
 
@@ -45,6 +47,7 @@ beforeEach(() => {
 });
 const png = (data: Buffer): Blob => new Blob([new Uint8Array(data)], { type: "image/png" });
 const label = await scene(1), six = await scene(6);
+const at = (await segmentBottle(six)).boxes.map((b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 }));
 function request(photo: Buffer, fields: Record<string, string> = {}): Request {
   const form = new FormData();
   for (const [name, value] of Object.entries({ checkAnyway: "1", ...fields })) form.set(name, value);

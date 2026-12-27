@@ -3,6 +3,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { scene } from "@/lib/bottle/test-scenes";
+import { agrees, sees } from "@/lib/bottle/test-witness";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
 vi.mock("next/server", () => ({ connection: async () => {} }));
@@ -11,17 +12,19 @@ vi.mock("@/lib/rate-limit", async (original) => {
   const real = await original<typeof import("@/lib/rate-limit")>();
   return { ...real, consumePreparationLimit: vi.fn(async () => ({ allowed: true, count: 1 })) };
 });
-vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(async () => ({ pills: [] })) }));
+vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn(), readPillGroup: vi.fn(), readPhoto: vi.fn(), readFlags: vi.fn() }));
 vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})), runResolvedCheck: vi.fn() }));
 
 const { POST } = await import("./route");
-const { readLabel, readPill } = await import("@/lib/ai/readers");
+const { readLabel, readPill, readPhoto, readFlags } = await import("@/lib/ai/readers");
 const { runResolvedCheck } = await import("@/lib/check-service");
 const { clearPaidForTests, clearRateLimitForTests, hourlyUsedForTests } = await import("@/lib/rate-limit");
 /** Quota units actually charged so far (the real in-memory limiter). */
 const used = () => hourlyUsedForTests("unknown");
 const { clearReadCacheForTests } = await import("@/lib/ai/read-cache");
-const source = SAMPLE_RESULTS[0].result;
+const sample = SAMPLE_RESULTS[0].result;
+/** The saved sample, with the two fields every real close-up answer has. */
+const source = { ...sample, pill: { ...sample.pill, pillVisible: true, multiplePills: false } };
 const label = await scene(1), bottle = await scene(9), other = await scene(8);
 const RETRY_ID = "a".repeat(32);
 function request(pills = bottle, checkId: string | null = RETRY_ID) {
@@ -36,6 +39,7 @@ const check = (label: LabelReading, pill: PillReading) => ({ ...structuredClone(
 
 beforeEach(() => {
   vi.clearAllMocks(); clearReadCacheForTests(); clearPaidForTests(); clearRateLimitForTests();
+  vi.mocked(readPhoto).mockImplementation(sees(source.pill)); vi.mocked(readFlags).mockImplementation(agrees);
   vi.mocked(readLabel).mockResolvedValue(source.label);
   vi.mocked(readPill).mockResolvedValue(source.pill);
   vi.mocked(runResolvedCheck).mockImplementation(async (l: LabelReading, p: PillReading) => check(l, p));

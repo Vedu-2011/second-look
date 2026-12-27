@@ -4,6 +4,7 @@ import { explain } from "@/lib/ai/explain";
 import { earlyExit, type CheckEvent } from "@/lib/check-input";
 import { runCheck } from "@/lib/check-service";
 import type { CheckResult } from "./check-service";
+import { proveOnePill } from "./bottle/green-gate";
 import { flipReason, mergePillViews } from "./pill-views";
 
 export type PhotoCheckDependencies = Partial<{ readLabel: typeof readLabel; readPill: typeof readPill; explain: typeof explain }>;
@@ -38,7 +39,7 @@ export async function runPhotoCheck(
     return { ok: false as const, exit };
   }
   send({ type: "step", step: 2, state: "working" });
-  const result = await runCheck(label, pill);
+  const result = proveOnePill(await runCheck(label, pill), [pill]);
   send({ type: "step", step: 2, state: "done" });
   const reason = askFlip ? flipReason(pill, result.expected) : null;
   if (reason) return { ok: false as const, flip: result, reason };
@@ -58,7 +59,7 @@ export async function finishPhotoCheck(
   send: (event: CheckEvent) => void = () => {},
   deps: PhotoCheckDependencies = {},
 ) {
-  let result = previous;
+  let result = proveOnePill(previous, [previous.pill]);
   if (otherImage) {
     send({ type: "step", step: 1, state: "working" });
     const other = await (deps.readPill ?? readPill)(otherImage);
@@ -66,7 +67,9 @@ export async function finishPhotoCheck(
     send({ type: "reading", kind: "pill", value: pill });
     send({ type: "step", step: 1, state: "done" });
     send({ type: "step", step: 2, state: "working" });
-    result = await runCheck(previous.label, pill);
+    const both = proveOnePill(await runCheck(previous.label, pill), [previous.pill, other]);
+    // A red stays red: the other side of the pill can't undo what the first photo showed.
+    result = previous.verdict === "MISMATCH" && both.verdict !== "MISMATCH" ? previous : both;
     send({ type: "step", step: 2, state: "done" });
   }
   send({ type: "step", step: 3, state: "working" });

@@ -94,6 +94,11 @@ describe("optional second-side flow", () => {
       "UNSURE",
     );
   });
+  it("a red first photo stays red, whatever the other side shows", async () => {
+    mocks.pill.mockResolvedValue({ ...sample.pill, pillVisible: true, multiplePills: false });
+    const red = { ...sample, verdict: "MISMATCH" as const, reasons: ["No such print."] };
+    expect((await finishPhotoCheck(red, image)).result).toMatchObject({ verdict: "MISMATCH", reasons: ["No such print."] });
+  });
   it("does not ask a person to flip when multiple pills are visible", async () => {
     mocks.pill.mockResolvedValue({
       ...sample.pill,
