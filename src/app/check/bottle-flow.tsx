@@ -10,7 +10,7 @@ import type { BottleEvent, BottleResult } from "@/lib/bottle/types";
 import { pillRingPosition } from "@/lib/bottle/overlay";
 import { BOTTLE_BODY_BYTES, prepareBottlePhoto } from "@/lib/bottle/upload";
 import { classifyFailure, RETRYING_MESSAGE, type CheckFailure } from "@/lib/bottle/retry";
-import { fieldWord, labelSummary, MAX_LABEL_PHOTOS, type KeyField, type LabelChoices, type LabelConflict } from "@/lib/bottle/label-merge";
+import { fieldWord, keptChoices, labelSummary, MAX_LABEL_PHOTOS, type KeyField, type LabelChoices, type LabelConflict } from "@/lib/bottle/label-merge";
 import type { LabelReading } from "@/lib/verdict-engine";
 
 type Photo = Awaited<ReturnType<typeof prepareBottlePhoto>>;
@@ -122,7 +122,7 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
     try { const response = await fetch("/api/read-label", { method: "POST", body: form }); ok = response.ok; body = await response.json().catch(() => ({})); } catch {}
     if (seq !== labelSeq.current) return; // A newer photo replaced this one.
     setLabelBusy(false);
-    if (ok && body.labelId) { setLabelRead({ ...(body as LabelRead), labelToken: body.labelToken ?? session?.labelToken ?? "" }); return; }
+    if (ok && body.labelId) { setChoices((c) => keptChoices(c, session?.conflicts ?? [], body.conflicts ?? [])); setLabelRead({ ...(body as LabelRead), labelToken: body.labelToken ?? session?.labelToken ?? "" }); return; }
     if (session) { setLabels((l) => l.slice(0, -1)); setLabelNote(body.error ?? "We couldn't read that photo. Try adding it again."); return; }
     setLabelRead(undefined); setLabelNote(body.error ?? "We'll read your label together with the pills.");
   }
@@ -132,11 +132,11 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
     setError(""); setFailure(undefined); setLabels([]); setLabelRead(undefined); setLabelNote(""); setLabelBusy(false); setChoices({}); setBottle(undefined); setAgain(undefined); setResult(undefined);
     setEarlier([]); setMoreOf(undefined); setShareId(undefined); setContinuationToken(undefined); setCoaching([]); setCoachingPrevious(undefined); setRedAnswer(undefined); redLink.current = null; keepRedInAddress(null); doubt(false); tried.current = []; setPhase("label");
   }
-  const unresolved = labelRead?.conflicts.filter((c) => choices[c.field] === undefined) ?? [];
+  const unresolved = labelRead?.conflicts.filter((c) => !c.options.some((o) => o.value === choices[c.field])) ?? [];
   /** Use the label read before the pills, unless it couldn't be read there (then the photo goes with the pills). */
   const useLabelRead = Boolean(labelRead && !labelRead.exit && !unresolved.length);
   const labelReady = Boolean(label) && !labelBusy && !labelRead?.exit && !unresolved.length;
-  const shownLabel: LabelReading | undefined = labelRead && { ...labelRead.label, ...Object.fromEntries(labelRead.conflicts.filter((c) => choices[c.field] !== undefined).map((c) => [c.field, c.options[choices[c.field]!].value])) };
+  const shownLabel: LabelReading | undefined = labelRead && { ...labelRead.label, ...Object.fromEntries(labelRead.conflicts.filter((c) => !unresolved.includes(c)).map((c) => [c.field, choices[c.field]])) };
   function checkMore() {
     if (!result || !shareId || !continuationToken) return;
     setMoreOf({ id: shareId, token: continuationToken, result, photo: bottle }); setBottle(undefined); setError(""); setPhase("bottle");
@@ -241,7 +241,7 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
       <input ref={upload} type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden onChange={(e) => { void choose(e.target.files?.[0]); e.target.value = ""; }} />
       <div className="flex flex-col gap-3 sm:flex-row"><Button variant="ink" disabled={busyPhoto} onClick={() => { adding.current = false; camera.current?.click(); }}><Camera aria-hidden />{photo ? (phase === "label" && labels.length > 1 ? "Retake label photos" : "Retake photo") : phase === "label" ? "Take label photo" : "Take pills photo"}</Button><Button variant="secondary" disabled={busyPhoto} onClick={() => { adding.current = false; upload.current?.click(); }}><ImageUp aria-hidden />Upload a photo</Button></div>
       {busyPhoto && <p role="status">Preparing your photo at full resolution…</p>}
-      {phase === "label" && label && <LabelReadCard read={labelRead} shown={shownLabel} busy={labelBusy} note={labelNote} choices={choices} onChoose={(field, i) => setChoices((c) => ({ ...c, [field]: i }))}
+      {phase === "label" && label && <LabelReadCard read={labelRead} shown={shownLabel} busy={labelBusy} note={labelNote} choices={choices} onChoose={(field, value) => setChoices((c) => ({ ...c, [field]: value }))}
         onAdd={labelRead && !labelBusy && labels.length < MAX_LABEL_PHOTOS ? () => { adding.current = true; camera.current?.click(); } : undefined} onUpload={() => { adding.current = true; upload.current?.click(); }} />}
       <div className="flex flex-col gap-3 sm:flex-row">{phase === "bottle" && (moreOf ? <Button variant="ghost" onClick={backFromMore}>Back to my result</Button> : <Button variant="ghost" onClick={() => setPhase("label")}>Back to label</Button>)}{phase === "again" && <Button variant="ghost" onClick={() => setPhase("result")}>Back to my result</Button>}{photo && <Button disabled={busyPhoto || (phase === "label" && !labelReady)} size="lg" className="text-lg" onClick={() => phase === "label" ? setPhase("bottle") : phase === "again" ? void check(shareId) : void check()}>{phase === "label" ? "Next: photo of the pills" : phase === "again" ? "Check again" : "Check my pills"}</Button>}</div>
       <p className="text-lg text-ink-soft">{phase === "again" ? "We read the requested pills first. Earlier readings stay marked as history. Before a new green result, we read every pill again. If the layout changed, we start a full check." : "Photos go to Anthropic's AI to be read and aren't saved here. Cover the name on the label if you want it private. Results keep readings and positions for 7 days, never photos. Every five pills count as one check (minimum one)."}</p>
@@ -274,7 +274,7 @@ function AskedPills({ result, photo }: { result: BottleResult; photo: string }) 
 }
 
 /** What we read from the label photos, before the pills: the reading, what's missing, and any disagreement to settle. */
-function LabelReadCard({ read, shown, busy, note, choices, onChoose, onAdd, onUpload }: { read?: LabelRead; shown?: LabelReading; busy: boolean; note: string; choices: LabelChoices; onChoose: (field: KeyField, option: number) => void; onAdd?: () => void; onUpload: () => void }) {
+function LabelReadCard({ read, shown, busy, note, choices, onChoose, onAdd, onUpload }: { read?: LabelRead; shown?: LabelReading; busy: boolean; note: string; choices: LabelChoices; onChoose: (field: KeyField, value: string) => void; onAdd?: () => void; onUpload: () => void }) {
   if (busy) return <p role="status" className="rounded-[var(--radius-card)] bg-white p-5 text-lg font-semibold shadow-[var(--shadow-soft)]">Reading your label…</p>;
   if (!read) return note ? <p role="status" className="rounded-[var(--radius-card)] bg-foil p-5 text-lg">{note}</p> : null;
   const summary = shown ? labelSummary(shown) : "";
@@ -286,7 +286,7 @@ function LabelReadCard({ read, shown, busy, note, choices, onChoose, onAdd, onUp
       : read.missing.length > 0 && read.photos < MAX_LABEL_PHOTOS && <p className="text-lg font-semibold">We couldn&apos;t read the whole label — turn the bottle and take another photo.</p>}
     {read.conflicts.map((c) => <fieldset key={c.field} className="space-y-3">
       <legend className="text-lg font-semibold">Your photos disagree on the {fieldWord(c.field)}. Which one is on your label?</legend>
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">{c.options.map((o, i) => <Button key={o.value} variant={choices[c.field] === i ? "ink" : "secondary"} aria-pressed={choices[c.field] === i} onClick={() => onChoose(c.field, i)}>{o.value} · photo {o.photos.map((p) => p + 1).join(" and ")}</Button>)}</div>
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">{c.options.map((o) => <Button key={o.value} variant={choices[c.field] === o.value ? "ink" : "secondary"} aria-pressed={choices[c.field] === o.value} onClick={() => onChoose(c.field, o.value)}>{o.value} · photo {o.photos.map((p) => p + 1).join(" and ")}</Button>)}</div>
       <p className="text-base text-ink-soft">Not sure? Retake the label photos.</p>
     </fieldset>)}
     {onAdd && <div className="flex flex-col gap-3 sm:flex-row"><Button variant="secondary" onClick={onAdd}><Plus aria-hidden />Add another photo of the label</Button><Button variant="ghost" onClick={onUpload}><ImageUp aria-hidden />Upload another</Button></div>}

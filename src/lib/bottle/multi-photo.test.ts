@@ -32,13 +32,13 @@ describe("label photos, merged field by field", () => {
     const merged = mergeLabelReadings([full, second]);
     expect(merged.label[field]).toBeUndefined();
     expect(merged.conflicts).toEqual([{ field, options: [{ value: full[field], photos: [0] }, { value: other, photos: [1] }] }]);
-    expect(mergeLabelReadings([full, second], { [field]: 1 }).label[field]).toBe(other);
-    expect(mergeLabelReadings([full, second], { [field]: 7 }).conflicts).toHaveLength(1); // not a real option
+    expect(mergeLabelReadings([full, second], { [field]: other }).label[field]).toBe(other);
+    expect(mergeLabelReadings([full, second], { [field]: "Lisinopril" }).conflicts).toHaveLength(1); // not a real option
   });
   it("a low-confidence reading never wins over a confident one, but the person is asked when it says something else", () => {
     const blurry = { ...full, strength: "500 mg", confidence: conf(0.9, 0.3) };
     expect(mergeLabelReadings([blurry, full]).conflicts).toEqual([{ field: "strength", options: [{ value: "500 mg", photos: [0] }, { value: "1,000 mg", photos: [1] }] }]);
-    expect(mergeLabelReadings([blurry, full], { strength: 1 })).toMatchObject({ label: { strength: "1,000 mg" }, conflicts: [] });
+    expect(mergeLabelReadings([blurry, full], { strength: "1,000 mg" })).toMatchObject({ label: { strength: "1,000 mg" }, conflicts: [] });
   });
   it("no field is invented: missing everywhere stays missing", () => {
     const merged = mergeLabelReadings([{ drugName: "Metformin HCl", confidence: conf(0.9, 0, 0) }, { drugName: "Metformin", confidence: conf(0.8, 0, 0) }]);

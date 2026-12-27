@@ -12,7 +12,8 @@ export const MAX_LABEL_PHOTOS = 3;
 export const CONFIDENT = 0.55;
 export type LabelConflict = { field: KeyField; options: { value: string; photos: number[] }[] };
 export type MergedLabel = { label: LabelReading; conflicts: LabelConflict[]; missing: KeyField[] };
-export type LabelChoices = Partial<Record<KeyField, number>>;
+/** What the person says is on the label where the photos disagree: the value itself, never its place in the list of options (a later photo changes that list). */
+export type LabelChoices = Partial<Record<KeyField, string>>;
 
 const FIELD_WORDS: Record<KeyField, string> = { drugName: "medicine name", strength: "strength", ndc: "NDC" };
 export const fieldWord = (f: KeyField) => FIELD_WORDS[f];
@@ -29,7 +30,7 @@ function sameStrength(a: string, b: string) {
 }
 /** Neither one names an ingredient, a kind (ER) or an amount that the other leaves out or has differently. */
 function sameName(a: string, b: string) {
-  const [x, y] = [a, b].map((s) => withoutSalts(wordsOf(plain(s).replace(AMOUNT, " ")).filter((w) => !FILLER.has(w))));
+  const [x, y] = [a, b].map(coreWords);
   return sameSet(x, y) && same(amountsIn(plain(a), true), amountsIn(plain(b), true));
 }
 /** Two readings of one field that can both be true of the same label (one may just be more complete). */
@@ -43,12 +44,14 @@ function compatible(field: KeyField, a: string, b: string) {
   return short.every((t) => long.includes(t));
 }
 type Candidate = { value: string; confidence: number; photo: number };
-/** A half-seen value that is only cut short ("METFOR", "065-01") says nothing else than the whole one. */
+/** The words of a name without its salts and the words that say nothing about which medicine it is. */
+const coreWords = (name: string) => withoutSalts(wordsOf(plain(name).replace(AMOUNT, " ")).filter((w) => !FILLER.has(w)));
+/** A half-seen value that is only cut short ("METFOR", "065-01") says nothing else than the whole one. "Metformin" beside "Glyburide metformin" does: a whole word is missing. */
 function cutShort(field: KeyField, weak: string, whole: string) {
   if (compatible(field, weak, whole)) return true;
   if (field === "ndc") return whole.replace(/\D/g, "").includes(weak.replace(/\D/g, ""));
   const x = tokens(weak), y = tokens(whole);
-  return field === "drugName" && same(amountsIn(plain(weak), true), amountsIn(plain(whole), true)) && x.every((t) => y.some((one) => one === t || (t.length >= 3 && one.startsWith(t))));
+  return field === "drugName" && coreWords(weak).length === coreWords(whole).length && same(amountsIn(plain(weak), true), amountsIn(plain(whole), true)) && x.every((t) => y.some((one) => one === t || (t.length >= 3 && one.startsWith(t))));
 }
 /**
  * Groups the readings of one field into sets that agree with each other. Confident ones first. A weak one never helps, but
@@ -73,13 +76,12 @@ export function mergeLabelReadings(readings: readonly LabelReading[], choices: L
   for (const field of KEY_FIELDS) {
     const groups = groupsOf(field, readings);
     let picked: Candidate | undefined;
-    if (groups.length > 1) {
-      const options = groups.map((g) => ({ value: best(g).value, photos: [...new Set(g.map((c) => c.photo))] }));
-      const choice = choices[field];
-      // Never guessed: the field stays empty until the person picks one of the readings.
-      if (choice === undefined || !Number.isInteger(choice) || !groups[choice]) { conflicts.push({ field, options }); continue; }
-      picked = best(groups[choice]);
-      picked = { ...picked, confidence: Math.max(...groups[choice].map((c) => c.confidence)) };
+    const choice = choices[field];
+    if (groups.length > 1 || (groups.length === 1 && choice !== undefined && best(groups[0]).value !== choice)) {
+      // Never guessed: the field stays empty until the person picks one of the readings, and a pick counts only while exactly one of them says it.
+      const chosen = groups.filter((g) => best(g).value === choice);
+      if (chosen.length !== 1) { conflicts.push({ field, options: groups.map((g) => ({ value: best(g).value, photos: [...new Set(g.map((c) => c.photo))] })) }); continue; }
+      picked = { ...best(chosen[0]), confidence: Math.max(...chosen[0].map((c) => c.confidence)) };
     } else if (groups.length === 1) picked = { ...best(groups[0]), confidence: Math.max(...groups[0].map((c) => c.confidence)) };
     else {
       missing.push(field);
@@ -101,6 +103,12 @@ export function mergeLabelReadings(readings: readonly LabelReading[], choices: L
   if (rx.includes(true)) label.isPrescriptionLabel = true; else if (rx.includes(false)) label.isPrescriptionLabel = false;
   if (readings.some((r) => r.confidence)) label.confidence = confidence;
   return { label, conflicts, missing };
+}
+
+/** The picks that still answer the same question after another photo: with other options than before, the person is asked again. */
+export function keptChoices(choices: LabelChoices, before: readonly LabelConflict[], after: readonly LabelConflict[]): LabelChoices {
+  const values = (conflicts: readonly LabelConflict[], f: KeyField) => conflicts.find((c) => c.field === f)?.options.map((o) => o.value) ?? [];
+  return Object.fromEntries(KEY_FIELDS.flatMap((f) => { const now = values(after, f), pick = choices[f]; return pick !== undefined && now.includes(pick) && sameSet(values(before, f), now) ? [[f, pick]] : []; }));
 }
 
 /** "Metformin HCl 1,000 mg · NDC 70010-065": only what was read. */

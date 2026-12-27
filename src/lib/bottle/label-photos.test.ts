@@ -1,7 +1,7 @@
 // Several photos of one label: a photo that hardly could be read, or one that is still being read, still counts.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { LabelReading } from "@/lib/verdict-engine";
-import { labelSummary, mergeLabelReadings } from "./label-merge";
+import { keptChoices, labelSummary, mergeLabelReadings, type KeyField } from "./label-merge";
 
 const { redis } = vi.hoisted(() => ({ redis: { on: false, down: false, hash: {} as Record<string, Record<string, unknown>>, value: {} as Record<string, unknown> } }));
 vi.mock("@/lib/redis", () => {
@@ -28,7 +28,7 @@ describe("merging", () => {
     expect(labelSummary(merge({ drugName: "METFOR", strength: "1,000", ndc: "065-01", confidence: faint }).label)).toBe(labelSummary(front));
   });
   it("picking the faint one keeps it faint", () => {
-    const { label, conflicts } = mergeLabelReadings([front, { drugName: "Warfarin", confidence: faint }], { drugName: 1 });
+    const { label, conflicts } = mergeLabelReadings([front, { drugName: "Warfarin", confidence: faint }], { drugName: "Warfarin" });
     expect(conflicts).toEqual([]); expect(label).toMatchObject({ drugName: "Warfarin", confidence: { drugName: 0.5 } });
   });
   it("the options keep the order of the photos, sure or not", () => {
@@ -47,6 +47,33 @@ describe("merging", () => {
   });
   it.each([["Metformin", "Metformin HCl"], ["Metformin", "METFORMIN HYDROCHLORIDE TABLETS USP"], ["Metoprolol", "Metoprolol tartrate"], ["Metformin", "Metformin 500 mg"]])("the same name in full is none: %s and %s", (a, b) => {
     expect(two("drugName", a, b)).toEqual([]); expect(two("drugName", b, a)).toEqual([]);
+  });
+  // The person picks a value, not a place: a third photo may change which readings are options, and their order.
+  const picks: [KeyField, string, string][] = [["strength", "250 mg", "500 mg"], ["drugName", "Ampicillin", "Amoxicillin"], ["ndc", "0093-2263", "0781-2020"]];
+  const both = [sure, faint];
+  it.each(picks)("a pick of the %s stays that value, or is asked again, whatever a later photo says", (field, a, b) => {
+    let kept = 0;
+    for (const one of both) for (const two of both) for (const three of both) for (const [x, y] of [[a, b], [b, a]]) for (const third of [a, b, field === "strength" ? "125 mg" : field === "ndc" ? "0555-0033" : "Cephalexin"]) for (const pick of [a, b]) {
+      const before: LabelReading[] = [{ [field]: x, confidence: one }, { [field]: y, confidence: two }];
+      if (!mergeLabelReadings(before).conflicts.length) continue;
+      const { label, conflicts } = mergeLabelReadings([...before, { [field]: third, confidence: three }], { [field]: pick });
+      if (conflicts.length) expect(label[field]).toBeUndefined(); else { expect(label[field]).toBe(pick); kept++; }
+    }
+    expect(kept).toBeGreaterThan(50);
+  });
+  it("on the page a pick stays while the options are the same ones, in any order, and is asked again once they change", () => {
+    const ask = (...values: string[]) => [{ field: "strength" as const, options: values.map((value, i) => ({ value, photos: [i] })) }];
+    expect(keptChoices({ strength: "250 mg" }, ask("250 mg", "500 mg"), ask("500 mg", "250 mg"))).toEqual({ strength: "250 mg" });
+    expect(keptChoices({ strength: "250 mg" }, ask("250 mg", "500 mg"), ask("250 mg", "500 mg", "125 mg"))).toEqual({});
+    expect(keptChoices({ strength: "250 mg" }, ask("250 mg", "500 mg"), [])).toEqual({});
+  });
+  it("a pick that no photo shows is no pick", () => {
+    expect(fields(mergeLabelReadings([front, { drugName: "Warfarin", confidence: sure }], { drugName: "Lisinopril" }))).toEqual(["drugName"]);
+    expect(fields(mergeLabelReadings([front, { drugName: "Warfarin", confidence: sure }], { drugName: 1 as unknown as string }))).toEqual(["drugName"]);
+    expect(fields(mergeLabelReadings([front, front], { drugName: "Warfarin" }))).toEqual(["drugName"]);
+  });
+  it.each([["Metformin", "Glyburide / metformin"], ["Metformin", "Metformin ER"], ["Losartan", "Losartan-hydrochlorothiazide"]])("a faint name that says less is a question: %s beside %s", (weak, whole) => {
+    expect(fields(mergeLabelReadings([{ drugName: weak, confidence: faint }, { drugName: whole, confidence: sure }]))).toEqual(["drugName"]);
   });
   it("without any sure reading it stays the strongest faint one", () => {
     expect(mergeLabelReadings([{ drugName: "Warfarin", confidence: faint }, { drugName: "Metformin", confidence: { ...faint, drugName: 0.52 } }])).toMatchObject({ conflicts: [], missing: ["drugName", "strength", "ndc"], label: { drugName: "Metformin" } });

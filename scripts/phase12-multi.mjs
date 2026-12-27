@@ -112,7 +112,7 @@ try {
     await c.choose("Upload a photo", "test-images/real/bottle/pills.jpg");
     await c.page.getByRole("button", {name: "Check my pills", exact: true}).last().click();
     await c.page.locator("#bottle-verdict").waitFor();
-    assert.equal(field(c.checks[0], "labelChoices"), '{"strength":1}');
+    assert.equal(field(c.checks[0], "labelChoices"), '{"strength":"500 mg"}');
     console.log("ok", width, "label conflict picked → check sends the pick");
     await c.page.close();
 

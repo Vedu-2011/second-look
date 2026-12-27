@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     const id12 = (name: string) => { const v = form.get(name); return typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v) ? v : ""; };
     labelId = previousId ? "" : id12("labelId"); morePillsOf = previousId ? "" : id12("morePillsOf");
     labelToken = typeof form.get("labelToken") === "string" ? String(form.get("labelToken")) : "";
-    try { const picks = JSON.parse(String(form.get("labelChoices") ?? "{}")); for (const f of KEY_FIELDS) if (Number.isInteger(picks?.[f])) labelChoices[f] = picks[f]; } catch { labelChoices = {}; }
+    try { const picks = JSON.parse(String(form.get("labelChoices") ?? "{}")); for (const f of KEY_FIELDS) if (typeof picks?.[f] === "string") labelChoices[f] = picks[f]; } catch { labelChoices = {}; }
     const labelKnown = Boolean(previousId || labelId || morePillsOf);
     if (!(bottleFile instanceof File) || !supported.has(bottleFile.type) || (!labelKnown && (!(labelFile instanceof File) || !supported.has(labelFile.type)))) throw new Error("Choose JPG, PNG, WebP, or GIF photographs for both steps.");
     if (bottleFile.size > BOTTLE_UPLOAD_BYTES || (labelFile instanceof File && labelFile.size > LABEL_UPLOAD_BYTES)) throw new Error("Use a label under 0.7 MB and a bottle photo under 3 MB.");

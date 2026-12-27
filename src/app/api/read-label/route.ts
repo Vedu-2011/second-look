@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   const id = labelId || randomUUID(), token = labelId ? labelToken : randomBytes(32).toString("hex");
   let readings = [reading];
   if (session) {
-    // Placed by when it was read, after the ones already there, so an earlier pick keeps its place.
+    // Placed by when it was read, after the ones already there, so the options keep the order of the photos.
     const saved = await noteLabelPart(labelId, { ...part, at: Date.now(), reading });
     if (!saved) return json({ error: "We couldn't save that label photo.", retryable: true }, 502);
     readings = saved.readings;

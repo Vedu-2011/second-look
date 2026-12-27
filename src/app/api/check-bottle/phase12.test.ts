@@ -85,7 +85,7 @@ describe("label photos read before the pills", () => {
     expect(second.label.strength).toBeUndefined();
     const refused = await POST(checkRequest({ labelId: first.labelId, labelToken: first.labelToken }));
     expect(refused.status).toBe(409);
-    const picked = (await events(await POST(checkRequest({ labelId: first.labelId, labelToken: first.labelToken, labelChoices: JSON.stringify({ strength: 1 }) })))).at(-1);
+    const picked = (await events(await POST(checkRequest({ labelId: first.labelId, labelToken: first.labelToken, labelChoices: JSON.stringify({ strength: "500 mg" }) })))).at(-1);
     expect(picked.result.label.strength).toBe("500 mg");
   });
   it("a reading can't be borrowed: wrong token, unknown id, a fourth photo", async () => {
