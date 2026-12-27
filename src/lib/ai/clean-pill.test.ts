@@ -1,7 +1,7 @@
 // What an answer says beyond the words we keep of it. It must never be proof that a pill is right (green-gate.ts).
 import { describe, expect, it } from "vitest";
 import { cleanPillReading } from "./clean-pill";
-import { parseFlags, parsePhotoReading } from "./salvage";
+import { parseFlags, parsePhotoReading, parsePill, parsePillGroup } from "./salvage";
 import { pillReadingSchema } from "./schemas";
 
 const answer = (change: Record<string, unknown> = {}) => ({ imprintSides: ["93", "2263"], imprintConfidence: 0.95, colors: ["white"], colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9, form: "tablet", pillVisible: true, multiplePills: false, photoProblems: [], scored: null, guess: null, ...change });
@@ -23,5 +23,28 @@ describe("a close-up answer that says more than we keep", () => {
     const { imprintSides, imprintConfidence, colors, colorConfidence, shape, shapeConfidence } = answer(), entry = { x: 0.1, y: 0.1, imprintSides, imprintConfidence, colors, colorConfidence, shape, shapeConfidence };
     expect(parsePhotoReading({ pills: [entry] }).pills[0]).not.toHaveProperty("unclear");
     expect(parsePhotoReading({ pills: [{ ...entry, colors: ["blue and white"] }] }).pills[0].unclear).toBe(true);
+  });
+});
+
+// A badly formed answer used to be asked again, and what it said the first time was gone.
+describe("a badly formed close-up answer", () => {
+  it.each([
+    ["a name without a strength", { guess: { drugName: "Lisinopril" } }, { guess: { drugName: "Lisinopril", strength: null }, imprintSides: ["93", "2263"] }],
+    ["only a name", { guess: "Lisinopril" }, { guess: { drugName: "Lisinopril", strength: null } }],
+    ["a print that is no list", { imprintSides: "TEVA 5728" }, { imprintSides: ["TEVA 5728"], imprintConfidence: 0.95 }],
+    ["sureness as a percentage", { imprintConfidence: "95%", imprintSides: ["TEVA"] }, { imprintSides: ["TEVA"], imprintConfidence: 0.95 }],
+    ["a missing color", { colors: undefined }, { colors: [] }],
+    ["another field broken", { pillVisible: "yes", colors: ["blue"] }, { colors: ["blue"], pillVisible: true }],
+  ] as [string, Record<string, unknown>, Record<string, unknown>][])("%s: kept, and never proof", (_name, change, kept) => expect(parsePill(answer(change))).toMatchObject({ ...kept, unclear: true }));
+  it("a good one is not touched, and no answer at all is still a failed one", () => {
+    expect(parsePill(answer())).toEqual(pillReadingSchema.parse(cleanPillReading(answer()))); expect(parsePill(answer())).not.toHaveProperty("unclear");
+    for (const nothing of [null, "a pill", [], {}, { note: "sorry" }]) expect(() => parsePill(nothing)).toThrow();
+  });
+  it("in a pile too", () => {
+    const { pillVisible, multiplePills, scored, guess, ...fields } = answer(), place = { center: { x: 0.2, y: 0.2 }, box: { x: 0.1, y: 0.1, width: 0.2, height: 0.2 }, partlyHidden: false }; void [pillVisible, multiplePills, scored, guess];
+    const group = (pills: unknown) => parsePillGroup({ pills, pileCount: 2, countConfidence: 0.9, somePillsMayBeHidden: false });
+    expect(group([{ ...fields, ...place }])).toMatchObject({ pileCount: 2, somePillsMayBeHidden: false, pills: [{ center: place.center }] });
+    expect(group([{ ...fields, ...place }, { ...fields, imprintSides: ["TEVA"], center: "left" }])).toMatchObject({ somePillsMayBeHidden: true, pills: [{ imprintSides: ["93", "2263"], center: place.center }, { imprintSides: ["TEVA"] }] });
+    expect(() => group("none")).toThrow();
   });
 });
