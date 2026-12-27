@@ -50,8 +50,8 @@ async function check({ close, photo, stray, shift = 0, label = LABEL, previous }
     return { x, y, imprintSides, imprintConfidence, colors: colors as AiPhotoReading["pills"][number]["colors"], colorConfidence, shape: shape ?? "", shapeConfidence };
   };
   const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: [...photo.map((reading, i) => placed({ reading, x: spot(i).cx / width, y: spot(i).cy / height + shift })), ...(stray ? [placed(stray)] : [])] });
-  // The AI's own answer says nothing against any pill. Without an answer, no blank pill may be called the same as the rest.
-  const readFlags = async (): Promise<AiFlags> => ({ pills: Array.from({ length: PILLS }, (_, i) => ({ x: spot(i).cx / width, y: spot(i).cy / height, print: "", answer: "cant_tell" as const })) });
+  // The AI's own answer calls every pill a match, the wrong ones too.
+  const readFlags = async (): Promise<AiFlags> => ({ pills: Array.from({ length: PILLS }, (_, i) => ({ x: spot(i).cx / width, y: spot(i).cy / height, print: "", answer: "matches" as const })) });
   const dependencies = { label, checkAnyway: true, readPill, readPhoto, readFlags };
   const result: Known = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
     : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
@@ -99,8 +99,8 @@ describe("2: no NDC, and a blank pill in another color and shape", () => {
     expect(result.pills[ODD].openPrint).toBe(true);
     expect(FINE).not.toContain(result.decision.verdict);
   });
-  it("a blank pill that looks like the rest still looks right", async () => {
-    expect((await check({ close: oneOdd(GOOD, BLANK), photo: oneOdd(GOOD, BLANK), label: NO_NDC })).decision.verdict).toBe("LOOKS_RIGHT");
+  it("a blank pill that looks like the rest can't be told", async () => {
+    expect((await check({ close: oneOdd(GOOD, BLANK), photo: oneOdd(GOOD, BLANK), label: NO_NDC })).decision.verdict).toBe("UNSURE");
   });
 });
 
@@ -124,8 +124,8 @@ describe("3: a pill with no number", () => {
       expect(result).toMatchObject({ strayPrint: true, decision: { verdict: "UNSURE" } });
     }
   });
-  it("a look that doesn't line up but saw just these pills changes nothing", async () => {
-    expect((await check({ close: all(GOOD), photo: all(GOOD), shift: SHIFT })).decision.verdict).toBe("MATCH");
+  it("a look that doesn't line up is no proof for any pill", async () => {
+    expect((await check({ close: all(GOOD), photo: all(GOOD), shift: SHIFT })).decision.verdict).toBe("UNSURE");
   });
 });
 

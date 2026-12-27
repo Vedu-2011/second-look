@@ -5,6 +5,7 @@ import type { AiPhotoReading } from "@/lib/ai/schemas";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { layout } from "./test-scenes";
+import { agrees } from "./test-witness";
 
 vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
 vi.mock("@/lib/fda/rxnav", async (original) => {
@@ -41,7 +42,7 @@ async function run({ different = false, close, photo, third }: { different?: boo
     if (photo === "fails") throw new Error("the look failed");
     return { pills: Array.from({ length: COUNT }, (_, i) => { const p = i === ODD - 1 ? photo : good; return { x: spot(i).cx / width, y: spot(i).cy / height, imprintSides: p.imprintSides, imprintConfidence: p.imprintConfidence, colors: p.colors as AiPhotoReading["pills"][number]["colors"], colorConfidence: p.colorConfidence, shape: p.shape ?? "", shapeConfidence: p.shapeConfidence }; }) };
   };
-  return runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, readPill, readPhoto, checkAnyway: true });
+  return runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, readPill, readPhoto, readFlags: agrees, checkAnyway: true });
 }
 
 describe("a check with the whole-photo look", () => {

@@ -13,6 +13,7 @@ import alike from "./__fixtures__/alike-prints.json";
 import recorded from "./__fixtures__/real-readings.json";
 import { layout } from "./test-scenes";
 import type { BottleResult } from "./types";
+import { agrees, agreesBut } from "./test-witness";
 
 const fda = vi.hoisted(() => ({ product: null as unknown, group: null as unknown }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -39,8 +40,8 @@ const GOOD = says(0.9, "93", "2263"), BLANK = says(0.9);
 
 type Known = BottleResult | null;
 type Stray = { reading: PillReading; x: number; y: number };
-type Looks = { close: PillReading[]; photo: PillReading[]; third?: PillReading; stray?: Stray; label?: typeof NO_NDC & { ndc?: string }; previous?: BottleResult };
-async function check({ close, photo, third, stray, label = LABEL, previous }: Looks): Promise<BottleResult> {
+type Looks = { close: PillReading[]; photo: PillReading[]; third?: PillReading; stray?: Stray; label?: typeof NO_NDC & { ndc?: string }; previous?: BottleResult; readFlags?: typeof agrees };
+async function check({ close, photo, third, stray, label = LABEL, previous, readFlags = agrees }: Looks): Promise<BottleResult> {
   const image = await layout(Array.from({ length: PILLS }, (_, i) => ({ ...spot(i), rx: 60, ry: 33 })), { gradient: true });
   const { width = 1, height = 1 } = await sharp(image).metadata();
   let at = 0;
@@ -54,7 +55,7 @@ async function check({ close, photo, third, stray, label = LABEL, previous }: Lo
     return { x, y, imprintSides, imprintConfidence, colors: colors as AiPhotoReading["pills"][number]["colors"], colorConfidence, shape: shape ?? "", shapeConfidence };
   };
   const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: [...photo.map((reading, i) => placed({ reading, x: spot(i).cx / width, y: spot(i).cy / height })), ...(stray ? [placed(stray)] : [])] });
-  const dependencies = { label, checkAnyway: true, readPill, readPhoto };
+  const dependencies = { label, checkAnyway: true, readPill, readPhoto, readFlags };
   const result: Known = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
     : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
   if (!result) throw new Error("No result");
@@ -132,9 +133,9 @@ describe("5: a print that is on no numbered pill", () => {
     expect(result.decision).toMatchObject({ verdict: "UNSURE", title: "We may have missed a pill.", next: "pour_again" });
     expect(JSON.stringify(result.decision)).not.toContain("TYLENOL");
   });
-  it("does not mind the label's own print", async () => {
+  it("doesn't call it fine either when it is the label's own print: the pills can't be counted", async () => {
     const result = await check({ close: all(GOOD), photo: all(GOOD), stray: { reading: GOOD, ...away } });
-    expect(result.decision.verdict).toBe("MATCH");
+    expect(result.strayPrint).toBeUndefined(); expect(result.decision).toMatchObject({ verdict: "UNSURE", title: "We couldn't count your pills for sure." });
   });
   it.each([["a blank", BLANK], ["a guess", says(0.3, "TYLENOL 500")]])("%s with no number may be a missed pill", async (_name, reading) => {
     const result = await check({ close: all(GOOD), photo: all(GOOD), stray: { reading, ...away } });
@@ -153,7 +154,7 @@ it("6: a blank close-up with a poor look at a foreign print is not fine", async 
 describe("7: a pill that was red in an earlier photo", () => {
   const wrong = says(0.95, "93", "1174");
   it.each([["as the app sends it", false], ["with the pill marked as known and nothing to ask", true]])("stays red, %s", async (_name, changed) => {
-    const first = await check({ close: oneOdd(GOOD, wrong), photo: oneOdd(GOOD, wrong), third: wrong });
+    const first = await check({ close: oneOdd(GOOD, wrong), photo: oneOdd(GOOD, wrong), third: wrong, readFlags: agreesBut(ODD) });
     expect(verdicts(first)[ODD]).toBe("MISMATCH");
     const pills = first.pills.map((p, i) => (i === ODD && changed ? { ...p, result: { ...p.result, identifiedAs: { title: "Other" } as unknown as typeof p.result.identifiedAs } } : p));
     const previous = changed ? { ...first, pills, decision: { ...first.decision, asks: [], next: undefined } } : first;

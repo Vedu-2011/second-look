@@ -12,6 +12,7 @@ import { keepNumbers } from "./match-positions";
 import { segmentBottle } from "./segment";
 import { layout, type ScenePill } from "./test-scenes";
 import type { BottleResult } from "./types";
+import { agrees, sees } from "./test-witness";
 
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
 vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
@@ -119,7 +120,7 @@ describe("fresh full check after a follow-up that couldn't be matched pill for p
   const spot = (i: number) => ({ cx: 160 + (i % 5) * 220, cy: 300 + Math.floor(i / 5) * 360 });
   const spread = (move: (p: ScenePill, i: number) => ScenePill = (p) => p) => layout(Array.from({ length: 10 }, (_, i) => move({ ...spot(i), rx: 60, ry: 33, color: WHITE }, i)), { gradient: true });
   const reads = vi.fn(async () => structuredClone(G12));
-  const deps = { label: LABEL, readPill: reads };
+  const deps = { label: LABEL, readPill: reads, readPhoto: sees(G12), readFlags: agrees };
   it("keeps the numbers it can match, gives the moved pill 11, and doesn't say it renumbered", async () => {
     const first = (await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, await spread(), async () => {}, () => {}, deps))!;
     const second = (await runBottleFollowUp(first, await spread((p, i) => (i === 0 ? { ...p, cx: 600, cy: 120 } : p)), async () => {}, () => {}, deps))!;

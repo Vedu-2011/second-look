@@ -1,6 +1,5 @@
 import { captureCoaching } from "./coaching";
 import { askForFlags, FLAG_READ_UNITS, flagLabel, printsHere, stillSoftened, withFlags, type FlagReader } from "./ai-flag";
-import { applyConsensus } from "./consensus";
 import { agreeReadings, borderline, expectedFragment, MAX_EXTRA_READS, nearMissSide, secondReadImage, spacedImprint } from "./double-read";
 import { mergePillViews } from "@/lib/pill-views";
 import { normalizeToken } from "@/lib/match/imprint";
@@ -22,10 +21,12 @@ import { everyReading, lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeRe
 import { hearDoubts } from "./stopped";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
 import { leftOpen, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
+import { hearing, hears, missingForBottle, onlyOnProof, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { disagrees, hasPrint, listed, needsSecondLook, settleThree, settleTwo, sureTogether, withUncertainPrint } from "./two-readings";
 import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottle } from "./segment";
+import type { Product } from "@/lib/fda/types";
 import type { BottleClump, BottleEvent, BottlePill, BottleResult, EarlierPhoto } from "./types";
 
 export class BottleQuotaError extends Error {}
@@ -66,6 +67,8 @@ export type BottleDependencies = {
   sameBottle?: (open: EarlierPhoto | null) => Promise<EarlierPhoto[]>;
   /** Called once, the moment any answer doesn't fit the label's medicine, so a check that stops can't hide it. */
   onDoubt?: () => void;
+  /** What each pill and the bottle still lacked for a green answer, for measuring what each rule costs. */
+  onProof?: (pills: readonly Proof[], bottle: readonly BottleMissing[]) => void;
 };
 /** The finished answer, with what every other photo of the same bottle left open. */
 async function withSameBottle(result: BottleResult, versions: readonly string[], sameBottle: BottleDependencies["sameBottle"]): Promise<BottleResult> {
@@ -81,9 +84,9 @@ export function runBottleCheck(
   send: Send = () => {},
   dependencies: BottleDependencies = {},
 ): Promise<BottleResult | null> {
-  return hearDoubts(dependencies, (heard, known) => checkBottle(labelImage, bottleImage, reserveRemaining, send, heard, known));
+  return hearDoubts(dependencies, (listening, known, against) => checkBottle(labelImage, bottleImage, reserveRemaining, send, listening, known, against));
 }
-async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData) => void): Promise<BottleResult | null> {
+async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData) => void, against: (products: readonly Product[]) => boolean): Promise<BottleResult | null> {
   const started = performance.now();
   const usage: BottleResult["usage"] = [];
   const onUsage: ReadOptions["onUsage"] = (model, inputTokens, outputTokens) => {
@@ -126,8 +129,11 @@ async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveR
   const settled = annotatePills(withoutMakerOnlyMatches([...separate, ...regions.pills, ...piled.pills]));
   const flagged = await flagsOn(withPeerDoubt(settled, await looksAt(look)), look, segmented.image, printsOf(resolved));
   const stray = piled.stray || flagged.loose || await sawStray(look, piled.clumps, printsOf(resolved), flagged.pills);
-  const pills = applyConsensus(flagged.pills, piled.clumps, Number(stray), new Set([...flagged.unchecked].map((i) => flagged.pills[i].number)));
-  return withSameBottle({ kind: "bottle", label, pills, clumps: piled.clumps, decision: withLabelDoubt(withStrayPrint(decideBottle(pills, piled.clumps), stray), resolved.labelConflict), ...(stray ? { strayPrint: true as const } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage }, printsOf(resolved), dependencies.sameBottle);
+  const asked = await look.asked(), { pills, proofs } = provePills(flagged.pills, asked, segmented.image), spoke = against(productsIn(flagged.pills));
+  const missing = missingForBottle({ ...asked, proofs, clumps: piled.clumps, stray, unresolved: 0, labelDoubt: Boolean(resolved.labelConflict), against: spoke });
+  dependencies.onProof?.(proofs, missing);
+  const decision = onlyOnProof(withLabelDoubt(withStrayPrint(decideBottle(pills, piled.clumps), stray), resolved.labelConflict), missing), earlier = stillHeld(null, spoke, pills.length);
+  return withSameBottle({ kind: "bottle", label, pills, clumps: piled.clumps, decision, ...(earlier ? { earlier } : {}), ...(stray ? { strayPrint: true as const } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage }, printsOf(resolved), dependencies.sameBottle);
 }
 
 /**
@@ -216,10 +222,10 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
   send({ type: "step", step: 2, state: "working" });
   let completed = 0;
   send({ type: "progress", completed, total: read.length });
-  const reader = dependencies.readPill ?? readPill, seen = read.length ? look.take() : null;
+  const heard = new Map(read.map((i) => [i, hears()])), readerOf = (i: number) => hearing(dependencies.readPill ?? readPill, heard.get(i) ?? hears()), seen = read.length ? look.take() : null;
   const closeUps = await mapFive(read, async (i): Promise<PillReading> => {
     let reading: PillReading;
-    try { reading = await reader({ mediaType: "image/png", base64: segmented.crops[i].toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, turns: "quarters" }); }
+    try { reading = await readerOf(i)({ mediaType: "image/png", base64: segmented.crops[i].toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage, turns: "quarters" }); }
     catch (error) { if (stops(error)) throw error; reading = unreadablePill(); } // A failed reader abstains; never turns a partial bottle green.
     send({ type: "progress", completed: ++completed, total: read.length });
     return reading;
@@ -227,7 +233,7 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
   const fromPhoto = (await seen)?.pills ?? [];
   // Extra readings are few, so the pills that look unlike the rest get them first.
   const odd = oddOnesOut(segmented.features)?.odd, first = read.map((_, n) => n).sort((a, b) => Number(odd?.has(read[b]) ?? false) - Number(odd?.has(read[a]) ?? false));
-  const settled = new Map(await mapFive(first, async (n): Promise<[number, OneSettled]> => [n, await settle(closeUps[n], fromPhoto[read[n]] ?? null, segmented.crops[read[n]], reader, budget, resolved, onUsage, odd?.has(read[n]) ?? false)]));
+  const settled = new Map(await mapFive(first, async (n): Promise<[number, OneSettled]> => [n, await settle(closeUps[n], fromPhoto[read[n]] ?? null, segmented.crops[read[n]], readerOf(read[n]), budget, resolved, onUsage, odd?.has(read[n]) ?? false)]));
   const supported = neighbourSupport(read.map((i, n) => ({ ...settled.get(n)!, features: segmented.features[i], photo: fromPhoto[i] ?? null })), printsOf(resolved));
   const looks = new Map(read.map((i, n) => [i, { all: [closeUps[n], fromPhoto[i]], evidence: settled.get(n)?.evidence }])), versions = printsOf(resolved);
   const readings = new Map(read.map((i, n) => [i, supported[n].reading])), notes = new Map(read.map((i, n) => [i, supported[n]]));
@@ -241,10 +247,10 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
       : await checkBottlePill(label, combined ?? unreadablePill(), resolved);
     // A reverse view cannot erase an already confident mismatch (including an unreadable/conflicting reverse).
     if (before?.result.verdict === "MISMATCH" && result.verdict !== "MISMATCH") result = { ...result, verdict: "MISMATCH", identifiedAs: null, reasons: [before.aiFlag ? FLAG_STANDS : "The first view already showed an imprint that does not match your label. That mismatch still stands.", ...result.reasons] };
-    const pill: BottlePill = { number: i + 1, box, result, ...(before?.aiFlag && result.verdict === "MISMATCH" && !result.identifiedAs ? { aiFlag: true as const } : {}), features: segmented.features[i], ...(segmented.outlines?.[i] ? { outline: segmented.outlines[i] } : {}), ...(reading && followUp ? { reread: true } : {}), ...(kept && !reading ? { carried: true, previousVerdict: kept.previousVerdict ?? kept.result.verdict } : {}) };
+    const pill: BottlePill = { number: i + 1, box, result, ...(heard.has(i) ? { heard: heard.get(i)! } : {}), ...(before?.aiFlag && result.verdict === "MISMATCH" && !result.identifiedAs ? { aiFlag: true as const } : {}), features: segmented.features[i], ...(segmented.outlines?.[i] ? { outline: segmented.outlines[i] } : {}), ...(reading && followUp ? { reread: true } : {}), ...(kept && !reading ? { carried: true, previousVerdict: kept.previousVerdict ?? kept.result.verdict } : {}) };
     const checked = withDoubleRead(pill, notes.get(i)?.evidence, notes.get(i)?.note);
     // A mismatch carried from the first photo stands; only a fresh reading gets the near-miss second opinion.
-    const final = reading && before?.result.verdict !== "MISMATCH" ? await confirmNearMiss(checked, async () => segmented.crops[i], dependencies.readPill ?? readPill, budget, onUsage) : checked;
+    const final = reading && before?.result.verdict !== "MISMATCH" ? await confirmNearMiss(checked, async () => segmented.crops[i], readerOf(i), budget, onUsage) : checked;
     return withOpenPrint(reading ? withLookDoubt(final, fromPhoto[i]) : final, looks.get(i)?.all ?? [fromPhoto[i]], looks.get(i)?.evidence, versions, Boolean(kept?.openPrint ?? before?.openPrint));
   });
   send({ type: "step", step: 3, state: "done" });
@@ -374,10 +380,10 @@ async function confirmNearMiss(pill: BottlePill, crop: () => Promise<Buffer>, re
  * marked as read and their boxes taken, so the pile reader skips them.
  */
 async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Looker): Promise<{ pills: BottlePill[]; segmented: SegmentedBottle }> {
-  const clumps = segmented.clumps.map((c) => ({ ...c })), reader = dependencies.readPill ?? readPill;
+  const clumps = segmented.clumps.map((c) => ({ ...c }));
   const toRead = oneRegionsToRead(clumps, firstNumber), seen = toRead.length ? look.take() : null;
   const read = await mapFive(toRead, async (i) => {
-    const crop = segmented.clumpCrops?.[i];
+    const crop = segmented.clumpCrops?.[i], heard = hears(), reader = hearing(dependencies.readPill ?? readPill, heard);
     if (!crop) return null;
     try {
       const reading = await reader({ mediaType: "image/png", base64: crop.toString("base64") }, { model: DEFAULT_VISION_MODEL, onUsage });
@@ -385,15 +391,15 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
       const photo = await seen, there = photo?.inRegion[i].length ?? 0;
       // The look at the whole photo sees several pills here, or no single pill shows how big one is: not one pill.
       if (there > 1 || (!segmented.boxes.length && there !== 1)) return null;
-      return { i, crop, photo: photo?.regions[i], looks: [reading, photo?.regions[i]], ...await settle(reading, photo?.regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
+      return { i, crop, heard, reader, photo: photo?.regions[i], looks: [reading, photo?.regions[i]], ...await settle(reading, photo?.regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
     } catch (error) { if (stops(error)) throw error; return null; }
   });
   const pills: BottlePill[] = [];
   for (const r of read) {
     if (!r) continue;
     const result = await checkBottlePill(label, r.reading, resolved), outline = segmented.clumpOutlines?.[r.i], features = segmented.clumpFeatures?.[r.i];
-    const pill = withDoubleRead({ number: firstNumber + pills.length + 1, box: clumps[r.i].box, result, fromRegion: true, ...(features ? { features } : {}), ...(outline ? { outline } : {}) }, r.evidence, r.note);
-    pills.push(withOpenPrint(withLookDoubt(await confirmNearMiss(pill, async () => r.crop, reader, budget, onUsage), r.photo), r.looks, r.evidence, printsOf(resolved)));
+    const pill = withDoubleRead({ number: firstNumber + pills.length + 1, box: clumps[r.i].box, result, heard: r.heard, fromRegion: true, ...(features ? { features } : {}), ...(outline ? { outline } : {}) }, r.evidence, r.note);
+    pills.push(withOpenPrint(withLookDoubt(await confirmNearMiss(pill, async () => r.crop, r.reader, budget, onUsage), r.photo), r.looks, r.evidence, printsOf(resolved)));
     clumps[r.i] = { ...clumps[r.i], readAsOne: true };
   }
   return { pills, segmented: { ...segmented, clumps, boxes: [...segmented.boxes, ...pills.map((p) => p.box)] } };
@@ -455,9 +461,9 @@ export function runBottleFollowUp(
   send: Send = () => {},
   dependencies: BottleDependencies = {},
 ): Promise<BottleResult | null> {
-  return hearDoubts(dependencies, (heard, known) => followUp(previous, bottleImage, reserveRemaining, send, heard, known));
+  return hearDoubts(dependencies, (listening, known, against) => followUp(previous, bottleImage, reserveRemaining, send, listening, known, against));
 }
-async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData) => void): Promise<BottleResult | null> {
+async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData) => void, against: (products: readonly Product[]) => boolean): Promise<BottleResult | null> {
   const started = performance.now();
   const usage: BottleResult["usage"] = [];
   const onUsage: ReadOptions["onUsage"] = (model, inputTokens, outputTokens) => {
@@ -514,13 +520,16 @@ async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRema
   // Pills found again keep their first-photo numbers; the list reads in number order.
   const numbering = keepNumbers(previous, { image: segmented.image, boxes: pills.map((p) => p.box) });
   const stray = piledStray || flagged.loose || await sawStray(look, clumps, printsOf(resolved), pills);
-  const unchecked = new Set([...flagged.unchecked].map((i) => numbering.numbers[i]));
-  pills = applyConsensus(pills.map((p, i) => ({ ...p, number: numbering.numbers[i] })).sort((a, b) => a.number - b.number), clumps, unresolvedRegions + Number(stray), unchecked);
+  const spoke = against(productsIn(pills)), asked = await look.asked();
+  const proven = provePills(pills.map((p, i) => ({ ...p, number: numbering.numbers[i] })).sort((a, b) => a.number - b.number), asked, segmented.image);
+  pills = proven.pills;
+  const missing = missingForBottle({ ...asked, proofs: proven.proofs, clumps, stray, unresolved: unresolvedRegions, labelDoubt: Boolean(resolved.labelConflict), against: spoke });
+  dependencies.onProof?.(proven.proofs, missing);
   const reread = [...new Set(read)].map((i) => numbering.numbers[i]).sort((a, b) => a - b), reused = segmented.boxes.length - reread.length;
   const note = plan.mode === "fresh" ? `${plan.reason}${numbering.renumbered ? " We numbered the pills again." : ""}`
     : !reread.length ? `No new readings were made. All ${reused} earlier readings remain unconfirmed in this photo.`
     : `We read ${reread.length === 1 ? "pill" : "pills"} ${listNumbers(reread)} again and kept the other ${reused} ${reused === 1 ? "reading" : "readings"} as unconfirmed history from your first photo.`;
   const decision: BottleResult["decision"] = unresolvedRegions && decideBottle(pills, clumps).verdict !== "MISMATCH" ? { ...decideBottle(pills, clumps), verdict: "UNSURE", title: "A circled region from an earlier photo is still unaccounted for.", instruction: "We cannot finish this bottle check. Put every pill back in view and start a new check.", asks: [], next: undefined } : decideBottle(pills, clumps);
-  const settled = withEarlierPhoto(withStrayPrint(decision, stray), leftOpen(previous, printsOf(resolved)), pills.length);
-  return withSameBottle({ kind: "bottle", label: previous.label, pills, clumps: clumps, decision: withLabelDoubt(settled.decision, resolved.labelConflict), ...(settled.earlier ? { earlier: settled.earlier } : {}), unresolvedRegions, ...(stray ? { strayPrint: true as const } : {}), highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } }, printsOf(resolved), dependencies.sameBottle);
+  const settled = withEarlierPhoto(onlyOnProof(withStrayPrint(decision, stray), missing), leftOpen(previous, printsOf(resolved)), pills.length), earlier = stillHeld(settled.earlier, spoke, pills.length);
+  return withSameBottle({ kind: "bottle", label: previous.label, pills, clumps: clumps, decision: withLabelDoubt(settled.decision, resolved.labelConflict), ...(earlier ? { earlier } : {}), unresolvedRegions, ...(stray ? { strayPrint: true as const } : {}), highestNumber: numbering.highest, ...(previous.photos ? { photos: previous.photos } : {}), image: segmented.image, checkedAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started), usage, followUp: { mode: plan.mode, reread, reused, note } }, printsOf(resolved), dependencies.sameBottle);
 }

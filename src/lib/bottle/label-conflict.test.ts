@@ -6,6 +6,7 @@ import type { Product } from "@/lib/fda/types";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import { layout } from "./test-scenes";
 import type { BottleResult } from "./types";
+import { agrees, sees } from "./test-witness";
 
 const fda = vi.hoisted(() => ({ product: null as unknown, group: null as unknown }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -31,12 +32,12 @@ const CONFLICTS: [string, Partial<LabelReading>][] = [
   ["the slow kind", { drugName: "Metformin ER" }],
   ["an NDC hardly read, and no name", { drugName: undefined, strength: undefined, confidence: { ...GOOD.confidence!, ndc: 0.2 } }],
 ];
-const G12: PillReading = { imprintSides: ["G", "12"], imprintConfidence: 0.95, colors: ["white"], colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9, pillVisible: true };
+const G12: PillReading = { imprintSides: ["G", "12"], imprintConfidence: 0.95, colors: ["white"], colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9, pillVisible: true, multiplePills: false };
 const WRONG: PillReading = { ...G12, imprintSides: ["TYLENOL", "500"] };
 
 const photo = layout(Array.from({ length: PILLS }, (_, i) => ({ cx: 160 + (i % 3) * 330, cy: 300 + Math.floor(i / 3) * 360, rx: 60, ry: 33 })), { gradient: true });
 async function bottle(label: LabelReading, reading = G12, previous?: BottleResult): Promise<BottleResult> {
-  const dependencies = { label, checkAnyway: true, readPill: async () => structuredClone(reading) }, image = await photo;
+  const dependencies = { label, checkAnyway: true, readPill: async () => structuredClone(reading), readPhoto: sees(reading), readFlags: agrees }, image = await photo;
   const result = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
     : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
   if (!result) throw new Error("No result");

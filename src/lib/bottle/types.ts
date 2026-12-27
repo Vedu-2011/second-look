@@ -1,5 +1,5 @@
 import type { CheckResult } from "@/lib/check-service";
-import type { LabelReading } from "@/lib/verdict-engine";
+import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
 /** Fractions of the EXIF-oriented original; independent of display size. */
 export type NormalizedBox = { x: number; y: number; width: number; height: number };
@@ -24,9 +24,13 @@ export type BottleClump = {
 };
 /** What the pile reader saw in one touching region. `read` pills became numbered pills (fromPile). */
 export type BottlePile = { read: number; count: number; countConfidence: number; mayBeHidden: boolean };
+/** Every close-up answer about one pill, and how many never came back. Kept only while a check runs. */
+export type Heard = { readings: PillReading[]; failed: number };
 export type BottlePill = {
   number: number; box: NormalizedBox; result: CheckResult; appearanceWarning?: string;
   features?: PillFeatures;
+  /** What green-gate.ts proves a match from. Never in a finished result. */
+  heard?: Heard;
   /** The pill's own measured silhouette (separate pills only). Older results don't have it. */
   outline?: PillOutline;
   /** A "touching" region about one pill in size, read as one pill by the single-pill reader. */

@@ -14,6 +14,7 @@ import { pileCropBox, pilePills } from "./pile";
 import { segmentBottle } from "./segment";
 import { layout } from "./test-scenes";
 import type { BottleClump, BottleDecision, BottlePill, BottleResult } from "./types";
+import { allMatch } from "./test-witness";
 
 const fda = vi.hoisted(() => ({ product: null as unknown, group: null as unknown }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -58,8 +59,8 @@ async function snap(spots: readonly Spot[], close: readonly PillReading[], previ
     return structuredClone(close[i]);
   };
   const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: [...spots.map((s, i) => asPhoto(photo[i], s.cx / width, s.cy / height)), ...(stray ? [asPhoto(stray.reading, stray.x, stray.y)] : [])] });
-  // The AI's own answer says nothing against any pill. Without an answer, no blank pill may be called the same as the rest.
-  const readFlags = async (): Promise<AiFlags> => ({ pills: spots.map((s) => ({ x: s.cx / width, y: s.cy / height, print: "", answer: "cant_tell" as const })) });
+  // The AI's own answer calls every pill a match, the wrong ones too.
+  const readFlags = async (): Promise<AiFlags> => ({ pills: spots.map((s) => ({ x: s.cx / width, y: s.cy / height, print: "", answer: "matches" as const })) });
   const dependencies = { label: LABEL, checkAnyway: true, prepared, readPill, readPhoto, readFlags };
   const result = previous ? await runBottleFollowUp(previous, image, async () => {}, () => {}, dependencies)
     : await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, dependencies);
@@ -92,7 +93,9 @@ describe("a second photo of the same bottle", () => {
     const second = await snap(MOVED, with4(GOOD), first), third = await snap(FIRST, with4(GOOD), second);
     for (const later of [second, third]) expect(later.decision.verdict).toBe("UNSURE");
     const everything = [...MOVED, { cx: 880, cy: 880 }];
-    expect((await snap(everything, everything.map(() => GOOD), first)).decision.verdict).toBe("MATCH");
+    // Seven clean pills now don't prove that the seventh is the one whose print was read. Only a new check gets past that.
+    const all = await snap(everything, everything.map(() => GOOD), first);
+    expect(FINE).not.toContain(all.decision.verdict); expect(all.earlier?.held).toBe(true);
   });
   it.each([["lands blank side up", BLANK], ["shows only a shared 12", SHARED]])("does not forget another medicine's print on an unsure pill that now %s", async (_name, now) => {
     const first = await snap(FIRST, with4(BLANK), undefined, { photo: with4(WRONG) });
@@ -124,10 +127,9 @@ describe("pills nobody could read in an earlier photo", () => {
     expect(third.decision.verdict).toBe("MATCH");
     expect(third.earlier).toBeUndefined();
   });
-  it("may still end as looks right when as many pills are in view", async () => {
+  it("a blank pill never comes out fine because the others match", async () => {
     const first = await snap(FIRST, [BLANK, ...good(5)]), second = await snap(MOVED, [BLANK, ...good(5)], first);
-    expect(first.decision.verdict).toBe("LOOKS_RIGHT");
-    expect(second.decision.verdict).toBe("LOOKS_RIGHT");
+    for (const result of [first, second]) expect(result.decision.verdict).toBe("FACE_DOWN");
   });
 });
 
@@ -152,8 +154,8 @@ describe("what the whole-photo look saw", () => {
     const result = await snap(FIRST, with4(GOOD), undefined, { stray: { reading, x: 0.5, y: 0.93 } });
     expect(result.decision).toMatchObject({ verdict: "UNSURE", title: "We may have missed a pill." });
   });
-  it("a pill with no number that plainly shows the label's print is fine", async () => {
-    expect((await snap(FIRST, with4(GOOD), undefined, { stray: { reading: GOOD, x: 0.5, y: 0.93 } })).decision.verdict).toBe("MATCH");
+  it("a pill with no number is not fine, even when it plainly shows the label's print", async () => {
+    expect((await snap(FIRST, with4(GOOD), undefined, { stray: { reading: GOOD, x: 0.5, y: 0.93 } })).decision).toMatchObject({ verdict: "UNSURE", title: "We couldn't count your pills for sure." });
   });
 });
 
@@ -185,7 +187,7 @@ describe("piles", () => {
     const clumps: BottleClump[] = [0.1, 0.6].map((x) => ({ kind: "touching", box: { x, y: 0.3, width: 0.25, height: 0.25 }, relativeArea: 1 }));
     const prepared = { ...base, boxes: [], crops: [], outlines: [], features: [], clumps, clumpCrops: [base.crops[0], base.crops[1]], clumpOutlines: [null, null] };
     const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: clumps.flatMap(({ box }) => Array.from({ length: each }, (_, i) => asPhoto(GOOD, box.x + 0.06 + i * 0.06, box.y + 0.12))) });
-    const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared, readPill: async () => structuredClone(GOOD), readPhoto });
+    const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared, readPill: async () => structuredClone(GOOD), readPhoto, readFlags: async () => allMatch((await readPhoto()).pills) });
     expect(result?.pills ?? []).toHaveLength(pills);
     if (!pills) expect(FINE).not.toContain(result?.decision.verdict);
   });
@@ -201,13 +203,13 @@ describe("a foreign print seen on or beside touching pills", () => {
     const image = await layout(FIRST.map((s) => ({ ...s, rx: 60, ry: 33 })), { gradient: true }), base = await segmentBottle(image), box = PILE;
     const prepared = { ...base, clumps: [{ kind: "touching", box, relativeArea: options.area ?? 2 } as BottleClump], clumpCrops: [base.crops[0]], clumpOutlines: [null] };
     const { width, height } = base.image, looks = [...FIRST.map((s) => asPhoto(GOOD, s.cx / width, s.cy / height)), ...(options.looks ?? (options.look ? [options.look] : [])).map((r, i, all) => asPhoto(r, box.x + (box.width * (i + 1)) / (all.length + 1), box.y + box.height / 2))];
-    const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared, readPill: async () => structuredClone(GOOD), readPhoto: async () => ({ pills: looks }),
+    const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared, readPill: async () => structuredClone(GOOD), readPhoto: async () => ({ pills: looks }), readFlags: async () => allMatch(looks),
       readPillGroup: async () => ({ pills: options.group ?? [entry(GOOD, 0.4), entry(GOOD, 0.6)], pileCount: options.count ?? 2, countConfidence: 0.95, somePillsMayBeHidden: false }) });
     if (!result) throw new Error("No result");
     return result;
   }
-  it("a clean pile can still look right", async () => {
-    expect((await withPile({})).decision.verdict).toBe("LOOKS_RIGHT");
+  it("a clean pile is not fine: nobody saw each pill by itself", async () => {
+    expect((await withPile({})).decision.verdict).toBe("UNSURE");
   });
   it("the whole-photo look reads another medicine in the pile", async () => {
     const result = await withPile({ look: WRONG });

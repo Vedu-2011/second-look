@@ -7,6 +7,7 @@ import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { layout, type ScenePill } from "./test-scenes";
+import { agrees, sees } from "./test-witness";
 
 vi.mock("@/lib/fda/dailymed", () => ({ labelMeta: vi.fn(async () => null) }));
 vi.mock("@/lib/fda/rxnav", async (original) => {
@@ -27,13 +28,15 @@ const spot = (i: number) => ({ cx: 160 + (i % 5) * 220, cy: 300 + Math.floor(i /
 const spread = async (change: Record<number, Partial<ScenePill>> = {}, move: (p: ScenePill) => ScenePill = (p) => p) => {
   const pills = Array.from({ length: 10 }, (_, i) => move({ ...spot(i), rx: 60, ry: 33, color: WHITE, ...change[i + 1] })), photo = await layout(pills, { gradient: true });
   const { width = 1, height = 1 } = await sharp(photo).metadata();
-  drawn = pills.map((p) => ({ x: p.cx / width, y: p.cy / height }));
+  drawn = pills.map((p) => ({ x: p.cx / width, y: p.cy / height, plain: p.color === WHITE }));
   return photo;
 };
-/** Where the last drawn photo's pills are. Both looks at the whole photo answer for every one of them, and say nothing for or against it. */
-let drawn: { x: number; y: number }[] = [];
-const readPhoto = async (): Promise<AiPhotoReading> => ({ pills: drawn.map((at) => ({ ...at, imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0 })) });
-const readFlags = async (): Promise<AiFlags> => ({ pills: drawn.map((at) => ({ ...at, print: "", answer: "cant_tell" as const })) });
+/**
+ * Where the last drawn photo's pills are. Both looks at the whole photo answer for every one of them, the AI says every
+ * white pill matches and that it can't tell about the others. A photo drawn by the test itself is answered from its pills. */
+let drawn: { x: number; y: number; plain: boolean }[] = [];
+const readPhoto = async (image: ImageInput): Promise<AiPhotoReading> => !drawn.length ? sees(recorded.g12 as PillReading)(image) : ({ pills: drawn.map(({ x, y }) => ({ x, y, imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0 })) });
+const readFlags = async (image: ImageInput): Promise<AiFlags> => !drawn.length ? agrees(image) : ({ pills: drawn.map(({ x, y, plain }) => ({ x, y, print: "", answer: plain ? "matches" as const : "cant_tell" as const })) });
 
 let readings: Record<string, PillReading> = {};
 const standIn = async (image: ImageInput): Promise<PillReading> => {
@@ -77,10 +80,7 @@ describe("flip and snap again", () => {
   it("reads the flipped pill first, then verifies every carried imprint before green", async () => {
     readings[FACE_DOWN] = { ...(recorded.g12 as PillReading), imprintSides: [], imprintConfidence: 0 };
     const first = await check(await spread({ 4: { color: FACE_DOWN } }));
-    expect(first.decision.verdict).toBe("LOOKS_RIGHT");
-    // Continue a pre-phase11 stored result: it asked to flip the blank pill.
-    first.pills.forEach(p => { delete p.consensus; });
-    first.decision = { ...first.decision, verdict: "FACE_DOWN", asks: [4], next: "flip" };
+    expect(first.decision).toMatchObject({ verdict: "FACE_DOWN", asks: [4], next: "flip" });
     reads.mockClear();
     // Same spread, phone a little closer and to the side; pill 4 flipped where it was.
     const second = await runBottleFollowUp(first, await spread({}, (p) => ({ ...p, cx: p.cx * 1.04 + 25, cy: p.cy * 1.04 - 30 })), async () => {}, () => {}, deps());
@@ -103,7 +103,7 @@ describe("flip and snap again", () => {
     const first = await check(touching);
     expect(first.clumps).toEqual([expect.objectContaining({ kind: "touching" })]);
     expect(first.decision).toMatchObject({ verdict: "UNSURE", matched: 8, next: "nudge" });
-    reads.mockClear();
+    reads.mockClear(); drawn = [];
     const apart = await layout([...Array.from({ length: 8 }, (_, i) => ({ ...spot(i), rx: 60, ry: 33, color: WHITE })), { cx: 450, cy: 880, rx: 60, ry: 33, color: WHITE }, { cx: 640, cy: 880, rx: 60, ry: 33, color: WHITE }], { gradient: true });
     const second = await runBottleFollowUp(first, apart, async () => {}, () => {}, deps());
     expect(reads).toHaveBeenCalledTimes(10);
@@ -171,13 +171,13 @@ it("an unavailable reverse reader cannot erase a previously confident mismatch",
   expect(second!.pills[4].result.reasons.join(" ")).toContain("mismatch still stands");
 });
 
-it('two agreeing expected fragments stay unconfirmed and can only support appearance consensus', async () => {
+it('two agreeing expected fragments stay unconfirmed, so the bottle is not called fine', async () => {
   readings[FACE_DOWN] = { ...(recorded.g12 as PillReading), imprintSides: ['G'], imprintConfidence: .6 };
   const result = await check(await spread({ 4: { color: FACE_DOWN } }));
   expect(result.pills[3].doubleRead).toMatchObject({ agreed: true, partial: true });
   expect(result.pills[3].result.verdict).toBe('UNSURE');
   expect(result.pills[3].result.pill.imprintConfidence).toBe(.6);
-  expect(result.decision.verdict).toBe('LOOKS_RIGHT');
+  expect(['MATCH', 'LOOKS_RIGHT', 'MISMATCH']).not.toContain(result.decision.verdict);
 });
 it('the five-extra-read cap is shared across both follow-up reading rounds',async()=>{
  const previous=await check(await spread());

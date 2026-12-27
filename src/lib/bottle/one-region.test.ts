@@ -6,6 +6,7 @@ import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 import { scene } from "./test-scenes";
 import type { BottleClump, BottleResult } from "./types";
+import { allMatch, inPhoto } from "./test-witness";
 
 vi.mock("@/lib/check-service", () => ({ resolveLabelData: vi.fn(async () => ({})), runResolvedCheck: vi.fn() }));
 const { runResolvedCheck } = await import("@/lib/check-service");
@@ -32,8 +33,8 @@ async function run(regions: { relativeArea: number }[], single: (n: number) => P
     return read();
   });
   const readPillGroup = vi.fn(async () => ({ pills: [], pileCount: 0, countConfidence: 0.9, somePillsMayBeHidden: false }));
-  const reserved: number[] = [];
-  const result = await runBottleCheck({ mediaType: "image/png", base64: "" }, photo, async (n) => { reserved.push(n); }, () => {}, { prepared, label: source.label, readPill, readPillGroup, checkAnyway: true });
+  const reserved: number[] = [], at = [...base.boxes, ...clumps.map((c) => c.box)].map((b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 }));
+  const result = await runBottleCheck({ mediaType: "image/png", base64: "" }, photo, async (n) => { reserved.push(n); }, () => {}, { prepared, label: source.label, readPill, readPillGroup, readPhoto: async () => ({ pills: at.map((p) => inPhoto(read(), p)) }), readFlags: async () => allMatch(at), checkAnyway: true });
   return { result: result!, readPill, readPillGroup, reserved };
 }
 

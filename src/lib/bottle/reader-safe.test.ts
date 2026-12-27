@@ -11,6 +11,7 @@ import { MAX_EXTRA_READS } from "./double-read";
 import { segmentBottle } from "./segment";
 import { layout } from "./test-scenes";
 import type { BottlePill, BottleResult } from "./types";
+import { agrees, agreesBut } from "./test-witness";
 
 type Product = { imprintRaw?: string };
 type Records = { products: Record<string, Product | null>; groups: Record<string, { generic: { rxcui: string }; members: { rxcui: string }[] }> };
@@ -36,9 +37,9 @@ const BLANK = says(0.9);
 const spot = (i: number): { cx: number; cy: number } => ({ cx: 160 + (i % 3) * 330, cy: 300 + Math.floor(i / 3) * 360 });
 const ODD = 3, PILLS = 6;
 
-type Looks = { close: PillReading; photo: PillReading; third?: PillReading };
+type Looks = { close: PillReading; photo: PillReading; third?: PillReading; readFlags?: typeof agrees };
 /** One pill's close-up, its reading in the whole photo, and the extra look (none given = that look fails). */
-async function check(label: typeof METFORMIN, good: PillReading, { close, photo, third }: Looks): Promise<{ pill: BottlePill; bottle: BottleResult["decision"]; extra: number }> {
+async function check(label: typeof METFORMIN, good: PillReading, { close, photo, third, readFlags = agrees }: Looks): Promise<{ pill: BottlePill; bottle: BottleResult["decision"]; extra: number }> {
   const image = await layout(Array.from({ length: PILLS }, (_, i) => ({ ...spot(i), rx: 60, ry: 33 })), { gradient: true });
   const { width = 1, height = 1 } = await sharp(image).metadata();
   let asked = 0, extra = 0;
@@ -52,7 +53,7 @@ async function check(label: typeof METFORMIN, good: PillReading, { close, photo,
     const { imprintSides, imprintConfidence, colors, colorConfidence, shape, shapeConfidence } = i === ODD ? photo : good;
     return { x: spot(i).cx / width, y: spot(i).cy / height, imprintSides, imprintConfidence, colors: colors as AiPhotoReading["pills"][number]["colors"], colorConfidence, shape: shape ?? "", shapeConfidence };
   }) });
-  const result = (await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label, checkAnyway: true, readPill, readPhoto }))!;
+  const result = (await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label, checkAnyway: true, readPill, readPhoto, readFlags }))!;
   expect(result.pills.filter((_, i) => i !== ODD).map((p) => p.result.verdict)).toEqual(Array(PILLS - 1).fill("MATCH"));
   return { pill: result.pills[ODD], bottle: result.decision, extra };
 }
@@ -139,8 +140,8 @@ describe("a right pill doesn't go red on a misread", () => {
     expect(got.extra).toBe(extra);
   });
   it("two sure looks at it are", async () => {
-    expect((await amoxicillin({ close: says(0.9, "98", "2253"), photo: BLANK, third: says(0.9, "98", "2253") })).pill.result.verdict).toBe("MISMATCH");
-    expect((await amoxicillin({ close: says(0.9, "98", "2253"), photo: says(0.8, "98", "2253") })).pill.result.verdict).toBe("MISMATCH");
+    expect((await amoxicillin({ close: says(0.9, "98", "2253"), photo: BLANK, third: says(0.9, "98", "2253"), readFlags: agreesBut(ODD) })).pill.result.verdict).toBe("MISMATCH");
+    expect((await amoxicillin({ close: says(0.9, "98", "2253"), photo: says(0.8, "98", "2253"), readFlags: agreesBut(ODD) })).pill.result.verdict).toBe("MISMATCH");
   });
 });
 
@@ -151,6 +152,6 @@ describe("what still works", () => {
     expect(got.extra).toBe(0);
   });
   it("two fair looks at the label's whole print are a match", async () => expect((await metformin({ close: says(0.5, "G", "12"), photo: says(0.5, "G", "12") })).pill.result.verdict).toBe("MATCH"));
-  it("a poor look at something else doesn't undo two good ones", async () => expect((await metformin({ close: says(0.3, "FH1"), photo: says(0.6, "G", "12"), third: says(0.6, "G", "12") })).pill.result.verdict).toBe("MATCH"));
+  it("a poor look at another print keeps two good ones from being enough", async () => expect((await metformin({ close: says(0.3, "FH1"), photo: says(0.6, "G", "12"), third: says(0.6, "G", "12") })).pill.result.verdict).toBe("UNSURE"));
   it("the extra looks have a limit", () => expect(MAX_EXTRA_READS).toBe(5));
 });

@@ -7,6 +7,7 @@ import type { AiPhotoReading } from "@/lib/ai/schemas";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
 import { layout } from "./test-scenes";
+import { agrees } from "./test-witness";
 
 type Product = { imprintRaw?: string };
 type Records = { products: Record<string, Product | null>; groups: Record<string, { generic: { rxcui: string }; members: { rxcui: string }[]; products: Product[] }> };
@@ -75,7 +76,7 @@ async function verdictOf(medicine: Medicine, close: Look, photo: Look, third: Lo
     const { imprintSides, imprintConfidence, colors, colorConfidence, shape, shapeConfidence } = says(i === ODD ? photo : good);
     return { x: spot(i).cx / width, y: spot(i).cy / height, imprintSides, imprintConfidence, colors: colors as AiPhotoReading["pills"][number]["colors"], colorConfidence, shape: shape ?? "", shapeConfidence };
   }) });
-  const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: medicine.label, checkAnyway: true, readPill, readPhoto });
+  const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: medicine.label, checkAnyway: true, readPill, readPhoto, readFlags: agrees });
   return { verdict: result!.pills[ODD].result.verdict, asked };
 }
 

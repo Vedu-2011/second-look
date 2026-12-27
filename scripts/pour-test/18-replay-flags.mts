@@ -36,7 +36,7 @@ async function findPills(photo: Buffer): Promise<SegmentedBottle> {
   mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, serialize(found));
   return found;
 }
-async function replay(pour: KeyPour, set: (typeof SETS)[number], plain: PlainRow): Promise<AppRow & { missing: number; decision?: string; notes?: unknown[] }> {
+async function replay(pour: KeyPour, set: (typeof SETS)[number], plain: PlainRow): Promise<AppRow & { missing: number; decision?: string; proof?: unknown; held?: boolean; notes?: unknown[] }> {
   const readsFile = path.join(set.reads, "app-reads", `${pour.id}.json`), lookFile = path.join(set.reads, "photo-looks", `${pour.id}.json`);
   const reads = readJson<Record<string, unknown>>(readsFile), photo = readFileSync(path.join(set.pours, `${pour.id}.jpg`));
   let missing = 0;
@@ -46,12 +46,13 @@ async function replay(pour: KeyPour, set: (typeof SETS)[number], plain: PlainRow
   let prepared;
   try { prepared = await findPills(photo); }
   catch (error) { if (!(error instanceof SegmentationError)) throw error; return { ...row, missing, retake: error.code }; }
+  let proof: unknown = null;
   const result = await runBottleCheck({ mediaType: "image/jpeg", base64: "" }, photo, async () => {}, () => {}, {
-    prepared, checkAnyway: true, label: { ndc: pour.labelNdc, drugName: pour.labelName }, readPill: cache("pill", notSaved), readPillGroup: cache("group", notSaved),
+    prepared, checkAnyway: true, onProof: (pills, bottle) => { proof = { pills, bottle }; }, label: { ndc: pour.labelNdc, drugName: pour.labelName }, readPill: cache("pill", notSaved), readPillGroup: cache("group", notSaved),
     readPhoto: existsSync(lookFile) ? async () => readJson<AiPhotoReading>(lookFile) : cache("photo", notSaved),
     readFlags: async () => { if (off || !flags.success) throw new Error("no flags"); return flags.data; },
   });
-  return { ...row, missing, decision: result?.decision.verdict, pills: (result?.pills ?? []).map((p) => ({ box: p.box, state: bottleDisplayState(p) })),
+  return { ...row, missing, proof, held: result?.earlier?.held ?? false, decision: result?.decision.verdict, pills: (result?.pills ?? []).map((p) => ({ box: p.box, state: bottleDisplayState(p) })),
     notes: (result?.pills ?? []).map((p) => [p.number, p.result.pill.imprintSides.join("/"), p.aiFlag ?? false, p.result.reasons[0]]) };
 }
 for (const set of SETS.filter((s) => s.name === only)) {
