@@ -100,3 +100,35 @@ it("half of the print on the first side is a question, not a doubt that stays", 
   vi.mocked(readPill).mockResolvedValueOnce(right as never);
   expect((await last(await post({ continuationId: asked.continuationId, otherSideImage: photo }))).result.verdict).toBe("MATCH");
 });
+const nothingListed = async (label: unknown, pill: unknown) => ({ ...sample, ...decide(label as never, pill as never, { labelProduct: null, sameDrugProducts: [] }), label, pill }) as never;
+it("a label the FDA doesn't list can't clear a print: the next label is asked", async () => {
+  for (const lostFirst of [true, false]) {
+    const check = crypto.randomUUID();
+    if (lostFirst) { vi.mocked(readLabel).mockRejectedValueOnce(new Error("down")); expect((await first(check, wrong)).type).toBe("error"); }
+    vi.mocked(runCheck).mockImplementation(nothingListed);
+    expect(await first(check, lostFirst ? right : wrong, false)).toMatchObject({ waits: true, result: { verdict: "UNSURE" } });
+    vi.mocked(runCheck).mockImplementation(async (label, pill) => ({ ...sample, ...decide(label, pill, { labelProduct: sample.labelProduct, sameDrugProducts: [sample.labelProduct!] }), label, pill }));
+    expect((await first(check, right)).result?.verdict).toBe("MISMATCH");
+  }
+  // The right pill is none the worse for it.
+  const check = crypto.randomUUID(); vi.mocked(runCheck).mockImplementationOnce(nothingListed).mockImplementationOnce(nothingListed);
+  expect((await first(check, right, false)).waits).toBe(true);
+  expect((await first(check, right, false)).result.verdict).toBe("MATCH");
+});
+it("a label that is asked for again judges no photo", async () => {
+  const check = crypto.randomUUID(), box = { ...sample.label, drugName: "Advil", ndc: null, isPrescriptionLabel: false };
+  const other = { ...sample.labelProduct!, imprintRaw: "ADVIL" };
+  vi.mocked(readLabel).mockResolvedValueOnce({ ...sample.label, drugName: null, ndc: null } as never); expect((await first(check, right)).type).toBe("early_exit");
+  vi.mocked(readLabel).mockResolvedValueOnce(box as never);
+  vi.mocked(runCheck).mockImplementation(async (label, pill) => { const product = label.drugName === "Advil" ? other : sample.labelProduct!; return { ...sample, ...decide(label, pill, { labelProduct: product, sameDrugProducts: [product] }), label, pill }; });
+  expect(await first(check, right)).toMatchObject({ type: "early_exit", kind: "label" });
+  expect((await first(check, right, false)).result.verdict).toBe("MATCH");
+});
+it("a faint wrong print that nobody heard about leaves a doubt", async () => {
+  for (const seen of [{ ...wrong, imprintConfidence: 0.6 }, { ...wrong, imprintConfidence: 0.6, multiplePills: true }]) {
+    const check = crypto.randomUUID(); await first(check, seen);
+    expect((await first(check, right, false)).result.verdict).toBe("UNSURE");
+  }
+  const check = crypto.randomUUID(); await first(check, { ...right, imprintConfidence: 0.6 });
+  expect((await first(check, right, false)).result.verdict).toBe("MATCH");
+});

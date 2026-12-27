@@ -48,25 +48,27 @@ export async function startTry(id: string, brings: "first" | "other" | null): Pr
     const others = notes.filter((note) => note.try !== mine.try);
     const before = (red: CheckResult): CheckResult => ({ ...red, reasons: [FROM_BEFORE, ...red.reasons] });
     const known = others.find((note) => note.end === "red" && note.red)?.red;
-    if (known) return { others, red: before(known), doubt: true, failed: false };
+    if (known) return { others, red: before(known), doubt: true, failed: false, later: false };
     const judged = await Promise.all(others.filter(unheard).map((note) => judge(note.read!).catch(() => "failed" as const)));
     const red = judged.flatMap((one) => (one && typeof one === "object" ? [one.red] : []))[0];
     // From now on that red is this check's, also if this answer gets lost too.
     if (red) await end({ end: "red", red });
-    return { others, red: red ? before(red) : null, failed: judged.includes("failed"),
+    return { others, red: red ? before(red) : null, failed: judged.includes("failed"), later: judged.includes("later"),
       doubt: judged.includes("doubt") || others.some((note) => note.end === "open" || note.end === "red" || cutOff(note)) };
   };
   await noteFlip(id, mine);
   return {
     async reads(pill) { mine = { ...mine, read: pill }; await noteFlip(id, mine); },
     async settle(result, judge = async () => "doubt") {
-      const { notes, complete } = await end({ end: endOf(result), ...(result.verdict === "MISMATCH" ? { red: result } : {}) });
+      // Nothing on this label to hold the photo against: what it showed waits for a label that has it.
+      const later = !isPositive(result) && result.verdict !== "MISMATCH" && mine.read ? await judge(mine.read).catch(() => null) === "later" : false;
+      const { notes, complete } = await end({ end: later ? "asked" : endOf(result), ...(result.verdict === "MISMATCH" ? { red: result } : {}) });
       if (result.verdict === "MISMATCH") return result;
-      const { others, red, doubt, failed } = await hear(notes, judge);
+      const { others, red, doubt, failed, later: othersLater } = await hear(notes, judge);
       if (red) return red;
       // Whatever this answer is: what it waits for may still turn out red, so the check isn't over.
       const running = others.some(stillRunning);
-      waiting = !complete || failed || running;
+      waiting = !complete || failed || running || later || othersLater;
       if (!isPositive(result)) return result;
       const why = !complete || failed ? WHY.storage : doubt ? WHY.open : running ? WHY.running
         : !brings && others.some((note) => !note.first && note.end === "lost") ? WHY.lost : null;

@@ -12,6 +12,9 @@ import { flipReason, mergePillViews } from "./pill-views";
 
 export type PhotoCheckDependencies = Partial<{ readLabel: typeof readLabel; readPill: typeof readPill; explain: typeof explain }>;
 
+/** A label we ask for again says nothing about any photo. */
+const notByThisLabel: Judge = async () => "later";
+
 /** Shared by uploaded checks and the real-photo sample recorder. AI reads; runCheck decides. */
 export async function runPhotoCheck(
   labelImage: ImageInput,
@@ -50,8 +53,8 @@ export async function runPhotoCheck(
   };
   if (exit && !(askFlip && exit.code === "imprint_down")) {
     // The photo is asked for again, but a print that isn't the label's was already read on it: that is an answer.
-    const judged = exit.kind === "pill" ? await judge(pill) : null, wrong = judged && judged !== "doubt" ? judged.red : null;
-    const red = wrong ? await (attempt?.settle(wrong, judge) ?? wrong) : await attempt?.asks(judge);
+    const judged = exit.kind === "pill" ? await judge(pill) : null, wrong = judged && typeof judged === "object" ? judged.red : null;
+    const red = wrong ? await (attempt?.settle(wrong, judge) ?? wrong) : await attempt?.asks(exit.kind === "label" ? notByThisLabel : judge);
     if (red) {
       send({ type: "step", step: 2, state: "done" });
       return say(red);
@@ -98,7 +101,7 @@ export async function finishPhotoCheck(
     // Each photo also speaks for itself: a clear wrong print isn't softened by an unclear one, and a red stays red.
     const judged = await judge(other);
     result = both.verdict === "MISMATCH" ? both : previous.verdict === "MISMATCH" ? previous
-      : judged === "doubt" ? (isPositive(both) ? withoutMatch(both, "The photo of the other side left a doubt, so we can't be sure of this pill.") : both) : judged?.red ?? both;
+      : judged === "doubt" ? (isPositive(both) ? withoutMatch(both, "The photo of the other side left a doubt, so we can't be sure of this pill.") : both) : judged && typeof judged === "object" ? judged.red : both;
     send({ type: "step", step: 2, state: "done" });
   }
   result = await (attempt?.settle(result, judge) ?? result);
