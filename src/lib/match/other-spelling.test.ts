@@ -41,7 +41,7 @@ describe("another print stays another print", () => {
     ["GG977", ["977"]], ["GG977", ["977 G"]], ["GG977", ["779 GG"]], ["GG977", ["977 GG 5"]],
     ["B50", ["850"]], ["850", ["B50"]], ["I2", ["O2"]], ["10", ["IO"]], ["M10", ["M1O"]], ["832;BM05", ["BMO5"]], ["832;BM05", ["832", "8MO5"]], ["832;BM05", ["B32", "BMO5"]], ["832;BM05", ["882", "BMO5"]], ["1000;A0", ["1OOO", "AO"]],
     ["DANDAN5059", ["5050"]], ["DANDAN5059", ["DAN", "5059"]], ["DANDAN5059", ["505"]], ["L484", ["484"]], ["IP190", ["190"]], ["DANDAN5059", ["TEVA", "5059"]],
-    ["RP;10", ["RP 10 ON BLUE HALF"]], ["RP;10", ["RP 10 on teva half"]], ["RP;10", ["RP 10 on white 5 half"]],
+    ["RP;10", ["RP 10 ON BLUE HALF"]], ["RP;10", ["RP 10 on teva half"]], ["RP;10", ["RP 10 on white 5 half"]], ["G;12", ["G 12 *"]], ["G;12", ["G 12 +"]], ["G;12", ["G", "12 #"]],
   ])("%s is not %j", (raw, sides) => { expect(whole(raw, sides)).toBe(false); });
 
   it("and a short, faint or foreign piece never names the medicine", () => {

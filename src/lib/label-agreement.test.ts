@@ -94,6 +94,27 @@ describe("the label's name and its NDC", () => {
     expect(await labelDoubt({ ...label, strength: undefined }, null, metforminGroup)).toMatch(/strength/);
     expect(await labelDoubt({ ...label, form: "capsule" }, null, metforminGroup)).toMatch(/comes as/);
   });
+  it.each([
+    ["half of two strengths", "acetaminophen 325 MG / hydrocodone bitartrate 10 MG Oral Tablet", { drugName: "Hydrocodone-acetaminophen", strength: "325 mg" }, /exact strength/],
+    ["the other half", "hydrochlorothiazide 12.5 MG / losartan potassium 100 MG Oral Tablet", { drugName: "Losartan-hydrochlorothiazide", strength: "12.5 mg" }, /exact strength/],
+    ["both", "acetaminophen 325 MG / hydrocodone bitartrate 10 MG Oral Tablet", { drugName: "Hydrocodone-acetaminophen", strength: "10-325 mg" }, null],
+    ["twice a day, not once", "24 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet", { drugName: "Bupropion SR", strength: "150 mg" }, /exact strength/],
+    ["once a day, not twice", "12 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet", { drugName: "Bupropion XL", strength: "150 mg" }, /exact strength/],
+    ["the hours in numbers", "12 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet", { drugName: "Bupropion ER 24HR", strength: "150 mg" }, /exact strength/],
+    ["the same hours", "12 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet", { drugName: "Bupropion SR 12 hour", strength: "150 mg" }, null],
+    ["slow, no hours", "24 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet", { drugName: "Bupropion ER", strength: "150 mg" }, null],
+    ["a slow record for a plain label", "24 HR metformin hydrochloride 1000 MG Extended Release Oral Tablet", { drugName: "Metformin", strength: "1000 mg" }, /special kind/],
+    ["a chewable record for a plain label", "aspirin 81 MG Chewable Tablet", { drugName: "Aspirin", strength: "81 mg" }, /special kind/],
+    ["the kind is in the form", "aspirin 81 MG Chewable Tablet", { drugName: "Aspirin", strength: "81 mg", form: "chewable tablet" }, null],
+  ] as const)("without an NDC, strengths and kind have to be the record's: %s", async (_name, record, label, doubt) => {
+    const said = await labelDoubt({ ...label, confidence: sure }, null, named(record)[1]);
+    if (doubt) expect(said).toMatch(doubt); else expect(said).toBeNull();
+  });
+  it("with an NDC, twice a day is not once a day either", async () => {
+    const record = named("Bupropion hydrochloride 150 mg", "24 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet");
+    expect(await labelDoubt({ ndc: "1", drugName: "Bupropion SR", strength: "150 mg", confidence: sure }, ...record)).toMatch(/don't agree/);
+    expect(await labelDoubt({ ndc: "1", drugName: "Bupropion XL", strength: "150 mg", confidence: sure }, ...record)).toBeNull();
+  });
   it("don't agree when the NDC's medicine has one more ingredient, or another salt", async () => {
     resolves.mockResolvedValueOnce(concept("lisinopril 20 MG Oral Tablet"));
     expect(await labelDoubt({ ndc: "1", drugName: "Lisinopril", strength: "20 mg" }, ...named("Hydrochlorothiazide 12.5 mg / lisinopril 20 mg"))).toMatch(/don't agree/);

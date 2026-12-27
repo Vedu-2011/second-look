@@ -2,6 +2,7 @@
 // existing label reader; this merges them field by field. Code decides, never the AI: a field comes only from a
 // confident reading, two confident readings that disagree on the drug, strength or NDC are a conflict for the person
 // to settle (never guessed), and nothing is filled in that no photo showed. One photo merges to exactly its reading.
+import { AMOUNT, amountsIn, FILLER, othersIn, plain, sameSet, withoutSalts, wordsOf } from "@/lib/label-amounts";
 import type { LabelReading } from "@/lib/verdict-engine";
 
 export const KEY_FIELDS = ["drugName", "strength", "ndc"] as const;
@@ -17,14 +18,25 @@ const FIELD_WORDS: Record<KeyField, string> = { drugName: "medicine name", stren
 export const fieldWord = (f: KeyField) => FIELD_WORDS[f];
 const confidenceOf = (r: LabelReading, f: KeyField | "form") => r.confidence?.[f] ?? 1;
 const tokens = (s: string) => s.toLowerCase().replace(/\bhcl\b/g, "hydrochloride").split(/[^a-z0-9]+/).filter(Boolean);
-const milligrams = (s: string) => {
-  const m = s.toLowerCase().replace(/,/g, "").match(/^\s*(\d+(?:\.\d+)?)\s*(mcg|mg|g)\s*$/);
-  return m ? Number(m[1]) * (m[2] === "g" ? 1000 : m[2] === "mcg" ? 0.001 : 1) : null;
-};
+const same = (a: readonly string[], b: readonly string[]) => !a.length || !b.length || sameSet(a, b);
+const numbersIn = (s: string) => s.replace(/(\d),(?=\d{3}\b)/g, "$1").match(/\d+(?:\.\d+)?|\.\d+/g)?.map((n) => String(Number(n))) ?? [];
+/** "5-325 mg" is not "7.5-325 mg", and "325 mg" alone isn't either: every amount has to be there, in whatever unit it is written. */
+function sameStrength(a: string, b: string) {
+  const [x, y] = [a, b].map((s) => amountsIn(plain(s), true));
+  if (!same(othersIn(plain(a)), othersIn(plain(b)))) return false;
+  if (x.length && y.length) return sameSet(x, y);
+  return x.length || y.length ? !numbersIn(x.length ? b : a).length : same(numbersIn(a), numbersIn(b));
+}
+/** Neither one names an ingredient, a kind (ER) or an amount that the other leaves out or has differently. */
+function sameName(a: string, b: string) {
+  const [x, y] = [a, b].map((s) => withoutSalts(wordsOf(plain(s).replace(AMOUNT, " ")).filter((w) => !FILLER.has(w))));
+  return sameSet(x, y) && same(amountsIn(plain(a), true), amountsIn(plain(b), true));
+}
 /** Two readings of one field that can both be true of the same label (one may just be more complete). */
 function compatible(field: KeyField, a: string, b: string) {
   if (field === "ndc") { const x = a.replace(/\D/g, ""), y = b.replace(/\D/g, ""); return Boolean(x && y) && (x.startsWith(y) || y.startsWith(x)); }
-  if (field === "strength") { const x = milligrams(a), y = milligrams(b); if (x !== null && y !== null) return x === y; }
+  if (field === "strength" ? !sameStrength(a, b) : !sameName(a, b)) return false;
+  if (field === "strength" && amountsIn(plain(a), true).length && amountsIn(plain(b), true).length) return true;
   const x = tokens(a), y = tokens(b);
   if (!x.length || !y.length) return false;
   const [short, long] = x.length <= y.length ? [x, y] : [y, x];
@@ -36,7 +48,7 @@ function cutShort(field: KeyField, weak: string, whole: string) {
   if (compatible(field, weak, whole)) return true;
   if (field === "ndc") return whole.replace(/\D/g, "").includes(weak.replace(/\D/g, ""));
   const x = tokens(weak), y = tokens(whole);
-  return field === "drugName" && x.every((t) => y.some((one) => one === t || (t.length >= 3 && one.startsWith(t))));
+  return field === "drugName" && same(amountsIn(plain(weak), true), amountsIn(plain(whole), true)) && x.every((t) => y.some((one) => one === t || (t.length >= 3 && one.startsWith(t))));
 }
 /**
  * Groups the readings of one field into sets that agree with each other. Confident ones first. A weak one never helps, but

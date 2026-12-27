@@ -28,7 +28,6 @@ import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { disagrees, hasPrint, listed, needsSecondLook, settleThree, settleTwo, sureTogether, withUncertainPrint } from "./two-readings";
 import { MAX_BOTTLE_PILLS, segmentBottle, SegmentationError, type SegmentedBottle } from "./segment";
-import type { Product } from "@/lib/fda/types";
 import type { BottleClump, BottleEvent, BottlePill, BottleResult, EarlierPhoto, SeenLook } from "./types";
 
 export class BottleQuotaError extends Error {}

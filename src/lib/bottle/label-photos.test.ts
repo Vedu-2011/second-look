@@ -35,6 +35,19 @@ describe("merging", () => {
     const { conflicts } = mergeLabelReadings([{ drugName: "Warfarin", confidence: faint }, front]);
     expect(conflicts[0].options.map((o) => o.value)).toEqual(["Warfarin", "Metformin HCl"]);
   });
+  const two = (field: "drugName" | "strength", a: string, b: string) => fields(mergeLabelReadings([{ [field]: a, confidence: sure }, { [field]: b, confidence: sure }]));
+  it.each([["5-325 mg", "7.5-325 mg"], ["5 mg tablet", "2.5 mg tablet"], ["2.5-325", "5-325"], ["12.5-20 mg", "5-20 mg"], ["37.5-25 mg", "25 mg"], ["1 mg tab", "1,000 mg tab"], ["1.5%", "5%"], ["325 mg", "5-325 mg"]])("two strengths are a question: %s and %s", (a, b) => {
+    expect(two("strength", a, b)).toEqual(["strength"]); expect(two("strength", b, a)).toEqual(["strength"]);
+  });
+  it.each([["5-325 mg", "5 mg-325 mg"], ["1 g", "1,000 mg tablet"], ["500", "500 mg"], ["250 mg/5 mL", "250 mg"], ["20-12.5 mg", "12.5 mg / 20 mg"], ["0.5%", "0.5 %"]])("one strength written two ways is none: %s and %s", (a, b) => {
+    expect(two("strength", a, b)).toEqual([]); expect(two("strength", b, a)).toEqual([]);
+  });
+  it.each([["Lisinopril", "Lisinopril-hydrochlorothiazide"], ["Metformin", "Glipizide / metformin"], ["Metformin", "Metformin ER"], ["Warfarin 5 mg", "Warfarin 2.5 mg"], ["Warfarin 5", "Warfarin 2.5"]])("a name that says more is a question: %s and %s", (a, b) => {
+    expect(two("drugName", a, b)).toEqual(["drugName"]); expect(two("drugName", b, a)).toEqual(["drugName"]);
+  });
+  it.each([["Metformin", "Metformin HCl"], ["Metformin", "METFORMIN HYDROCHLORIDE TABLETS USP"], ["Metoprolol", "Metoprolol tartrate"], ["Metformin", "Metformin 500 mg"]])("the same name in full is none: %s and %s", (a, b) => {
+    expect(two("drugName", a, b)).toEqual([]); expect(two("drugName", b, a)).toEqual([]);
+  });
   it("without any sure reading it stays the strongest faint one", () => {
     expect(mergeLabelReadings([{ drugName: "Warfarin", confidence: faint }, { drugName: "Metformin", confidence: { ...faint, drugName: 0.52 } }])).toMatchObject({ conflicts: [], missing: ["drugName", "strength", "ndc"], label: { drugName: "Metformin" } });
   });
