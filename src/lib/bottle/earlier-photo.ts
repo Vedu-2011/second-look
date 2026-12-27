@@ -2,10 +2,11 @@
 // up, or outside the picture), so it may never quietly undo a red or an open question. A red stays red until a new check.
 // A pill nobody could read isn't forgotten either: a later photo must show at least as many pills before it can be fine.
 // An open question closes only when every pill, and at least as many as before, shows the label's own print.
-// A pill held at "can't tell" by the AI's answer never closes: that takes a new check.
+// A pill held at "can't tell" by the AI's answer never closes: that takes a new check. The same goes for a pill on which two
+// looks read another print, and for one whose color or shape was not the label's: we said not to take it.
 // This can only ever take a green answer away.
 import type { PillReading } from "@/lib/verdict-engine";
-import { isConfirmed } from "./decide-bottle";
+import { appearanceWarning, isConfirmed } from "./decide-bottle";
 import { hasPrint, listed } from "./two-readings";
 import type { BottleDecision, BottlePill, BottleResult, EarlierPhoto } from "./types";
 
@@ -28,7 +29,7 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
   const red = earlier?.red === true || decision.verdict === "MISMATCH" || pills.some(wasRed);
   const question = earlier?.question === true || strayPrint === true || decision.verdict === "WARNING" || pills.some((p) => hasOpenPrint(p, versions));
   const unread = earlier?.unread === true || pills.some((p) => !isConfirmed(p));
-  const held = earlier?.held === true || pills.some((p) => p.softened);
+  const held = earlier?.held === true || pills.some((p) => p.softened || appearanceWarning(p));
   return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
 }
 

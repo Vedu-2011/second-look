@@ -39,7 +39,7 @@ export type BottlePill = {
   openPrint?: true;
   /** Red because the AI picked this pill out of the photo, not because we read a print. */
   aiFlag?: true;
-  /** Held at "can't tell" because the AI's answer and our reading speak against each other. No later photo makes it fine. */
+  /** Held at "can't tell" because the AI's answer and our reading speak against each other, or because two looks read another print. No later photo makes it fine. */
   softened?: true;
   /** Blank face up, label medicine has writing, and it looks like the imprint-confirmed pills. Not confirmed. */
   faceDown?: boolean;

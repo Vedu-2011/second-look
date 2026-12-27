@@ -332,10 +332,12 @@ describe("a print that differs from the label's in more than one place, or in mo
 describe("a check that stops half-way after it read something wrong", () => {
   const stop = async (close: PillReading[], photo: PillReading[] = close, flags: Said[] = flagged()) => {
     const { image, prepared, at } = await scene(); let doubts = 0, next = 0;
+    // The check stops once both questions about the whole photo are on their way, never before.
+    let asked = () => {}; const bothAsked = new Promise<void>((done) => { let left = 2; asked = () => { if (!--left) done(); }; });
     const seen = photo.map((r, i) => ({ ...at(i), imprintSides: r.imprintSides, imprintConfidence: r.imprintConfidence, colors: r.colors, colorConfidence: r.colorConfidence, shape: r.shape ?? "", shapeConfidence: r.shapeConfidence }));
     await expect(runBottleCheck({ mediaType: "image/jpeg", base64: "" }, image, async () => {}, () => {}, { label: LABEL, checkAnyway: true, prepared: { ...prepared, clumps: structuredClone(prepared.clumps) }, onDoubt: () => { doubts++; },
-      readPill: async () => { if (next === PILLS - 1) throw new AiUnavailableError(); return structuredClone(close[next++]); },
-      readPhoto: async () => parsePhotoReading({ pills: seen }), readFlags: async () => parseFlags({ pills: flags.map((f, i) => ({ ...at(i), print: f.print ?? "", answer: f.answer })) }) })).rejects.toThrow();
+      readPill: async () => { if (next === PILLS - 1) { await bothAsked; throw new AiUnavailableError(); } return structuredClone(close[next++]); },
+      readPhoto: async () => { asked(); return parsePhotoReading({ pills: seen }); }, readFlags: async () => { asked(); return parseFlags({ pills: flags.map((f, i) => ({ ...at(i), print: f.print ?? "", answer: f.answer })) }); } })).rejects.toThrow();
     return doubts > 0;
   };
   it("says so, whichever look read it", async () => {
@@ -347,4 +349,23 @@ describe("a check that stops half-way after it read something wrong", () => {
     expect(await stop(all(GOOD), oneOdd(GOOD, { ...BLANK, colors: ["blue"], colorConfidence: 0.95 }))).toBe(true);
   });
   it("says nothing when all it read was the label's own print", async () => { expect(await stop(all(GOOD))).toBe(false); });
+});
+
+// Found by break-in round 3. Failed first.
+describe("strong evidence in an earlier photo", () => {
+  const TEVA = says(0.95, "TEVA", "5728"), BLUE: PillReading = { ...BLANK, colors: ["blue"], colorConfidence: 0.95 };
+  const clean = (previous: BottleResult): Promise<BottleResult> => check({ close: all(GOOD), flags: flagged(), previous });
+  it.each([["another print in both close-ups", TEVA, TEVA, GOOD], ["one other letter in both close-ups", says(0.9, "93", "2283"), says(0.9, "93", "2283"), GOOD], ["another print in one close-up and the whole photo, neither sure", says(0.52, "TEVA", "5728"), GOOD, says(0.52, "TEVA", "5728")], ["another color", BLUE, BLUE, BLUE]] as const)("%s isn't settled by clean photos", async (_what, close, again, photo) => {
+    const first = await check({ close: oneOdd(GOOD, close), photo: oneOdd(GOOD, photo), again, flags: flagged() });
+    notFine(first);
+    const second = await clean(first), third = await clean(second);
+    notFine(second);
+    // Poured again, each pill is read afresh; the bottle still isn't fine.
+    expect(FINE).not.toContain(third.decision.verdict);
+    expect(third.earlier?.held || third.earlier?.red).toBe(true);
+  });
+  it("a side nobody could read still is", async () => {
+    const first = await check({ close: oneOdd(GOOD, BLANK), flags: flagged() });
+    expect((await clean(await clean(first))).decision.verdict).toBe("MATCH");
+  });
 });

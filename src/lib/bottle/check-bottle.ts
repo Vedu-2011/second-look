@@ -194,12 +194,18 @@ async function sawStray(look: Looker, clumps: readonly BottleClump[], versions: 
   if ([...loose, ...inRegion.flat()].some((r) => looksUnlike(r, products))) return true;
   return clumps.some((c, i) => { const reading = regions[i]; return !c.readAsOne && Boolean(reading) && strayReading(reading!, versions); });
 }
-/** Marks a pill that stayed unsure although one of the looks at it read a print that is on no version of the label's medicine. */
+/**
+ * Marks a pill that stayed unsure although one of the looks at it read a print that is on no version of the label's medicine.
+ * One look can slip. When two looks did, a later clean photo can't settle it either: that takes a new check.
+ */
 function withOpenPrint(pill: BottlePill, looks: readonly (PillReading | null | undefined)[], evidence: DoubleRead | undefined, versions: readonly string[], before = false): BottlePill {
   if (pill.result.verdict !== "UNSURE") return pill;
-  const sides = [evidence?.firstImprint, evidence?.secondImprint, pill.doubleRead?.firstImprint, pill.doubleRead?.secondImprint, ...looks.map((r) => r?.imprintSides)];
-  const foreign = sides.some((imprintSides) => { const r: PillReading = { ...unreadablePill(), pillVisible: true, imprintSides: imprintSides ?? [] }; return hasPrint(r) && !listed(r, versions); });
-  return before || foreign ? { ...pill, openPrint: true } : pill;
+  const isForeign = (imprintSides: string[] | undefined): boolean => { const r: PillReading = { ...unreadablePill(), pillVisible: true, imprintSides: imprintSides ?? [] }; return hasPrint(r) && !listed(r, versions); };
+  // The evidence repeats the looks it was made from, so each reading counts once.
+  const own = new Set([...looks.map((r) => r?.imprintSides), evidence?.firstImprint, evidence?.secondImprint]), foreign = [...own].filter(isForeign).length;
+  const either = foreign > 0 || [pill.doubleRead?.firstImprint, pill.doubleRead?.secondImprint].some(isForeign);
+  const twice = foreign > 1 || (isForeign(pill.doubleRead?.firstImprint) && isForeign(pill.doubleRead?.secondImprint));
+  return before || either ? { ...pill, openPrint: true, ...(twice ? { softened: true as const } : {}) } : pill;
 }
 /** Every FDA print of the labelled medicine, all makers. */
 const printsOf = (resolved: ResolvedLabelData): string[] => [resolved.data?.labelProduct, ...(resolved.data?.sameDrugProducts ?? [])].flatMap((p) => (p?.imprintRaw ? [p.imprintRaw] : []));
