@@ -3,14 +3,22 @@ import { readPillPrompt, readPillTool, turnedSheetNote } from "@/lib/ai/prompts/
 import { readPillGroupPrompt, readPillGroupTool } from "@/lib/ai/prompts/read-pill-group";
 import { readPhotoPrompt, readPhotoTool } from "@/lib/ai/prompts/read-photo";
 import { FLAG_MAX_TOKENS, flagPillsPrompt, flagPillsTool, type FlagLabel } from "@/lib/ai/prompts/flag-pills";
-import { labelReadingSchema, pillGroupReadingSchema, pillReadingSchema, toLabelReading, toPillReading, type AiFlags, type AiPhotoReading, type AiPillGroupReading } from "@/lib/ai/schemas";
+import { labelReadingSchema, pillGroupReadingSchema, pillReadingSchema, toLabelReading, toPillReading, type AiLabelReading, type AiFlags, type AiPhotoReading, type AiPillGroupReading } from "@/lib/ai/schemas";
 import { toolRead, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import { cleanPillReading } from './clean-pill';
 import { parseFlags, parsePhotoReading } from "./salvage";
 import { turnedSheet } from "@/lib/ai/turned-sheet";
 
+const LABEL_FIELDS: ReadonlySet<string> = new Set(Object.keys(labelReadingSchema.shape)), SURE_FIELDS: ReadonlySet<string> = new Set(Object.keys(labelReadingSchema.shape.confidence.shape));
+/** An answer with something in it that we didn't ask for ("otherLabel") may say something about this label that we would drop. */
+export function parseLabel(input: unknown): AiLabelReading {
+  const { unclear: _own, ...read } = labelReadingSchema.parse(input), raw = input as { confidence: object }; void _own;
+  const more = Object.keys(raw).some((k) => !LABEL_FIELDS.has(k)) || Object.keys(raw).includes("unclear") || Object.keys(raw.confidence).some((k) => !SURE_FIELDS.has(k));
+  return more ? { ...read, unclear: true } : read;
+}
+
 export async function readLabel(image: ImageInput, options: ReadOptions = {}) {
-  const value = await toolRead({ ...options, image, system: readLabelPrompt, tool: readLabelTool, validate: (input) => labelReadingSchema.parse(input) });
+  const value = await toolRead({ ...options, image, system: readLabelPrompt, tool: readLabelTool, validate: parseLabel });
   return toLabelReading(value);
 }
 

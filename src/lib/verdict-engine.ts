@@ -22,6 +22,8 @@ export type LabelReading = {
   directions?: string;
   isPrescriptionLabel?: boolean;
   confidence?: { drugName: number; strength: number; ndc: number; form: number };
+  /** The answer about the label said more than we could keep of it. */
+  unclear?: true;
 };
 
 export type PillReading = {

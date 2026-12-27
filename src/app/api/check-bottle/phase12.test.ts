@@ -122,6 +122,37 @@ describe("label photos read before the pills", () => {
   });
 });
 
+describe("two label photos at the same moment", () => {
+  const other: LabelReading = { drugName: "Warfarin", strength: "5 mg", ndc: null, isPrescriptionLabel: true, confidence: { drugName: 0.9, strength: 0.9, ndc: 0, form: 0 } };
+  it("neither is lost, and the pills wait for both", async () => {
+    const first = await (await READ(readLabelRequest(labelPhoto))).json(), ends: ((r: LabelReading) => void)[] = [];
+    vi.mocked(readLabel).mockImplementation(() => new Promise((end) => { ends.push(end); }));
+    const both = [READ(readLabelRequest(sidePhoto, first)), READ(readLabelRequest(more, first))];
+    await vi.waitFor(() => expect(ends).toHaveLength(2));
+    const early = await POST(checkRequest({ labelId: first.labelId, labelToken: first.labelToken }));
+    expect(early.status).toBe(409); expect((await early.json()).error).toMatch(/still being read/);
+    ends[0](other); ends[1](FRONT);
+    const answers = await Promise.all(both.map(async (r) => (await r).json()));
+    expect(answers.map((a) => a.photos).sort()).toEqual([2, 3].sort());
+    const late = await POST(checkRequest({ labelId: first.labelId, labelToken: first.labelToken }));
+    expect(late.status).toBe(409); expect((await late.json()).error).toMatch(/disagree/);
+  });
+  it("a photo that fails is not waited for, and a third extra one is refused", async () => {
+    const first = await (await READ(readLabelRequest(labelPhoto))).json();
+    vi.mocked(readLabel).mockRejectedValueOnce(new Error("overloaded"));
+    expect((await READ(readLabelRequest(sidePhoto, first))).status).toBe(502);
+    expect((await events(await POST(checkRequest({ labelId: first.labelId, labelToken: first.labelToken })))).at(-1).result.decision.verdict).toBe("MATCH");
+    for (const photo of [sidePhoto, more]) expect((await READ(readLabelRequest(photo, first))).status).toBe(200);
+    expect((await READ(readLabelRequest(bottle, first))).status).toBe(400);
+  });
+  it("a label photo added while the pills are checked: that check isn't fine", async () => {
+    const first = await (await READ(readLabelRequest(labelPhoto))).json();
+    let added = false;
+    vi.mocked(readPill).mockImplementation(async () => { if (!added) { added = true; await READ(readLabelRequest(sidePhoto, first)); } return source.pill; });
+    expect((await events(await POST(checkRequest({ labelId: first.labelId, labelToken: first.labelToken })))).at(-1).result.decision.verdict).toBe("UNSURE");
+  });
+});
+
 describe("more pills from the same bottle", () => {
   async function firstPhoto() {
     const form = new FormData(); form.set("labelImage", blob(labelPhoto), "label.png"); form.set("bottleImage", blob(bottle), "bottle.png");

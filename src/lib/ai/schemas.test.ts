@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
+import { parseLabel } from "@/lib/ai/readers";
 import { labelReadingSchema, pillReadingSchema, toLabelReading, toPillReading } from "@/lib/ai/schemas";
 
 describe("AI reading schemas", () => {
   it("maps strict label fields to the engine shape", () => {
     const label = labelReadingSchema.parse({ drugName: "Ibuprofen", strength: "200 mg", dosageForm: "tablet", ndc: "0573-0160", pharmacyName: "Maple Street Pharmacy", directions: "Take as directed", isPrescriptionLabel: true, confidence: { drugName: .99, strength: .98, ndc: .95, dosageForm: .9 } });
     expect(toLabelReading(label)).toMatchObject({ drugName: "Ibuprofen", form: "tablet", ndc: "0573-0160" });
+  });
+
+  it("a label answer with something we didn't ask for is marked, never dropped in silence", () => {
+    const answer = { drugName: "Ibuprofen", strength: "200 mg", dosageForm: "tablet", ndc: null, pharmacyName: null, directions: null, isPrescriptionLabel: true, confidence: { drugName: .99, strength: .98, ndc: 0, dosageForm: .9 } };
+    expect(toLabelReading(parseLabel(answer))).not.toHaveProperty("unclear");
+    expect(toLabelReading(parseLabel({ ...answer, otherLabel: "Warfarin 5 mg" })).unclear).toBe(true);
+    expect(toLabelReading(parseLabel({ ...answer, confidence: { ...answer.confidence, other: 1 } })).unclear).toBe(true);
   });
 
   it("rejects invalid confidence and pill colors", () => {

@@ -22,6 +22,7 @@ export const labelReadingSchema = z.object({
     ndc: confidence,
     dosageForm: confidence,
   }),
+  unclear,
 });
 
 const color = z.enum([
@@ -56,6 +57,7 @@ export function toLabelReading(value: AiLabelReading): LabelReading {
     // The pharmacy's name and the directions are read (the prompt our tests froze asks for them) but dropped right here:
     // no check uses them, so they are never kept, shown or sent back.
     isPrescriptionLabel: value.isPrescriptionLabel,
+    ...(value.unclear ? { unclear: true as const } : {}),
     confidence: { ...value.confidence, form: value.confidence.dosageForm },
   };
 }

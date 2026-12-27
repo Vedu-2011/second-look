@@ -13,6 +13,8 @@ import type { LabelReading } from "./verdict-engine";
 const DISAGREE = "The medicine name on your label and its NDC number don't agree, so we can't be sure which pill should be in the bottle. Take a clearer photo of the label, or ask your pharmacist.";
 const UNREAD = "We couldn't read the NDC number on your label clearly enough to go by it. Take a clearer photo of the label, or ask your pharmacist.";
 const NO_STRENGTH = "We couldn't read the strength on your label clearly enough to go by it. Take a clearer photo of the label, or ask your pharmacist.";
+const NO_FORM = "We couldn't tell from your label what the medicine comes as. Take a clearer photo of the label, or ask your pharmacist.";
+const UNCLEAR = "We couldn't make sense of everything on your label. Take a clearer photo of only this label, or ask your pharmacist.";
 const OTHER_STRENGTH = "We couldn't find a record for the exact strength on your label. Check the strength, take a clearer photo of the label, or ask your pharmacist.";
 
 /** Words on a label that say nothing about which medicine it is. */
@@ -23,6 +25,9 @@ const KINDS = [
   { onLabel: new Set(["dr", "ec", "delayed", "enteric"]), inRecord: /delayed release|enteric/i },
   { onLabel: new Set(["chewable", "chewables", "chew"]), inRecord: /chewable/i },
   { onLabel: new Set(["odt", "disintegrating"]), inRecord: /disintegrating/i },
+  { onLabel: new Set(["sl", "sublingual"]), inRecord: /sublingual/i },
+  { onLabel: new Set(["buccal"]), inRecord: /buccal/i },
+  { onLabel: new Set(["effervescent"]), inRecord: /effervescent/i },
 ] as const;
 /** What it comes as. A softgel is a capsule and a caplet is a tablet in the records too. */
 const LIQUID = /\b(?:solution|suspension|syrup|elixir|liquid|drops|injection|cream|ointment)\b/i;
@@ -117,9 +122,10 @@ function sameLookedUp({ amounts }: OnLabel, medicine: Medicine, found: DrugConce
 /** No strength or kind on the label is another one than the record's. */
 const sameAmounts = ({ amounts, strengthLost }: OnLabel, medicine: Medicine): boolean => !strengthLost && amounts.every((a) => medicine.amounts.includes(a));
 const sameKind = ({ kinds }: OnLabel, record: string): boolean => KINDS.every(({ onLabel, inRecord }) => !kinds.some((w) => onLabel.has(w)) || inRecord.test(record));
-/** A capsule on the label is no tablet in the record. Nothing to compare when either one names no form, or two. */
+/** A capsule on the label is no tablet in the record. Nothing to compare when either one names no form; a label that names two doesn't agree with itself. */
 function sameForm({ forms, liquid }: OnLabel, record: string): boolean {
   const recorded = FORMS.filter((one) => one.test(record));
+  if (forms.length > 1) return false;
   if (liquid && recorded.length === 1 && recorded[0] !== LIQUID) return false;
   return forms.length !== 1 || recorded.length !== 1 || forms[0] === recorded[0];
 }
@@ -129,8 +135,18 @@ function doubtWithoutNdc(label: LabelReading, group: DrugGroup | null): string |
   if (!group) return null;
   const read = readFrom(label), medicine = medicineOf(describeConcept(group.generic.name).title ?? "");
   if (read.strengthLost || (label.strength && (label.confidence?.strength ?? 1) < CONFIDENT)) return NO_STRENGTH;
+  if (read.forms.length > 1) return NO_FORM;
   return sameAmounts(read, medicine) && sameKind(read, group.generic.name) ? null : OTHER_STRENGTH;
 }
+
+const PLAIN_FORM: ReadonlySet<string> = new Set([...FILLER, ..."pill pills dose doses dosage form unit units solid by mouth".split(" ")]);
+/** "Suppository" is a form we have no word for, so there is nothing to compare it with. No form on the label is fine. */
+const unknownForm = (label: LabelReading): boolean => {
+  const form = plain(label.form ?? ""), kinds = KINDS.flatMap(({ onLabel }) => [...onLabel]);
+  return !FORMS.some((one) => one.test(form)) && wordsOf(form.replace(AMOUNT, " ")).some((w) => !PLAIN_FORM.has(w) && !kinds.includes(w));
+};
+/** The strength on the label was not read, or hardly. Then only the NDC says which strength is right, and nothing checks the NDC. */
+const strengthUnread = (label: LabelReading): boolean => Boolean(label.confidence) && !amountsIn(plain(label.drugName ?? "")).length && (!readFrom(label).amounts.length || (label.confidence?.strength ?? 0) < CONFIDENT);
 
 /** Does the NDC's product have the name, strength, kind and form that the label says? */
 async function sameMedicine(label: LabelReading, product: Product, group: DrugGroup | null): Promise<boolean> {
@@ -145,9 +161,11 @@ async function sameMedicine(label: LabelReading, product: Product, group: DrugGr
 
 /** Why the label can't be trusted to say which pill is right, or null when what it says agrees. An NDC that was hardly read is never trusted. */
 export async function labelDoubt(label: LabelReading, product: Product | null, group: DrugGroup | null): Promise<string | null> {
+  if (label.unclear) return UNCLEAR;
+  if (unknownForm(label)) return NO_FORM;
   if (!product) return doubtWithoutNdc(label, group);
   if (!(await sameMedicine(label, product, group))) return DISAGREE;
-  return (label.confidence?.ndc ?? 1) < CONFIDENT ? UNREAD : null;
+  return (label.confidence?.ndc ?? 1) < CONFIDENT ? UNREAD : strengthUnread(label) ? NO_STRENGTH : null;
 }
 
 /** One pill: no match rests on a label that contradicts itself. A red stays, and says so. */

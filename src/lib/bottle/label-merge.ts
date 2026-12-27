@@ -31,16 +31,26 @@ function compatible(field: KeyField, a: string, b: string) {
   return short.every((t) => long.includes(t));
 }
 type Candidate = { value: string; confidence: number; photo: number };
-/** Groups confident readings of one field into sets that agree with each other. */
+/** A half-seen value that is only cut short ("METFOR", "065-01") says nothing else than the whole one. */
+function cutShort(field: KeyField, weak: string, whole: string) {
+  if (compatible(field, weak, whole)) return true;
+  if (field === "ndc") return whole.replace(/\D/g, "").includes(weak.replace(/\D/g, ""));
+  const x = tokens(weak), y = tokens(whole);
+  return field === "drugName" && x.every((t) => y.some((one) => one === t || (t.length >= 3 && one.startsWith(t))));
+}
+/**
+ * Groups the readings of one field into sets that agree with each other. Confident ones first. A weak one never helps, but
+ * beside a confident one that it contradicts it is a question for the person: it may be another bottle's label.
+ */
 function groupsOf(field: KeyField, readings: readonly LabelReading[]) {
   const groups: Candidate[][] = [];
-  readings.forEach((r, photo) => {
-    const value = r[field]?.trim(), confidence = confidenceOf(r, field);
-    if (!value || confidence < CONFIDENT) return;
-    const group = groups.find((g) => g.every((c) => compatible(field, c.value, value)));
-    if (group) group.push({ value, confidence, photo }); else groups.push([{ value, confidence, photo }]);
-  });
-  return groups;
+  const all = readings.map((r, photo) => ({ value: r[field]?.trim() ?? "", confidence: confidenceOf(r, field), photo })).filter((c) => c.value);
+  const add = (one: Candidate) => { const group = groups.find((g) => g.every((c) => compatible(field, c.value, one.value))); if (group) group.push(one); else groups.push([one]); };
+  for (const one of all) if (one.confidence >= CONFIDENT) add(one);
+  if (!groups.length) return groups;
+  const sure = [...groups];
+  for (const one of all) if (one.confidence < CONFIDENT && !sure.some((g) => g.some((c) => cutShort(field, one.value, c.value)))) add(one);
+  return groups.sort((a, b) => Math.min(...a.map((c) => c.photo)) - Math.min(...b.map((c) => c.photo)));
 }
 /** Within agreeing readings: the most complete value, then the most confident. */
 const best = (group: Candidate[]) => [...group].sort((a, b) => b.value.replace(/\W/g, "").length - a.value.replace(/\W/g, "").length || b.confidence - a.confidence || a.photo - b.photo)[0];
@@ -70,8 +80,10 @@ export function mergeLabelReadings(readings: readonly LabelReading[], choices: L
   }
   // One photo is exactly today's check: its reading goes through untouched.
   if (readings.length === 1) return { label: structuredClone(readings[0]), conflicts, missing };
-  const form = readings.map((r, photo) => ({ value: r.form?.trim(), confidence: confidenceOf(r, "form"), photo })).filter((c) => c.value).sort((a, b) => b.confidence - a.confidence)[0];
-  if (form?.value) { label.form = form.value; confidence.form = form.confidence; }
+  // Two photos that name another form ("tablet", "capsule") are both kept: label-agreement.ts takes that as a doubt.
+  const forms = readings.map((r) => ({ value: r.form?.trim() ?? "", confidence: confidenceOf(r, "form") })).filter((c) => c.value && c.confidence > 0).sort((a, b) => b.confidence - a.confidence);
+  if (forms.length) { label.form = [...new Map(forms.map((f) => [f.value.toLowerCase(), f.value])).values()].join(" / "); confidence.form = forms[0].confidence; }
+  if (readings.some((r) => r.unclear)) label.unclear = true;
   // One photo of the bottle's side may not show the pharmacy header; any photo that does settles it.
   const rx = readings.map((r) => r.isPrescriptionLabel);
   if (rx.includes(true)) label.isPrescriptionLabel = true; else if (rx.includes(false)) label.isPrescriptionLabel = false;

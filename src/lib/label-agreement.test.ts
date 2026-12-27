@@ -25,8 +25,7 @@ describe("the label's name and its NDC", () => {
     ["another unit", { drugName: "Metformin hydrochloride", strength: "1 g" }],
     ["strength inside the name", { drugName: "metformin hydrochloride 1000 mg" }],
     ["a brand of it", { drugName: "Glucophage", strength: "1000 mg" }],
-    ["no strength", { drugName: "metformin" }],
-    ["no name", {}],
+    ["no name", { strength: "1000 mg" }],
   ])("agree: %s", async (_name, label) => {
     expect(await labelDoubt({ ndc: "70010-065-01", ...label, confidence: sure }, metformin, metforminGroup)).toBeNull();
     expect(resolves).not.toHaveBeenCalled();
@@ -124,9 +123,24 @@ describe("the label's name and its NDC", () => {
     ["caplet", metformin, metforminGroup, { drugName: "Metformin caplet", strength: "1000 milligrams", form: "film-coated caplet" }],
     ["softgel", amoxicillin, { ...amoxicillinGroup, generic: concept("amoxicillin 500 MG Oral Capsule") }, { drugName: "Amoxicillin", strength: "500 mg", form: "softgel" }],
     ["hours after the strength", ...named("Metoprolol succinate 50 mg", "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet"), { drugName: "Metoprolol succinate ER 50 24HR", strength: "50 mg" }],
-    ["a strength that is only words", metformin, metforminGroup, { drugName: "Metformin", strength: "extra strength", form: "tablet" }],
+    ["a pill", metformin, metforminGroup, { drugName: "Metformin", strength: "1000 mg", form: "oral pill" }],
+    ["under the tongue", ...named("Nitroglycerin 0.4 mg", "nitroglycerin 0.4 MG Sublingual Tablet"), { drugName: "Nitroglycerin", strength: "0.4 mg", form: "SL tablet" }],
   ] as const)("agree: %s", async (_name, product, group, label) => {
     expect(await labelDoubt({ ndc: "1", ...label, confidence: sure }, product, group)).toBeNull();
+  });
+  // Two strengths of one medicine often differ by a digit in the NDC, so a strength nobody read is a check that was never made.
+  it.each([["none", {}], ["only words", { strength: "extra strength" }], ["hardly read", { strength: "1000 mg", confidence: { ...sure, strength: 0.5 } }]])("a strength on the label that wasn't read is a doubt: %s", async (_name, label) => {
+    expect(await labelDoubt({ ndc: "70010-065-01", drugName: "Metformin", confidence: sure, ...label }, metformin, metforminGroup)).toMatch(/couldn't read the strength/);
+  });
+  it.each(["suppository", "patch", "inhaler", "wafer"])("a form we don't know is a doubt: %s", async (form) => {
+    expect(await labelDoubt({ ndc: "70010-065-01", drugName: "Metformin", strength: "1000 mg", form, confidence: sure }, metformin, metforminGroup)).toMatch(/comes as/);
+  });
+  it.each(["sublingual tablet", "SL tab", "buccal tablet", "effervescent tablet", "tablet / capsule"])("another kind or two forms: %s", async (form) => {
+    expect(await labelDoubt({ ndc: "70010-065-01", drugName: "Metformin", strength: "1000 mg", form, confidence: sure }, metformin, metforminGroup)).toMatch(/don't agree/);
+  });
+  it("two forms without an NDC, and an answer with more in it than we asked for", async () => {
+    expect(await labelDoubt({ drugName: "Metformin", strength: "1000 mg", form: "tablet / capsule" }, null, metforminGroup)).toMatch(/comes as/);
+    expect(await labelDoubt({ ndc: "70010-065-01", drugName: "Metformin", strength: "1000 mg", unclear: true, confidence: sure }, metformin, metforminGroup)).toMatch(/make sense/);
   });
   it("without a product from the NDC there is nothing to compare", async () => {
     expect(await labelDoubt({ drugName: "Amoxicillin", strength: "500 mg" }, null, amoxicillinGroup)).toBeNull();

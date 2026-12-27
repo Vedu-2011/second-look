@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     if (!canContinueBottle(previous, continuationToken)) return Response.json({ error: "Continue from the browser that made this check, or start a new check with your label photo." }, { status: 403, headers: { "cache-control": "no-store" } });
   }
   // A label read before the pills: only readings this server made, merged with the person's picks.
-  let declaredLabel: LabelReading | undefined, photos: string[] | undefined;
+  let declaredLabel: LabelReading | undefined, photos: string[] | undefined, labelPhotos = 0;
   // Where this photo sits among the photos of its bottle: every photo counts, whichever one the next starts from.
   const id = randomUUID();
   let place: BottlePlace = { first: id, pile: id, after: [] };
@@ -87,6 +87,8 @@ export async function POST(request: Request) {
     const session = await getLabelSession(labelId);
     if (!session) return Response.json({ error: "Your label reading has expired. Take the label photo again." }, { status: 404, headers: { "cache-control": "no-store" } });
     if (!canUseLabelSession(session, labelToken)) return Response.json({ error: "Continue from the browser that took the label photo, or start a new check." }, { status: 403, headers: { "cache-control": "no-store" } });
+    if (session.pending) return Response.json({ error: "Your other label photo is still being read. Try again in a moment." }, { status: 409, headers: { "cache-control": "no-store" } });
+    labelPhotos = session.readings.length;
     const merged = mergeLabelReadings(session.readings, labelChoices);
     if (merged.conflicts.length) return Response.json({ error: "Your label photos disagree. Pick which reading is on your label first." }, { status: 409, headers: { "cache-control": "no-store" } });
     declaredLabel = merged.label;
@@ -159,7 +161,9 @@ export async function POST(request: Request) {
             if (denied) throw new BottleQuotaError(denied.message);
           };
           const sameBottle = async (open: EarlierPhoto | null) => {
-            const stopped = unfinished || (shared && (await bottleNotes(`try-${photoHash}`)).length) ? [STOPPED] : [];
+            // A label photo added while this check ran isn't in it.
+            const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
+            const stopped = unfinished || labelMoved || (shared && (await bottleNotes(`try-${photoHash}`)).length) ? [STOPPED] : [];
             if (place.first === id) return stopped;
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open });
             const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);

@@ -58,7 +58,7 @@ export function canContinueBottle(stored: StoredBottleResult, token: string) {
 }
 export async function saveBottleResult(value: import("./bottle/types").BottleResult, continuationToken?: string, id: string = crypto.randomUUID(), place?: BottlePlace) {
   // Allow-list the serialized result. Request-local crop buffers/photos cannot enter the store.
-  const safeLabel = (label: CheckResult["label"]) => ({ ndc: label.ndc, drugName: label.drugName, strength: label.strength, form: label.form, isPrescriptionLabel: label.isPrescriptionLabel, confidence: label.confidence ? { drugName: label.confidence.drugName, strength: label.confidence.strength, ndc: label.confidence.ndc, form: label.confidence.form } : undefined });
+  const safeLabel = (label: CheckResult["label"]) => ({ ndc: label.ndc, drugName: label.drugName, strength: label.strength, form: label.form, isPrescriptionLabel: label.isPrescriptionLabel, ...(label.unclear ? { unclear: true as const } : {}), confidence: label.confidence ? { drugName: label.confidence.drugName, strength: label.confidence.strength, ndc: label.confidence.ndc, form: label.confidence.form } : undefined });
   const safePill = (pill: CheckResult["pill"]) => ({ imprintSides: pill.imprintSides, imprintConfidence: pill.imprintConfidence, colors: pill.colors, colorConfidence: pill.colorConfidence, shape: pill.shape, shapeConfidence: pill.shapeConfidence, form: pill.form, guess: pill.guess ? { drugName: pill.guess.drugName, strength: pill.guess.strength } : pill.guess, pillVisible: pill.pillVisible, multiplePills: pill.multiplePills, photoProblems: pill.photoProblems, scored: pill.scored, viewCount: pill.viewCount, viewConflict: pill.viewConflict });
   const safeBox = (b: import("./bottle/types").NormalizedBox) => ({ x: b.x, y: b.y, width: b.width, height: b.height });
   const safeCheck = (r: CheckResult): CheckResult => ({
@@ -135,30 +135,62 @@ export async function bottleNotes(first: string): Promise<BottleNote[]> {
 export function clearBottleNotesForTests() { noteMemory.clear(); }
 
 // Phase 12: the label readings of one check (up to three photos), held until the pills are checked. Readings only,
-// never photos. Only the browser holding the token can add to it or use it.
-export type LabelSession = { readings: import("./verdict-engine").LabelReading[]; createdAt: string; tokenHash: string };
+// never photos. Only the browser holding the token can add to it or use it. Each photo has a field of its own, so two
+// photos read at the same moment can't overwrite each other, and one still being read is known about.
+type LabelReading = import("./verdict-engine").LabelReading;
+/** One label photo: being read (neither), read (`reading`), or not read after all (`failed`). */
+export type LabelPart = { id: string; at: number; reading?: LabelReading; failed?: true };
+export type LabelSession = { readings: LabelReading[]; createdAt: string; tokenHash: string; /** Photos sent, still being read. */ pending: number };
+type LabelMeta = { createdAt: string; tokenHash: string };
 const LABEL_TTL_SECONDS = 60 * 60;
-const labelMemory = new Map<string, LabelSession>();
+/** Reading a label may take 60 seconds; after this the photo is not coming anymore. */
+const LABEL_READ_MS = 75_000;
+const labelMemory = new Map<string, LabelMeta & { parts: Record<string, LabelPart> }>();
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
+const partsKey = (id: string) => key(`label-parts:${id}`);
 export function canUseLabelSession(session: LabelSession, token: string) {
   if (!/^[a-f0-9]{64}$/.test(token)) return false;
   const actual = Buffer.from(hashToken(token), "hex"), expected = Buffer.from(session.tokenHash, "hex");
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
-export async function saveLabelSession(id: string, readings: import("./verdict-engine").LabelReading[], token: string) {
-  const session: LabelSession = JSON.parse(JSON.stringify({ readings, createdAt: new Date().toISOString(), tokenHash: hashToken(token) }));
-  for (const [k, v] of labelMemory) if (Date.now() - Date.parse(v.createdAt) >= LABEL_TTL_SECONDS * 1000) labelMemory.delete(k);
-  remember(labelMemory, id, session);
-  const redis = getRedis();
-  if (redis) { try { await redis.set(key(`label:${id}`), session, { ex: LABEL_TTL_SECONDS }); } catch { /* local fallback */ } }
+function labelSession({ createdAt, tokenHash }: LabelMeta, parts: readonly LabelPart[]): LabelSession {
+  const read = parts.filter((p) => p.reading).sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+  return { createdAt, tokenHash, readings: read.map((p) => p.reading!), pending: parts.filter((p) => !p.reading && !p.failed && Date.now() - p.at < LABEL_READ_MS).length };
 }
+/** The first label photo opens the session. */
+export async function saveLabelSession(id: string, reading: LabelReading, token: string) {
+  const meta: LabelMeta = { createdAt: new Date().toISOString(), tokenHash: hashToken(token) }, first: LabelPart = JSON.parse(JSON.stringify({ id: crypto.randomUUID(), at: Date.now(), reading }));
+  for (const [k, v] of labelMemory) if (Date.now() - Date.parse(v.createdAt) >= LABEL_TTL_SECONDS * 1000) labelMemory.delete(k);
+  remember(labelMemory, id, { ...meta, parts: { [first.id]: first } });
+  const redis = getRedis();
+  if (redis) {
+    try {
+      await redis.hset(partsKey(id), { [first.id]: first });
+      await redis.expire(partsKey(id), LABEL_TTL_SECONDS);
+      await redis.set(key(`label:${id}`), meta, { ex: LABEL_TTL_SECONDS });
+    } catch { /* without the database the next step says the reading has expired */ }
+  }
+}
+/** Adds or replaces one photo's field. Returns the session as it is then, or null when it can't be known. */
+export async function noteLabelPart(id: string, part: LabelPart): Promise<LabelSession | null> {
+  const clean: LabelPart = JSON.parse(JSON.stringify(part)), local = labelMemory.get(id), redis = getRedis();
+  if (local) local.parts = { ...local.parts, [part.id]: clean };
+  if (redis) { try { await redis.hset(partsKey(id), { [part.id]: clean }); await redis.expire(partsKey(id), LABEL_TTL_SECONDS); } catch { return null; } }
+  return getLabelSession(id);
+}
+/** With a database, only what the database says counts: this server may not know about a photo another one read. */
 export async function getLabelSession(id: string): Promise<LabelSession | null> {
   if (!isId(id)) return null;
-  const local = labelMemory.get(id);
-  if (local && Date.now() - Date.parse(local.createdAt) < LABEL_TTL_SECONDS * 1000) return local;
-  labelMemory.delete(id);
   const redis = getRedis();
-  if (!redis) return null;
-  try { return await redis.get<LabelSession>(key(`label:${id}`)); } catch { return null; }
+  if (redis) {
+    try {
+      const [meta, parts] = await Promise.all([redis.get<LabelMeta>(key(`label:${id}`)), redis.hgetall<Record<string, LabelPart>>(partsKey(id))]);
+      return meta && parts ? labelSession(meta, Object.values(parts)) : null;
+    } catch { return null; }
+  }
+  const local = labelMemory.get(id);
+  if (local && Date.now() - Date.parse(local.createdAt) < LABEL_TTL_SECONDS * 1000) return labelSession(local, Object.values(local.parts));
+  labelMemory.delete(id);
+  return null;
 }
 export function clearLabelSessionsForTests() { labelMemory.clear(); }
