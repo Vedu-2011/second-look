@@ -2,7 +2,7 @@
 // the answer said about every other pill. Now what can be read is kept, however it was written, and `lost` says that some of
 // it couldn't be: then nothing in that photo may be called fine. An answer that is no list at all is still a failed one.
 import { normalizeColor } from "../match/color";
-import { cleanPillReading, isNoPrint, plainText, SIDE_MAX, SIDES_MAX } from "./clean-pill";
+import { cleanPillReading, isDoubtful, isNoPrint, plainText, SIDE_MAX, SIDES_MAX } from "./clean-pill";
 import { flagsSchema, MAX_ON_PHOTO, photoReadingSchema, type AiFlags, type AiPhotoReading } from "./schemas";
 
 type Entry = Record<string, unknown>;
@@ -45,7 +45,7 @@ export function parseFlags(input: unknown): AiFlags {
   const raw = listOf(input), entries = raw.filter(isEntry);
   const read = entries.map((entry) => {
     const answer = answerOf(entry.answer), print = textIn(entry.print ?? ""), text = print.texts.join(" ");
-    return { lost: !answer || print.lost || text.length > SIDE_MAX || !hasOnly(entry, ["x", "y", "print", "answer"]),
+    return { lost: !answer || print.lost || isDoubtful(text) || text.length > SIDE_MAX || !hasOnly(entry, ["x", "y", "print", "answer"]),
       pill: { ...pointOf(entry), print: text.slice(0, SIDE_MAX), answer: answer ?? ("cant_tell" as const), ...(answer ? {} : { unclear: true as const }) } };
   });
   const lost = !hasOnly(input, ["pills"]) || entries.length < raw.length || read.length > MAX_ON_PHOTO || read.some((r) => r.lost);

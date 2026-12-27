@@ -87,6 +87,13 @@ describe("the label's name and its NDC", () => {
     expect(await labelDoubt({ ...label, drugName: "Metformin ER" }, null, metforminGroup)).toMatch(/exact strength/);
     expect(await labelDoubt({ ...label, confidence: { ...sure, strength: 0.4 } }, null, metforminGroup)).toMatch(/couldn't read the strength/);
   });
+  it("without an NDC, the record that was found must also have the label's name and form", async () => {
+    const label = { drugName: "Metformin", strength: "1000 mg", form: "tablet", confidence: sure };
+    expect(await labelDoubt(label, null, metforminGroup)).toBeNull();
+    for (const drugName of ["Metoprolol", "Glipizide and metformin", undefined]) expect(await labelDoubt({ ...label, drugName }, null, metforminGroup), String(drugName)).toMatch(/exact medicine name/);
+    expect(await labelDoubt({ ...label, strength: undefined }, null, metforminGroup)).toMatch(/strength/);
+    expect(await labelDoubt({ ...label, form: "capsule" }, null, metforminGroup)).toMatch(/comes as/);
+  });
   it("don't agree when the NDC's medicine has one more ingredient, or another salt", async () => {
     resolves.mockResolvedValueOnce(concept("lisinopril 20 MG Oral Tablet"));
     expect(await labelDoubt({ ndc: "1", drugName: "Lisinopril", strength: "20 mg" }, ...named("Hydrochlorothiazide 12.5 mg / lisinopril 20 mg"))).toMatch(/don't agree/);

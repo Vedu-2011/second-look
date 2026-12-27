@@ -35,7 +35,7 @@ const spread = async (change: Record<number, Partial<ScenePill>> = {}, move: (p:
  * Where the last drawn photo's pills are. Both looks at the whole photo answer for every one of them, the AI says every
  * white pill matches and that it can't tell about the others. A photo drawn by the test itself is answered from its pills. */
 let drawn: { x: number; y: number; plain: boolean }[] = [];
-const readPhoto = async (image: ImageInput): Promise<AiPhotoReading> => !drawn.length ? sees(recorded.g12 as PillReading)(image) : ({ pills: drawn.map(({ x, y }) => ({ x, y, imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0 })) });
+const readPhoto = async (image: ImageInput): Promise<AiPhotoReading> => !drawn.length ? sees(recorded.g12 as PillReading)(image) : ({ pills: drawn.map(({ plain, ...at }) => inPhoto(plain ? { ...(recorded.g12 as PillReading), imprintSides: [], imprintConfidence: 0 } : { ...(recorded.g12 as PillReading), imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: null, shapeConfidence: 0 } as unknown as PillReading, at)) });
 const readFlags = async (image: ImageInput): Promise<AiFlags> => !drawn.length ? agrees(image) : ({ pills: drawn.map(({ x, y, plain }) => ({ x, y, print: "", answer: plain ? "matches" as const : "cant_tell" as const })) });
 
 let readings: Record<string, PillReading> = {};

@@ -111,6 +111,29 @@ describe("a second photo of the same bottle", () => {
   });
 });
 
+// A break-in round found answers that were heard once and then forgotten, because the pill they were about was never matched.
+describe("every answer that was heard counts, for every photo after it", () => {
+  const TRAMADOL = { guess: { drugName: "Tramadol", strength: "50 mg" } } as Partial<PillReading>;
+  const all = (r: PillReading): PillReading[] => FIRST.map(() => r);
+  it.each([
+    ["another medicine's name on a blank pill", with4({ ...BLANK, ...TRAMADOL }), undefined],
+    ["another medicine's name on every pill", all({ ...BLANK, ...TRAMADOL }), undefined],
+    ["a faint other color on a blank pill", with4({ ...BLANK, colors: ["blue"], colorConfidence: 0.4 }), undefined],
+    ["a faint other shape on a blank pill", with4({ ...BLANK, shape: "round", shapeConfidence: 0.4 }), undefined],
+    ["a faint other color that only the whole photo shows", with4(BLANK), with4({ ...BLANK, colors: ["blue"], colorConfidence: 0.4 })],
+  ])("%s", async (_name, close, photo) => {
+    const first = await snap(FIRST, close, undefined, photo ? { photo } : {});
+    expect(FINE).not.toContain(first.decision.verdict);
+    const second = await snap(MOVED, all(GOOD), first), third = await snap(FIRST, all(GOOD), second);
+    expect(FINE).not.toContain(second.decision.verdict); expect(FINE).not.toContain(third.decision.verdict);
+  });
+  it("only an empty entry for a pill in the whole photo: not fine", async () => {
+    expect((await snap(FIRST, all(GOOD))).decision.verdict).toBe("MATCH");
+    const nothing = { ...BLANK, colors: [], shape: "" } as unknown as PillReading;
+    expect(FINE).not.toContain((await snap(FIRST, all(GOOD), undefined, { photo: with4(nothing) })).decision.verdict);
+  });
+});
+
 describe("pills nobody could read in an earlier photo", () => {
   const few = (n: number): readonly Spot[] => MOVED.slice(0, n), good = (n: number): PillReading[] => Array.from({ length: n }, () => GOOD);
   const NOTHING: PillReading = { ...BLANK, imprintConfidence: 0.2, colorConfidence: 0.1, shapeConfidence: 0.1 };

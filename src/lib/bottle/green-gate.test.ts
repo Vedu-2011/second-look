@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { CheckResult } from "@/lib/check-service";
 import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
-import { missingFor, missingForBottle, namesAnother, onlyOnProof, printNamesIt, proveOnePill, provePills, stillHeld, type BottleMissing } from "./green-gate";
+import { missingFor, missingForBottle, namesAnother, onlyOnProof, printNamesIt, proveOnePill, provePills, speaksAgainstAll, stillHeld, type BottleMissing } from "./green-gate";
 import type { BottlePill } from "./types";
 
 const PRODUCT = { title: "Amoxicillin 500 mg", imprintRaw: "93;2263", colorCodes: ["C48325"], colorText: "white", shapeCode: "C48345" } as unknown as Product;
@@ -118,16 +118,28 @@ it("an answer that says more than we keep of it proves nothing", () => {
 
 it("what one look said against a pill holds the bottle, also when that pill was never matched", () => {
   const held = (p: BottlePill, look = seen(), answer: typeof YES = YES) => provePills([p], { flags: { pills: [answer] }, look: { pills: [look] } }, { width: 1000, height: 1000 }).proofs[0].against ?? false;
-  const wrongName = { guess: { drugName: "Tramadol", strength: "50 mg" } }, unsure = (r: PillReading): CheckResult => ({ ...match(r), verdict: "UNSURE", matchedProduct: null });
+  const wrongName = { guess: { drugName: "Tramadol", strength: "50 mg" } };
   expect(held(pill())).toBe(false);
   expect(held(pill(looks(read({ imprintSides: ["2263"], ...wrongName }))))).toBe(true);
   expect(held(pill(looks(read(), read({ colors: ["blue"], colorConfidence: 0.1 }))))).toBe(true);
   expect(held(pill(), seen({ shape: "round", shapeConfidence: 0.2 }))).toBe(true);
   expect(held(pill(), seen(), { ...YES, print: "TEVA 5728" })).toBe(true);
-  expect(held(pill({ result: unsure(read({ imprintSides: ["93"] })), ...looks(read({ imprintSides: ["93"], ...wrongName })) }))).toBe(true);
-  // Half a print, or a blank side with a guess, says nothing against the bottle.
-  expect(held(pill({ result: unsure(read({ imprintSides: ["93"] })), ...looks(read({ imprintSides: ["93"] })) }))).toBe(false);
-  expect(held(pill({ result: unsure(read({ imprintSides: [] })), ...looks(read({ imprintSides: [], ...wrongName })) }))).toBe(false);
+});
+
+it("an answer that fits none of the records speaks against the bottle, whatever pill it was about and however unsure it was", () => {
+  const against = (r: PillReading, products: readonly Product[] = [PRODUCT]) => speaksAgainstAll(r, products, "Amoxicillin"), wrongName = { guess: { drugName: "Tramadol", strength: "50 mg" } };
+  const blank = { imprintSides: [], imprintConfidence: 0 };
+  for (const change of [{ ...blank, ...wrongName }, { imprintSides: ["93"], ...wrongName }, { ...blank, colors: ["blue"], colorConfidence: 0.1 }, { ...blank, shape: "round", shapeConfidence: 0.1 }]) expect(against(read(change as Partial<PillReading>)), JSON.stringify(change)).toBe(true);
+  // Half a print or a blank side says nothing against the bottle, and neither does an answer that fits one maker's version.
+  for (const change of [blank, { imprintSides: ["93"] }, {}]) expect(against(read(change))).toBe(false);
+  const blue = read({ ...blank, colors: ["blue"], colorConfidence: 0.9 });
+  expect(against(blue, [PRODUCT, { ...PRODUCT, colors: ["blue"], colorCodes: ["C48333"] } as Product])).toBe(false); expect(against(blue, [])).toBe(false);
+});
+
+it("an empty entry in the look at the whole photo is no look", () => {
+  const empty = { imprintSides: [], imprintConfidence: 0, colors: [], colorConfidence: 0, shape: "", shapeConfidence: 0 };
+  for (const change of [empty, { colorConfidence: 0, shapeConfidence: 0, imprintConfidence: 0 }, { ...empty, shape: "blob", shapeConfidence: 0.9 }]) expect(missingFor(pill(), seen(change as Partial<PillReading>), YES), JSON.stringify(change)).toContain("photo");
+  expect(missingFor(pill(), seen({ imprintSides: [], imprintConfidence: 0 }), YES)).not.toContain("photo");
 });
 
 it("a piece of the print counts only when it names the medicine", () => {

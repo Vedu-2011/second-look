@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { cleanPillReading } from "@/lib/ai/clean-pill";
 import { proveOnePill } from "@/lib/bottle/green-gate";
 import { runCheck, type CheckResult } from "@/lib/check-service";
 import { friendlyFdaMessage } from "@/lib/fda/http";
@@ -8,11 +9,13 @@ import { BodyError, boundedJson, crossSite } from "@/lib/request-guard";
 import { visitorKey } from "@/lib/visitor";
 import { firstProblem, verifyInputSchema, type VerifyInput } from "@/lib/verify-schema";
 import { recordedLead } from "@/lib/recorded-lead";
+import type { PillReading } from "@/lib/verdict-engine";
 
 /** The same proof a photographed pill needs. What somebody left out isn't proof, so we ask for it. */
 function provenTyped(result: CheckResult, pill: VerifyInput["pill"]): CheckResult {
   if (isPositive(result) && !(pill.colors.length && pill.shape)) return withoutMatch(result, "The print fits, but that alone isn't enough. Add the pill's color and shape too, then check again.");
-  return proveOnePill(result, [{ ...pill, pillVisible: true, multiplePills: false }]);
+  // The form offers plain words only. Anything else ("not white") says something we would otherwise drop.
+  return proveOnePill(result, [cleanPillReading({ ...pill, pillVisible: true, multiplePills: false }) as PillReading]);
 }
 
 // POST { label, pill } → full, FDA-backed result. Phase 2 sends what Claude read off the photos; /dev/check sends typed values.

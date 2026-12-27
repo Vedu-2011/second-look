@@ -81,7 +81,7 @@ export function mergeLabelReadings(readings: readonly LabelReading[], choices: L
   // One photo is exactly today's check: its reading goes through untouched.
   if (readings.length === 1) return { label: structuredClone(readings[0]), conflicts, missing };
   // Two photos that name another form ("tablet", "capsule") are both kept: label-agreement.ts takes that as a doubt.
-  const forms = readings.map((r) => ({ value: r.form?.trim() ?? "", confidence: confidenceOf(r, "form") })).filter((c) => c.value && c.confidence > 0).sort((a, b) => b.confidence - a.confidence);
+  const forms = readings.map((r) => ({ value: r.form?.trim() ?? "", confidence: confidenceOf(r, "form") })).filter((c) => c.value).sort((a, b) => b.confidence - a.confidence);
   if (forms.length) { label.form = [...new Map(forms.map((f) => [f.value.toLowerCase(), f.value])).values()].join(" / "); confidence.form = forms[0].confidence; }
   if (readings.some((r) => r.unclear)) label.unclear = true;
   // One photo of the bottle's side may not show the pharmacy header; any photo that does settles it.

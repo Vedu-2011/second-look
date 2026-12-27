@@ -17,6 +17,8 @@ const NO_FORM = "We couldn't tell from your label what the medicine comes as. Ta
 const UNCLEAR = "We couldn't make sense of everything on your label. Take a clearer photo of only this label, or ask your pharmacist.";
 const OTHER_STRENGTH = "We couldn't find a record for the exact strength on your label. Check the strength, take a clearer photo of the label, or ask your pharmacist.";
 
+const OTHER_NAME = "We couldn't find a record for the exact medicine name on your label. Take a clearer photo of the label, or ask your pharmacist.";
+
 /** Words on a label that say nothing about which medicine it is. */
 const FILLER: ReadonlySet<string> = new Set("tablet tablets tab tabs caplet caplets capsule capsules cap caps softgel softgels oral film coated generic for usp mg mcg g ml and release acting".split(" "));
 /** The slow kind of a medicine, the kind that opens late, and the kinds to chew or melt are other products than the plain kind. */
@@ -130,10 +132,20 @@ function sameForm({ forms, liquid }: OnLabel, record: string): boolean {
   return forms.length !== 1 || recorded.length !== 1 || forms[0] === recorded[0];
 }
 
-/** Without an NDC the record was looked up by the label's words, and the lookup answers with the nearest strength it knows. */
-function doubtWithoutNdc(label: LabelReading, group: DrugGroup | null): string | null {
+const brandsOf = (product: Product | null, group: DrugGroup | null): string[][] => [product?.brand, ...(group?.members ?? []).map((m) => describeConcept(m.name).brand)].flatMap((b) => (b ? [wordsOf(b)] : []));
+/** The label's name is this medicine, a brand of it, or a short name that RxNorm knows for it. */
+async function sameName(label: LabelReading, read: OnLabel, medicine: Medicine, brands: readonly string[][]): Promise<boolean> {
+  if (!read.words.length || sameInWords(read.words, medicine, brands)) return true;
+  const term = drugTerm(label), found = term ? await approximateTerm(term).catch(() => null) : null;
+  return sameLookedUp(read, medicine, found);
+}
+/** Without an NDC the record was looked up by the label's words, and the lookup answers with the nearest name and strength it knows. */
+async function doubtWithoutNdc(label: LabelReading, group: DrugGroup | null): Promise<string | null> {
   if (!group) return null;
   const read = readFrom(label), medicine = medicineOf(describeConcept(group.generic.name).title ?? "");
+  if (!read.words.length || !(await sameName(label, read, medicine, brandsOf(null, group)))) return OTHER_NAME;
+  if (medicine.amounts.length && !read.amounts.length) return NO_STRENGTH;
+  if (!sameForm(read, group.generic.name)) return NO_FORM;
   if (read.strengthLost || (label.strength && (label.confidence?.strength ?? 1) < CONFIDENT)) return NO_STRENGTH;
   if (read.forms.length > 1) return NO_FORM;
   return sameAmounts(read, medicine) && sameKind(read, group.generic.name) ? null : OTHER_STRENGTH;
@@ -153,10 +165,7 @@ async function sameMedicine(label: LabelReading, product: Product, group: DrugGr
   if (!product.title) return true;
   const read = readFrom(label), medicine = medicineOf(product.title), record = group?.generic.name ?? "";
   if (!sameAmounts(read, medicine) || !sameKind(read, `${product.title} ${record}`) || !sameForm(read, record)) return false;
-  const brandNames = [product.brand, ...(group?.members ?? []).map((m) => describeConcept(m.name).brand)].flatMap((b) => (b ? [wordsOf(b)] : []));
-  if (!read.words.length || sameInWords(read.words, medicine, brandNames)) return true;
-  const term = drugTerm(label), found = term ? await approximateTerm(term).catch(() => null) : null;
-  return sameLookedUp(read, medicine, found);
+  return sameName(label, read, medicine, brandsOf(product, group));
 }
 
 /** Why the label can't be trusted to say which pill is right, or null when what it says agrees. An NDC that was hardly read is never trusted. */

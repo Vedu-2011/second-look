@@ -20,7 +20,7 @@ import { oddOnesOut } from "./lookalike";
 import { everyReading, lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeReadings, readingsInside, readingsOutside, type PhotoReader } from "./photo-look";
 import { hearDoubts } from "./stopped";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
-import { leftOpen, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
+import { leftOpen, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
 import { hearing, hears, missingForBottle, onlyOnProof, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
@@ -64,18 +64,20 @@ export type BottleDependencies = {
   prepared?: SegmentedBottle;
   checkAnyway?: boolean;
   /** Notes what this photo leaves open, and returns what the other photos of the same bottle left open. `versions`: every listed print of the label's medicine. */
-  sameBottle?: (open: EarlierPhoto | null, versions: readonly string[]) => Promise<EarlierPhoto[]>;
+  sameBottle?: (open: EarlierPhoto | null, versions: readonly string[]) => Promise<OtherPhotos>;
   /** Called once, the moment any answer doesn't fit the label's medicine, so a check that stops can't hide it. */
   onDoubt?: () => void;
   /** What each pill and the bottle still lacked for a green answer, for measuring what each rule costs. */
   onProof?: (pills: readonly Proof[], bottle: readonly BottleMissing[]) => void;
 };
+/** What the other photos of the bottle left open, and whether one of them hasn't ended yet. */
+export type OtherPhotos = { open: EarlierPhoto[]; running: boolean };
 /** The finished answer, with what every other photo of the same bottle left open. */
 async function withSameBottle(result: BottleResult, versions: readonly string[], sameBottle: BottleDependencies["sameBottle"]): Promise<BottleResult> {
   const others = await sameBottle?.(leftOpen(result, versions), versions);
-  if (!others?.length) return result;
-  const { decision, earlier } = withOtherPhotos({ decision: result.decision, earlier: result.earlier ?? null }, others, result.pills.length);
-  return { ...result, decision, ...(earlier ? { earlier } : {}) };
+  if (!others) return result;
+  const { decision, earlier } = withOtherPhotos({ decision: result.decision, earlier: result.earlier ?? null }, others.open, result.pills.length);
+  return { ...result, decision: others.running ? waitsForOther(decision) : decision, ...(earlier ? { earlier } : {}) };
 }
 export function runBottleCheck(
   labelImage: ImageInput,
@@ -86,7 +88,7 @@ export function runBottleCheck(
 ): Promise<BottleResult | null> {
   return hearDoubts(dependencies, (listening, known, against) => checkBottle(labelImage, bottleImage, reserveRemaining, send, listening, known, against));
 }
-async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData) => void, against: (products: readonly Product[]) => boolean): Promise<BottleResult | null> {
+async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData, labelName?: string | null) => void, against: (products: readonly Product[]) => boolean): Promise<BottleResult | null> {
   const started = performance.now();
   const usage: BottleResult["usage"] = [];
   const onUsage: ReadOptions["onUsage"] = (model, inputTokens, outputTokens) => {
@@ -120,7 +122,7 @@ async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveR
   await reserveRemaining(planned);
   // Fetch expected records ONCE, and deduplicate simultaneous mismatch leads/DailyMed requests.
   const resolved = await resolveLabelData(label);
-  known(resolved);
+  known(resolved, label.drugName);
   const budget = readingBudget(planned, reserveRemaining);
   const look = lookOnce(bottleImage, segmented, printsOf(resolved), dependencies, onUsage, label);
   const separate = await readAndCheck(label, segmented, segmented.crops.map((_, i) => i), new Map(), resolved, send, dependencies, onUsage, budget, look);
@@ -463,7 +465,7 @@ export function runBottleFollowUp(
 ): Promise<BottleResult | null> {
   return hearDoubts(dependencies, (listening, known, against) => followUp(previous, bottleImage, reserveRemaining, send, listening, known, against));
 }
-async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData) => void, against: (products: readonly Product[]) => boolean): Promise<BottleResult | null> {
+async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRemaining: (pillCount: number) => Promise<void>, send: Send, dependencies: BottleDependencies, known: (records: ResolvedLabelData, labelName?: string | null) => void, against: (products: readonly Product[]) => boolean): Promise<BottleResult | null> {
   const started = performance.now();
   const usage: BottleResult["usage"] = [];
   const onUsage: ReadOptions["onUsage"] = (model, inputTokens, outputTokens) => {
@@ -490,7 +492,7 @@ async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRema
   await reserveRemaining(planned);
   const budget = readingBudget(planned, reserveRemaining);
   const resolved = await resolveLabelData(previous.label);
-  known(resolved);
+  known(resolved, previous.label.drugName);
   const look = lookOnce(bottleImage, segmented, printsOf(resolved), dependencies, onUsage, previous.label);
   let pills = await readAndCheck(previous.label, segmented, read, plan.mode === "fresh" ? new Map() : plan.reused, resolved, send, dependencies, onUsage, budget, look, plan.mode === "reread", plan.mode === "reread" ? plan.prior : new Map());
   let clumps = segmented.clumps, piledStray = false;

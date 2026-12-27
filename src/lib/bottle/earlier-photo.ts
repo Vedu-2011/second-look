@@ -2,8 +2,9 @@
 // up, or outside the picture), so it may never quietly undo a red or an open question. A red stays red until a new check.
 // A pill nobody could read isn't forgotten either: a later photo must show at least as many pills before it can be fine.
 // An open question closes only when every pill, and at least as many as before, shows the label's own print.
-// A pill held at "can't tell" by the AI's answer never closes: that takes a new check. The same goes for a pill on which two
-// looks read another print, and for one whose color or shape was not the label's: we said not to take it.
+// What never closes without a new check: a pill whose red the AI's answer softened, a pill the AI picked out, and any answer that
+// named another medicine or saw another print, color or shape. An answer that only says "I can't tell" is an open question, and
+// answering it is what a second photo is for: it closes when that photo proves every pill (green-gate.ts), and at least as many.
 // This can only ever take a green answer away.
 import type { PillReading } from "@/lib/verdict-engine";
 import { appearanceWarning, isConfirmed } from "./decide-bottle";
@@ -37,14 +38,26 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
  * What one photo of a bottle left open, kept under the bottle's first photo. `pile`: the first photo of the same pills
  * (photos of other pills from the bottle start a new pile). `after`: the photos of that pile it already takes in.
  */
-export type BottleNote = { id: string; pile: string; after: string[]; open: EarlierPhoto | null };
+export type BottleNote = { id: string; pile: string; after: string[]; open: EarlierPhoto | null;
+  /** The photos it reads (a hash), so a retry of the same ones doesn't wait on itself. */
+  photos?: string;
+  /** Written when the photo's check starts, and gone when it ends. */
+  running?: true };
+/** Another photo of this bottle hasn't come to an end. Whatever it is reading now, or was reading when it broke off, isn't known. */
+export function stillRunning(notes: readonly BottleNote[], mine: { id: string; photos: string }): boolean {
+  const done = new Set(notes.flatMap((n) => (n.photos && !n.running ? [n.photos] : [])));
+  return notes.some((n) => n.running && n.id !== mine.id && n.photos !== mine.photos && !done.has(n.photos ?? ""));
+}
+/** Not fine while another photo is unfinished. Nothing is remembered from this: once that one ends, its own note says what it saw. */
+export const waitsForOther = (decision: BottleDecision): BottleDecision => (!GREEN.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "Another photo of this bottle isn't finished.",
+  instruction: "We can't call these pills fine before we know what that one shows. Wait for it, then snap again. If it doesn't finish, start a new check.", asks: [], next: "pour_again" });
 /**
  * What the bottle's OTHER photos left open, for a new photo of `pile`. A photo that a later one already takes in, or
  * that is in `seen` (this photo carries it), says nothing more. For photos of other pills, how many pills were read there
  * doesn't matter here, and good pills here can't settle a question about those, not even when that photo is shown beside this one.
  */
 export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: readonly string[]): EarlierPhoto[] {
-  const later = new Set(notes.flatMap((n) => n.after)), carried = new Set(seen);
+  const later = new Set(notes.flatMap((n) => (n.running ? [] : n.after))), carried = new Set(seen);
   return notes.flatMap(({ id, pile: from, open }) => {
     if (!open || later.has(id)) return [];
     if (from === pile) return carried.has(id) ? [] : [open];

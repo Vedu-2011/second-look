@@ -5,7 +5,7 @@ import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { scene } from "@/lib/bottle/test-scenes";
 import { agrees, sees } from "@/lib/bottle/test-witness";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
-import { openElsewhere, withOtherPhotos } from "@/lib/bottle/earlier-photo";
+import { openElsewhere, stillRunning, waitsForOther, withOtherPhotos } from "@/lib/bottle/earlier-photo";
 
 vi.mock("next/server", () => ({ connection: async () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -263,6 +263,40 @@ describe("one bottle, several photos that each start from the same earlier one",
     expect(b).toMatchObject({ type: "error", doubt: true });
     expect(verdictOf(await next("previousId", a, FINE))).toBe("UNSURE"); expect(verdictOf(await next("morePillsOf", a, FINE))).toBe("UNSURE");
   }, 20_000);
+  // Two photos sent on at the same moment: the one that ends first can't know yet what the other will see.
+  describe("two photos of one bottle at the same moment", () => {
+    const go = (a: { shareId: string; continuationToken: string }, photo: typeof more) => POST(checkRequest({ previousId: a.shareId, continuationToken: a.continuationToken }, photo));
+    const NOT_DONE = "Another photo of this bottle isn't finished.";
+    it.each([["red", WRONG], ["fine", FINE]] as const)("the first to end is not fine while the other still runs, and the other ends %s", async (_name, verdict) => {
+      const a = await start(); clearReadCacheForTests();
+      let release = () => {}, waiting = 0; const gate = new Promise<void>((r) => { release = r; });
+      vi.mocked(readPill).mockImplementation(async () => { waiting++; await gate; return source.pill; });
+      const slow = go(a, more).then(events);
+      await vi.waitFor(() => expect(waiting).toBeGreaterThan(0), { timeout: 20_000 });
+      vi.mocked(readPill).mockResolvedValue(source.pill); clearReadCacheForTests();
+      const quick = (await events(await go(a, bottle))).at(-1);
+      expect(quick.result.decision).toMatchObject({ verdict: "UNSURE", title: NOT_DONE });
+      answer(verdict); release();
+      expect(verdictOf((await slow).at(-1))).toBe(verdict);
+      expect(verdictOf(await next("previousId", a, FINE, bottle))).toBe(verdict); // both have ended now
+    }, 40_000);
+    it("a photo that ended with an error isn't waited for, and trying it again doesn't wait on itself", async () => {
+      const a = await start(); clearReadCacheForTests();
+      vi.mocked(readPill).mockRejectedValue(new AiUnavailableError());
+      expect((await events(await go(a, more))).at(-1).type).toBe("error");
+      vi.mocked(readPill).mockReset().mockResolvedValue(source.pill);
+      expect(verdictOf(await next("previousId", a, FINE, bottle))).toBe("MATCH");
+      expect(verdictOf(await next("previousId", a, FINE))).toBe("MATCH");
+    });
+    it("a photo that never ended holds the others until it has been tried again", () => {
+      const note = (id: string, photos: string, running?: true) => ({ id, pile: "a", after: ["a"], open: null, photos, ...(running ? { running } : {}) });
+      const mine = { id: "c", photos: "P" };
+      expect(stillRunning([note("b", "Q", true), note("c", "P", true)], mine)).toBe(true);
+      expect(stillRunning([note("b", "P", true), note("c", "P")], mine)).toBe(false); // the same photos, sent again
+      expect(stillRunning([note("b", "Q", true), note("d", "Q"), note("c", "P")], mine)).toBe(false);
+      expect(waitsForOther({ verdict: "MISMATCH", title: "Red", instruction: "", matched: 0, unreadable: 0, flagged: [1] })).toMatchObject({ verdict: "MISMATCH", title: "Red" });
+    });
+  });
   it("the same first photo tried again, or sent on by the browser that saw it stop, isn't fine either", async () => {
     const first = (extra: Record<string, string> = {}) => { const r = new FormData(); r.set("labelImage", blob(labelPhoto), "label.png"); r.set("bottleImage", blob(bottle), "bottle.png"); for (const [k, v] of Object.entries(extra)) r.set(k, v); return new Request("http://localhost/api/check-bottle", { method: "POST", body: r }); };
     const checkId = "a".repeat(32), once = async (r: Request) => { clearReadCacheForTests(); return (await events(await POST(r))).at(-1); };

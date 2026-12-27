@@ -45,7 +45,7 @@ describe("a typed pill is fine only with full proof", () => {
   });
   it.each([
     ["another color, however unsure", { colors: ["blue"], colorConfidence: 0.1 }], ["another shape, however unsure", { shape: "round", shapeConfidence: 0.1 }],
-    ["a color nobody was sure of", { colorConfidence: 0.2 }], ["a color that isn't one", { colors: ["pretty"] }],
+    ["a color nobody was sure of", { colorConfidence: 0.2 }], ["a color that isn't one", { colors: ["pretty"] }], ["\"not\" before the color", { colors: ["not white"] }], ["\"not\" before the shape", { shape: "not oval" }],
     ["more print than the record has", { imprintSides: ["G", "12", "TEVA"] }], ["the pieces cut in another place", { imprintSides: ["G1", "2"] }],
     ["another medicine's name", { guess: { drugName: "Warfarin", strength: "5 mg" } }],
   ])("%s: can't tell", async (_name, pill) => { expect((await verdict(pill)).verdict).toBe("UNSURE"); });

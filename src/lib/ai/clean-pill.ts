@@ -12,6 +12,8 @@ function hasLittleWords(side: string): boolean {
   const words = side.split(/[\s;,]+/).map(normalizeToken).filter(Boolean);
   return words.some((w) => LITTLE.has(w)) && !words.some((w) => IMPRINT_STOPWORDS.has(w) && !LITTLE.has(w)) && side.search(WHERE) < 0 && !/\([a-z ,-]*\)/.test(side);
 }
+/** "12?" and "...12": the reader wasn't sure of it, or saw only a part. */
+export const isDoubtful = (print: string): boolean => /\?|\.\.|\u2026/.test(plainText(print));
 /** Every field we ask for, or the app itself adds. Any other one can hold anything, also a warning. */
 const ASKED: ReadonlySet<string> = new Set(["imprintSides", "imprintConfidence", "colors", "colorConfidence", "shape", "shapeConfidence", "form", "pillVisible", "multiplePills", "photoProblems", "scored", "guess",
   "center", "box", "partlyHidden", "unclear"]);
@@ -19,7 +21,7 @@ const isGuess = (guess: unknown): boolean => guess === null || guess === undefin
 const every = (list: unknown, ok: (text: string) => boolean): boolean => !Array.isArray(list) || list.every((t) => typeof t !== "string" || ok(plainText(t)));
 /** The answer says more than, or something else than, what we keep of it. It still counts against a pill, but never as proof for one. */
 const saysMore = (raw: Record<string, unknown>): boolean =>
-  !Object.keys(raw).every((key) => ASKED.has(key)) || !isGuess(raw.guess) || !every(raw.imprintSides, (side) => !isUnread(side) && !hasLittleWords(side))
+  !Object.keys(raw).every((key) => ASKED.has(key)) || !isGuess(raw.guess) || !every(raw.imprintSides, (side) => !isUnread(side) && !isDoubtful(side) && !hasLittleWords(side))
   || !every(raw.colors, isPlainColor) || (typeof raw.shape === "string" && !isPlainShape(plainText(raw.shape)));
 /** Longer than any real print. A long answer is kept whole up to here, because its end can be the part that speaks against the pill. */
 export const SIDE_MAX = 1000, SIDES_MAX = 50;

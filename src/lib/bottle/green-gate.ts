@@ -28,6 +28,8 @@ export type Proof = { number: number; missing: Missing[]; against?: boolean };
 
 const isShare = (n: unknown): boolean => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 1;
 const isTexts = (list: unknown): list is string[] => Array.isArray(list) && list.every((t) => typeof t === "string");
+/** The look said anything at all about this pill. An empty entry is no look. */
+const saysSomething = (r: PillReading): boolean => (r.colors.length > 0 && r.colorConfidence > 0) || (Boolean(normalizeShape(r.shape)) && r.shapeConfidence > 0) || (joined(r.imprintSides) !== "" && r.imprintConfidence > 0);
 /** An answer with every field we compare there and in the right form. */
 const isFormed = (r: PillReading): boolean =>
   isTexts(r.imprintSides) && isTexts(r.colors) && typeof r.shape === "string" && [r.imprintConfidence, r.colorConfidence, r.shapeConfidence].every(isShare);
@@ -82,6 +84,14 @@ export function namesAnother(r: PillReading, product: Product, labelName: string
   return print.result !== "exact" || print.partial || joined(r.imprintSides).length < SAYS_ENOUGH;
 }
 
+/**
+ * This answer fits none of these records: it names another medicine, or it saw another color or shape, however unsure it was.
+ * The one rule for every close-up and every look at the whole photo. What it hits is remembered for the bottle, also when that
+ * pill was never matched, because a later clean photo may show another pill. False when there is no record to compare with.
+ */
+export const speaksAgainstAll = (r: PillReading, products: readonly Product[], labelName: string | null | undefined): boolean =>
+  products.length > 0 && products.every((p) => namesAnother(r, p, labelName) || colorAgainst(r, p) || shapeAgainst(r, p));
+
 type PhotoEntry = AiPhotoReading["pills"][number];
 type Answer = AiFlags["pills"][number];
 /** Everything this pill lacks. An empty list is the only thing that lets it be called fine. */
@@ -101,18 +111,17 @@ export function missingFor(pill: BottlePill, look: PhotoEntry | undefined, answe
     color: !colorFits(result.pill, product),
     shape: !shapeFits(result.pill, product),
     otherLook: looks.some((r) => colorAgainst(r, product) || shapeAgainst(r, product)),
-    photo: !inPhoto || Boolean(inPhoto.unclear),
+    photo: !inPhoto || Boolean(inPhoto.unclear) || !saysSomething(inPhoto),
     answer: answer?.answer !== "matches" || Boolean(answer.unclear) || foreignPrint([answer.print], own),
   };
   return (Object.keys(lacks) as Missing[]).filter((key) => lacks[key]);
 }
 
 const AGAINST_IT: ReadonlySet<Missing> = new Set(["otherPrint", "otherName", "otherLook"]);
-/** Something one look said about this pill that no later photo can unsay. A pill that isn't matched yet counts when some of its print was read. */
-function speaksAgainst({ result, heard }: BottlePill, missing: readonly Missing[], answer: Answer | undefined): boolean {
-  const product = result.matchedProduct ?? result.expected;
-  if (missing[0] === "match") return Boolean(product) && (heard?.readings ?? []).some((r) => isFormed(r) && joined(r.imprintSides) !== "" && namesAnother(r, product!, result.label.drugName));
-  return missing.some((m) => AGAINST_IT.has(m)) || (Boolean(product?.imprintRaw) && Boolean(answer) && foreignPrint([answer!.print], [product!.imprintRaw]));
+/** Something one look said about a matched pill that no later photo can unsay. For the others stopped.ts listens to every answer. */
+function speaksAgainst({ result }: BottlePill, missing: readonly Missing[], answer: Answer | undefined): boolean {
+  const raw = (result.matchedProduct ?? result.expected)?.imprintRaw;
+  return missing.some((m) => AGAINST_IT.has(m)) || (missing[0] !== "match" && Boolean(raw) && Boolean(answer) && foreignPrint([answer!.print], [raw!]));
 }
 
 const WHY: Record<Exclude<Missing, "match">, string> = {
