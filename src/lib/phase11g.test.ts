@@ -1,7 +1,7 @@
 // Phase 11g units: what the browser does with each failure, the per-request read cache, and remembered quota.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { classifyFailure, OURS_MESSAGE } from "@/lib/bottle/retry";
-import { clearReadCacheForTests, requestReadCache } from "@/lib/ai/read-cache";
+import { clearReadCacheForTests, RENEW_MS, requestReadCache } from "@/lib/ai/read-cache";
 import { clearPaidForTests, clearRateLimitForTests, consumeCheckLimit, hourlyUsedForTests, joinCheck } from "@/lib/rate-limit";
 
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -91,6 +91,19 @@ describe("overlapping reads (a retry while the cut-off request is still reading)
     const store = { get: async () => null, set: async () => {}, claim: async () => true, release: async (k: string) => { released.push(k); } };
     await expect(requestReadCache("p", store)("pill", async () => { throw new Error("overloaded"); })(image)).rejects.toThrow();
     expect(released).toHaveLength(1);
+  });
+  it("a long read keeps its marker alive, and stops doing so when it ends", async () => {
+    vi.useFakeTimers();
+    try {
+      const renew = vi.fn(async () => {}), store = { get: async () => null, set: async () => {}, claim: async () => true, release: async () => {}, renew };
+      let end!: (v: string) => void;
+      const read = requestReadCache("long", store)("pill", () => new Promise<string>((resolve) => { end = resolve; }))(image);
+      await vi.advanceTimersByTimeAsync(RENEW_MS * 3 + 100);
+      expect(renew).toHaveBeenCalledTimes(3);
+      end("read"); expect(await read).toBe("read");
+      await vi.advanceTimersByTimeAsync(RENEW_MS * 3);
+      expect(renew).toHaveBeenCalledTimes(3);
+    } finally { vi.useRealTimers(); }
   });
   it("while the other server's read is alive it keeps waiting, up to the deadline only", async () => {
     const store = { get: async () => null, set: async () => {}, claim: async () => false, pending: async () => true };

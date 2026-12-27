@@ -15,9 +15,15 @@ export const READ_CACHE_SECONDS = 15 * 60;
 type Store = {
   get(k: string): Promise<unknown>; set(k: string, value: unknown): Promise<void>;
   claim?(k: string): Promise<boolean>; pending?(k: string): Promise<boolean>; release?(k: string): Promise<void>;
+  /** Keeps the marker alive while its read runs. */
+  renew?(k: string): Promise<void>;
 };
-/** Longer than our slowest read (two 90 s pile attempts), so a live marker always means a live read. */
-const PENDING_SECONDS = 200, POLL_MS = 1000;
+/**
+ * How long a retry waits at most (our slowest read is two 90 s pile attempts), and how long a marker lives without being
+ * renewed. Short, so a marker left behind when the database went away for a moment doesn't hold a retry up for minutes.
+ */
+const WAIT_SECONDS = 200, MARKER_SECONDS = 25, POLL_MS = 1000;
+export const RENEW_MS = 8000;
 /** Reads still running in this server, so an overlapping retry waits for them instead of paying again. */
 const inflight = new Map<string, Promise<unknown>>();
 
@@ -31,7 +37,8 @@ export function defaultReadStore(): Store {
   return redis ? {
     get: (k) => redis.get(k),
     set: async (k, value) => { await redis.set(k, value, { ex: READ_CACHE_SECONDS }); },
-    claim: async (k) => (await redis.set(`${k}:pending`, 1, { nx: true, ex: PENDING_SECONDS })) === "OK",
+    claim: async (k) => (await redis.set(`${k}:pending`, 1, { nx: true, ex: MARKER_SECONDS })) === "OK",
+    renew: async (k) => { await redis.set(`${k}:pending`, 1, { ex: MARKER_SECONDS }); },
     pending: async (k) => (await redis.exists(`${k}:pending`)) > 0,
     release: async (k) => { await redis.del(`${k}:pending`); },
   } : memoryStore;
@@ -58,7 +65,7 @@ export function requestReadCache(scope: string, store: Store = defaultReadStore(
         // past the deadline the reader itself starts nothing.
         let claimed = true;
         if (store.claim && !(claimed = await store.claim(k).catch(() => true))) {
-          const until = Math.min(Date.now() + PENDING_SECONDS * 1000, options.deadline ?? Infinity);
+          const until = Math.min(Date.now() + WAIT_SECONDS * 1000, options.deadline ?? Infinity);
           while (Date.now() + POLL_MS < until) {
             await new Promise((resolve) => setTimeout(resolve, POLL_MS));
             const later = await store.get(k).catch(() => null);
@@ -68,11 +75,12 @@ export function requestReadCache(scope: string, store: Store = defaultReadStore(
           const last = await store.get(k).catch(() => null);
           if (last !== null && last !== undefined) return last as T;
         }
+        const alive = claimed && store.renew ? setInterval(() => { void store.renew?.(k).catch(() => {}); }, RENEW_MS) : undefined;
         try {
           const value = await reader(image, options);
           await store.set(k, value).catch(() => {});
           return value;
-        } finally { if (claimed) await store.release?.(k).catch(() => {}); }
+        } finally { clearInterval(alive); if (claimed) await store.release?.(k).catch(() => {}); }
       })();
       inflight.set(k, pending);
       try { return await pending; } finally { if (inflight.get(k) === pending) inflight.delete(k); }

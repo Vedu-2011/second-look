@@ -41,7 +41,8 @@ export async function runPhotoCheck(
   send({ type: "step", step: 2, state: "working" });
   const result = proveOnePill(await runCheck(label, pill), [pill]);
   send({ type: "step", step: 2, state: "done" });
-  const reason = askFlip ? flipReason(pill, result.expected) : null;
+  // A side that already shows another print is told at once. The other side couldn't undo it, and a photo that fails would hide it.
+  const reason = askFlip && result.verdict !== "MISMATCH" ? flipReason(pill, result.expected) : null;
   if (reason) return { ok: false as const, flip: result, reason };
   send({ type: "step", step: 3, state: "working" });
   const explanation = await (deps.explain ?? explain)(result);

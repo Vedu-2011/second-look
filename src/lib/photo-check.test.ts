@@ -99,6 +99,12 @@ describe("optional second-side flow", () => {
     const red = { ...sample, verdict: "MISMATCH" as const, reasons: ["No such print."] };
     expect((await finishPhotoCheck(red, image)).result).toMatchObject({ verdict: "MISMATCH", reasons: ["No such print."] });
   });
+  it("a first side that shows another print is told at once, not hidden behind the other side", async () => {
+    for (const imprintSides of [["H", "102"], ["H 102"], ["21"]]) {
+      mocks.pill.mockResolvedValue({ ...sample.pill, pillVisible: true, multiplePills: false, imprintSides, imprintConfidence: 0.95 });
+      expect(await runPhotoCheck(image, image, () => {}, true)).toMatchObject({ ok: true, result: { verdict: "MISMATCH" } });
+    }
+  });
   it("does not ask a person to flip when multiple pills are visible", async () => {
     mocks.pill.mockResolvedValue({
       ...sample.pill,

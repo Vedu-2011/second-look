@@ -11,6 +11,7 @@ import { StepIndicator } from "@/components/step-indicator";
 import type { CheckEvent } from "@/lib/check-input";
 import type { CheckResult } from "@/lib/check-service";
 import { cn } from "@/lib/utils";
+import { FoundRedNotice, type FoundRed } from "./found-red";
 
 type Phase = "label" | "pill" | "checking" | "flip" | "done" | "error";
 type Photo = { preview: string; dataUrl: string };
@@ -28,8 +29,10 @@ const CAPTURE = {
     take: "Take pill photo",
   },
 } as const;
+/** A sentence written for the person. Anything else that goes wrong (a lost connection) gets our own words, not the browser's. */
+class Said extends Error {}
 
-export function CheckFlow() {
+export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void }) {
   const [phase, setPhase] = useState<Phase>("label");
   const [photos, setPhotos] = useState<{
     label?: Photo;
@@ -96,6 +99,12 @@ export function CheckFlow() {
     setPhase(which === "pill" ? "pill" : "label");
   }
 
+  /** Nothing the person took is thrown away: back to the photo that was being sent, and a first side that was read still counts. */
+  function tryAgain() {
+    setError(null);
+    setPhase(continuation ? "flip" : photos.label && photos.pill ? "pill" : "label");
+  }
+
   async function checkPhotos(skipFlip = false) {
     if (!photos.label || !photos.pill) return;
     openStep.current = "checking";
@@ -104,7 +113,8 @@ export function CheckFlow() {
     setPhase("checking");
     setError(null);
     setEarlyMessage(null);
-    setSteps(["working", "working", "waiting", "waiting"]);
+    // With another side, the label was read the first time.
+    setSteps([continuation ? "done" : "working", "working", "waiting", "waiting"]);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 65000);
     let terminal = false;
@@ -134,12 +144,14 @@ export function CheckFlow() {
       });
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
-        throw new Error(
+        // The first side is kept for ten minutes. After that the check starts with the first photos again.
+        if (response.status === 410) setContinuation(null);
+        throw new Said(
           body.error || "We couldn't start the check. Please try again.",
         );
       }
       if (!response.body)
-        throw new Error("The check did not start. Please try again.");
+        throw new Said("The check did not start. Please try again.");
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -154,20 +166,23 @@ export function CheckFlow() {
       }
       if (buffer.trim()) receive(JSON.parse(buffer) as CheckEvent);
       if (!terminal)
-        throw new Error("The check ended early. Please try again.");
+        throw new Said("The check ended early. Please try again.");
     } catch (err) {
       setError(
         controller.signal.aborted
           ? "That check took too long. Please try again or type what is on your pill."
-          : err instanceof Error
+          : err instanceof Said
             ? err.message
-            : "We couldn't finish the check. Please try again.",
+            : "We lost the connection before the check was done. Your photos are still here, so you can try again.",
       );
       setPhase("error");
+      stopSteps();
     } finally {
       clearTimeout(timer);
     }
   }
+  /** Nothing is still happening after an error. */
+  const stopSteps = () => setSteps((current) => current.map((value) => (value === "working" ? "failed" : value)));
   function handleEvent(event: CheckEvent) {
     if (event.type === "flip") {
       setContinuation({ id: event.continuationId, reason: event.reason });
@@ -194,9 +209,13 @@ export function CheckFlow() {
     if (event.type === "error") {
       setError(event.message);
       setPhase("error");
+      stopSteps();
     }
     if (event.type === "result") {
-      setResult(event.result as CheckResult);
+      const answer = event.result as CheckResult & { shareId?: string };
+      setResult(answer);
+      if (answer.verdict === "MISMATCH")
+        red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, answer.shareId);
       setExplanation(
         event.explanation as { summary: string; pharmacyScript: string },
       );
@@ -213,6 +232,28 @@ export function CheckFlow() {
           <StepIndicator step={c.step} title={c.title} />
           <p className="mt-3 text-lg text-ink-soft">{c.tip}</p>
         </div>
+        <FoundRedNotice red={red} />
+        {which === "label" && (red.answer || red.id) && (
+          <section
+            aria-label="Same bottle or another one"
+            className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6"
+          >
+            <p className="text-lg">
+              <span className="font-semibold">Same bottle as before?</span> Then
+              what we already found still counts.
+            </p>
+            <Button
+              variant="secondary"
+              className="bg-white shadow-[var(--shadow-soft)]"
+              onClick={() => {
+                restart();
+                onOther();
+              }}
+            >
+              Check a different bottle
+            </Button>
+          </section>
+        )}
         <Capture
           kind={which}
           photo={photos[which]}
@@ -256,6 +297,7 @@ export function CheckFlow() {
             good light.
           </p>
         </div>
+        <FoundRedNotice red={red} />
         <div className="flex items-center gap-4 rounded-[var(--radius-row)] bg-foil p-4">
           {photos.pill && (
             <img
@@ -315,6 +357,7 @@ export function CheckFlow() {
             : "AI reads the photos. FDA records and code decide the result."}
         </p>
       </div>
+      {result?.verdict !== "MISMATCH" && <FoundRedNotice red={red} />}
       <div className="flex gap-3">
         {[photos.label, photos.pill, photos.otherSide].map((photo, i) =>
           photo ? (
@@ -368,9 +411,12 @@ export function CheckFlow() {
           className="rounded-[var(--radius-photo)] bg-[color-mix(in_srgb,var(--mismatch)_8%,white)] p-5 text-lg font-semibold text-mismatch"
         >
           {error}
-          <div className="mt-4">
-            <Button variant="secondary" onClick={() => restart()}>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <Button variant="secondary" onClick={tryAgain}>
               Try again
+            </Button>
+            <Button variant="ghost" onClick={() => restart()}>
+              Start over
             </Button>
           </div>
         </div>

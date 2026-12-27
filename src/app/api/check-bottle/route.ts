@@ -32,7 +32,7 @@ const MAX_BODY = BOTTLE_BODY_BYTES;
 const supported = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const encoder = new TextEncoder();
 /** This check and the ones before it that never gave an answer. */
-const MAX_TRIED = 12;
+const MAX_TRIED = 40;
 
 const TOO_LARGE = "Those photos are too large. Use a bottle photo under 3 MB and a label under 0.7 MB.";
 const boundedBottleForm = (request: Request) => boundedForm(request, MAX_BODY, TOO_LARGE, "Choose a label photo and a whole-bottle photo.");

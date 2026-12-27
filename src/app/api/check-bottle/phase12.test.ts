@@ -389,7 +389,7 @@ describe("one bottle, several photos that each start from the same earlier one",
       vi.mocked(readPill).mockResolvedValue(source.pill);
       expect((await once(first("b".repeat(32), A))).result.decision).toMatchObject({ verdict: "UNSURE", title: "Another photo of this bottle isn't finished." });
       release(); await slow; expect(verdictOf(await once(first("c".repeat(32), A)))).toBe("MATCH");
-      expect(verdictOf(await once(first("d".repeat(32), Array.from({ length: 20 }, (_, i) => String(i).padStart(32, "0")).join(","))))).toBe("UNSURE");
+      expect(verdictOf(await once(first("d".repeat(32), Array.from({ length: 50 }, (_, i) => String(i).padStart(32, "0")).join(","))))).toBe("UNSURE");
       const store = await import("@/lib/redis"), down = async () => { throw new Error("down"); };
       const spy = vi.spyOn(store, "getRedis").mockImplementation(() => (new Error().stack?.includes("result-store") ? { hset: down, expire: down, hgetall: down, get: async () => null, set: async () => "OK" } as never : null));
       try { expect(verdictOf(await once(first("e".repeat(32), A)))).toBe("UNSURE"); } finally { spy.mockRestore(); }
