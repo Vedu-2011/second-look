@@ -117,7 +117,7 @@ export function BottleResultView({ result, photo, shareId, onRetake, onOther, on
       <p className="mt-4 text-xl">{decision.instruction}</p>
       {followUp && <p className="mt-4 text-lg">{followUp}</p>}
       {nextLabel && onNext && <Button size="lg" className="mt-6 w-full text-lg sm:w-auto" variant={decision.verdict === "MISMATCH" ? "secondary" : "primary"} onClick={onNext}><RotateCcw aria-hidden />{nextLabel}</Button>}
-      {onMore && <Button size="lg" variant="secondary" className={cn("mt-6 w-full text-lg sm:w-auto", nextLabel && onNext && "sm:ml-3")} onClick={onMore}><Plus aria-hidden />Check more pills from this bottle</Button>}
+      {onMore && <Button size="lg" variant="secondary" className={cn("mt-6 h-auto min-h-14 w-full whitespace-normal py-3 text-lg max-sm:px-4 sm:w-auto", nextLabel && onNext && "sm:ml-3")} onClick={onMore}><Plus aria-hidden />Check more pills from this bottle</Button>}
       <p className="mt-5 text-lg text-ink-soft">This doesn&apos;t replace your pharmacist.</p>
     </section>
     <p aria-label="Bottle summary" className="text-base font-semibold sm:text-lg">{bottleSummary(result.pills)}{piled ? ` · ${piled} read in a pile` : ""}{clumps.length ? ` · ${clumps.length} circled, not read` : ""}{unmarked ? ` · ${unmarked} in a pile not marked on the photo` : ""}</p>

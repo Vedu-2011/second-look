@@ -75,10 +75,10 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
   const [steps, setSteps] = useState<StepState[]>(["waiting", "waiting", "waiting", "waiting"]);
   const [progress, setProgress] = useState({ completed: 0, total: 0 });
   const heading = useRef<HTMLDivElement>(null), camera = useRef<HTMLInputElement>(null), upload = useRef<HTMLInputElement>(null);
-  const urls = useRef<string[]>([]), controllerRef = useRef<AbortController | null>(null), running = useRef(false), adding = useRef(false), labelSeq = useRef(0);
+  // Leaving the page doesn't stop a check or drop its photos: the person may come back to it, and a red must still be told.
+  const running = useRef(false), adding = useRef(false), labelSeq = useRef(0);
   const lastCheck = useRef<{ previousId?: string; checkAnyway: boolean; checkId?: string }>({ checkAnyway: false });
   useEffect(() => { heading.current?.focus(); step.current++; }, [phase]);
-  useEffect(() => () => { urls.current.forEach((url) => URL.revokeObjectURL(url)); controllerRef.current?.abort(); }, []);
   const coachingPhoto = coachingPrevious ? again : bottle;
   const kind = phase === "label" ? "label" : "bottle";
   const photo = phase === "label" ? label : phase === "again" ? again : bottle;
@@ -87,7 +87,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     const mine = ++picked.current, on = step.current, current = () => mine === picked.current && on === step.current;
     setError(""); setBusyPhoto(true);
     try {
-      const next = await prepareBottlePhoto(file, kind); urls.current.push(next.preview);
+      const next = await prepareBottlePhoto(file, kind);
       if (!current()) return;
       if (phase === "label") {
         // "Add another photo of the label" adds to what we read; any other photo starts the label again.
@@ -157,12 +157,13 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     const checkId = retryOf ?? crypto.randomUUID().replace(/-/g, "");
     // The photo shown with the answer is the one that is sent, whatever was chosen in the same moment.
     if (previousId) setAgain(pills); else setBottle(pills);
+    const ofBottle = red.bottle();
     running.current = true; lastCheck.current = { previousId, checkAnyway, checkId };
     setCoaching([]); setError(""); setFailure(undefined); if (!previousId) { setResult(undefined); setShareId(undefined); setContinuationToken(undefined); } setPhase("checking");
     try {
       for (let attempt = 1; attempt <= 2; attempt++) {
         setRetrying(attempt > 1);
-        const failed = await attemptCheck(pills, previousId, checkAnyway, checkId, attempt);
+        const failed = await attemptCheck(pills, previousId, checkAnyway, checkId, attempt, ofBottle);
         if (!failed) return;
         if (failed.kind === "ours" && attempt === 1) { setRetrying(true); await new Promise((resolve) => setTimeout(resolve, 1500)); continue; }
         setFailure(failed); setError(failed.message); setPhase("error"); return;
@@ -170,9 +171,9 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     } finally { running.current = false; setRetrying(false); }
   }
   /** One request. Returns why it failed, or nothing when a result or coaching arrived. */
-  async function attemptCheck(pills: Photo, previousId: string | undefined, checkAnyway: boolean, checkId: string, attempt: number): Promise<CheckFailure | undefined> {
+  async function attemptCheck(pills: Photo, previousId: string | undefined, checkAnyway: boolean, checkId: string, attempt: number, ofBottle: number): Promise<CheckFailure | undefined> {
     setSteps(["waiting", "waiting", "waiting", "waiting"]); setProgress({ completed: 0, total: 0 });
-    const controller = new AbortController(); controllerRef.current = controller;
+    const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
     const started = performance.now();
     let done = false, failed: CheckFailure | undefined, bytes = 0;
@@ -183,7 +184,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       if (event.type === "segmented") setProgress({ completed: 0, total: event.boxes.length });
       if (event.type === "error" && event.doubt) doubt(true);
       if (event.type === "retake" || event.type === "error") { done = true; failed = classifyFailure({ why: "event", event }); }
-      if (event.type === "result") { done = true; doubt(false); tried.current = tried.current.filter((one) => one !== checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
+      if (event.type === "result") { done = true; doubt(false); tried.current = tried.current.filter((one) => one !== checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId, ofBottle); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
     }
     let thrown: unknown;
     try {
@@ -209,7 +210,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       if (!done && !failed) failed = classifyFailure({ why: "ended-early" });
       return failed;
     } finally {
-      clearTimeout(timer); controllerRef.current = null;
+      clearTimeout(timer);
       if (failed && failed.kind !== "photo") reportFailure(failed, { attempt, elapsedMs: performance.now() - started, bytes, followUp: Boolean(previousId), thrown });
     }
   }
@@ -218,7 +219,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
   const morePhoto = moreOf ? earlier.length + 2 : 0;
   const title = phase === "label" ? "Photo of the label" : phase === "bottle" ? (moreOf ? "Photo of more pills" : "Photo of all the pills") : phase === "again" ? "Snap the same pills again" : phase === "coaching" ? "A clearer photo will help" : phase === "checking" ? "Checking the pills we find" : phase === "result" ? "Your whole-bottle photo check" : "Let's take another look";
   const notices = <>
-    {!aside && (phase !== "result" || result?.decision.verdict !== "MISMATCH") && <FoundRedNotice red={red} />}
+    {!aside && <FoundRedNotice red={red} besideRed={phase === "result" && result?.decision.verdict === "MISMATCH"} />}
     {stoppedOnDoubt && <section role="alert" className="verdict-unsure rounded-[var(--radius-card)] p-5 sm:p-6">
       <p className="text-xl font-bold">We stopped before this check was done.</p>
       <p className="mt-2 text-lg">Something we had already read didn&apos;t fit your label. Don&apos;t take any of these pills until your pharmacist has seen them.</p>
@@ -229,7 +230,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     <div ref={heading} tabIndex={-1} className="outline-none"><p className="mb-2 text-lg font-semibold text-ink-soft">Check my pills{moreOf && phase === "bottle" ? ` · Photo ${morePhoto} of pills` : ["label", "bottle"].includes(phase) ? ` · Step ${phase === "label" ? 1 : 2} of 2` : ""}</p><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1></div>
     {notices}
     {(phase === "label" || phase === "bottle" || phase === "again") && <>
-      {phase === "label" && (checked || red.answer || red.id) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
+      {phase === "label" && (checked || red.counts) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
         <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts, even with a new label photo.</p>
         <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={otherBottle}>Check a different bottle</Button>
       </section>}

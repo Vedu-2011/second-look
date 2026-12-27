@@ -3,18 +3,17 @@
 
 import { ArrowLeft, Camera, ImageUp, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/button";
-import { CheckingSteps, type StepState } from "@/components/checking-steps";
+import { CheckingSteps } from "@/components/checking-steps";
 import { ResultView } from "@/components/result-view";
 import { StepIndicator } from "@/components/step-indicator";
 import type { CheckEvent } from "@/lib/check-input";
 import type { CheckResult } from "@/lib/check-service";
+import { ONE_PILL_START, onePill, shownAnswer, type OnePillPhoto as Photo } from "@/lib/one-pill-screen";
 import { cn } from "@/lib/utils";
 import { FoundRedNotice, type FoundRed } from "./found-red";
 
-type Phase = "label" | "pill" | "checking" | "flip" | "done" | "error";
-type Photo = { preview: string; dataUrl: string };
 const CAPTURE = {
   label: {
     step: 1,
@@ -33,95 +32,33 @@ const CAPTURE = {
 class Said extends Error {}
 
 export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void }) {
-  const [phase, setPhase] = useState<Phase>("label");
-  const [photos, setPhotos] = useState<{
-    label?: Photo;
-    pill?: Photo;
-    otherSide?: Photo;
-  }>({});
-  const [steps, setSteps] = useState<StepState[]>([
-    "waiting",
-    "waiting",
-    "waiting",
-    "waiting",
-  ]);
-  const [continuation, setContinuation] = useState<{
-    id: string;
-    reason: string;
-  } | null>(null);
-  const [result, setResult] = useState<CheckResult | null>(null);
-  const [explanation, setExplanation] = useState<{
-    summary: string;
-    pharmacyScript: string;
-  } | null>(null);
-  const [reading, setReading] = useState<{
-    imprint?: string;
-    colors?: string;
-    shape?: string;
-  }>({});
-  const [earlyMessage, setEarlyMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [state, act] = useReducer(onePill, ONE_PILL_START);
+  const { phase, photos, steps, continuation, reading, earlyMessage, error } = state;
+  const answer = shownAnswer(state), result = answer?.result;
   const headingRef = useRef<HTMLDivElement>(null);
-  const previousPhase = useRef<Phase>("label");
-  /** The step a photo can still be added to. It moves on the moment a check starts. */
-  const openStep = useRef<Phase>("label");
-  const urlsRef = useRef<string[]>([]);
+  const previousPhase = useRef(phase);
+  const runs = useRef(0);
   useEffect(() => {
     if (previousPhase.current !== phase) headingRef.current?.focus();
     previousPhase.current = phase;
-    openStep.current = phase;
   }, [phase]);
-  useEffect(
-    () => () => urlsRef.current.forEach((url) => URL.revokeObjectURL(url)),
-    [],
-  );
-  const addPhoto = (which: "label" | "pill" | "otherSide", photo: Photo) => {
-    urlsRef.current.push(photo.preview);
-    // It was still being prepared when that step was left: this photo isn't in the check, so it isn't shown there either.
-    if (openStep.current !== (which === "otherSide" ? "flip" : which)) return;
-    setPhotos((p) => ({
-      ...p,
-      ...(which !== "otherSide" ? { otherSide: undefined } : {}),
-      [which]: photo,
-    }));
-  };
-  function restart(which?: "label" | "pill") {
-    setContinuation(null);
-    setResult(null);
-    setExplanation(null);
-    setEarlyMessage(null);
-    setError(null);
-    setReading({});
-    setSteps(["waiting", "waiting", "waiting", "waiting"]);
-    if (which)
-      setPhotos((p) => ({ ...p, [which]: undefined, otherSide: undefined }));
-    else setPhotos({});
-    setPhase(which === "pill" ? "pill" : "label");
-  }
-
-  /** Nothing the person took is thrown away: back to the photo that was being sent, and a first side that was read still counts. */
-  function tryAgain() {
-    setError(null);
-    setPhase(continuation ? "flip" : photos.label && photos.pill ? "pill" : "label");
-  }
 
   async function checkPhotos(skipFlip = false) {
     if (!photos.label || !photos.pill) return;
-    openStep.current = "checking";
-    // Exactly the photos that are sent, whatever was chosen in the same moment.
-    setPhotos(skipFlip ? { ...photos, otherSide: undefined } : photos);
-    setPhase("checking");
-    setError(null);
-    setEarlyMessage(null);
-    // With another side, the label was read the first time.
-    setSteps([continuation ? "done" : "working", "working", "waiting", "waiting"]);
+    const run = ++runs.current, bottle = red.bottle();
+    act({ type: "start", run, photos: skipFlip ? { ...photos, otherSide: undefined } : photos });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 65000);
     let terminal = false;
     const receive = (event: CheckEvent) => {
       if (["result", "early_exit", "error", "flip"].includes(event.type))
         terminal = true;
-      handleEvent(event);
+      if (event.type === "result") {
+        const { verdict, shareId } = event.result as CheckResult & { shareId?: string };
+        if (verdict === "MISMATCH")
+          red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, shareId, bottle);
+      }
+      act({ type: "event", run, event });
     };
     try {
       const response = await fetch("/api/check", {
@@ -145,7 +82,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
         // The first side is kept for ten minutes. After that the check starts with the first photos again.
-        if (response.status === 410) setContinuation(null);
+        if (response.status === 410) act({ type: "gone", run });
         throw new Said(
           body.error || "We couldn't start the check. Please try again.",
         );
@@ -168,58 +105,18 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       if (!terminal)
         throw new Said("The check ended early. Please try again.");
     } catch (err) {
-      setError(
-        controller.signal.aborted
+      // A line that breaks after the check said how it ended changes nothing (one-pill-screen.ts).
+      act({
+        type: "failed",
+        run,
+        message: controller.signal.aborted
           ? "That check took too long. Please try again or type what is on your pill."
           : err instanceof Said
             ? err.message
             : "We lost the connection before the check was done. Your photos are still here, so you can try again.",
-      );
-      setPhase("error");
-      stopSteps();
+      });
     } finally {
       clearTimeout(timer);
-    }
-  }
-  /** Nothing is still happening after an error. */
-  const stopSteps = () => setSteps((current) => current.map((value) => (value === "working" ? "failed" : value)));
-  function handleEvent(event: CheckEvent) {
-    if (event.type === "flip") {
-      setContinuation({ id: event.continuationId, reason: event.reason });
-      setPhase("flip");
-    }
-    if (event.type === "step")
-      setSteps((current) =>
-        current.map((value, index) =>
-          index === event.step ? event.state : value,
-        ),
-      );
-    if (event.type === "reading" && event.kind === "pill") {
-      const pill = event.value as CheckResult["pill"];
-      setReading({
-        imprint: pill.imprintSides.join(" / "),
-        colors: pill.colors.join(" · "),
-        shape: pill.shape,
-      });
-    }
-    if (event.type === "early_exit") {
-      setEarlyMessage(event.message);
-      setPhase("done");
-    }
-    if (event.type === "error") {
-      setError(event.message);
-      setPhase("error");
-      stopSteps();
-    }
-    if (event.type === "result") {
-      const answer = event.result as CheckResult & { shareId?: string };
-      setResult(answer);
-      if (answer.verdict === "MISMATCH")
-        red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, answer.shareId);
-      setExplanation(
-        event.explanation as { summary: string; pharmacyScript: string },
-      );
-      setPhase("done");
     }
   }
 
@@ -233,7 +130,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           <p className="mt-3 text-lg text-ink-soft">{c.tip}</p>
         </div>
         <FoundRedNotice red={red} />
-        {which === "label" && (red.answer || red.id) && (
+        {which === "label" && red.counts && (
           <section
             aria-label="Same bottle or another one"
             className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6"
@@ -246,7 +143,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
               variant="secondary"
               className="bg-white shadow-[var(--shadow-soft)]"
               onClick={() => {
-                restart();
+                act({ type: "restart" });
                 onOther();
               }}
             >
@@ -258,12 +155,12 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           kind={which}
           photo={photos[which]}
           takeLabel={c.take}
-          onPhoto={(photo) => addPhoto(which, photo)}
-          onClear={() => setPhotos((p) => ({ ...p, [which]: undefined }))}
+          onPhoto={(photo) => act({ type: "photo", which, photo })}
+          onClear={() => act({ type: "clear", which })}
         />
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           {which === "pill" ? (
-            <Button variant="ghost" onClick={() => setPhase("label")}>
+            <Button variant="ghost" onClick={() => act({ type: "go", to: "label" })}>
               <ArrowLeft aria-hidden />
               Back to label
             </Button>
@@ -274,7 +171,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
             <Button
               size="lg"
               onClick={() =>
-                which === "label" ? setPhase("pill") : void checkPhotos()
+                which === "label" ? act({ type: "go", to: "pill" }) : void checkPhotos()
               }
             >
               {which === "label" ? "Next: photo of one pill" : "Check my pill"}
@@ -317,8 +214,8 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           kind="pill"
           photo={photos.otherSide}
           takeLabel="Take other-side photo"
-          onPhoto={(photo) => addPhoto("otherSide", photo)}
-          onClear={() => setPhotos((p) => ({ ...p, otherSide: undefined }))}
+          onPhoto={(photo) => act({ type: "photo", which: "otherSide", photo })}
+          onClear={() => act({ type: "clear", which: "otherSide" })}
         />
         <div className="flex flex-col gap-3">
           {photos.otherSide && (
@@ -337,8 +234,6 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       </div>
     );
 
-  const shareId =
-    result && (result as CheckResult & { shareId?: string }).shareId;
   return (
     <div className="flex flex-col gap-7">
       <div ref={headingRef} tabIndex={-1} className="outline-none">
@@ -357,7 +252,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
             : "AI reads the photos. FDA records and code decide the result."}
         </p>
       </div>
-      {result?.verdict !== "MISMATCH" && <FoundRedNotice red={red} />}
+      <FoundRedNotice red={red} besideRed={result?.verdict === "MISMATCH"} />
       <div className="flex gap-3">
         {[photos.label, photos.pill, photos.otherSide].map((photo, i) =>
           photo ? (
@@ -396,12 +291,11 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         <EarlyExit
           message={earlyMessage}
           onRetake={() =>
-            restart(
+            act({ type: "restart", which:
               earlyMessage.includes("label") ||
                 earlyMessage.includes("medicine")
                 ? "label"
-                : "pill",
-            )
+                : "pill" })
           }
         />
       )}
@@ -412,31 +306,31 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         >
           {error}
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <Button variant="secondary" onClick={tryAgain}>
+            <Button variant="secondary" onClick={() => act({ type: "tryAgain" })}>
               Try again
             </Button>
-            <Button variant="ghost" onClick={() => restart()}>
+            <Button variant="ghost" onClick={() => act({ type: "restart" })}>
               Start over
             </Button>
           </div>
         </div>
       )}
-      {result && (
+      {answer && (
         <>
           <ResultView
-            result={result}
-            photo={photos.pill?.preview}
-            otherPhoto={photos.otherSide?.preview}
-            explanation={explanation ?? undefined}
+            result={answer.result}
+            photo={answer.photos.pill?.preview}
+            otherPhoto={answer.photos.otherSide?.preview}
+            explanation={answer.explanation}
           />
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button variant="secondary" onClick={() => restart()}>
+            <Button variant="secondary" onClick={() => act({ type: "restart" })}>
               <RotateCcw aria-hidden />
               Start over
             </Button>
-            {shareId && (
+            {answer.shareId && (
               <Link
-                href={`/result/${shareId}`}
+                href={`/result/${answer.shareId}`}
                 className={buttonVariants({ variant: "ghost" })}
               >
                 Open shareable result
@@ -478,7 +372,6 @@ async function prepareImage(file: File): Promise<Photo> {
     );
   if (file.size > 15 * 1024 * 1024)
     throw new Error("That photo is too large. Choose a photo under 15 MB.");
-  const preview = URL.createObjectURL(file);
   const bitmap = await createImageBitmap(file, {
     imageOrientation: "from-image",
   });
@@ -488,7 +381,9 @@ async function prepareImage(file: File): Promise<Photo> {
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  return { preview, dataUrl: canvas.toDataURL("image/jpeg", 0.85) };
+  // The picture that is sent is the one that is shown, and it stays when the person leaves this page and comes back.
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+  return { preview: dataUrl, dataUrl };
 }
 function Capture({
   kind,
