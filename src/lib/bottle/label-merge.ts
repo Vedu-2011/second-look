@@ -112,6 +112,13 @@ export function keptChoices(choices: LabelChoices, before: readonly LabelConflic
 }
 
 /** "Metformin HCl 1,000 mg · NDC 70010-065": only what was read. */
+/** A new label photo that names another medicine or strength than the last one is another bottle's. Half a reading says nothing. */
+export function otherMedicine(last: LabelReading | undefined, now: LabelReading | undefined): boolean {
+  return (["drugName", "strength"] as const).some((field) => {
+    const a = last?.[field]?.trim(), b = now?.[field]?.trim();
+    return Boolean(a && b) && !cutShort(field, a!, b!) && !cutShort(field, b!, a!);
+  });
+}
 export function labelSummary(label: LabelReading) {
   const name = [label.drugName, label.strength].filter(Boolean).join(" ");
   return [name, label.ndc ? `NDC ${label.ndc}` : ""].filter(Boolean).join(" · ");

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export type BottlePhotoEntry = { id?: string; result: BottleResult | null; photo?: string };
 const SHORT: Record<BottleResult["decision"]["verdict"], string> = { MATCH: "All match", LOOKS_RIGHT: "Looks right", FACE_DOWN: "Flip some", UNSURE: "Not sure", WARNING: "Looks different", MISMATCH: "Doesn't match" };
 
-export function BottleResults({ entries, shareId, onNext, onRetake, onMore }: { entries: BottlePhotoEntry[]; shareId?: string; onNext?: () => void; onRetake?: () => void; onMore?: () => void }) {
+export function BottleResults({ entries, shareId, onNext, onRetake, onOther, onMore }: { entries: BottlePhotoEntry[]; shareId?: string; onNext?: () => void; onRetake?: () => void; onOther?: () => void; onMore?: () => void }) {
   const last = entries.length - 1;
   const [picked, setPicked] = useState<{ count: number; index: number }>({ count: entries.length, index: last });
   // A new photo always opens on itself.
@@ -22,7 +22,7 @@ export function BottleResults({ entries, shareId, onNext, onRetake, onMore }: { 
   const more = onMore && entries.length < MAX_PILL_PHOTOS && combined.verdict !== "MISMATCH" ? onMore : undefined;
   const current = entries[selected];
   const view = (entry: BottlePhotoEntry, latest: boolean) => entry.result
-    ? <BottleResultView key={entry.id ?? selected} result={entry.result} photo={entry.photo} shareId={latest ? shareId : undefined} onNext={latest ? onNext : undefined} onRetake={latest ? onRetake : undefined} onMore={latest ? more : undefined} />
+    ? <BottleResultView key={entry.id ?? selected} result={entry.result} photo={entry.photo} shareId={latest ? shareId : undefined} onNext={latest ? onNext : undefined} onRetake={latest ? onRetake : undefined} onOther={latest ? onOther : undefined} onMore={latest ? more : undefined} />
     : <p className="rounded-[var(--radius-card)] bg-foil p-5 text-lg">This photo&apos;s result has expired. Results are kept for seven days.</p>;
   if (entries.length === 1) return view(entries[0], true);
   const tone = combined.verdict === "MATCH" ? "match" : combined.verdict === "MISMATCH" ? "mismatch" : combined.verdict === "LOOKS_RIGHT" ? "looksLike" : combined.verdict === "WARNING" ? "warning" : combined.verdict === "FACE_DOWN" ? "calm" : "unsure";

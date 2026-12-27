@@ -247,6 +247,51 @@ describe("one bottle, several photos that each start from the same earlier one",
     try { expect(verdictOf(await next("previousId", a, FINE))).toBe("UNSURE"); expect(verdictOf(await next("morePillsOf", a, FINE))).toBe("UNSURE"); }
     finally { spy.mockRestore(); }
   });
+  // A break-in round found that a new first photo under the label that was already there started with nothing remembered, so
+  // "Start over with a new photo" and "Retake label photo" both turned a red into a green. The page now says which check it
+  // comes after; only "Check a different bottle" starts clean.
+  describe("a new first photo of a bottle that already had an answer", () => {
+    const from = (a: { shareId: string; continuationToken: string }) => ({ sameBottleAs: a.shareId, continuationToken: a.continuationToken });
+    async function anew(fields: Record<string, string>, photo = more) {
+      answer(FINE); clearReadCacheForTests();
+      const read = await (await READ(readLabelRequest(labelPhoto))).json();
+      return (await events(await POST(checkRequest({ labelId: read.labelId, labelToken: read.labelToken, ...fields }, photo)))).at(-1);
+    }
+    it.each([["another photo", more], ["the same photo", bottle]] as const)("a red stays, with %s, and on what follows", async (_name, photo) => {
+      const b = await anew(from(await start(WRONG)), photo); expect(verdictOf(b)).toBe(WRONG);
+      expect(verdictOf(await next("previousId", b, FINE))).toBe(WRONG);
+      expect(verdictOf(await anew(from(b)))).toBe(WRONG);
+    });
+    it("a red on a later photo counts too, whichever answer the page still knows", async () => {
+      const a = await start(); await next("previousId", a, WRONG); expect(verdictOf(await anew(from(a)))).toBe(WRONG);
+    });
+    it("a stopped photo that read another print holds it", async () => {
+      const a = await start(); expect(await stopped(() => checkRequest({ previousId: a.shareId, continuationToken: a.continuationToken }, more))).toMatchObject({ doubt: true });
+      expect(verdictOf(await anew(from(a)))).toBe("UNSURE");
+    }, 20_000);
+    it("so does an answer that is gone, or that this browser didn't make", async () => {
+      const a = await start();
+      expect(verdictOf(await anew({ sameBottleAs: crypto.randomUUID(), continuationToken: "a".repeat(64) }))).toBe("UNSURE");
+      expect(verdictOf(await anew({ ...from(a), continuationToken: "a".repeat(64) }))).toBe("UNSURE");
+    });
+    it("the label photo can come along with the pills", async () => {
+      const a = await start(WRONG); answer(FINE); clearReadCacheForTests();
+      const form = new FormData(); form.set("labelImage", blob(labelPhoto), "label.png"); form.set("bottleImage", blob(more), "bottle.png");
+      for (const [k, v] of Object.entries(from(a))) form.set(k, v);
+      expect(verdictOf((await events(await POST(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })))).at(-1))).toBe(WRONG);
+    });
+    it("after a fine answer, or only pills that couldn't be read, it can be fine", async () => {
+      expect(verdictOf(await anew(from(await start())))).toBe(FINE);
+      vi.mocked(readPill).mockResolvedValue({ ...source.pill, imprintSides: [], imprintConfidence: 0.1 });
+      vi.mocked(readPhoto).mockImplementation(sees({ ...source.pill, imprintSides: [], imprintConfidence: 0.1 }));
+      vi.mocked(runResolvedCheck).mockImplementation(async (l: LabelReading, p: PillReading) => ({ ...structuredClone(source), label: l, pill: p, verdict: "UNSURE" as const }));
+      const form = new FormData(); form.set("labelImage", blob(labelPhoto), "label.png"); form.set("bottleImage", blob(bottle), "bottle.png"); clearReadCacheForTests();
+      const blank = (await events(await POST(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })))).at(-1);
+      expect(verdictOf(blank)).not.toBe(FINE);
+      vi.mocked(readPill).mockResolvedValue(source.pill); vi.mocked(readPhoto).mockImplementation(sees(source.pill));
+      expect(verdictOf(await anew(from(blank)))).toBe(FINE);
+    });
+  });
   // The check stopped after a look had read something wrong: the limit was used up, or the storage went away.
   async function stopped(request: () => Request, notesDown = false) {
     answer(FINE); clearReadCacheForTests();

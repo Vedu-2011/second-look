@@ -19,7 +19,7 @@ export function TypeForm() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<CheckResult | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
-  const set = <K extends keyof TypedFields>(key: K, value: TypedFields[K]) => setFields(f => ({ ...f, [key]: value }));
+  const set = <K extends keyof TypedFields>(key: K, value: TypedFields[K]) => { setFields(f => ({ ...f, [key]: value })); setResult(null); };
   async function submit(event: React.FormEvent) {
     event.preventDefault(); setLoading(true); setError(""); setResult(null);
     try {

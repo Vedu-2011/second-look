@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
   let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, tried: string[] = [];
-  let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "";
+  let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "", sameBottleAs = "";
   try {
     const form = await boundedBottleForm(request);
     checkAnyway = form.get("checkAnyway") === "1";
@@ -64,6 +64,8 @@ export async function POST(request: Request) {
     // these are more pills from a bottle already checked ("more pills of" that result, with its token).
     const id12 = (name: string) => { const v = form.get(name); return typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v) ? v : ""; };
     labelId = previousId ? "" : id12("labelId"); morePillsOf = previousId ? "" : id12("morePillsOf");
+    // A new first photo of a bottle that already had an answer: what that one left open still counts. Never a reason to refuse.
+    if (!previousId && !morePillsOf) { sameBottleAs = id12("sameBottleAs"); unfinished ||= Boolean(form.get("sameBottleAs")) && !sameBottleAs; }
     labelToken = typeof form.get("labelToken") === "string" ? String(form.get("labelToken")) : "";
     try { const picks = JSON.parse(String(form.get("labelChoices") ?? "{}")); for (const f of KEY_FIELDS) if (typeof picks?.[f] === "string") labelChoices[f] = picks[f]; } catch { labelChoices = {}; }
     const labelKnown = Boolean(previousId || labelId || morePillsOf);
@@ -108,6 +110,12 @@ export async function POST(request: Request) {
     declaredLabel = earlier.result.label; besides = earlier;
     place = { first: earlier.bottle?.first ?? morePillsOf, pile: id, after: [] };
   }
+  if (sameBottleAs) {
+    const earlier = await getBottleResult(sameBottleAs).catch(() => null);
+    // Gone, or not this browser's: what it showed isn't known, so this photo isn't fine either.
+    if (earlier && canContinueBottle(earlier, continuationToken)) { besides = earlier; place = { first: earlier.bottle?.first ?? sameBottleAs, pile: id, after: [] }; }
+    else unfinished = true;
+  }
   let prepared;
   try { prepared = await segmentBottle(bottle); }
   catch (error) {
@@ -119,7 +127,7 @@ export async function POST(request: Request) {
   // A retry of one check (same check id AND same photos) shares what that check already reserved and read, even while
   // the original is still running. Without an id, or with new photos, it's a new check: fresh quota and fresh reads.
   // Kept after a result too (the phone may never have received it); 1 + 3 requests per check, within 15 minutes.
-  const photoHash = createHash("sha256").update(`${checkId || randomBytes(16).toString("hex")}\n${previousId}\n${checkAnyway ? 1 : 0}\n${labelId}\n${JSON.stringify(labelChoices)}\n${morePillsOf}\n${label?.base64.length ?? 0}\n`).update(label?.base64 ?? "").update(bottle).digest("hex");
+  const photoHash = createHash("sha256").update(`${checkId || randomBytes(16).toString("hex")}\n${previousId}\n${checkAnyway ? 1 : 0}\n${labelId}\n${JSON.stringify(labelChoices)}\n${morePillsOf}\n${sameBottleAs}\n${label?.base64.length ?? 0}\n`).update(label?.base64 ?? "").update(bottle).digest("hex");
   const shared = checkId ? await joinCheck(photoHash) : false;
   let reservedUnits = 0;
   /** Reserve up to `units` for this request; in a shared check only units nobody has paid for are charged (atomically). */
@@ -185,7 +193,7 @@ export async function POST(request: Request) {
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
             if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open, looks: all }); return { open: stopped, running: waiting, looks: all }; }
             // That note may have been lost: the photo these pills belong beside is saved, so what it left open is read from there again.
-            if (besides) await noteBottlePhoto(place.first, { id: morePillsOf, pile: besides.bottle?.pile ?? morePillsOf, after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) });
+            if (besides) await noteBottlePhoto(place.first, { id: morePillsOf || sameBottleAs, pile: besides.bottle?.pile ?? (morePillsOf || sameBottleAs), after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) });
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
             const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);
             // Without the other photos' notes this one may not be called fine.

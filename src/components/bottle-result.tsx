@@ -40,7 +40,7 @@ function MiniCrop({ photo, pill }: { photo: string; pill: BottlePill }) {
   }, [photo, pill.box]);
   return <canvas ref={canvas} role="img" aria-label={`Your photograph of pill ${pill.number}`} className="max-h-24 w-24 shrink-0 rounded-2xl object-contain" />;
 }
-export function BottleResultView({ result, photo, shareId, onRetake, onNext, onMore }: { result: BottleResult; photo?: string; shareId?: string; onRetake?: () => void; onNext?: () => void; onMore?: () => void }) {
+export function BottleResultView({ result, photo, shareId, onRetake, onOther, onNext, onMore }: { result: BottleResult; photo?: string; shareId?: string; onRetake?: () => void; /** Another bottle: nothing of this one counts any more. */ onOther?: () => void; onNext?: () => void; onMore?: () => void }) {
   const [selected, setSelected] = useState<number | null>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
@@ -165,6 +165,6 @@ export function BottleResultView({ result, photo, shareId, onRetake, onNext, onM
     {lookalikes.length > 0 && <details data-pill-group="lookalikes" className="rounded-[var(--radius-card)] border-2 border-match/25 bg-white"><summary className="min-h-14 cursor-pointer p-5 text-lg font-semibold text-match">{lookalikes.length} {lookalikes.length === 1 ? "pill looks" : "pills look"} like the confirmed ones</summary><ol>{lookalikes.map(p => row(p, true))}</ol></details>}
     {earlier.length > 0 && <details data-pill-group="earlier" className="rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)]"><summary className="min-h-14 cursor-pointer p-5 text-lg font-semibold text-match">{earlier.length} {earlier.length === 1 ? "pill" : "pills"} matched in your first photo</summary><ol>{earlier.map(p => row(p, true))}</ol></details>}
     </>}
-    <div className="flex flex-col gap-3 sm:flex-row">{onRetake && <Button variant="secondary" onClick={onRetake}>Start over with a new photo</Button>}{shareId && <ButtonLink href={`/result/${shareId}`} variant="secondary">Open shareable result</ButtonLink>}<ButtonLink href="/check#one" variant="ghost">Check one pill</ButtonLink></div>
+    <div className="flex flex-col gap-3 sm:flex-row">{onRetake && <Button variant="secondary" onClick={onRetake}>Start over with a new photo</Button>}{onOther && <Button variant="secondary" onClick={onOther}>Check a different bottle</Button>}{shareId && <ButtonLink href={`/result/${shareId}`} variant="secondary">Open shareable result</ButtonLink>}<ButtonLink href="/check#one" variant="ghost">Check one pill</ButtonLink></div>
   </div>;
 }

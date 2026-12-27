@@ -60,10 +60,13 @@ export function CheckFlow() {
   const [error, setError] = useState<string | null>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const previousPhase = useRef<Phase>("label");
+  /** The step a photo can still be added to. It moves on the moment a check starts. */
+  const openStep = useRef<Phase>("label");
   const urlsRef = useRef<string[]>([]);
   useEffect(() => {
     if (previousPhase.current !== phase) headingRef.current?.focus();
     previousPhase.current = phase;
+    openStep.current = phase;
   }, [phase]);
   useEffect(
     () => () => urlsRef.current.forEach((url) => URL.revokeObjectURL(url)),
@@ -71,6 +74,8 @@ export function CheckFlow() {
   );
   const addPhoto = (which: "label" | "pill" | "otherSide", photo: Photo) => {
     urlsRef.current.push(photo.preview);
+    // It was still being prepared when that step was left: this photo isn't in the check, so it isn't shown there either.
+    if (openStep.current !== (which === "otherSide" ? "flip" : which)) return;
     setPhotos((p) => ({
       ...p,
       ...(which !== "otherSide" ? { otherSide: undefined } : {}),
@@ -93,6 +98,8 @@ export function CheckFlow() {
 
   async function checkPhotos(skipFlip = false) {
     if (!photos.label || !photos.pill) return;
+    openStep.current = "checking";
+    if (skipFlip) setPhotos((p) => ({ ...p, otherSide: undefined }));
     setPhase("checking");
     setError(null);
     setEarlyMessage(null);

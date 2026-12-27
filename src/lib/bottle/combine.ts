@@ -21,6 +21,9 @@ function combineKnown(results: readonly BottleResult[]): CombinedBottle {
   // The first photo with the weakest answer speaks for the bottle (a mismatch anywhere outranks everything).
   const worst = results.reduce((w, r, i) => RANK[r.decision.verdict] > RANK[results[w].decision.verdict] ? i : w, 0);
   const { verdict, title, instruction } = results[worst].decision;
+  // Only one label can be on the bottle.
+  const labels = new Set(results.map(({ label: { drugName, strength, ndc, form } }) => JSON.stringify([drugName, strength, ndc, form].map((v) => v || null))));
+  if (GREEN.has(verdict) && labels.size > 1) return { verdict: "UNSURE", title: "These photos were checked against different labels.", instruction: "They can't be one bottle. Check each bottle by itself, with its own label photo.", photo: null, pills };
   if (verdict === "MATCH") return { verdict, title: `All ${pills} pills in your ${results.length} photos match your label.`, instruction: "Check that every pill in each photo has a number. We only checked the pills we found.", photo: null, pills };
   if (verdict === "MISMATCH") return { verdict, title: `Photo ${worst + 1}: ${title}`, instruction: "Don't take any pills from this bottle; call your pharmacy.", photo: worst + 1, pills };
   return { verdict, title: `Photo ${worst + 1}: ${title}`, instruction, photo: worst + 1, pills };
