@@ -104,8 +104,16 @@ const NOTE_WORDS = new Set(("a an the of on in at with and or to by is not no ve
   + "rotated upside down turned legible illegible readable unreadable visible invisible seen blank plain scored score line lines bar bisect bisected half halves cap body top bottom left right upper lower center middle edge "
   + "inner outer inside between vertical horizontal logo symbol mark marks marking markings icon drawing shape shaped style stylized debossed embossed engraved printed imprint imprinted print text letter letters number numbers "
   + "digit digits character characters rectangle rectangular rounded round oval circle circular square triangle triangular inverted striped hexagon diamond star heart arrow crescent moon hourglass wave leaf arch like looks "
-  + "likely possibly maybe probably reading glare shadow blur light dark pale white yellow orange pink red green blue purple brown black gray grey beige tan turquoise company maker manufacturer brand").split(" "));
+  + "likely possibly maybe probably reading glare shadow blur light dark pale white yellow orange pink red green blue purple brown black gray grey beige tan turquoise company maker manufacturer brand perhaps possible probable unsure uncertain invisible partial guess guessed other else").split(" "));
+/** The note words that only say where the print is, or what a drawing looks like. Every other note ("(half)", "(maybe not)", "(faint)") leaves a doubt about the print. */
+const PLACE_WORDS = new Set(("a an the of on in at with and to by is side sides rotated upside down turned score scored line lines bar bisect bisected cap body top bottom left right upper lower center middle edge "
+  + "inner outer inside between vertical horizontal logo symbol mark marks marking markings icon drawing shape shaped style stylized debossed embossed engraved printed imprint imprinted print text letter letters number numbers "
+  + "digit digits character characters rectangle rectangular rounded round oval circle circular square triangle triangular inverted striped hexagon diamond star heart arrow crescent moon hourglass wave leaf arch "
+  + "company maker manufacturer brand").split(" "));
 export const isNoteWord = (word: string): boolean => NOTE_WORDS.has(word.toLowerCase());
+/** A note in brackets that says more than a place or a drawing. "(teva)" is no note: it stays in the print. */
+export const hasDoubtNote = (text: string): boolean => (text.match(/\([^()]*\)/g) ?? []).some((note) => (note.match(/[a-z]+/gi) ?? [])
+  .some((word) => (isNoteWord(word) || IMPRINT_STOPWORDS.has(word.toUpperCase())) && !PLACE_WORDS.has(word.toLowerCase())));
 const withoutNotes = (text: string): string => text.replace(WHERE, " ").replace(IN_BRACKETS, (note) => ((note.match(/[a-z]+/g) ?? []).every(isNoteWord) ? " " : note));
 /** Every way one reading can be split into pieces: as written, with "/" and "|" between sides, and with a side that was written twice counted once. */
 function readingVariants(pillRaw: string | readonly string[] | null | undefined): string[][] {

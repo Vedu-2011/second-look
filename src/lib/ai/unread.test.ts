@@ -63,8 +63,8 @@ it("a close-up that only left a field out is no proof, and says nothing against 
   expect(parsePill({ ...without, imprintSides: ["TEVA"] }).imprintSides).toEqual(["TEVA"]);
 });
 it("a note in brackets that doubts the print is a doubt, one about a drawing isn't", () => {
-  for (const print of ["G 12 (maybe not)", "G 12 (unclear)", "G 12 (partly hidden)", "G 12 (not legible)", "G 12 (blue)", "G (faint) 12"]) expect(isDoubtful(print), print).toBe(true);
-  for (const print of ["G 12", "LASIX (logo)", "logo (rounded rectangle)", "(teva)"]) expect(isDoubtful(print), print).toBe(false);
+  for (const print of ["G 12 (maybe not)", "G 12 (unclear)", "G 12 (partly hidden)", "G 12 (not legible)", "G 12 (blue)", "G (faint) 12", "G 12 (half)", "G 12 (other)", "G 12 (Not Seen)", "G 12 (dark)", "G 12 (my guess: 72)", "G (12 not legible)", "G 12 (unclear, TEVA)"]) expect(isDoubtful(print), print).toBe(true);
+  for (const print of ["G 12", "LASIX (logo)", "logo (rounded rectangle)", "(teva)", "G 12 (upside down)", "G (score line) 12"]) expect(isDoubtful(print), print).toBe(false);
 });
 it("a pill of a color and shape the medicine doesn't come in is remembered, also when some records have neither on file", () => {
   const { groups } = real as unknown as { groups: Record<string, { products: Product[] }> }, versions = groups["861004"].products;
