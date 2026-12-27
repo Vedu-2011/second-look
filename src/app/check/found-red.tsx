@@ -1,15 +1,10 @@
 "use client";
-import { X } from "lucide-react";
+import { HelpCircle, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Button } from "@/components/button";
+import { addressNow, bottleNumber, forgetBottle, keepRedLink, writeAddress } from "@/lib/bottle-address";
 
-/** A red answer's own link is kept in the page address, so a reload doesn't lose it. Nothing is stored in the browser. */
-const RED_IN_ADDRESS = /[#&]red=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/;
-function keepRedInAddress(id: string | null) {
-  const { hash, pathname, search } = window.location, one = hash.startsWith("#one");
-  const next = id ? `${one ? "#one&" : "#"}red=${id}` : one ? "#one" : "";
-  if (hash !== next && (id || RED_IN_ADDRESS.test(hash))) window.history.replaceState(window.history.state, "", next || pathname + search);
-}
 /** Links on this page change the address without a hashchange, so it is also looked at now and then. */
 export function onHashChange(change: () => void) {
   window.addEventListener("hashchange", change);
@@ -19,8 +14,8 @@ export function onHashChange(change: () => void) {
 /** The address says which of the two checks is open, so a link and a tab can't disagree. */
 export const onePillInAddress = () => window.location.hash.startsWith("#one");
 export function openInAddress(one: boolean) {
-  const id = RED_IN_ADDRESS.exec(window.location.hash)?.[1], { pathname, search } = window.location;
-  window.history.replaceState(window.history.state, "", (one ? (id ? `#one&red=${id}` : "#one") : id ? `#red=${id}` : "") || pathname + search);
+  const { pathname, search } = window.location;
+  window.history.replaceState(window.history.state, "", writeAddress(one ? "#one" : "", addressNow()) || pathname + search);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 type RedAnswer = { title: string; instruction: string };
@@ -37,6 +32,15 @@ export type FoundRed = {
   startOne: () => { check: string; turn: number };
   /** The answer to that check is here. An older try at it says nothing about the newest. */
   endOne: (check: string, turn: number) => void;
+  /** Something seen on this bottle is still open. A green answer from before that is not shown as one any more. */
+  held: boolean;
+  hold: (bottle: number) => void;
+  /** An answer that heard everything about the bottle and is still fine. */
+  release: (bottle: number) => void;
+  /** Something of this bottle was already checked, maybe before the page was opened again. */
+  begun: boolean;
+  /** The bottle's own number, for the server: what every other check of it saw counts too. */
+  number: () => string;
   /** Which bottle this page is on. A check remembers it when it starts. */
   bottle: () => number;
   keep: (answer: RedAnswer, id: string | undefined, bottle: number) => void;
@@ -49,16 +53,18 @@ export function useFoundRed(): FoundRed {
   const [before, setBefore] = useState<{ id?: string }>();
   const [waiting, setWaiting] = useState<string>();
   const one = useRef<{ check?: string; turn: number }>({ turn: 0 });
+  const [held, setHeld] = useState(false);
   const link = useRef<string | null>(null), current = useRef(0);
-  const id = RED_IN_ADDRESS.exec(useSyncExternalStore(onHashChange, () => window.location.hash, () => ""))?.[1];
-  // A link on this page ("Check one pill") changes the address without telling anyone, so look again now and then.
-  useEffect(() => { const again = setInterval(() => { if (link.current) keepRedInAddress(link.current); }, 400); return () => clearInterval(again); }, []);
+  const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
+  const begun = Boolean(useSyncExternalStore(onHashChange, () => addressNow().bottle, () => undefined));
+  const hold = useCallback((of: number) => { if (of === current.current) setHeld(true); }, []);
+  const release = useCallback((of: number) => { if (of === current.current) setHeld(false); }, []);
   const bottle = useCallback(() => current.current, []);
   const keep = useCallback((next: RedAnswer, nextId: string | undefined, of: number) => {
     const late = of !== current.current;
     if (late) setBefore({ id: nextId }); else setAnswer(next);
     // A reload keeps the red of the bottle being checked now, if there is one.
-    if (nextId && !(late && link.current)) { link.current = nextId; keepRedInAddress(nextId); }
+    if (nextId && !(late && link.current)) { link.current = nextId; keepRedLink(nextId); }
   }, []);
   const startOne = useCallback(() => {
     const check = one.current.check ?? crypto.randomUUID(), turn = one.current.turn + 1;
@@ -69,8 +75,8 @@ export function useFoundRed(): FoundRed {
     if (one.current.check !== check || one.current.turn !== turn) return;
     one.current = { turn }; setWaiting(undefined);
   }, []);
-  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); link.current = null; keepRedInAddress(null); }, []);
-  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, startOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, startOne, endOne, bottle, keep, clear]);
+  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); setHeld(false); link.current = null; forgetBottle(); }, []);
+  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, number: bottleNumber, startOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, startOne, endOne, bottle, keep, clear]);
 }
 
 /** `besideRed`: the red answer itself is on screen, so it isn't told twice. */
@@ -88,5 +94,25 @@ function Notice({ label, title, instruction, id }: RedAnswer & { label: string; 
     <p className="mt-1 flex items-start gap-3 text-xl font-bold sm:text-2xl"><X aria-hidden className="mt-0.5 size-7 shrink-0 text-mismatch" />{title}</p>
     <p className="mt-2 text-lg">{instruction}</p>
     {id && <Link href={`/result/${id}`} className="mt-2 inline-flex min-h-12 items-center text-lg font-semibold underline decoration-2 underline-offset-4">See that result</Link>}
+  </section>;
+}
+
+/** Something seen on this bottle, in one check of it, that a later check can't take back. */
+export function HeldNotice({ red, onOther }: { red: FoundRed; onOther: () => void }) {
+  if (!red.held || red.counts) return null;
+  return <section aria-label="Something is still open" className="verdict-unsure space-y-4 rounded-[var(--radius-card)] p-5 sm:p-6">
+    <div>
+      <p className="flex items-start gap-3 text-xl font-bold sm:text-2xl"><HelpCircle aria-hidden className="mt-0.5 size-7 shrink-0" />Something we saw in this bottle is still open.</p>
+      <p className="mt-2 text-lg">A photo of it showed a print or a look that doesn&apos;t fit your label. Show the pills to your pharmacist before you take any.</p>
+    </div>
+    <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={onOther}>Check a different bottle</Button>
+  </section>;
+}
+/** In the place of a green answer that came before a red or a doubt about the same bottle. */
+export function NoLongerSure({ red, onOther }: { red: boolean; onOther?: () => void }) {
+  return <section aria-label="This result no longer counts" className="rounded-[var(--radius-card)] bg-foil p-6 sm:p-8">
+    <p className="text-2xl font-bold">We can&apos;t be sure of this any more.</p>
+    <p className="mt-3 text-lg">{red ? "A later check of the same bottle found a pill that doesn't match your label. Don't take any pills from it; call your pharmacy." : "A later check of the same bottle showed something that doesn't fit your label. Show the pills to your pharmacist first."}</p>
+    {onOther && <Button variant="secondary" className="mt-5 bg-white shadow-[var(--shadow-soft)]" onClick={onOther}>Check a different bottle</Button>}
   </section>;
 }

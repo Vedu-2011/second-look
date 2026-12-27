@@ -12,12 +12,18 @@ export const checkRequestSchema = z.union([
     allowFlip: z.boolean().optional(),
     /** Made by the page, and sent again until an answer has arrived, so a lost red isn't lost. */
     checkId: z.string().uuid().optional(),
+    /** The bottle this pill is from, on either screen: a random number the page made (shared-notes.ts). */
+    bottleId: z.string().uuid().optional(),
+    /** The page already has a red about this bottle. It can only take a green answer away. */
+    foundRed: z.boolean().optional(),
   }),
   z
     .object({
       continuationId: z.string().uuid(),
       otherSideImage: imagePayloadSchema.optional(),
       skipFlip: z.boolean().optional(),
+      bottleId: z.string().uuid().optional(),
+      foundRed: z.boolean().optional(),
     })
     .refine(
       (v) => Boolean(v.otherSideImage) !== Boolean(v.skipFlip),
@@ -51,6 +57,8 @@ export type CheckEvent =
       /** Something else of this check hasn't ended: the next try belongs to it too. */
       waits?: true;
     }
+  /** Something seen on this bottle, in this photo or another, is still open. */
+  | { type: "held" }
   | { type: "error"; message: string };
 
 export function parseImageDataUrl(dataUrl: string) {

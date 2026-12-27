@@ -2,21 +2,22 @@ import { getRedis, key } from "./redis";
 import type { CheckResult } from "./check-service";
 import type { PillReading } from "./verdict-engine";
 /** `check`: the check this first side belongs to, where every try leaves its note. */
-export type SavedFlip = { result: CheckResult; check: string };
+/** `bottle`: the bottle the page said the pill is from. */
+export type SavedFlip = { result: CheckResult; check: string; bottle?: string };
 const memory = new Map<string, SavedFlip & { expires: number }>();
 const ttl = 600;
 function prune() {
   for (const [id, v] of memory) if (v.expires <= Date.now()) memory.delete(id);
   while (memory.size > 100) memory.delete(memory.keys().next().value!);
 }
-export async function saveFlip(result: CheckResult, check: string) {
-  const id = crypto.randomUUID();
+export async function saveFlip(result: CheckResult, check: string, bottle?: string) {
+  const id = crypto.randomUUID(), saved: SavedFlip = { result, check, ...(bottle ? { bottle } : {}) };
   prune();
-  memory.set(id, { result, check, expires: Date.now() + ttl * 1000 });
+  memory.set(id, { ...saved, expires: Date.now() + ttl * 1000 });
   const redis = getRedis();
   if (redis)
     try {
-      await redis.set(key(`flip:${id}`), { result, check }, { ex: ttl });
+      await redis.set(key(`flip:${id}`), saved, { ex: ttl });
     } catch {
       /* bounded local fallback */
     }
@@ -25,7 +26,7 @@ export async function saveFlip(result: CheckResult, check: string) {
 export async function getFlip(id: string): Promise<SavedFlip | null> {
   prune();
   const local = memory.get(id);
-  if (local) return { result: local.result, check: local.check };
+  if (local) return { result: local.result, check: local.check, ...(local.bottle ? { bottle: local.bottle } : {}) };
   const redis = getRedis();
   if (!redis) return null;
   try {

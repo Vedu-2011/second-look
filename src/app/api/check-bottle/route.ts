@@ -12,6 +12,7 @@ import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/li
 import { leftOpen, openElsewhere, sameStillRunning, stillRunning, type BottleNote } from "@/lib/bottle/earlier-photo";
 import { STOPPED } from "@/lib/bottle/stopped";
 import { onePillLeft } from "@/lib/flip-tries";
+import { bottleShelf, noteOnShelf } from "@/lib/bottle/shared-notes";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
   // Counted before the photos are even received, so a refused visitor costs us nothing more.
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", tried: string[] = [];
+  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", shelf = "", tried: string[] = [];
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "", sameBottleAs = "";
   try {
     const form = await boundedBottleForm(request);
@@ -57,6 +58,8 @@ export async function POST(request: Request) {
     foundRed = form.get("foundRed") === "1";
     // A single pill of this bottle was checked and the page never got the answer.
     const single = form.get("onePill"); onePill = typeof single === "string" && /^[0-9a-f-]{36}$/i.test(single) ? single : "";
+    // The bottle these pills are from: one number for both screens, also after the page was opened again.
+    const bottleId = form.get("bottleId"); shelf = typeof bottleId === "string" && /^[0-9a-f-]{36}$/i.test(bottleId) ? bottleShelf(bottleId) : ""; unfinished ||= Boolean(bottleId) && !shelf;
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";
@@ -147,7 +150,7 @@ export async function POST(request: Request) {
   };
   const initial = await reserveUnits(1);
   if (initial) return Response.json({ error: initial.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let canceled = false, doubt = false, waits = false, over = false, stoppedLooks: readonly SeenLook[] = [];
+  let canceled = false, doubt = false, waits = false, over = false, held = false, stoppedLooks: readonly SeenLook[] = [];
   /** "noted": the bottle knows everything this photo saw, a red too, so a later error may not write over that. */
   let ended = "" as "" | "noted" | "failed";
   const triedKey = (one: string): string => `tried-${one}`;
@@ -166,7 +169,7 @@ export async function POST(request: Request) {
   /** A check that stopped keeps its doubt and what it saw on the bottle, and under its own id. The storage may be what failed, so this tries a few times. */
   const keepDoubt = async () => {
     const note = { id, pile: place.pile, after: [], open: doubt ? STOPPED : null, looks: stoppedLooks, photos: photoHash };
-    await Promise.all([...(ended === "noted" || place.first === id ? [] : [place.first]), ...(checkId && ended !== "noted" ? [triedKey(checkId)] : [])].map((name) => noteSurely(name, note)));
+    await Promise.all([...(ended === "noted" || !shelf ? [] : [shelf]), ...(ended === "noted" || place.first === id ? [] : [place.first]), ...(checkId && ended !== "noted" ? [triedKey(checkId)] : [])].map((name) => noteSurely(name, note)));
   };
   // Readings (never photos) are cached by image hash, so a retry of the same photos doesn't pay for them again.
   const cache = requestReadCache(photoHash);
@@ -190,7 +193,7 @@ export async function POST(request: Request) {
       after((async () => {
         try {
           // Two photos of one bottle can be checked at the same moment. Neither may be called fine before the other has ended, whatever it hears.
-          await Promise.all([...(checkId ? [noteRunning(triedKey(checkId), [])] : []), ...(place.first !== id ? [noteRunning(place.first, place.after)] : [])]);
+          await Promise.all([...(checkId ? [noteRunning(triedKey(checkId), [])] : []), ...(shelf ? [noteRunning(shelf, place.after)] : []), ...(place.first !== id ? [noteRunning(place.first, place.after)] : [])]);
           // A re-snap counts like a check of what it reads again: max(1, ceil(reads / 5)), the whole-photo look counting as 5.
           const reserve = async (count: number) => {
             if (canceled || request.signal.aborted) throw new BottleQuotaError("The check was canceled. Please start again.");
@@ -202,23 +205,30 @@ export async function POST(request: Request) {
             // A label photo added while this check ran isn't in it.
             const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
             // What this photo came to is known before it asks the others: two tries of the same photos never wait for each other.
-            await noteTry({ open, looks });
+            const seen = [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])], onShelf = (all: readonly SeenLook[]) => noteOnShelf(shelf, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
+            await Promise.all([noteTry({ open, looks }), ...(shelf ? [onShelf(looks)] : [])]);
             const ask = () => Promise.all(tried.map((one) => bottleNotes(triedKey(one)))), until = Math.min(deadline, Date.now() + (Number(process.env.BOTTLE_SAME_WAIT_MS) || SAME_PHOTOS_WAIT_MS));
             let asked = await ask();
             while (!open?.red && !canceled && Date.now() < until && asked.some((one) => sameStillRunning(one.notes, { id, photos: photoHash }))) { await new Promise((next) => setTimeout(next, 500)); asked = await ask(); }
             const heard = asked.every((one) => one.complete);
             const single = onePill ? await onePillLeft(onePill) : null;
-            const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id), all = withLooks(looks, ...tries.map((note) => note.looks ?? []), single?.looks ?? []);
+            const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id);
+            const own = withLooks(looks, ...tries.map((note) => note.looks ?? []), single?.looks ?? []);
+            // Every other check of this bottle, on either screen and from before the page was opened again.
+            const bottle = shelf ? await onShelf(own) : { notes: [], complete: true };
+            const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
-            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : []))], waiting = stillRunning(tries, { id }) || Boolean(single?.running);
+            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running);
             waits = waiting || !heard;
+            held = [open, ...stopped].some((one) => one?.held || one?.question);
             if (tries.length || single?.looks?.length) await noteTry({ open, looks: all });
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
             if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open, looks: all }); return { open: stopped, running: waiting, looks: all }; }
             // That note may have been lost: the photo these pills belong beside is saved, so what it left open is read from there again.
             if (besides) await noteBottlePhoto(place.first, { id: morePillsOf || sameBottleAs, pile: besides.bottle?.pile ?? (morePillsOf || sameBottleAs), after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) });
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
-            const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);
+            const others = openElsewhere(notes, place.pile, seen);
+            held ||= !complete || others.some((one) => one.held || one.question);
             // Without the other photos' notes this one may not be called fine.
             return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: waiting || stillRunning(notes, { id }), looks: withLooks(all, ...notes.map((note) => note.looks ?? [])) };
           };
@@ -231,6 +241,7 @@ export async function POST(request: Request) {
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
             send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken, id, place), continuationToken, ...(waits ? { waits: true as const } : {}) });
+            if (result.decision.verdict !== "MATCH" && result.decision.verdict !== "LOOKS_RIGHT" && (held || result.earlier?.held || result.earlier?.question)) send({ type: "held" });
           }
         } catch (error) {
           // The kind of error only: its message could quote what was on the label.

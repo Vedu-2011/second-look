@@ -35,6 +35,7 @@ vi.mock("@/lib/ai/readers", () => ({
   }),
 }));
 vi.mock("@/lib/check-service", () => ({
+  resolveLabelData: async () => ({ data: { labelProduct: null, sameDrugProducts: [] } }),
   runCheck: async () => ({
     verdict: "MATCH",
     timings: { label: 1, drug: 1, guess: 0, dailymed: 1, total: 3 },

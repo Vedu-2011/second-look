@@ -1,7 +1,8 @@
 // What one photo of "Check one pill" says about the label, all by itself. The first side, the other side and the photo of a
 // try whose answer never arrived are all judged by this one rule.
 import type { CheckResult } from "./check-service";
-import { runCheck } from "./check-service";
+import { resolveLabelData, runCheck } from "./check-service";
+import { speaksAgainstAll } from "./bottle/green-gate";
 import { foldConfusables, recordPieces, tokenizeImprint } from "./match/imprint";
 import type { LabelReading, PillReading } from "./verdict-engine";
 import { IMPRINT_MIN_CONFIDENCE } from "./verdict-engine";
@@ -42,7 +43,21 @@ async function judgeTogether(label: LabelReading, pill: PillReading): Promise<Ju
   return pill.pillVisible === false || pill.imprintConfidence < IMPRINT_MIN_CONFIDENCE ? "doubt" : { red: result };
 }
 
+/** The photo names another medicine, or shows a color or shape that no version of the label's medicine has, or says something we can't
+ * take in. The same rule as for every look at a poured pill. Without a print it is still something no other photo may hide. */
+async function looksWrong(label: LabelReading, pill: PillReading): Promise<boolean> {
+  const { data } = await resolveLabelData(label), versions = [...(data.labelProduct ? [data.labelProduct] : []), ...(data.sameDrugProducts ?? [])];
+  // Of a photo without one clear pill only the named medicine is about a pill; its colors may be the table's or another pill's.
+  const one = pill.pillVisible === false || pill.multiplePills ? { ...pill, colors: [], shape: "" } : pill;
+  return speaksAgainstAll(one, versions, label.drugName);
+}
+
 export async function judgeOnePhoto(label: LabelReading, pill: PillReading): Promise<Judged> {
+  const judged = await judgePrint(label, pill);
+  return judged === null && (await looksWrong(label, pill)) ? "doubt" : judged;
+}
+
+async function judgePrint(label: LabelReading, pill: PillReading): Promise<Judged> {
   if (!tokenizeImprint(pill.imprintSides).length) return null;
   if (pill.multiplePills || pill.pillVisible === false) return judgeTogether(label, pill);
   const result = await runCheck(label, pill);

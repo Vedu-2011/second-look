@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Inter } from "next/font/google";
+import { BottleAddressKeeper } from "@/components/bottle-address-keeper";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { SITE } from "@/lib/page-meta";
 import "./globals.css";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <BottleAddressKeeper />
       </body>
     </html>
   );

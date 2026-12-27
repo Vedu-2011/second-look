@@ -5,7 +5,7 @@ import { AlertTriangle, Check, EqualApproximately, HelpCircle, Plus, RotateCcw, 
 import { Button, ButtonLink } from "@/components/button";
 import { layoutMarks, pixelCrop, RING_PAD, undrawable, type MarkShape } from "@/lib/bottle/overlay";
 import type { BottleDecision, BottlePill, BottleResult } from "@/lib/bottle/types";
-import { BOTTLE_SYMBOL as SYMBOL, BOTTLE_WORD, bottleDisplayState as state, bottleLegend, bottleSummary, followUpDisplayNote, isRedMode, MARKER_SYMBOL, markerState, mismatchLead, needsAttention, otherPillsLine, type MarkerState } from "@/lib/bottle/display";
+import { BOTTLE_SYMBOL as SYMBOL, BOTTLE_WORD, bottleDisplayState as state, bottleLegend, bottleSummary, followUpDisplayNote, isRedMode, MARKER_SYMBOL, markerState, mismatchLead, needsAttention, otherPillsLine, shownResult, type MarkerState } from "@/lib/bottle/display";
 import { VERDICT_COPY } from "@/lib/verdict";
 import { cn } from "@/lib/utils";
 
@@ -16,9 +16,9 @@ export const NEXT_ACTION: Record<NonNullable<BottleDecision["next"]>, string> = 
   nudge: "Nudge apart and snap again",
   pour_again: "Pour again and snap",
 };
-const TONE: Record<MarkerState, string> = { dimMatch: "bg-ink-soft/55 text-white", dim: "bg-[#a3a8b0]", mismatch: "bg-mismatch text-white", faceDown: "bg-ink text-white", odd: "bg-amber text-ink", unsure: "bg-ink-soft text-white", match: "bg-match text-white", looksLike: "border-2 border-match/45 bg-[#f2fbf4] text-match", matchedEarlier: "border-2 border-match/45 bg-[#f2fbf4] text-match" } as const;
+const TONE: Record<MarkerState, string> = { dimMatch: "bg-ink-soft/55 text-white", dim: "bg-[#a3a8b0]", mismatch: "bg-mismatch text-white", faceDown: "bg-ink text-white", odd: "bg-amber text-ink", unsure: "bg-ink-soft text-white", match: "bg-match text-white", readAs: "bg-ink-soft text-white", looksLike: "border-2 border-match/45 bg-[#f2fbf4] text-match", matchedEarlier: "border-2 border-match/45 bg-[#f2fbf4] text-match" } as const;
 // Ring colors: red only for the wrong pill; soft green for matches; gray for not fully checked.
-const RING: Record<MarkerState, string> = { mismatch: "border-mismatch", match: "border-match/80", matchedEarlier: "border-match/80", looksLike: "border-match/80", odd: "border-amber", faceDown: "border-[#a3a8b0]", unsure: "border-[#a3a8b0]", dimMatch: "border-match/55", dim: "border-[#a3a8b0]/75" };
+const RING: Record<MarkerState, string> = { mismatch: "border-mismatch", readAs: "border-[#a3a8b0]", match: "border-match/80", matchedEarlier: "border-match/80", looksLike: "border-match/80", odd: "border-amber", faceDown: "border-[#a3a8b0]", unsure: "border-[#a3a8b0]", dimMatch: "border-match/55", dim: "border-[#a3a8b0]/75" };
 const percent = (px: number, whole: number) => `${px / whole * 100}%`;
 /** A rotated rounded rectangle that follows the pill, grown by `grow` px on every side. In percent of the photo, so it is on its pill at any width before the photo is measured. */
 const capsule = (s: MarkShape, grow: number, photo: { width: number; height: number }) => ({ left: percent(s.cx, photo.width), top: percent(s.cy, photo.height), width: percent(s.length + 2 * grow, photo.width), height: percent(s.width + 2 * grow, photo.height), transform: `translate(-50%, -50%) rotate(${s.angle}rad)` });
@@ -40,7 +40,8 @@ function MiniCrop({ photo, pill }: { photo: string; pill: BottlePill }) {
   }, [photo, pill.box]);
   return <canvas ref={canvas} role="img" aria-label={`Your photograph of pill ${pill.number}`} className="max-h-24 w-24 shrink-0 rounded-2xl object-contain" />;
 }
-export function BottleResultView({ result, photo, shareId, onRetake, onOther, onNext, onMore }: { result: BottleResult; photo?: string; shareId?: string; onRetake?: () => void; /** Another bottle: nothing of this one counts any more. */ onOther?: () => void; onNext?: () => void; onMore?: () => void }) {
+export function BottleResultView({ result: given, photo, shareId, onRetake, onOther, onNext, onMore }: { result: BottleResult; photo?: string; shareId?: string; onRetake?: () => void; /** Another bottle: nothing of this one counts any more. */ onOther?: () => void; onNext?: () => void; onMore?: () => void }) {
+  const result = useMemo(() => shownResult(given), [given]);
   const [selected, setSelected] = useState<number | null>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
@@ -70,6 +71,7 @@ export function BottleResultView({ result, photo, shareId, onRetake, onOther, on
     return priority(a) - priority(b) || a.number - b.number;
   });
   const matched = result.pills.filter(p => !needsAttention(p) && state(p) === "match");
+  const readAs = result.pills.filter(p => !needsAttention(p) && state(p) === "readAs");
   const lookalikes = result.pills.filter(p => state(p) === "looksLike");
   const earlier = result.pills.filter(p => !needsAttention(p) && state(p) === "matchedEarlier");
   const legend = bottleLegend(result.pills, allClumps, red);
@@ -90,7 +92,8 @@ export function BottleResultView({ result, photo, shareId, onRetake, onOther, on
         {photo ? <MiniCrop photo={photo} pill={pill} /> : <span aria-hidden className={cn("grid size-12 shrink-0 place-items-center rounded-full font-bold", TONE[state(pill)])}>{pill.number}</span>}
         <div className="min-w-0"><h3 className="text-xl font-bold">Pill {pill.number}</h3><p className="mt-1 text-lg font-semibold"><span aria-hidden>{SYMBOL[state(pill)]} </span>{word(pill)}{asks.has(pill.number) ? (red ? " · flip it to identify it" : " · flip this one") : ""}{pill.reread ? " · read again" : ""}</p><p className="mt-2 break-words font-mono text-lg">{pill.result.pill.imprintSides.join(" / ") || "No readable imprint"}</p><p className="mt-1 text-lg text-ink-soft">{[pill.result.pill.colors.join(" / "), pill.result.pill.shape].filter(Boolean).join(" · ")}</p></div>
       </div>
-      {state(pill) === "looksLike" ? <p className="mt-4 text-lg">Its appearance matches the pills whose print we read. We haven&apos;t confirmed this pill&apos;s imprint.</p> : state(pill) === "matchedEarlier" ? <p className="mt-4 text-lg">We didn&apos;t read it again.</p>
+      {state(pill) === "readAs" ? <p className="mt-4 text-lg">Another photo of this bottle is still open, so we can&apos;t be sure of this pill either.</p>
+        : state(pill) === "looksLike" ? <p className="mt-4 text-lg">Its appearance matches the pills whose print we read. We haven&apos;t confirmed this pill&apos;s imprint.</p> : state(pill) === "matchedEarlier" ? <p className="mt-4 text-lg">We didn&apos;t read it again.</p>
         : pill.carried ? <p className="mt-4 text-lg">We couldn&apos;t confirm it in your first photo. We didn&apos;t read it again.</p>
         : pill.faceDown ? <p className="mt-4 text-lg">Flip it where it is so we can read the writing.</p>
         : mismatchLead(pill) ? <><p className="mt-4 text-lg font-semibold">{mismatchLead(pill)}</p>{pill.odd && <p className="mt-3 text-lg">It also has {pill.odd} from the others.</p>}</>
@@ -162,6 +165,7 @@ export function BottleResultView({ result, photo, shareId, onRetake, onOther, on
     </> : <>
     {attention.length > 0 && <section aria-labelledby="bottle-readings"><h2 id="bottle-readings" className="text-2xl font-bold">Pills that need attention</h2><ol className="mt-4 space-y-5">{attention.map(p => row(p))}</ol></section>}
     {matched.length > 0 && <details data-pill-group="matched" className="rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)]"><summary className="min-h-14 cursor-pointer p-5 text-lg font-semibold text-match">{matched.length} {attention.some(p => p.result.verdict === "MATCH" || p.result.verdict === "SAME_MEDICINE_DIFFERENT_MAKER") ? "other " : ""}{matched.length === 1 ? "pill matches" : "pills match"} your label</summary><ol>{matched.map(p => row(p, true))}</ol></details>}
+    {readAs.length > 0 && <details data-pill-group="read-as" className="rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)]"><summary className="min-h-14 cursor-pointer p-5 text-lg font-semibold">{readAs.length} {readAs.length === 1 ? "pill was" : "pills were"} read as your medicine in this photo. That doesn&apos;t settle what another photo showed.</summary><ol>{readAs.map(p => row(p, true))}</ol></details>}
     {lookalikes.length > 0 && <details data-pill-group="lookalikes" className="rounded-[var(--radius-card)] border-2 border-match/25 bg-white"><summary className="min-h-14 cursor-pointer p-5 text-lg font-semibold text-match">{lookalikes.length} {lookalikes.length === 1 ? "pill looks" : "pills look"} like the confirmed ones</summary><ol>{lookalikes.map(p => row(p, true))}</ol></details>}
     {earlier.length > 0 && <details data-pill-group="earlier" className="rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)]"><summary className="min-h-14 cursor-pointer p-5 text-lg font-semibold text-match">{earlier.length} {earlier.length === 1 ? "pill" : "pills"} matched in your first photo</summary><ol>{earlier.map(p => row(p, true))}</ol></details>}
     </>}

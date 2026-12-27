@@ -11,7 +11,7 @@ import { BOTTLE_BODY_BYTES, prepareBottlePhoto } from "@/lib/bottle/upload";
 import { classifyFailure, RETRYING_MESSAGE, type CheckFailure } from "@/lib/bottle/retry";
 import { fieldWord, keptChoices, labelSummary, MAX_LABEL_PHOTOS, type KeyField, type LabelChoices, type LabelConflict } from "@/lib/bottle/label-merge";
 import type { LabelReading } from "@/lib/verdict-engine";
-import { FoundRedNotice, type FoundRed } from "./found-red";
+import { FoundRedNotice, HeldNotice, NoLongerSure, type FoundRed } from "./found-red";
 
 type Photo = Awaited<ReturnType<typeof prepareBottlePhoto>>;
 type Phase = "label" | "bottle" | "again" | "checking" | "result" | "error" | "coaching";
@@ -182,13 +182,14 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       if (event.type === "step") setSteps((s) => s.map((v, i) => i === event.step ? event.state : v));
       if (event.type === "progress") setProgress({ completed: event.completed, total: event.total });
       if (event.type === "segmented") setProgress({ completed: 0, total: event.boxes.length });
-      if (event.type === "error" && event.doubt) doubt(true);
+      if (event.type === "error" && event.doubt) { doubt(true); red.hold(ofBottle); }
+      if (event.type === "held") red.hold(ofBottle);
       if (event.type === "retake" || event.type === "error") { done = true; failed = classifyFailure({ why: "event", event }); }
-      if (event.type === "result") { done = true; doubt(false); if (!event.waits) tried.current = tried.current.filter((one) => one !== checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId, ofBottle); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
+      if (event.type === "result") { done = true; doubt(false); if (!event.waits) tried.current = tried.current.filter((one) => one !== checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (isFine(event.result)) red.release(ofBottle); if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId, ofBottle); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
     }
     let thrown: unknown;
     try {
-      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); if (red.waiting) form.set("onePill", red.waiting); form.set("checkId", checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
+      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); if (red.waiting) form.set("onePill", red.waiting); form.set("bottleId", red.number()); form.set("checkId", checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
       if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
       else if (useLabelRead && labelRead) { form.set("labelId", labelRead.labelId); form.set("labelToken", labelRead.labelToken); form.set("labelChoices", JSON.stringify(choices)); }
@@ -218,9 +219,13 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
   const backToResult = moreOf ? backFromMore : result && shareId ? () => { setError(""); setFailure(undefined); setPhase("result"); } : undefined;
   const morePhoto = moreOf ? earlier.length + 2 : 0;
   const title = phase === "label" ? "Photo of the label" : phase === "bottle" ? (moreOf ? "Photo of more pills" : "Photo of all the pills") : phase === "again" ? "Snap the same pills again" : phase === "coaching" ? "A clearer photo will help" : phase === "checking" ? "Checking the pills we find" : phase === "result" ? "Your whole-bottle photo check" : "Let's take another look";
+  /** A later check of the same bottle, on the other screen, found something this answer couldn't know. */
+  const noLonger = Boolean(phase === "result" && result && isFine(result) && (red.counts || red.held));
+  const saysItself = phase === "result" && !noLonger && result?.decision.verdict !== "FACE_DOWN";
   const notices = <>
     {!aside && <FoundRedNotice red={red} besideRed={phase === "result" && result?.decision.verdict === "MISMATCH"} />}
-    {stoppedOnDoubt && <section role="alert" className="verdict-unsure rounded-[var(--radius-card)] p-5 sm:p-6">
+    {!aside && !stoppedOnDoubt && !saysItself && <HeldNotice red={red} onOther={otherBottle} />}
+    {stoppedOnDoubt && !(aside && red.held) && <section role="alert" className="verdict-unsure rounded-[var(--radius-card)] p-5 sm:p-6">
       <p className="text-xl font-bold">We stopped before this check was done.</p>
       <p className="mt-2 text-lg">Something we had already read didn&apos;t fit your label. Don&apos;t take any of these pills until your pharmacist has seen them.</p>
     </section>}
@@ -230,7 +235,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     <div ref={heading} tabIndex={-1} className="outline-none"><p className="mb-2 text-lg font-semibold text-ink-soft">Check my pills{moreOf && phase === "bottle" ? ` · Photo ${morePhoto} of pills` : ["label", "bottle"].includes(phase) ? ` · Step ${phase === "label" ? 1 : 2} of 2` : ""}</p><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1></div>
     {notices}
     {(phase === "label" || phase === "bottle" || phase === "again") && <>
-      {phase === "label" && (checked || red.counts || red.waiting) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
+      {phase === "label" && (checked || red.counts || red.waiting || red.begun) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
         <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts, even with a new label photo.</p>
         <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={otherBottle}>Check a different bottle</Button>
       </section>}
@@ -261,11 +266,13 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       // Our side (or a limit): the photos are fine, so offer the SAME photos again, not the camera.
       ? <div className="mt-4 flex flex-col gap-3 sm:flex-row"><Button onClick={() => void check(lastCheck.current.previousId, lastCheck.current.checkAnyway, lastCheck.current.checkId)}>Try again</Button>{backToResult && <Button variant="secondary" onClick={backToResult}>Back to my result</Button>}{failure.kind === "blocked" && <Button variant="ghost" onClick={newCheck}>Start a new check</Button>}</div>
       : <div className="mt-4 flex flex-col gap-3"><Button variant="secondary" onClick={() => setPhase(lastCheck.current.previousId ? "again" : "bottle")}>Retake pills photo</Button>{!backToResult && <Button variant="ghost" onClick={() => setPhase("label")}>Retake label photo</Button>}{backToResult && <Button variant="ghost" onClick={backToResult}>Back to my result</Button>}</div>)}</div>}
-    {phase === "result" && result && <BottleResults entries={[...earlier, { id: shareId, result, photo: bottle?.preview }]} shareId={shareId} onNext={result.decision.next && shareId && continuationToken ? () => { setAgain(undefined); setError(""); setPhase("again"); } : undefined}
+    {noLonger && <NoLongerSure red={red.counts} onOther={red.counts ? otherBottle : undefined} />}
+    {phase === "result" && result && !noLonger && <BottleResults entries={[...earlier, { id: shareId, result, photo: bottle?.preview }]} shareId={shareId} onNext={result.decision.next && shareId && continuationToken ? () => { setAgain(undefined); setError(""); setPhase("again"); } : undefined}
       onRetake={() => { dropResults(); setPhase("bottle"); }} onOther={otherBottle} onMore={shareId && continuationToken ? checkMore : undefined} />}
   </div>;
 }
 
+const isFine = (result: BottleResult): boolean => result.decision.verdict === "MATCH" || result.decision.verdict === "LOOKS_RIGHT";
 /** The first photo with the pills to flip ringed and the touching ones circled, so you know which to touch. */
 function AskedPills({ result, photo }: { result: BottleResult; photo: string }) {
   const asks = new Set(result.decision.asks ?? []);

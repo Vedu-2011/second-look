@@ -8,7 +8,8 @@ import {
 } from "@/lib/check-input";
 import { runPhotoCheck, finishPhotoCheck } from "@/lib/photo-check";
 import { saveFlip, getFlip } from "@/lib/flip-store";
-import { startTry, type FlipTry } from "@/lib/flip-tries";
+import { startTry } from "@/lib/flip-tries";
+import { onBottle, type BottleTry } from "@/lib/bottle/shared-notes";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import { consumeCheckLimit, consumePreparationLimit } from "@/lib/rate-limit";
 import { BodyError, boundedJson, crossSite } from "@/lib/request-guard";
@@ -130,11 +131,14 @@ export async function POST(request: Request) {
         gone = true;
       };
       const work = async () => {
-        let attempt: FlipTry | null = null;
+        let attempt: (Awaited<ReturnType<typeof startTry>> & Partial<BottleTry>) | null = null;
         // Every try at one check leaves its note under the check's own id: the first side, the first side again, and the other side.
         const checkId = previous?.check ?? ("checkId" in parsed.data ? parsed.data.checkId : undefined) ?? crypto.randomUUID();
+        // What this photo shows also counts for every other check of the same bottle, and what those showed counts here.
+        const bottle = previous?.bottle ?? parsed.data.bottleId;
         try {
-          attempt = await startTry(checkId, !previous ? "first" : otherImage ? "other" : null);
+          const started = startTry(checkId, !previous ? "first" : otherImage ? "other" : null);
+          attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started) : started);
           const checked = previous
             ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt)
             : await runPhotoCheck(
@@ -151,7 +155,7 @@ export async function POST(request: Request) {
             if ("flip" in checked && checked.flip)
               send({
                 type: "flip",
-                continuationId: await saveFlip(checked.flip, checkId),
+                continuationId: await saveFlip(checked.flip, checkId, bottle),
                 reason: checked.reason,
               });
             return;
@@ -174,6 +178,7 @@ export async function POST(request: Request) {
               : friendlyFdaMessage(error);
           send({ type: "error", message });
         } finally {
+          if (attempt?.held?.()) send({ type: "held" });
           close();
         }
       };

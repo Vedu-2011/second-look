@@ -10,7 +10,7 @@ vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" 
 vi.mock("@/lib/rate-limit", () => ({ consumeCheckLimit: async () => ({ allowed: true, count: 1 }), consumePreparationLimit: async () => ({ allowed: true, count: 1 }) }));
 vi.mock("@/lib/ai/readers", () => ({ readLabel: vi.fn(), readPill: vi.fn() }));
 vi.mock("@/lib/ai/explain", () => ({ explain: vi.fn(async () => ({ summary: "", pharmacyScript: "" })) }));
-vi.mock("@/lib/check-service", () => ({ runCheck: vi.fn() }));
+vi.mock("@/lib/check-service", () => ({ runCheck: vi.fn(), resolveLabelData: async () => ({ data: { labelProduct: null, sameDrugProducts: [] } }) }));
 vi.mock("@/lib/result-store", () => ({ saveResult: async () => "saved" }));
 const { POST } = await import("./route");
 const { readLabel, readPill } = await import("@/lib/ai/readers");

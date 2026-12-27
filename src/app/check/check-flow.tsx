@@ -12,7 +12,8 @@ import type { CheckEvent } from "@/lib/check-input";
 import type { CheckResult } from "@/lib/check-service";
 import { ONE_PILL_START, onePill, shownAnswer, type OnePillPhoto as Photo } from "@/lib/one-pill-screen";
 import { cn } from "@/lib/utils";
-import { FoundRedNotice, type FoundRed } from "./found-red";
+import { isPositive } from "@/lib/no-match";
+import { FoundRedNotice, HeldNotice, NoLongerSure, type FoundRed } from "./found-red";
 
 const CAPTURE = {
   label: {
@@ -58,9 +59,11 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       if (event.type === "result") {
         if (!event.waits) red.endOne(check, turn);
         const { verdict, shareId } = event.result as CheckResult & { shareId?: string };
+        if (isPositive(event.result as CheckResult)) red.release(bottle);
         if (verdict === "MISMATCH")
           red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, shareId, bottle);
       }
+      if (event.type === "held") red.hold(bottle);
       act({ type: "event", run, event });
     };
     try {
@@ -68,8 +71,10 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         signal: controller.signal,
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(
-          continuation
+        body: JSON.stringify({
+          bottleId: red.number(),
+          ...(red.counts ? { foundRed: true } : {}),
+          ...(continuation
             ? {
                 continuationId: continuation.id,
                 ...(skipFlip
@@ -80,8 +85,8 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
                 labelImage: { dataUrl: photos.label.dataUrl },
                 pillImage: { dataUrl: photos.pill.dataUrl },
                 checkId: check,
-              },
-        ),
+              }),
+        }),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
@@ -124,6 +129,12 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
     }
   }
 
+  /** A later check of the same bottle, on the other screen, found something this answer couldn't know. */
+  const noLonger = Boolean(result && isPositive(result) && (red.counts || red.held));
+  const other = () => {
+    act({ type: "restart" });
+    onOther();
+  };
   if (phase === "label" || phase === "pill") {
     const which = phase;
     const c = CAPTURE[which];
@@ -134,7 +145,8 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           <p className="mt-3 text-lg text-ink-soft">{c.tip}</p>
         </div>
         <FoundRedNotice red={red} />
-        {which === "label" && (red.counts || red.waiting) && (
+        <HeldNotice red={red} onOther={other} />
+        {which === "label" && (red.counts || red.waiting || red.begun) && (
           <section
             aria-label="Same bottle or another one"
             className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6"
@@ -146,10 +158,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
             <Button
               variant="secondary"
               className="bg-white shadow-[var(--shadow-soft)]"
-              onClick={() => {
-                act({ type: "restart" });
-                onOther();
-              }}
+              onClick={other}
             >
               Check a different bottle
             </Button>
@@ -199,6 +208,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           </p>
         </div>
         <FoundRedNotice red={red} />
+        <HeldNotice red={red} onOther={other} />
         <div className="flex items-center gap-4 rounded-[var(--radius-row)] bg-foil p-4">
           {photos.pill && (
             <img
@@ -257,6 +267,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         </p>
       </div>
       <FoundRedNotice red={red} besideRed={result?.verdict === "MISMATCH"} />
+      {(!result || noLonger) && <HeldNotice red={red} onOther={other} />}
       <div className="flex gap-3">
         {[photos.label, photos.pill, photos.otherSide].map((photo, i) =>
           photo ? (
@@ -319,7 +330,10 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           </div>
         </div>
       )}
-      {answer && (
+      {answer && noLonger && (
+        <NoLongerSure red={red.counts} onOther={red.counts ? other : undefined} />
+      )}
+      {answer && !noLonger && (
         <>
           <ResultView
             result={answer.result}

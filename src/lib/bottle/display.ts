@@ -1,7 +1,18 @@
 // Presentation only. None of these states participate in verdicts, quota or follow-up planning.
 import type { BottleClump, BottlePill, BottleResult } from './types';
-export type BottleDisplayState = 'match' | 'matchedEarlier' | 'mismatch' | 'faceDown' | 'odd' | 'unsure' | 'looksLike';
-export function bottleDisplayState(p: BottlePill): BottleDisplayState {
+export type BottleDisplayState = 'match' | 'matchedEarlier' | 'mismatch' | 'faceDown' | 'odd' | 'unsure' | 'looksLike' | 'readAs';
+/** A pill the way it is shown. `openBefore`: another photo of this bottle left a red or a doubt, so no pill of it gets a tick. */
+type ShownPill = BottlePill & { openBefore?: true };
+/** The result as it is shown: with something still open from another photo, a pill that was read as the label's is only that. */
+export function shownResult(result: BottleResult): BottleResult {
+  const { earlier, decision } = result, fine = decision.verdict === 'MATCH' || decision.verdict === 'LOOKS_RIGHT';
+  return !fine && (earlier?.red || earlier?.question || earlier?.held) ? { ...result, pills: result.pills.map((p): ShownPill => ({ ...p, openBefore: true })) } : result;
+}
+export function bottleDisplayState(p: ShownPill): BottleDisplayState {
+  const state = ownState(p);
+  return p.openBefore && (state === 'match' || state === 'matchedEarlier' || state === 'looksLike') ? 'readAs' : state;
+}
+function ownState(p: BottlePill): BottleDisplayState {
   if (p.carried) return p.previousVerdict === 'MATCH' || p.previousVerdict === 'SAME_MEDICINE_DIFFERENT_MAKER' ? 'matchedEarlier' : 'unsure';
   if (p.result.verdict === 'MISMATCH') return 'mismatch';
   if (p.consensus) return 'looksLike';
@@ -20,17 +31,18 @@ export function mismatchLead(p: BottlePill): string | null {
   if (!named) return `Its print says ${print}. That's not on any version of your medicine.`;
   return `Its print says ${print}. That's not on any ${named.toLowerCase()}${p.result.label.strength ? ` ${p.result.label.strength}` : ''}.`;
 }
-export const BOTTLE_SYMBOL = { match: '✓', matchedEarlier: '✓', mismatch: '×', faceDown: '↻', odd: '!', unsure: '?', looksLike: '≈' } as const;
-export const BOTTLE_WORD = { match: 'Matches', matchedEarlier: 'Matched in your first photo', mismatch: "Doesn't match", faceDown: 'Writing face-down', odd: 'Looks different', unsure: "Can't tell", looksLike: "Looks like the confirmed ones" } as const;
+export const BOTTLE_SYMBOL = { match: '✓', matchedEarlier: '✓', mismatch: '×', faceDown: '↻', odd: '!', unsure: '?', looksLike: '≈', readAs: '•' } as const;
+export const BOTTLE_WORD = { match: 'Matches', matchedEarlier: 'Matched in your first photo', mismatch: "Doesn't match", faceDown: 'Writing face-down', odd: 'Looks different', unsure: "Can't tell", looksLike: "Looks like the confirmed ones", readAs: "Read as your medicine in this photo" } as const;
 export const BOTTLE_LEGEND = { ...BOTTLE_WORD, matchedEarlier: 'Matched earlier' } as const;
-export const needsAttention = (p: BottlePill) => !['match', 'matchedEarlier', 'looksLike'].includes(bottleDisplayState(p)) || Boolean(p.odd || p.appearanceWarning);
+export const needsAttention = (p: BottlePill) => !['match', 'matchedEarlier', 'looksLike', 'readAs'].includes(bottleDisplayState(p)) || Boolean(p.odd || p.appearanceWarning);
 export function bottleSummary(pills: readonly BottlePill[]) {
-  const current = pills.filter(p => !p.carried && ['MATCH','SAME_MEDICINE_DIFFERENT_MAKER'].includes(p.result.verdict)).length;
+  const readAs = pills.filter(p => bottleDisplayState(p) === 'readAs').length;
+  const current = pills.filter(p => bottleDisplayState(p) !== 'readAs' && !p.carried && ['MATCH','SAME_MEDICINE_DIFFERENT_MAKER'].includes(p.result.verdict)).length;
   const earlier = pills.filter(p => bottleDisplayState(p) === 'matchedEarlier').length;
   const wrong = pills.filter(p => !p.carried && p.result.verdict === 'MISMATCH').length;
   const looks = pills.filter(p => bottleDisplayState(p) === 'looksLike').length;
-  const unsure = pills.length - current - earlier - wrong - looks;
-  return [looks ? `${looks} look alike` : '', current ? `${current} match` : '', wrong ? (earlier ? `${wrong} ${wrong === 1 ? "mismatch" : "mismatches"}` : `${wrong} ${wrong === 1 ? "doesn't" : "don't"} match`) : '', earlier ? `${earlier} matched earlier` : '', unsure ? `${unsure} ${earlier ? "unsure" : "can't tell"}` : ''].filter(Boolean).join(' · ');
+  const unsure = pills.length - current - earlier - wrong - looks - readAs;
+  return [readAs ? `${readAs} read as your medicine in this photo` : '', looks ? `${looks} look alike` : '', current ? `${current} match` : '', wrong ? (earlier ? `${wrong} ${wrong === 1 ? "mismatch" : "mismatches"}` : `${wrong} ${wrong === 1 ? "doesn't" : "don't"} match`) : '', earlier ? `${earlier} matched earlier` : '', unsure ? `${unsure} ${earlier ? "unsure" : "can't tell"}` : ''].filter(Boolean).join(' · ');
 }
 const numbers = (ns: number[]) => ns.length > 1 ? `${ns.slice(0,-1).join(', ')} and ${ns.at(-1)}` : String(ns[0]);
 export function followUpDisplayNote(result: BottleResult) {
@@ -62,7 +74,7 @@ export function otherPillsLine(pills: readonly BottlePill[]) {
 }
 /** Every mark that appears on screen, in a fixed order, including the dashed "Not read" circle. */
 export function bottleLegend(pills: readonly BottlePill[], clumps: readonly BottleClump[], red: boolean) {
-  const order: MarkerState[] = red ? ['mismatch', 'dimMatch', 'dim'] : ['match', 'mismatch', 'unsure', 'odd', 'faceDown', 'matchedEarlier', 'looksLike'];
+  const order: MarkerState[] = red ? ['mismatch', 'dimMatch', 'dim'] : ['match', 'mismatch', 'unsure', 'odd', 'faceDown', 'matchedEarlier', 'looksLike', 'readAs'];
   const words: Record<MarkerState, string> = { ...BOTTLE_LEGEND, dimMatch: 'Matches', dim: 'Not fully checked' };
   const present = new Set(pills.map(p => markerState(p, red)));
   const items: { key: MarkerState | 'notRead'; symbol: string; label: string }[] = order.filter(s => present.has(s)).map(s => ({ key: s, symbol: MARKER_SYMBOL[s], label: words[s] }));

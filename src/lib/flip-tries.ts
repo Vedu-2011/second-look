@@ -13,7 +13,7 @@ import type { PillReading } from "./verdict-engine";
 /** Longer than a check may run (the route stops at 60 seconds), so an older try without an end never came to one. */
 const STILL_RUNNING_MS = 75_000;
 const WHY = {
-  open: "Another photo of this pill left a doubt, so we can't be sure of it. Start a new check.",
+  open: "Another photo of this pill left a doubt, so we can't be sure of it. Show it to your pharmacist.",
   running: "Another photo of this pill is still being checked, so we can't be sure of it yet.",
   lost: "Your other photo of this pill couldn't be read, so we can't be sure of it. Take that photo again.",
   storage: "We couldn't look up your other photos of this pill, so we can't be sure of it. Try again in a minute.",

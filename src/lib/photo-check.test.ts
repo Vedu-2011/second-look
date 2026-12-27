@@ -11,7 +11,7 @@ vi.mock("./ai/readers", () => ({
   readLabel: mocks.label,
   readPill: mocks.pill,
 }));
-vi.mock("./check-service", () => ({ runCheck: mocks.check }));
+vi.mock("./check-service", () => ({ runCheck: mocks.check, resolveLabelData: async () => ({ data: { labelProduct: null, sameDrugProducts: [] } }) }));
 vi.mock("./ai/explain", () => ({ explain: mocks.explain }));
 import { runPhotoCheck, finishPhotoCheck } from "./photo-check";
 import { judgeOnePhoto } from "./one-pill-judge";
