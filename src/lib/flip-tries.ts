@@ -20,6 +20,7 @@ const WHY = {
 } as const;
 /** Said with a red that this check already had, so it isn't read as the answer to the newest photo. */
 export const FROM_BEFORE = "This is what an earlier photo in this check showed. A new photo can't undo it.";
+const pause = (ms: number) => new Promise<void>((next) => setTimeout(next, ms));
 const endOf = (result: CheckResult): FlipNote["end"] => (result.verdict === "MISMATCH" ? "red" : isPositive(result) ? "fine" : "open");
 
 const stillRunning = (note: FlipNote): boolean => !note.end && Date.now() - note.at < STILL_RUNNING_MS;
@@ -42,7 +43,11 @@ export type FlipTry = {
 export async function startTry(id: string, brings: "first" | "other" | null): Promise<FlipTry> {
   let mine: FlipNote = { try: crypto.randomUUID(), at: Date.now(), ...(brings === "first" ? { first: true as const } : {}) };
   let ended = false, waiting = false;
-  const end = (more: Partial<FlipNote>) => { ended = true; return noteFlip(id, { ...mine, ...more }); };
+  /** The storage may be away for a moment, and a note nobody finds is a photo nobody knows about. */
+  const surely = async (note: FlipNote) => {
+    for (let wait = 250; ; wait *= 2) { const noted = await noteFlip(id, note); if (noted.complete || wait > 1000) return noted; await pause(wait); }
+  };
+  const end = (more: Partial<FlipNote>) => { ended = true; return surely({ ...mine, ...more }); };
   /** What the other tries at this check know: a red, a doubt, or a photo we couldn't look at again just now. */
   const hear = async (notes: readonly FlipNote[], judge: Judge) => {
     const others = notes.filter((note) => note.try !== mine.try);
@@ -56,9 +61,11 @@ export async function startTry(id: string, brings: "first" | "other" | null): Pr
     return { others, red: red ? before(red) : null, failed: judged.includes("failed"), later: judged.includes("later"),
       doubt: judged.includes("doubt") || others.some((note) => note.end === "open" || note.end === "red" || cutOff(note)) };
   };
-  await noteFlip(id, mine);
+  // The other tries must know of this one. It keeps telling them while it reads, which starts after a few seconds either way: a red is worth telling.
+  const told = (async () => { while (!ended && !mine.read && !(await noteFlip(id, mine)).complete && Date.now() - mine.at < STILL_RUNNING_MS) await pause(500); })();
+  await Promise.race([told, pause(3000)]);
   return {
-    async reads(pill) { mine = { ...mine, read: pill }; await noteFlip(id, mine); },
+    async reads(pill) { mine = { ...mine, read: pill }; await surely(mine); },
     async settle(result, judge = async () => "doubt") {
       // Nothing on this label to hold the photo against: what it showed waits for a label that has it.
       const later = !isPositive(result) && result.verdict !== "MISMATCH" && mine.read ? await judge(mine.read).catch(() => null) === "later" : false;

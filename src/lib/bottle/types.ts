@@ -114,4 +114,6 @@ export type BottleEvent =
   /** retryable: our side failed (not the photo): the browser retries the SAME photos once, then offers "Try again". */
   /** doubt: before it stopped, something was read that doesn't fit the label. The browser says so and sends it on. */
   | { type: "error"; message: string; retryable?: boolean; doubt?: true }
-  | { type: "result"; result: BottleResult; shareId: string; continuationToken?: string };
+  | { type: "result"; result: BottleResult; shareId: string; continuationToken?: string;
+      /** The answer waits for another try of this check: the next photo still has to ask what that one saw. */
+      waits?: true };

@@ -5,7 +5,7 @@ import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { scene } from "@/lib/bottle/test-scenes";
 import { agrees, sees } from "@/lib/bottle/test-witness";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
-import { openElsewhere, stillRunning, waitsForOther, withOtherPhotos } from "@/lib/bottle/earlier-photo";
+import { openElsewhere, sameStillRunning, stillRunning, waitsForOther, withOtherPhotos } from "@/lib/bottle/earlier-photo";
 
 vi.mock("next/server", () => ({ connection: async () => {}, after: () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: () => null, key: (v: string) => "sl:" + v }));
@@ -356,6 +356,10 @@ describe("one bottle, several photos that each start from the same earlier one",
       expect(stillRunning([note("b", "Q", true), note("c", "P", true)], mine)).toBe(true);
       expect(stillRunning([note("b", "P", true), note("c", "P")], mine)).toBe(false); // the same photos, sent again
       expect(stillRunning([note("b", "Q", true), note("d", "Q"), note("c", "P")], mine)).toBe(false);
+      // The same photos on another server: heard out for as long as that try can be alive, also when they came to an end once.
+      const now = { ...note("b", "P", true), at: Date.now() }, old = { ...now, at: Date.now() - 311_000 };
+      expect([sameStillRunning([now], mine), stillRunning([now], mine), stillRunning([now, note("d", "P")], { id: "e", photos: "R" })]).toEqual([true, true, true]);
+      expect([sameStillRunning([old], mine), stillRunning([old], mine), sameStillRunning([{ ...now, id: "c" }], mine)]).toEqual([false, false, false]);
       expect(waitsForOther({ verdict: "MISMATCH", title: "Red", instruction: "", matched: 0, unreadable: 0, flagged: [1] })).toMatchObject({ verdict: "MISMATCH", title: "Red" });
     });
   });
@@ -394,6 +398,28 @@ describe("one bottle, several photos that each start from the same earlier one",
       expect(verdictOf(await once(first("b".repeat(32), A)))).toBe("MATCH");
       expect(verdictOf(await once(first("c".repeat(32), "d".repeat(32))))).toBe("MATCH"); // it never got here
     }, 20_000);
+    // The page sends the same photo again while the first try still runs on another server, and that one's marks on its readings were lost.
+    const overtaken = async (seen: PillReading, waitMs = "") => {
+      let release = () => {}, waiting = 0; const gate = new Promise<void>((r) => { release = r; }); clearReadCacheForTests(); vi.stubEnv("BOTTLE_SAME_WAIT_MS", waitMs);
+      vi.mocked(readPill).mockImplementation(async () => { waiting++; await gate; return seen; });
+      const slow = POST(first(A, "", bottle)).then(events); await vi.waitFor(() => expect(waiting).toBeGreaterThan(0), { timeout: 20_000 });
+      vi.mocked(readPill).mockReset().mockResolvedValue(source.pill);
+      const quick = once(first(A, A, bottle));
+      if (!waitMs) setTimeout(release, 6000);
+      const last = await quick; release(); await slow; vi.unstubAllEnvs();
+      return last;
+    };
+    it("the second try waits for the first, and says what that one saw", async () => {
+      const second = await overtaken({ ...source.pill, imprintSides: ["TEVA", "5728"] });
+      expect(["UNSURE", "MISMATCH"]).toContain(verdictOf(second)); expect(second.waits).toBeUndefined();
+      expect(["UNSURE", "MISMATCH"]).toContain(verdictOf(await next("previousId", second, FINE)));
+    }, 40_000);
+    it("the second try is fine when the first one was", async () => { expect(verdictOf(await overtaken(source.pill))).toBe("MATCH"); }, 40_000);
+    it("a first try that takes too long: not fine, and the next photo asks again", async () => {
+      const second = await overtaken({ ...source.pill, imprintSides: ["TEVA", "5728"] }, "300");
+      expect(second).toMatchObject({ waits: true, result: { decision: { verdict: "UNSURE", title: "Another photo of this bottle isn't finished." } } });
+      expect(["UNSURE", "MISMATCH"]).toContain(verdictOf(await once(first("b".repeat(32), A))));
+    }, 40_000);
     it("it is still running, too many are listed, or they can't be looked up: not fine", async () => {
       let release = () => {}, waiting = 0; const gate = new Promise<void>((r) => { release = r; }); clearReadCacheForTests();
       vi.mocked(readPill).mockImplementation(async () => { waiting++; await gate; return source.pill; });

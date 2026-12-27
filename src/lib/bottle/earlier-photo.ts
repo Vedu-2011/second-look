@@ -44,11 +44,20 @@ export type BottleNote = { id: string; pile: string; after: string[]; open: Earl
   /** Every look this photo and the photos it follows had. */
   looks?: readonly SeenLook[];
   /** Written when the photo's check starts, and gone when it ends. */
-  running?: true };
-/** Another photo of this bottle hasn't come to an end. Whatever it is reading now, or was reading when it broke off, isn't known. */
+  running?: true;
+  /** When it started, on a running one. */
+  at?: number };
+/** No check lives longer than this: the platform ends it (maxDuration, 300 s). */
+const LONGEST_CHECK_MS = 310_000;
+/** Still reading, as far as anyone can know. */
+const alive = (n: BottleNote): boolean => n.running === true && n.at !== undefined && Date.now() - n.at < LONGEST_CHECK_MS;
+/** Another try of the very same photos is still reading them. It may see what this one didn't, so its end is worth waiting for. */
+export const sameStillRunning = (notes: readonly BottleNote[], mine: { id: string; photos: string }): boolean => notes.some((n) => n.id !== mine.id && n.photos === mine.photos && alive(n));
+/** Another photo of this bottle hasn't come to an end. Whatever it is reading now, or was reading when it broke off, isn't known.
+ * One that broke off counts as tried again once the same photos came to an end. One that is still alive says for itself what it saw. */
 export function stillRunning(notes: readonly BottleNote[], mine: { id: string; photos: string }): boolean {
   const done = new Set(notes.flatMap((n) => (n.photos && !n.running ? [n.photos] : [])));
-  return notes.some((n) => n.running && n.id !== mine.id && n.photos !== mine.photos && !done.has(n.photos ?? ""));
+  return notes.some((n) => n.running && n.id !== mine.id && (alive(n) || (n.photos !== mine.photos && !done.has(n.photos ?? ""))));
 }
 /** Not fine while another photo is unfinished. Nothing is remembered from this: once that one ends, its own note says what it saw. */
 export const waitsForOther = (decision: BottleDecision): BottleDecision => (!GREEN.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "Another photo of this bottle isn't finished.",
