@@ -2,7 +2,6 @@
 // opened again. The page gives the bottle a random number, and every check of it leaves its note under that number: a red, a
 // doubt, or only what the pill looked like. A new check of the same bottle asks for all of them before it calls anything fine.
 // This can only ever take a green answer away.
-import type { CheckResult } from "@/lib/check-service";
 import type { FlipTry } from "@/lib/flip-tries";
 import { isPositive, withoutMatch } from "@/lib/no-match";
 import type { Judge } from "@/lib/one-pill-judge";

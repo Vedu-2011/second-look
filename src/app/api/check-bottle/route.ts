@@ -240,8 +240,8 @@ export async function POST(request: Request) {
           if (result && photos) result.photos = photos;
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
+            if (result.decision.verdict !== "MATCH" && result.decision.verdict !== "LOOKS_RIGHT" && (held || result.earlier?.held || result.earlier?.question)) send({ type: "held" }); // before the answer, which is the last thing said
             send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken, id, place), continuationToken, ...(waits ? { waits: true as const } : {}) });
-            if (result.decision.verdict !== "MATCH" && result.decision.verdict !== "LOOKS_RIGHT" && (held || result.earlier?.held || result.earlier?.question)) send({ type: "held" });
           }
         } catch (error) {
           // The kind of error only: its message could quote what was on the label.

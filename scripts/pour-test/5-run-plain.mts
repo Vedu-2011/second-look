@@ -5,11 +5,12 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { getAnthropic } from "../../src/lib/ai/client";
 import { isAccountTrouble, MODEL, pickPours, prepareEnv, readJson, saveJson, SpendLog, type Key, type KeyPour } from "./common";
+import { listenToAnswers } from "./raw-answers";
 import { PLAIN_MAX_TOKENS, plainAnswerSchema, plainPrompt, plainTool } from "./plain-prompt";
 
 const [keyFile, pourDir, outDir, cap, count, atOnce = "3"] = process.argv.slice(2);
 prepareEnv();
-const log = new SpendLog(path.join(outDir, "spend-plain.jsonl"), Number(cap)), client = getAnthropic(0);
+const log = new SpendLog(path.join(outDir, "spend-plain.jsonl"), Number(cap)), client = getAnthropic(0), raw = listenToAnswers();
 
 async function ask(pour: KeyPour): Promise<void> {
   const out = path.join(outDir, "plain", `${pour.id}.json`);
@@ -17,13 +18,14 @@ async function ask(pour: KeyPour): Promise<void> {
   const photo = readFileSync(path.join(pourDir, `${pour.id}.jpg`));
   if (createHash("sha256").update(photo).digest("hex") !== pour.sha256) throw new Error(`${pour.id}: the photo is not the one in the key`);
   const id = log.reserve(pour.id, PLAIN_MAX_TOKENS), started = performance.now();
-  const response = await client.messages.create({
+  // Kept word for word in <out dir>/raw-answers-plain, with "failed" when it can't be scored.
+  const response = await raw.during(path.join(outDir, "raw-answers-plain", `${pour.id}.jsonl`), "plain", () => client.messages.create({
     model: MODEL, max_tokens: PLAIN_MAX_TOKENS, tools: [plainTool], tool_choice: { type: "auto" },
     messages: [{ role: "user", content: [
       { type: "image", source: { type: "base64", media_type: "image/jpeg", data: photo.toString("base64") } },
       { type: "text", text: plainPrompt(pour.labelName, pour.labelNdc) },
     ] }],
-  }, { timeout: 120_000 });
+  }, { timeout: 120_000 }), (r) => plainAnswerSchema.safeParse(r.content.find((b) => b.type === "tool_use")?.input).success);
   const seconds = Math.round(performance.now() - started) / 1000;
   log.settle(id, pour.id, response.usage.input_tokens, response.usage.output_tokens);
   const tool = response.content.find((b) => b.type === "tool_use"), parsed = plainAnswerSchema.safeParse(tool?.input);

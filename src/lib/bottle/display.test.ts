@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SAMPLE_RESULTS } from '@/lib/sample-results';
 import { decideBottle } from './decide-bottle';
-import { BOTTLE_WORD, bottleDisplayState, bottleSummary, followUpDisplayNote, needsAttention } from './display';
+import { BOTTLE_WORD, bottleDisplayState, bottleSummary, followUpDisplayNote, needsAttention, shownResult } from './display';
 import type { BottlePill, BottleResult } from './types';
 const pill = (previousVerdict?: BottlePill['previousVerdict']): BottlePill => ({ number: 2, box: { x: .1, y: .1, width: .2, height: .1 }, result: { ...structuredClone(SAMPLE_RESULTS[0].result), verdict: 'UNSURE' }, carried: true, previousVerdict });
 describe('bottle display provenance does not affect decisions', () => {
@@ -30,5 +30,12 @@ describe('bottle display provenance does not affect decisions', () => {
     const result = { pills: Array(10), followUp: { mode: 'reread', reread: [5], reused: 9, note: 'Original safety note' } } as BottleResult;
     expect(followUpDisplayNote(result)).toBe('We read pill 5 again. The other 9 are from your first photo.');
     expect(result.followUp!.note).toBe('Original safety note');
+  });
+  it('no pill gets its own tick while something seen in the bottle is still open', () => {
+    const seen = { ...pill(), carried: false }; seen.result.verdict = 'MATCH';
+    const at = (verdict: 'MATCH' | 'UNSURE', earlier?: object) => shownResult({ pills: [seen, seen], decision: { verdict }, ...(earlier ? { earlier } : {}) } as unknown as BottleResult).pills.map(bottleDisplayState);
+    for (const open of [{ held: true }, { red: true }, { question: true }]) expect(at('UNSURE', { red: false, question: false, pills: 0, ...open })).toEqual(['readAs', 'readAs']);
+    expect(at('MATCH')).toEqual(['match', 'match']); expect(at('UNSURE')).toEqual(['match', 'match']);
+    expect(BOTTLE_WORD.readAs).toBe('Read as your medicine in this photo');
   });
 });
