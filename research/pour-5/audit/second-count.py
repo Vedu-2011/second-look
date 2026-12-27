@@ -27,4 +27,4 @@ full = collections.defaultdict(float)
 for f in sorted(glob.glob(f"{R}/answers/spend-app-*.jsonl")):
     for r in map(json.loads, open(f)):
         if "usd" in r: full[r["pour"]] += ((r["input"] + r["cacheWrite"] + r["cacheRead"]) * 2 + r["output"] * 10) / 1e6
-v = sorted(full.values()); print(f"app cost per pour if nothing were cached: middle ${(v[14] + v[15]) / 2:.3f}, 95% ${v[int(0.95 * 29 + 0.5)]:.3f}")
+v = sorted(full.values()); print(f"app cost per pour if nothing were cached: middle ${(v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2:.3f}, 95% ${v[int(0.95 * (len(v) - 1) + 0.5)]:.3f}")

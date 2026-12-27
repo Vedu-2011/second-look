@@ -1,6 +1,7 @@
 # Why a wrong pill could ever be called fine
 
-Dec 26, 2026. Written before changing the rule. It is about the design, not about one bug.
+Dec 26, 2026. Written before changing the rule. It is about the design, not about one bug. The part "What the break-in rounds added" was
+written on Dec 27, after the change.
 
 ## The short answer
 
@@ -43,9 +44,35 @@ One missing item gives "can't tell". It does not matter why it is missing. So a 
 "can't tell". Reasons to say no still matter, for red and for the words on the screen, but they are no longer what keeps a pill from being green.
 
 And nothing is forgotten: a red stays red for that check, in every later photo. If any look spoke against the label, later photos
-can't make that bottle green. That takes a new check.
+can't make that bottle green. That lasts until the person says it is another bottle ("Check a different bottle").
 
 "Looks the same as the others" and "the pile looks right" are no longer green answers.
+
+## What the break-in rounds added
+
+The gate at the end settled the first question: a missing item can't be green. The later rounds mostly found something else, that **a "no"
+was heard and then lost** on its way to the gate. So a second rule joined the first: **every answer that was heard counts, for as long as it is the same bottle.**
+
+What that means in the code:
+
+- **Broken answers.** An answer the code can't take in (an unknown shape, an extra remark, a cut-off text) is held as a doubt, also when the
+  second try comes back clean. Only a field that is simply missing is asked again without a mark.
+- **Doubt is never proof.** A pill that was doubted once can't be used as proof later, and a look from an earlier photo that doesn't fit the version of the pill a later
+  photo proves holds the bottle.
+- **Lost answers.** The server writes down what each photo showed before it answers. If the answer never reaches the phone, the next photo in that check still
+  knows. A check that started and never finished counts as open, not as nothing.
+- **Both screens.** One pill and a poured pile are the same bottle. A red on one is shown on the other, and holds it.
+- **The label.** Photos checked against different labels are never added up. If two label photos disagree, or an amount or a name is only partly
+  read, the person is asked.
+- **Pills nobody numbered.** Another print or another medicine's name anywhere in the photo holds the bottle, also when it lies on no numbered pill.
+- **Other spellings.** The same print written another way (sides swapped, joined, "2½" for "2 1 2") still counts as the label's own, but only when every
+  character of the FDA record is there.
+
+One thing I left open on purpose: a pill that was only "can't tell" because its blank side was up can still be cleared by a later photo that proves every pill.
+Without that nobody could ever finish a check.
+
+To look for paths nobody thought of, a test makes up thousands of checks with random answers, good and broken, in random order, and
+fails if a wrong pill ever comes out fine (`src/lib/bottle/many-answers.test.ts`).
 
 ## Other designs I looked at
 
