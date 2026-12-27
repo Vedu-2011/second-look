@@ -2,6 +2,7 @@ import sharp from "sharp";
 import { stillFormat } from "@/lib/still-photo";
 import { isFlatBlock, isOneBigPill, isOneFaintPill } from "./lone-pill";
 import type { BottleClump, NormalizedBox, PillFeatures, PillOutline } from "./types";
+import { leftOver } from "./left-over";
 
 export const MAX_BOTTLE_PILLS = 20;
 /** Edge cutoff shown as a note: under this share of a typical pill's area, and this many L* units darker than every pill. */
@@ -111,6 +112,8 @@ function hasNeck(pixels: Int32Array, count: number, w: number) {
   }
   return false;
 }
+/** Further than this from the wide median is no table for the pass that looks for faint pills (Lab). */
+const FAINT_CUT = 7;
 /**
  * Background color, estimated locally. Real counters and towels have folds, shading and a strip of table at one
  * edge, so one global background color fails. Pass 1 takes a wide median of coarse cells (pills are a minority of
@@ -148,30 +151,34 @@ function localBackground(labs: Float32Array, w: number, h: number, threshold: (d
   }).out;
   const d1 = distances(first), t1 = threshold(d1);
   // Pass 2: average only pixels pass 1 called background (with a margin), fill gaps from neighbors, smooth.
-  const second = grid((gx, gy) => {
-    const sum = [0, 0, 0]; let count = 0, total = 0;
-    for (let y = gy * cell; y < Math.min(h, (gy + 1) * cell); y++) for (let x = gx * cell; x < Math.min(w, (gx + 1) * cell); x++) {
-      total++; const i = y * w + x; if (d1[i] > t1 * 0.6) continue;
-      count++; for (let c = 0; c < 3; c++) sum[c] += labs[3 * i + c];
+  // Done twice: a pill that stands out less than the others must not be averaged into the table it lies on.
+  const refined = (cut: number) => {
+    const second = grid((gx, gy) => {
+      const sum = [0, 0, 0]; let count = 0, total = 0;
+      for (let y = gy * cell; y < Math.min(h, (gy + 1) * cell); y++) for (let x = gx * cell; x < Math.min(w, (gx + 1) * cell); x++) {
+        total++; const i = y * w + x; if (d1[i] > cut) continue;
+        count++; for (let c = 0; c < 3; c++) sum[c] += labs[3 * i + c];
+      }
+      return count >= total * 0.3 ? sum.map((v) => v / count) : null;
+    });
+    for (let pass = 0; pass < gw + gh && second.known.includes(0); pass++) {
+      const known = second.known.slice();
+      for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+        const i = gy * gw + gx; if (known[i]) continue;
+        const sum = [0, 0, 0]; let n = 0;
+        for (const [x, y] of [[gx - 1, gy], [gx + 1, gy], [gx, gy - 1], [gx, gy + 1]]) if (x >= 0 && y >= 0 && x < gw && y < gh && known[y * gw + x]) { n++; for (let c = 0; c < 3; c++) sum[c] += second.out[(y * gw + x) * 3 + c]; }
+        if (n) { second.out.set(sum.map((v) => v / n), i * 3); second.known[i] = 1; }
+      }
     }
-    return count >= total * 0.3 ? sum.map((v) => v / count) : null;
-  });
-  for (let pass = 0; pass < gw + gh && second.known.includes(0); pass++) {
-    const known = second.known.slice();
-    for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
-      const i = gy * gw + gx; if (known[i]) continue;
+    if (second.known.includes(0)) return d1; // no background anywhere: keep pass 1
+    const smooth = grid((gx, gy) => {
       const sum = [0, 0, 0]; let n = 0;
-      for (const [x, y] of [[gx - 1, gy], [gx + 1, gy], [gx, gy - 1], [gx, gy + 1]]) if (x >= 0 && y >= 0 && x < gw && y < gh && known[y * gw + x]) { n++; for (let c = 0; c < 3; c++) sum[c] += second.out[(y * gw + x) * 3 + c]; }
-      if (n) { second.out.set(sum.map((v) => v / n), i * 3); second.known[i] = 1; }
-    }
-  }
-  if (second.known.includes(0)) return d1; // no background anywhere: keep pass 1
-  const smooth = grid((gx, gy) => {
-    const sum = [0, 0, 0]; let n = 0;
-    for (let y = Math.max(0, gy - 1); y <= Math.min(gh - 1, gy + 1); y++) for (let x = Math.max(0, gx - 1); x <= Math.min(gw - 1, gx + 1); x++) { n++; for (let c = 0; c < 3; c++) sum[c] += second.out[(y * gw + x) * 3 + c]; }
-    return sum.map((v) => v / n);
-  }).out;
-  return distances(smooth);
+      for (let y = Math.max(0, gy - 1); y <= Math.min(gh - 1, gy + 1); y++) for (let x = Math.max(0, gx - 1); x <= Math.min(gw - 1, gx + 1); x++) { n++; for (let c = 0; c < 3; c++) sum[c] += second.out[(y * gw + x) * 3 + c]; }
+      return sum.map((v) => v / n);
+    }).out;
+    return distances(smooth);
+  };
+  return { distances: refined(t1 * 0.6), low: refined(Math.min(t1 * 0.6, FAINT_CUT)) };
 }
 /** Center, long-axis angle and size of one silhouette (image moments), for drawing a ring on the pill itself. */
 function outlineOf(pixels: Int32Array, w: number, h: number): PillOutline {
@@ -199,6 +206,17 @@ function measure(pixels: Int32Array, w: number, labs: Float32Array, n: number): 
   return { length, width, aspect: length / width, area: c / n, lab: ch.map((v) => Math.round(median(v) * 10) / 10) as [number, number, number] };
 }
 type Component = { x: number; y: number; width: number; height: number; area: number; solidity: number; rectFill: number; neck: boolean; edge: boolean; pixels: Int32Array };
+function componentOf(pixels: Int32Array, w: number, h: number, edge: number): Component {
+  let minX = w, maxX = 0, minY = h, maxY = 0;
+  const rows = new Map<number, [number, number]>();
+  for (const i of pixels) {
+    const x = i % w, y = Math.floor(i / w), row = rows.get(y);
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    rows.set(y, row ? [Math.min(row[0], x), Math.max(row[1], x)] : [x, x]);
+  }
+  const hull = hullOf([...rows].flatMap(([y, [a, b]]) => [[a, y], [b, y]] as Point[])), area = pixels.length;
+  return { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1, area, solidity: area / Math.max(1, polygonArea(hull)), rectFill: rectangleFill(hull, area), neck: hasNeck(pixels, area, w), edge: minX <= edge || minY <= edge || maxX >= w - edge || maxY >= h - edge, pixels };
+}
 const CROP_MARGIN = 0.08, FAINT_CROP_MARGIN = 0.35;
 const toBox = (p: Component, w: number, h: number, image: { width: number; height: number }, margin = CROP_MARGIN) => {
   const pad = Math.max(4, Math.round(Math.max(p.width, p.height) * margin));
@@ -234,7 +252,7 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
     if ((x < edge || x >= w - edge || y < edge || y >= h - edge) && i % 3 === 0) borderIndices.push(i);
   }
   const otsuThreshold = (d: Float32Array) => { const hist = new Uint32Array(256); for (const v of d) hist[Math.min(255, Math.round(v))]++; return Math.max(12, otsu(hist, d.length) + 0.5); };
-  const distances = localBackground(labs, w, h, otsuThreshold);
+  const { distances, low } = localBackground(labs, w, h, otsuThreshold);
   const threshold = otsuThreshold(distances);
   let mask = Uint8Array.from(distances, (d) => d > threshold ? 1 : 0);
   mask = morph(morph(mask, w, h, false), w, h, true); // opening removes tiny specks
@@ -245,18 +263,13 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
   const minArea = Math.max(24, n * 0.00008);
   for (let seed = 0; seed < n; seed++) {
     if (!mask[seed] || seen[seed]) continue;
-    let head = 0, tail = 1, minX = w, maxX = 0, minY = h, maxY = 0;
+    let head = 0, tail = 1;
     queue[0] = seed; seen[seed] = 1;
-    const rows = new Map<number, [number, number]>();
     while (head < tail) {
-      const i = queue[head++], x = i % w, y = Math.floor(i / w);
-      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-      const row = rows.get(y); rows.set(y, row ? [Math.min(row[0], x), Math.max(row[1], x)] : [x, x]);
+      const i = queue[head++], x = i % w;
       for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < n && mask[j] && !seen[j]) { seen[j] = 1; queue[tail++] = j; }
     }
-    if (tail < minArea) continue;
-    const hull = hullOf([...rows].flatMap(([y, [a, b]]) => [[a, y], [b, y]] as Point[]));
-    components.push({ x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1, area: tail, solidity: tail / Math.max(1, polygonArea(hull)), rectFill: rectangleFill(hull, tail), neck: hasNeck(queue, tail, w), edge: minX <= edge || minY <= edge || maxX >= w - edge || maxY >= h - edge, pixels: queue.slice(0, tail) });
+    if (tail >= minArea) components.push(componentOf(queue.slice(0, tail), w, h, edge));
   }
   // Another surface along a side of the photo (the table past the towel, a plate rim) runs along that side.
   // It is background, not a pill; but if such surfaces cover much of the photo, the background is too busy.
@@ -271,13 +284,16 @@ export async function segmentBottle(input: Buffer, options: { diagnostics?: (val
   if (objects.some((c) => c.area > n * 0.18)) throw new SegmentationError("touching_clutter", "Something large is in the photo with the pills.");
   const thin = (c: Component) => Math.max(c.width / c.height, c.height / c.width) > 4.3 || c.area / (c.width * c.height) < 0.36;
   // Every detected edge foreground remains unchecked, even if it resembles a surface or a thin sliver.
-  const cutoffs = components.filter((c) => c.edge);
+  // What stood out too little for the cutoff above, but is as big and as solid as a pill, is circled the same way.
+  const left = leftOver({ width: w, height: h, distances: low, taken: components.filter((c) => c.edge || objects.includes(c)), typical }).map((pixels) => componentOf(pixels, w, h, edge));
+  const cutoffs = [...components, ...left].filter((c) => c.edge);
   const inside = objects.filter((c) => !c.edge);
   // Only part of a faint pill stood out, so its crop gets a wider margin to hold the whole pill.
   const faint = inside.filter((c) => !thin(c) && isOneFaintPill(c, components, typical));
   const touching = inside.filter((c) => !faint.includes(c) && (c.neck || (c.area > typical * 2.2 && !isOneBigPill(c)) || c.solidity < 0.91 || thin(c) || isFlatBlock(c, typical)));
   const pills = inside.filter((c) => !touching.includes(c));
-  options.diagnostics?.({ threshold, typical, pills, touching, cutoffs, surfaces: surfaces.length, ignoredAtEdge: objects.filter((c) => c.edge && !cutoffs.includes(c)).length });
+  touching.push(...left.filter((c) => !c.edge));
+  options.diagnostics?.({ threshold, typical, pills, touching, cutoffs, left, surfaces: surfaces.length, ignoredAtEdge: objects.filter((c) => c.edge && !cutoffs.includes(c)).length });
   if (!pills.length && !touching.length && !cutoffs.length) throw new SegmentationError("none", "We couldn't find any separate pills.");
   if (pills.length > MAX_BOTTLE_PILLS) throw new SegmentationError("too_many", `We found ${pills.length} objects, more than the 20-pill limit.`);
   // Stable row-major numbering. No shape/color assumptions influence which blobs are kept.
