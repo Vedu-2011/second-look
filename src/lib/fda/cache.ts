@@ -28,9 +28,10 @@ export function clearMemoryCache() {
 
 /**
  * Returns the cached value for `url`, or runs `load` and caches what it returns.
+ * `keep`: false for an answer that may only be half of one, so the next check asks again.
  * Cache the SLIM result (not the raw API response) so big drug lists stay well under Upstash's 1 MB value limit.
  */
-export async function cached<T>(url: string, load: () => Promise<T>, { useRedis = true } = {}): Promise<T> {
+export async function cached<T>(url: string, load: () => Promise<T>, { useRedis = true, keep = () => true }: { useRedis?: boolean; keep?: (value: T) => boolean } = {}): Promise<T> {
   const k = fdaCacheKey(url);
   const hit = memory.get(k);
   if (hit && hit.expires > Date.now()) {
@@ -40,13 +41,13 @@ export async function cached<T>(url: string, load: () => Promise<T>, { useRedis 
   // Coalesce the Redis miss AND the network work, including simultaneous NDC/rxcui lookups across pills.
   const running = pending.get(k);
   if (running) return running as Promise<T>;
-  const task = loadCached(k, load, useRedis);
+  const task = loadCached(k, load, useRedis, keep);
   pending.set(k, task);
   try { return await task; }
   finally { if (pending.get(k) === task) pending.delete(k); }
 }
 
-async function loadCached<T>(k: string, load: () => Promise<T>, useRedis: boolean): Promise<T> {
+async function loadCached<T>(k: string, load: () => Promise<T>, useRedis: boolean, keep: (value: T) => boolean): Promise<T> {
   const redis = useRedis ? getRedis() : null;
   if (redis) {
     try {
@@ -63,6 +64,7 @@ async function loadCached<T>(k: string, load: () => Promise<T>, useRedis: boolea
 
   cacheStats.misses++;
   const value = await load();
+  if (!keep(value)) return value;
   remember(k, value);
   if (redis) {
     try {

@@ -30,6 +30,10 @@ describe("the label's name and its NDC", () => {
     expect(await labelDoubt({ ndc: "70010-065-01", ...label, confidence: sure }, metformin, metforminGroup)).toBeNull();
     expect(resolves).not.toHaveBeenCalled();
   });
+  // A break-in round found that a half answer from the FDA lookup (status 200, no name in it) switched this check off.
+  it.each([["the same medicine", { drugName: "Metformin", strength: "1000 mg" }], ["another medicine", { drugName: "Lisinopril", strength: "10 mg" }], ["no name", { strength: "1000 mg" }]])("a number whose record came back without a name says nothing: %s", async (_name, label) => {
+    for (const group of [metforminGroup, null]) expect(await labelDoubt({ ndc: "70010-065-01", ...label, confidence: sure }, { ...metformin, title: undefined }, group)).toMatch(/couldn't look up/);
+  });
   it("agree when the bottle says a store name and the FDA record says the medicine", async () => {
     expect(await labelDoubt({ ndc: "0573-0169", drugName: "Ibuprofen", strength: "200 mg" }, advil, ibuprofenGroup)).toBeNull();
     expect(await labelDoubt({ ndc: "0573-0169", drugName: "Advil", strength: "200 mg" }, advil, ibuprofenGroup)).toBeNull();

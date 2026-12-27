@@ -17,8 +17,8 @@ export async function conceptProperties(rxcui: string): Promise<DrugConcept | nu
   return cached(url, async () => {
     const json = (await fetchJson(url)) as { properties?: { rxcui: string; name: string; tty: string } };
     const p = json?.properties;
-    return p ? { rxcui: p.rxcui, name: p.name, tty: p.tty } : null;
-  });
+    return p?.name ? { rxcui: p.rxcui, name: p.name, tty: p.tty } : null;
+  }, { keep: Boolean });
 }
 
 export async function relatedConcepts(rxcui: string, tty: string): Promise<DrugConcept[]> {

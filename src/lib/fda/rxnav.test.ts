@@ -48,6 +48,14 @@ describe("lookupNdc", () => {
     expect(r.product?.title).toBe("Ibuprofen 200 mg");
   });
 
+  it("a name record that came back empty is asked for again, not remembered", async () => {
+    let empty = true;
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => new Response(JSON.stringify(!String(input).includes("/properties.json") ? product("0573-0160") : empty ? {} : { properties: { rxcui: "310965", name: "ibuprofen 200 MG Oral Tablet", tty: "SCD" } }))));
+    expect((await lookupNdc("0573-0160")).product?.title).toBeUndefined();
+    empty = false;
+    expect((await lookupNdc("0573-0160")).product?.title).toBe("Ibuprofen 200 mg");
+  });
+
   it("won't guess when two readings are both real products", async () => {
     serve({ "005730160": "0573-0160", "057300160": "05730-160" });
     expect(await lookupNdc("0573016017")).toEqual({ product: null, ambiguous: true });

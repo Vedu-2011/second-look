@@ -249,7 +249,7 @@ describe("one bottle, several photos that each start from the same earlier one",
   });
   // A break-in round found that a new first photo under the label that was already there started with nothing remembered, so
   // "Start over with a new photo" and "Retake label photo" both turned a red into a green. The page now says which check it
-  // comes after; only "Check a different bottle" starts clean.
+  // comes after, whatever its label says; only "Check a different bottle" starts clean.
   describe("a new first photo of a bottle that already had an answer", () => {
     const from = (a: { shareId: string; continuationToken: string }) => ({ sameBottleAs: a.shareId, continuationToken: a.continuationToken });
     async function anew(fields: Record<string, string>, photo = more) {
@@ -264,6 +264,11 @@ describe("one bottle, several photos that each start from the same earlier one",
     });
     it("a red on a later photo counts too, whichever answer the page still knows", async () => {
       const a = await start(); await next("previousId", a, WRONG); expect(verdictOf(await anew(from(a)))).toBe(WRONG);
+    });
+    it("a red is still there after an answer about something else in between", async () => {
+      const a = await start(WRONG); vi.mocked(readLabel).mockResolvedValueOnce({ ...source.label, drugName: "Amoxicillin", strength: "500 mg", ndc: null });
+      const b = await anew(from(a), bottle); expect(b.result.label.drugName).toBe("Amoxicillin");
+      expect(verdictOf(await anew(from(b)))).toBe(WRONG);
     });
     it("a stopped photo that read another print holds it", async () => {
       const a = await start(); expect(await stopped(() => checkRequest({ previousId: a.shareId, continuationToken: a.continuationToken }, more))).toMatchObject({ doubt: true });

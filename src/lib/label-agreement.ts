@@ -12,6 +12,7 @@ import { AMOUNT, amountsIn, FILLER, plain, withoutSalts, wordsOf } from "./label
 import type { LabelReading } from "./verdict-engine";
 
 const DISAGREE = "The medicine name on your label and its NDC number don't agree, so we can't be sure which pill should be in the bottle. Take a clearer photo of the label, or ask your pharmacist.";
+const UNNAMED = "We couldn't look up the medicine for the NDC number on your label, so we can't be sure which pill should be in the bottle. Try again in a few minutes, or ask your pharmacist.";
 const UNREAD = "We couldn't read the NDC number on your label clearly enough to go by it. Take a clearer photo of the label, or ask your pharmacist.";
 const NO_STRENGTH = "We couldn't read the strength on your label clearly enough to go by it. Take a clearer photo of the label, or ask your pharmacist.";
 const NO_FORM = "We couldn't tell from your label what the medicine comes as. Take a clearer photo of the label, or ask your pharmacist.";
@@ -150,9 +151,8 @@ const strengthUnread = (label: LabelReading): boolean => Boolean(label.confidenc
 
 /** Does the NDC's product have the name, strength, kind and form that the label says? */
 async function sameMedicine(label: LabelReading, product: Product, group: DrugGroup | null): Promise<boolean> {
-  if (!product.title) return true;
-  const read = readFrom(label), medicine = medicineOf(product.title), record = group?.generic.name ?? "";
-  if (!sameAmounts(read, medicine) || !sameKind(read, `${product.title} ${record}`) || !sameForm(read, record)) return false;
+  const title = product.title ?? "", read = readFrom(label), medicine = medicineOf(title), record = group?.generic.name ?? "";
+  if (!sameAmounts(read, medicine) || !sameKind(read, `${title} ${record}`) || !sameForm(read, record)) return false;
   return sameName(label, read, medicine, brandsOf(product, group));
 }
 
@@ -161,6 +161,8 @@ export async function labelDoubt(label: LabelReading, product: Product | null, g
   if (label.unclear) return UNCLEAR;
   if (unknownForm(label)) return NO_FORM;
   if (!product) return doubtWithoutNdc(label, group);
+  // No name came back for the number: then nothing checks the number against the label's words.
+  if (!product.title?.trim()) return (label.confidence?.ndc ?? 1) < CONFIDENT ? UNREAD : UNNAMED;
   if (!(await sameMedicine(label, product, group))) return DISAGREE;
   return (label.confidence?.ndc ?? 1) < CONFIDENT ? UNREAD : strengthUnread(label) ? NO_STRENGTH : null;
 }

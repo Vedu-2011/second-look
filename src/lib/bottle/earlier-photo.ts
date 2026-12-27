@@ -52,7 +52,7 @@ export function stillRunning(notes: readonly BottleNote[], mine: { id: string; p
 }
 /** Not fine while another photo is unfinished. Nothing is remembered from this: once that one ends, its own note says what it saw. */
 export const waitsForOther = (decision: BottleDecision): BottleDecision => (!GREEN.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "Another photo of this bottle isn't finished.",
-  instruction: "We can't call these pills fine before we know what that one shows. Wait for it, then snap again. If it doesn't finish, start a new check.", asks: [], next: "pour_again" });
+  instruction: "We can't call these pills fine before we know what that one shows. Wait for it, then snap again. If it doesn't finish, show the pills to your pharmacist.", asks: [], next: "pour_again" });
 /**
  * What the bottle's OTHER photos left open, for a new photo of `pile`. A photo that a later one already takes in, or
  * that is in `seen` (this photo carries it), says nothing more. For photos of other pills, how many pills were read there
@@ -88,5 +88,5 @@ export function withEarlierPhoto(decision: BottleDecision, earlier: EarlierPhoto
   if (!earlier.question && !earlier.held) return { earlier, decision: { ...decision, verdict: "UNSURE", title: "Your earlier photo had more pills.",
     instruction: `We couldn't read every pill there, and this photo shows fewer. Put all ${earlier.pills} back in view, spread them out, and snap again.`, asks: [], next: "pour_again" } };
   return { earlier, decision: { ...decision, verdict: "UNSURE", title: "Something in your earlier photo is still open.",
-    instruction: "A pill there had a print or a look that isn't your label's medicine, and this photo doesn't settle it. Show the pills to your pharmacist, or start a new check.", asks: [], next: undefined } };
+    instruction: "A pill there had a print or a look that isn't your label's medicine, and this photo doesn't settle it. Show the pills to your pharmacist. New photos of this bottle can't settle it.", asks: [], next: undefined } };
 }

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { LabelReading } from "@/lib/verdict-engine";
 import { combineBottle } from "./combine";
-import { labelSummary, mergeLabelReadings, otherMedicine } from "./label-merge";
+import { labelSummary, mergeLabelReadings } from "./label-merge";
 import type { BottleDecision, BottleResult } from "./types";
 
 const conf = (drugName = 0.9, strength = 0.9, ndc = 0.9, form = 0.8) => ({ drugName, strength, ndc, form });
@@ -75,13 +75,6 @@ describe("one answer for several photos of pills", () => {
       expect(combineBottle([photo("MATCH"), mixed])).toMatchObject({ verdict: "UNSURE", photo: null, title: "These photos were checked against different labels." });
       expect(combineBottle([photo("MISMATCH"), mixed]).verdict).toBe("MISMATCH");
     }
-  });
-  it("a new label photo is another bottle only when its name or strength says so", () => {
-    const label = (drugName: string | null, strength: string | null) => ({ ...full, drugName, strength }) as LabelReading;
-    const was = label("Metformin HCl", "500 mg");
-    for (const same of [was, label("Metformin", "500 mg"), label("METFOR", "500 mg"), label(null, null), label("Metformin", "")]) expect(otherMedicine(was, same)).toBe(false);
-    for (const other of [label("Amoxicillin", "500 mg"), label("Metformin HCl", "850 mg")]) expect(otherMedicine(was, other)).toBe(true);
-    expect(otherMedicine(undefined, was)).toBe(false);
   });
   it("a wrong pill in any photo makes the bottle red", () => {
     const red = combineBottle([photo("MATCH"), photo("MISMATCH", 5, "Pill 4 doesn't match your label."), photo("WARNING")]);

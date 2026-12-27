@@ -191,7 +191,7 @@ export function missingForBottle({ proofs, clumps, stray, unresolved, labelDoubt
 const GREEN: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
 const COUNT = { title: "We couldn't count your pills for sure.", instruction: "Two looks at your photo didn't find the same number of pills. Spread them out and snap again." };
 const UNPROVEN = { title: "We couldn't check everything in this photo.", instruction: "One of our checks didn't come back complete, so we can't call these pills fine. Spread them out and snap again." };
-const AGAINST = { title: "We can't be sure of these pills.", instruction: "One look at this photo saw something that isn't your label's medicine. Show the pills to your pharmacist, or start a new check." };
+const AGAINST = { title: "We can't be sure of these pills.", instruction: "One look at this photo saw something that isn't your label's medicine. Show the pills to your pharmacist. New photos of this bottle can't settle it." };
 /** A green answer stands only when nothing is missing. */
 export function onlyOnProof(decision: BottleDecision, missing: readonly BottleMissing[]): BottleDecision {
   if (!GREEN.has(decision.verdict) || !missing.length) return decision;
