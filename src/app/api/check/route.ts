@@ -125,11 +125,12 @@ export async function POST(request: Request) {
       };
       const work = async () => {
         let attempt: FlipTry | null = null;
+        // Every try at one check leaves its note under the check's own id: the first side, the first side again, and the other side.
+        const checkId = previous?.check ?? ("checkId" in parsed.data ? parsed.data.checkId : undefined) ?? crypto.randomUUID();
         try {
-          if (previous && "continuationId" in parsed.data)
-            attempt = await startTry(parsed.data.continuationId, Boolean(otherImage));
+          attempt = await startTry(checkId, !previous ? "first" : otherImage ? "other" : null);
           const checked = previous
-            ? await finishPhotoCheck(previous, otherImage, send, {}, attempt?.settle)
+            ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt.settle)
             : await runPhotoCheck(
                 labelImage!,
                 pillImage!,
@@ -137,12 +138,14 @@ export async function POST(request: Request) {
                 "labelImage" in parsed.data
                   ? parsed.data.allowFlip !== false
                   : true,
+                {},
+                attempt,
               );
           if (!checked.ok) {
             if ("flip" in checked && checked.flip)
               send({
                 type: "flip",
-                continuationId: await saveFlip(checked.flip),
+                continuationId: await saveFlip(checked.flip, checkId),
                 reason: checked.reason,
               });
             return;
@@ -155,6 +158,7 @@ export async function POST(request: Request) {
             result: { ...result, shareId: id },
             explanation,
             timings,
+            ...(attempt.waits() ? { waits: true as const } : {}),
           });
         } catch (error) {
           await attempt?.lost();

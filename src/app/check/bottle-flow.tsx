@@ -188,7 +188,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     }
     let thrown: unknown;
     try {
-      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); form.set("checkId", checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
+      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); if (red.waiting) form.set("onePill", red.waiting); form.set("checkId", checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
       if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
       else if (useLabelRead && labelRead) { form.set("labelId", labelRead.labelId); form.set("labelToken", labelRead.labelToken); form.set("labelChoices", JSON.stringify(choices)); }
@@ -230,7 +230,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     <div ref={heading} tabIndex={-1} className="outline-none"><p className="mb-2 text-lg font-semibold text-ink-soft">Check my pills{moreOf && phase === "bottle" ? ` · Photo ${morePhoto} of pills` : ["label", "bottle"].includes(phase) ? ` · Step ${phase === "label" ? 1 : 2} of 2` : ""}</p><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1></div>
     {notices}
     {(phase === "label" || phase === "bottle" || phase === "again") && <>
-      {phase === "label" && (checked || red.counts) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
+      {phase === "label" && (checked || red.counts || red.waiting) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
         <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts, even with a new label photo.</p>
         <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={otherBottle}>Check a different bottle</Button>
       </section>}

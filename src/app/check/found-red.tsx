@@ -31,6 +31,12 @@ export type FoundRed = {
   id?: string;
   /** Something red is known about the bottle that is being checked now. */
   counts: boolean;
+  /** A single pill of this bottle was checked and its answer hasn't reached this page. The server may still know what it saw. */
+  waiting: string | undefined;
+  /** The id a one-pill check is sent under: the one still without an answer, or a new one. */
+  startOne: () => { check: string; turn: number };
+  /** The answer to that check is here. An older try at it says nothing about the newest. */
+  endOne: (check: string, turn: number) => void;
   /** Which bottle this page is on. A check remembers it when it starts. */
   bottle: () => number;
   keep: (answer: RedAnswer, id: string | undefined, bottle: number) => void;
@@ -41,6 +47,8 @@ export type FoundRed = {
 export function useFoundRed(): FoundRed {
   const [answer, setAnswer] = useState<RedAnswer>();
   const [before, setBefore] = useState<{ id?: string }>();
+  const [waiting, setWaiting] = useState<string>();
+  const one = useRef<{ check?: string; turn: number }>({ turn: 0 });
   const link = useRef<string | null>(null), current = useRef(0);
   const id = RED_IN_ADDRESS.exec(useSyncExternalStore(onHashChange, () => window.location.hash, () => ""))?.[1];
   // A link on this page ("Check one pill") changes the address without telling anyone, so look again now and then.
@@ -52,8 +60,17 @@ export function useFoundRed(): FoundRed {
     // A reload keeps the red of the bottle being checked now, if there is one.
     if (nextId && !(late && link.current)) { link.current = nextId; keepRedInAddress(nextId); }
   }, []);
-  const clear = useCallback(() => { current.current++; setAnswer(undefined); setBefore(undefined); link.current = null; keepRedInAddress(null); }, []);
-  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), bottle, keep, clear }), [answer, before, id, bottle, keep, clear]);
+  const startOne = useCallback(() => {
+    const check = one.current.check ?? crypto.randomUUID(), turn = one.current.turn + 1;
+    one.current = { check, turn }; setWaiting(check);
+    return { check, turn };
+  }, []);
+  const endOne = useCallback((check: string, turn: number) => {
+    if (one.current.check !== check || one.current.turn !== turn) return;
+    one.current = { turn }; setWaiting(undefined);
+  }, []);
+  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); link.current = null; keepRedInAddress(null); }, []);
+  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, startOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, startOne, endOne, bottle, keep, clear]);
 }
 
 /** `besideRed`: the red answer itself is on screen, so it isn't told twice. */

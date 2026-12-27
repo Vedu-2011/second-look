@@ -2,7 +2,7 @@
  * What /privacy says. Written from the code: change it (and the date) whenever Second Look starts collecting, sending
  * or keeping something new. privacy-words.test.ts checks the claims a test can check.
  */
-export const PRIVACY_UPDATED = "December 25, 2026";
+export const PRIVACY_UPDATED = "December 27, 2026";
 /** Public, and already where the project lives. */
 export const PRIVACY_CONTACT = "https://github.com/Vedu-2011/second-look/issues";
 
@@ -19,6 +19,7 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
   ] },
   { id: "results", title: "What is kept from a photo check", points: [
     "The result is saved for 7 days, then deleted by itself. It holds the medicine name, strength, form and code read from the label, what the pills looked like, where they were in the photo, the answer and the time. It also holds how much AI text the check used and what that cost. It does not hold your photos.",
+    "Notes of what each photo showed are kept for 7 days too, under random codes. They are there so a red answer that got lost on its way, or came from an earlier photo, still counts when you check again.",
     "The AI also reads the pharmacy name and directions. Those are thrown away right after.",
     "The result has its own link with a long random code. Anyone who has the link can open it, so share it only with people you trust.",
     "To finish a check, a few things are kept for a shorter time: the label reading for 1 hour after your last label photo, a check waiting for the pill's other side for 10 minutes, and the AI's readings for 15 minutes so a retry doesn't start over. A scrambled code made from your photos is kept for 15 minutes too, so a retry isn't counted twice. It can't be turned back into a photo.",

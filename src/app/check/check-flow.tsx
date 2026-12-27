@@ -46,6 +46,8 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
   async function checkPhotos(skipFlip = false) {
     if (!photos.label || !photos.pill) return;
     const run = ++runs.current, bottle = red.bottle();
+    // Until an answer has arrived, every try belongs to the same check, whatever photo it brings: the lost answer may have been a red.
+    const { check, turn } = red.startOne();
     act({ type: "start", run, photos: skipFlip ? { ...photos, otherSide: undefined } : photos });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 65000);
@@ -54,6 +56,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       if (["result", "early_exit", "error", "flip"].includes(event.type))
         terminal = true;
       if (event.type === "result") {
+        if (!event.waits) red.endOne(check, turn);
         const { verdict, shareId } = event.result as CheckResult & { shareId?: string };
         if (verdict === "MISMATCH")
           red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, shareId, bottle);
@@ -76,6 +79,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
             : {
                 labelImage: { dataUrl: photos.label.dataUrl },
                 pillImage: { dataUrl: photos.pill.dataUrl },
+                checkId: check,
               },
         ),
       });
@@ -130,7 +134,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           <p className="mt-3 text-lg text-ink-soft">{c.tip}</p>
         </div>
         <FoundRedNotice red={red} />
-        {which === "label" && red.counts && (
+        {which === "label" && (red.counts || red.waiting) && (
           <section
             aria-label="Same bottle or another one"
             className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6"

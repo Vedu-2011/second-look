@@ -11,6 +11,7 @@ import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
 import { leftOpen, openElsewhere, stillRunning, type BottleNote } from "@/lib/bottle/earlier-photo";
 import { STOPPED } from "@/lib/bottle/stopped";
+import { onePillLeft } from "@/lib/flip-tries";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -43,13 +44,17 @@ export async function POST(request: Request) {
   // Counted before the photos are even received, so a refused visitor costs us nothing more.
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, tried: string[] = [];
+  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", tried: string[] = [];
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "", sameBottleAs = "";
   try {
     const form = await boundedBottleForm(request);
     checkAnyway = form.get("checkAnyway") === "1";
     // The browser saw an earlier try stop after something wrong was read. It can only take a green answer away.
     unfinished = form.get("unfinished") === "1";
+    // The page already has a red about this bottle, from the pour or from one pill. A made-up one can only make this answer red.
+    foundRed = form.get("foundRed") === "1";
+    // A single pill of this bottle was checked and the page never got the answer.
+    const single = form.get("onePill"); onePill = typeof single === "string" && /^[0-9a-f-]{36}$/i.test(single) ? single : "";
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";
@@ -188,7 +193,8 @@ export async function POST(request: Request) {
             const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
             const asked = await Promise.all(tried.map((one) => bottleNotes(triedKey(one)))), heard = asked.every((one) => one.complete);
             const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id), all = withLooks(looks, ...tries.map((note) => note.looks ?? []));
-            const stopped = [...(unfinished || labelMoved || !heard ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : []))], waiting = stillRunning(tries, { id, photos: photoHash });
+            const single = onePill ? await onePillLeft(onePill) : null, redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
+            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : []))], waiting = stillRunning(tries, { id, photos: photoHash }) || Boolean(single?.running);
             await noteTry({ open, looks: all });
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
             if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open, looks: all }); return { open: stopped, running: waiting, looks: all }; }

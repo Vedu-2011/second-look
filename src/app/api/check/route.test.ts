@@ -149,7 +149,7 @@ describe("POST /api/check", () => {
   it("completes a server-owned continuation when skipped", async () => {
     const { getFlip } = await import("@/lib/flip-store");
     const { SAMPLE_RESULTS } = await import("@/lib/sample-results");
-    vi.mocked(getFlip).mockResolvedValueOnce(SAMPLE_RESULTS[0].result);
+    vi.mocked(getFlip).mockResolvedValueOnce({ result: SAMPLE_RESULTS[0].result, check: "22222222-2222-4222-8222-222222222222" });
     const { POST } = await import("./route");
     const response = await POST(
       new Request("http://localhost/api/check", {

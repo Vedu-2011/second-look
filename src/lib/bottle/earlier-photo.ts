@@ -79,7 +79,7 @@ export function withOtherPhotos(now: { decision: BottleDecision; earlier: Earlie
 export function withEarlierPhoto(decision: BottleDecision, earlier: EarlierPhoto | null, pills: number): { decision: BottleDecision; earlier: EarlierPhoto | null } {
   if (!earlier) return { decision, earlier };
   if (earlier.red) {
-    return { earlier, decision: decision.verdict === "MISMATCH" ? decision : { ...decision, verdict: "MISMATCH", title: "A pill in your earlier photo doesn't match your label.",
+    return { earlier, decision: decision.verdict === "MISMATCH" ? decision : { ...decision, verdict: "MISMATCH", title: "A pill in an earlier photo doesn't match your label.",
       instruction: "This photo can't undo that. Don't take any pills from this bottle; call your pharmacy.", asks: [], next: undefined } };
   }
   const settles = earlier.question ? decision.verdict === "MATCH" : GREEN.has(decision.verdict);

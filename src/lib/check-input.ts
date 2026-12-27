@@ -10,6 +10,8 @@ export const checkRequestSchema = z.union([
     labelImage: imagePayloadSchema,
     pillImage: imagePayloadSchema,
     allowFlip: z.boolean().optional(),
+    /** Made by the page, and sent again until an answer has arrived, so a lost red isn't lost. */
+    checkId: z.string().uuid().optional(),
   }),
   z
     .object({
@@ -46,6 +48,8 @@ export type CheckEvent =
       result: unknown;
       explanation: unknown;
       timings: Record<string, number>;
+      /** Something else of this check hasn't ended: the next try belongs to it too. */
+      waits?: true;
     }
   | { type: "error"; message: string };
 

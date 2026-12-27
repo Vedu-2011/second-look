@@ -279,6 +279,16 @@ describe("one bottle, several photos that each start from the same earlier one",
       expect(verdictOf(await anew({ sameBottleAs: crypto.randomUUID(), continuationToken: "a".repeat(64) }))).toBe("UNSURE");
       expect(verdictOf(await anew({ ...from(a), continuationToken: "a".repeat(64) }))).toBe("UNSURE");
     });
+    // A red about a single pill of this bottle, whether the page has it (foundRed) or never got it (onePill).
+    it("a red about one pill of the bottle holds the pour, also when its answer got lost", async () => {
+      expect(verdictOf(await anew({}))).toBe(FINE);
+      const b = await anew({ foundRed: "1" }); expect(verdictOf(b)).toBe(WRONG);
+      expect(verdictOf(await next("previousId", b, FINE))).toBe(WRONG);
+      const { startTry } = await import("@/lib/flip-tries"), one = crypto.randomUUID(), attempt = await startTry(one, "first");
+      expect(verdictOf(await anew({ onePill: one }))).toBe("UNSURE");
+      await attempt.settle({ ...sample, verdict: WRONG }); expect(verdictOf(await anew({ onePill: one }))).toBe(WRONG);
+      const fine = crypto.randomUUID(); await (await startTry(fine, "first")).asks(); expect(verdictOf(await anew({ onePill: fine }))).toBe(FINE);
+    });
     it("the label photo can come along with the pills", async () => {
       const a = await start(WRONG); answer(FINE); clearReadCacheForTests();
       const form = new FormData(); form.set("labelImage", blob(labelPhoto), "label.png"); form.set("bottleImage", blob(more), "bottle.png");

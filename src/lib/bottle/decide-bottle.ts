@@ -146,7 +146,7 @@ export function decideBottle(pills: readonly BottlePill[], allClumps: readonly B
     return { ...base, verdict: "LOOKS_RIGHT", title: `These pills look like your ${label.toLowerCase()}.`, instruction: `We read the print on ${matched} of ${pills.length}. The other ${inferred.length} look the same as those. Ask your pharmacist if anything looks off.`, asks: [], next: undefined };
   }
   const matchedText = `${matched} ${pillsWord(matched)} ${matched === 1 ? "matches" : "match"}.`;
-  if (tooMany) return { ...base, verdict: "UNSURE", title: `${matchedText} ${needed.length} couldn't be read.`, instruction: ending, asks, next };
+  if (tooMany) return { ...base, verdict: "UNSURE", title: matched ? `${matchedText} ${needed.length} couldn't be read.` : `We couldn't be sure of ${needed.length} pills in this photo.`, instruction: ending, asks, next };
   if (faceDown.length && faceDown.length === needed.length && !clumps.length)
     return { ...base, verdict: "FACE_DOWN", title: `${matchedText} ${faceDown.length} ${faceDown.length === 1 ? "has its" : "have their"} writing face-down.`, instruction: ending, asks, next };
   const parts = [faceDown.length ? `${faceDown.length} ${faceDown.length === 1 ? "has its" : "have their"} writing face-down` : "", otherUnread.length ? `${otherUnread.length === 1 ? `pill ${otherUnread[0].number}` : `pills ${list(otherUnread.map((p) => p.number))}`} couldn't be read` : ""].filter(Boolean).join("; ");

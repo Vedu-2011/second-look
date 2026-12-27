@@ -116,4 +116,37 @@ describe("optional second-side flow", () => {
       exit: { code: "multiple_pills" },
     });
   });
+  describe("more than one pill in the photo", () => {
+    const two = (imprintSides: string[], more = {}) => mocks.pill.mockResolvedValue({ ...sample.pill, pillVisible: true, multiplePills: true, imprintSides, imprintConfidence: 0.95, ...more });
+    const own = sample.pill.imprintSides;
+    it("a print that isn't the label's is told, not asked away", async () => {
+      for (const sides of [["TEVA", "5728"], [...own, "TEVA", "5728"], ["TEVA 5728 TEVA 5728"]]) {
+        two(sides);
+        expect(await runPhotoCheck(image, image, () => {}, true), sides.join()).toMatchObject({ ok: true, result: { verdict: "MISMATCH" } });
+      }
+    });
+    it("two of the right pills are only asked for again", async () => {
+      for (const sides of [own, [...own, ...own], [[...own, ...own].join(" ")], []]) {
+        two(sides);
+        expect(await runPhotoCheck(image, image, () => {}, true), sides.join()).toMatchObject({ ok: false, exit: { code: "multiple_pills" } });
+      }
+    });
+    it("letters without a pill are asked for again, and leave a doubt on the check", async () => {
+      const asks = vi.fn(async () => null), attempt = { settle: async (r: typeof sample) => r, asks };
+      two(["TEVA", "5728"], { pillVisible: false, multiplePills: false });
+      expect(await runPhotoCheck(image, image, () => {}, true, {}, attempt)).toMatchObject({ ok: false, exit: { code: "no_pill" } });
+      expect(asks).toHaveBeenLastCalledWith(true);
+      two([], { pillVisible: false });
+      await runPhotoCheck(image, image, () => {}, true, {}, attempt); expect(asks).toHaveBeenLastCalledWith(false);
+    });
+  });
+  it("a red another try had is told instead of a question or a photo to take again", async () => {
+    const red = { ...sample, verdict: "MISMATCH" as const }, attempt = { settle: async () => red, asks: async () => red };
+    for (const pill of [{}, { imprintSides: [], imprintConfidence: 0 }, { pillVisible: false }, { multiplePills: true }]) {
+      mocks.pill.mockResolvedValue({ ...sample.pill, pillVisible: true, multiplePills: false, ...pill });
+      expect(await runPhotoCheck(image, image, () => {}, true, {}, attempt)).toMatchObject({ ok: true, result: { verdict: "MISMATCH" } });
+    }
+    mocks.label.mockResolvedValue({ ...sample.label, isPrescriptionLabel: false });
+    expect(await runPhotoCheck(image, image, () => {}, true, {}, attempt)).toMatchObject({ ok: true, result: { verdict: "MISMATCH" } });
+  });
 });

@@ -12,7 +12,7 @@ vi.mock("./redis", () => ({
     expire: async () => 1, hgetall: async (name: string) => redis.store[name],
   },
 }));
-const { startTry } = await import("./flip-tries");
+const { startTry, onePillLeft, FROM_BEFORE } = await import("./flip-tries");
 const { noteFlip } = await import("./flip-store");
 const { finishPhotoCheck } = await import("./photo-check");
 
@@ -20,7 +20,7 @@ const as = (verdict: CheckResult["verdict"]): CheckResult => ({ ...SAMPLE_RESULT
 let id = "";
 beforeEach(() => { id = crypto.randomUUID(); redis.on = false; redis.down = false; redis.store = {}; });
 afterEach(() => { vi.useRealTimers(); });
-const tryOnce = async (verdict: CheckResult["verdict"], withPhoto = true) => (await startTry(id, withPhoto).then((t) => t.settle(as(verdict))));
+const tryOnce = async (verdict: CheckResult["verdict"], withPhoto = true) => (await startTry(id, withPhoto ? "other" : null).then((t) => t.settle(as(verdict))));
 
 it("one try alone keeps its answer", async () => {
   for (const verdict of ["MATCH", "MISMATCH", "UNSURE"] as const) { id = crypto.randomUUID(); expect((await tryOnce(verdict)).verdict).toBe(verdict); }
@@ -39,25 +39,25 @@ it("a doubt stays a doubt", async () => {
   expect((await tryOnce("MISMATCH")).verdict).toBe("MISMATCH");
 });
 it("two at the same moment: neither is fine before the other has ended", async () => {
-  const [a, b] = await Promise.all([startTry(id, true), startTry(id, true)]);
+  const [a, b] = await Promise.all([startTry(id, "other"), startTry(id, "other")]);
   expect((await a.settle(as("MATCH"))).verdict).toBe("UNSURE");
   expect((await b.settle(as("MISMATCH"))).verdict).toBe("MISMATCH");
 });
 it("a photo that got lost: skipping it is no way out, a new photo is", async () => {
-  await (await startTry(id, true)).lost();
+  await (await startTry(id, "other")).lost();
   expect((await tryOnce("MATCH", false)).verdict).toBe("UNSURE");
   id = crypto.randomUUID();
-  await (await startTry(id, true)).lost();
+  await (await startTry(id, "other")).lost();
   expect((await tryOnce("MATCH")).verdict).toBe("MATCH");
 });
 it("a try that never ended counts as lost after a while", async () => {
   vi.useFakeTimers();
-  await startTry(id, true);
+  await startTry(id, "other");
   vi.advanceTimersByTime(80_000);
   expect((await tryOnce("MATCH", false)).verdict).toBe("UNSURE");
 });
 it("an answer that was already given is not lost when something later fails", async () => {
-  const first = await startTry(id, true); await first.settle(as("MATCH")); await first.lost();
+  const first = await startTry(id, "other"); await first.settle(as("MATCH")); await first.lost();
   expect((await tryOnce("MATCH", false)).verdict).toBe("MATCH");
 });
 it("another server's red counts, and nothing is fine when the database doesn't answer", async () => {
@@ -77,4 +77,33 @@ it("the answer is weighed before anything is said about it", async () => {
   const said: string[] = [];
   const checked = await finishPhotoCheck(as("MISMATCH"), null, () => {}, { explain: async (result) => { said.push(result.verdict); return { summary: "", pharmacyScript: "" }; } }, async (result) => ({ ...result, verdict: "UNSURE" }));
   expect(checked.result.verdict).toBe("UNSURE"); expect(said).toEqual(["UNSURE"]);
+});
+
+it("a red from another try says that it is from before", async () => {
+  await tryOnce("MISMATCH");
+  expect((await tryOnce("MATCH")).reasons[0]).toBe(FROM_BEFORE);
+});
+it("waiting for another try leaves nothing behind once that one has ended fine", async () => {
+  const [a, b] = await Promise.all([startTry(id, "first"), startTry(id, "first")]);
+  expect((await a.settle(as("MATCH"))).verdict).toBe("UNSURE"); expect(a.waits()).toBe(true);
+  expect((await b.settle(as("MATCH"))).verdict).toBe("MATCH"); expect(b.waits()).toBe(false);
+  expect((await tryOnce("MATCH")).verdict).toBe("MATCH");
+});
+it("a question for the person is no answer, but a red before it is told instead", async () => {
+  expect(await (await startTry(id, "first")).asks()).toBeNull();
+  expect((await tryOnce("MATCH", false)).verdict).toBe("MATCH");
+  await tryOnce("MISMATCH");
+  expect(await (await startTry(id, "first")).asks()).toMatchObject({ verdict: "MISMATCH" });
+});
+it("a first side that got lost is made up for by the next one, so the other side can still be skipped", async () => {
+  await (await startTry(id, "first")).lost(); await (await startTry(id, "first")).asks();
+  expect((await tryOnce("MATCH", false)).verdict).toBe("MATCH");
+});
+it("what a pour hears of a single pill without an answer", async () => {
+  expect(await onePillLeft(id)).toEqual({ red: false, running: false, complete: true });
+  const first = await startTry(id, "first"); expect(await onePillLeft(id)).toMatchObject({ red: false, running: true });
+  await first.settle(as("MISMATCH")); expect(await onePillLeft(id)).toMatchObject({ red: true, running: false });
+  redis.on = true; redis.down = true;
+  const store = redis.store; redis.store = new Proxy(store, { get: () => { throw new Error("down"); } });
+  expect(await onePillLeft(id)).toMatchObject({ complete: false }); redis.store = {};
 });

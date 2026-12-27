@@ -83,7 +83,7 @@ describe("a second photo of the same bottle", () => {
     for (const later of [second, third]) {
       expect(later.decision.verdict).toBe("MISMATCH");
       // The words blame the earlier photo only when no pill in this one is red by itself.
-      if (!later.pills.some((p) => p.result.verdict === "MISMATCH")) expect(later.decision).toMatchObject({ title: "A pill in your earlier photo doesn't match your label.", asks: [], flagged: [] });
+      if (!later.pills.some((p) => p.result.verdict === "MISMATCH")) expect(later.decision).toMatchObject({ title: "A pill in an earlier photo doesn't match your label.", asks: [], flagged: [] });
       expect(later.earlier?.red).toBe(true);
     }
   });
