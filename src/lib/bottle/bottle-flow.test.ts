@@ -139,6 +139,8 @@ describe("fresh review regressions", () => {
     first.decision = { ...first.decision, verdict: "UNSURE", next: "nudge" };
     const second = await runBottleFollowUp(first, await spread(), async () => {}, () => {}, deps());
     expect(second!.unresolvedRegions).toBe(1); expect(second!.decision.verdict).toBe("UNSURE");
+    // The way on is named by the button that is on the screen.
+    expect(second!.decision.instruction).toContain("“Start over with a new photo”");
     const third = await runBottleFollowUp(second!, await spread(), async () => {}, () => {}, deps());
     expect(third!.unresolvedRegions).toBe(1); expect(third!.decision.verdict).not.toBe("MATCH");
   });

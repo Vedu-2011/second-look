@@ -5,7 +5,7 @@ import { Button } from "@/components/button";
 import { ResultView } from "@/components/result-view";
 import { COLOR_CODES, SHAPE_CODES } from "@/lib/fda/codes";
 import type { CheckResult } from "@/lib/check-service";
-import { EMPTY_TYPED, typedRequest, type TypedFields } from "@/lib/typed-check";
+import { EMPTY_TYPED, typedAnswer, typedProblem, typedRequest, type TypedFields } from "@/lib/typed-check";
 import { SCENARIOS } from "@/lib/demo-scenarios";
 import { cn } from "@/lib/utils";
 
@@ -24,11 +24,9 @@ export function TypeForm() {
     event.preventDefault(); setLoading(true); setError(""); setResult(null);
     try {
       const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields)) });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.error ?? "We couldn't finish the check. Try again.");
-      setResult(body);
+      setResult(await typedAnswer(response));
       requestAnimationFrame(() => resultRef.current?.focus());
-    } catch (error) { setError(error instanceof Error ? error.message : "Check your connection and try again."); }
+    } catch (error) { setError(typedProblem(error)); }
     finally { setLoading(false); }
   }
   return <div className="space-y-10"><section aria-label="Real demo bottle prefills"><p className="text-base text-ink-soft">Try the real demo bottles with typed readings:</p><div className="mt-3 flex flex-wrap gap-2">{SCENARIOS.map(s=><Button key={s.id} variant="secondary" disabled={loading} onClick={()=>{setFields({...EMPTY_TYPED,ndc:s.label.ndc??"",form:s.label.form??"tablet",side1:s.pill.imprintSides[0]??"",side2:s.pill.imprintSides[1]??"",colors:s.pill.colors,shape:s.pill.shape});setResult(null);setError("");}}>{s.title}</Button>)}</div></section><form onSubmit={submit} className="space-y-8" aria-busy={loading}>

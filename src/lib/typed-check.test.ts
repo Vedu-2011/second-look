@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_TYPED, typedRequest } from "./typed-check";
+import { EMPTY_TYPED, typedAnswer, typedProblem, typedRequest } from "./typed-check";
 import { verifyInputSchema } from "./verify-schema";
 import { recordedLead } from "./recorded-lead";
 
@@ -20,5 +20,22 @@ describe("public typed check", () => {
     expect(recordedLead(pill)?.drugName.toLowerCase()).toContain("acetaminophen");
     expect(recordedLead({ ...pill, imprintSides: ["1484"] })).toBeNull();
     expect(recordedLead({ ...pill, imprintConfidence: 0.4 })).toBeNull();
+  });
+});
+
+describe("the answer to a typed check", () => {
+  const problem = (response: Response) => typedAnswer(response).then(() => "none", typedProblem);
+  it("an answer cut off on the way is told in our own words, never as a raw error", async () => {
+    expect(await problem(new Response('{"verdict":"MATCH","ti'))).toBe("We lost the connection before the check was done. Try again.");
+    expect(await problem(new Response("<html>Bad gateway</html>", { status: 502 }))).toBe("We lost the connection before the check was done. Try again.");
+    expect(typedProblem(new TypeError("Failed to fetch"))).toBe("We lost the connection before the check was done. Try again.");
+  });
+  it("what our own server says is shown as it is", async () => {
+    expect(await problem(Response.json({ error: "Type the medicine name." }, { status: 400 }))).toBe("Type the medicine name.");
+    expect(await problem(Response.json({}, { status: 500 }))).toBe("We couldn't finish the check. Try again.");
+    expect(await problem(Response.json({ error: { code: 7 } }, { status: 500 }))).toBe("We couldn't finish the check. Try again.");
+  });
+  it("a whole answer comes back unchanged", async () => {
+    expect(await typedAnswer(Response.json({ verdict: "UNSURE" }))).toEqual({ verdict: "UNSURE" });
   });
 });

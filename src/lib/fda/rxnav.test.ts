@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/redis", async (orig) => ({ ...(await orig<typeof import("@/lib/redis")>()), getRedis: () => null }));
 
-const { drugTerm, lookupNdc } = await import("./rxnav");
+const { approximateTerm, drugTerm, lookupNdc, productsByRxcui } = await import("./rxnav");
 const { clearMemoryCache } = await import("./cache");
 
 describe("drugTerm", () => {
@@ -54,6 +54,21 @@ describe("lookupNdc", () => {
     expect((await lookupNdc("0573-0160")).product?.title).toBeUndefined();
     empty = false;
     expect((await lookupNdc("0573-0160")).product?.title).toBe("Ibuprofen 200 mg");
+  });
+
+  it("an empty product list, NDC answer or name search is asked for again, not remembered", async () => {
+    let empty = true;
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/properties.json")) return new Response(JSON.stringify({ properties: { rxcui: "310965", name: "ibuprofen 200 MG Oral Tablet", tty: "SCD" } }));
+      if (empty) return new Response("{}");
+      return new Response(JSON.stringify(url.includes("/approximateTerm") ? { approximateGroup: { candidate: [{ rxcui: "310965" }] } } : product("0573-0160")));
+    }));
+    expect([await productsByRxcui("310965"), (await lookupNdc("0573-0160")).product, await approximateTerm("ibuprofen 200 mg")]).toEqual([[], null, null]);
+    empty = false;
+    expect(await productsByRxcui("310965")).toHaveLength(1);
+    expect((await lookupNdc("0573-0160")).product?.ndc9).toBe("0573-0160");
+    expect((await approximateTerm("ibuprofen 200 mg"))?.rxcui).toBe("310965");
   });
 
   it("won't guess when two readings are both real products", async () => {

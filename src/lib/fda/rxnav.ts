@@ -11,6 +11,8 @@ export const RXNAV = "https://rxnav.nlm.nih.gov/REST";
 export { describeConcept, parseNdcProperties };
 
 const DRUG_TTYS = new Set(["SCD", "SBD"]);
+/** An empty list may be a passing fault: use it now, but ask again next time instead of keeping it for a day. */
+const some = (list: readonly unknown[]) => list.length > 0;
 
 export async function conceptProperties(rxcui: string): Promise<DrugConcept | null> {
   const url = `${RXNAV}/rxcui/${encodeURIComponent(rxcui)}/properties.json`;
@@ -30,7 +32,7 @@ export async function relatedConcepts(rxcui: string, tty: string): Promise<DrugC
     return (json?.relatedGroup?.conceptGroup ?? [])
       .flatMap((g) => g.conceptProperties ?? [])
       .map((c) => ({ rxcui: c.rxcui, name: c.name, tty: c.tty }));
-  });
+  }, { keep: (list) => tty !== "SCD" || list.length > 0 }); // a medicine with no brand is normal, a brand with no medicine isn't
 }
 
 /**
@@ -44,7 +46,7 @@ export async function approximateTerm(term: string): Promise<DrugConcept | null>
   const ids = await cached(url, async () => {
     const json = (await fetchJson(url)) as { approximateGroup?: { candidate?: { rxcui: string }[] } };
     return [...new Set((json?.approximateGroup?.candidate ?? []).map((c) => c.rxcui))].slice(0, 4);
-  });
+  }, { keep: some });
   for (const id of ids) {
     const concept = await conceptProperties(id);
     if (concept && DRUG_TTYS.has(concept.tty)) return concept;
@@ -67,7 +69,7 @@ export function drugTerm({ drugName, strength, form }: { drugName?: string; stre
 export async function productsByRxcui(rxcui: string, concept?: DrugConcept | null): Promise<Product[]> {
   const url = `${RXNAV}/ndcproperties.json?id=${encodeURIComponent(rxcui)}&ndcstatus=ALL`;
   const c = concept ?? (await conceptProperties(rxcui));
-  return cached(url, async () => parseNdcProperties(await fetchJson(url), c ? { [rxcui]: c } : {}));
+  return cached(url, async () => parseNdcProperties(await fetchJson(url), c ? { [rxcui]: c } : {}), { keep: some });
 }
 
 export type NdcLookup = {
@@ -83,7 +85,7 @@ export async function lookupNdc(ndcInput: string): Promise<NdcLookup> {
     await Promise.all(
       ndcCandidates(ndcInput).map(async (cand) => {
         const url = `${RXNAV}/ndcproperties.json?id=${cand.productCode}&ndcstatus=ALL`;
-        const products = await cached(url, async () => parseNdcProperties(await fetchJson(url)));
+        const products = await cached(url, async () => parseNdcProperties(await fetchJson(url)), { keep: some });
         return products.find((p) => p.productCode === cand.productCode) ?? null;
       }),
     )
