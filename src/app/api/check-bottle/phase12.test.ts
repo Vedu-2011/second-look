@@ -350,16 +350,18 @@ describe("one bottle, several photos that each start from the same earlier one",
       expect(verdictOf(await next("previousId", a, FINE, bottle))).toBe("MATCH");
       expect(verdictOf(await next("previousId", a, FINE))).toBe("MATCH");
     });
-    it("a photo that never ended holds the others until it has been tried again", () => {
+    it("a photo that never ended holds the others for good, also when the same photos are sent again", () => {
       const note = (id: string, photos: string, running?: true) => ({ id, pile: "a", after: ["a"], open: null, photos, ...(running ? { running } : {}) });
       const mine = { id: "c", photos: "P" };
       expect(stillRunning([note("b", "Q", true), note("c", "P", true)], mine)).toBe(true);
-      expect(stillRunning([note("b", "P", true), note("c", "P")], mine)).toBe(false); // the same photos, sent again
-      expect(stillRunning([note("b", "Q", true), note("d", "Q"), note("c", "P")], mine)).toBe(false);
-      // The same photos on another server: heard out for as long as that try can be alive, also when they came to an end once.
+      expect(stillRunning([note("c", "P", true), note("d", "Q")], mine)).toBe(false); // only itself
+      // What the first try saw before it broke off isn't known. The same photos read again can come out better than they did then.
+      expect(stillRunning([note("b", "P", true), note("c", "P")], mine)).toBe(true);
+      expect(stillRunning([note("b", "Q", true), note("d", "Q"), note("c", "P")], mine)).toBe(true);
+      // The same photos on another server are waited for only as long as that try can be alive. After that they still hold.
       const now = { ...note("b", "P", true), at: Date.now() }, old = { ...now, at: Date.now() - 311_000 };
-      expect([sameStillRunning([now], mine), stillRunning([now], mine), stillRunning([now, note("d", "P")], { id: "e", photos: "R" })]).toEqual([true, true, true]);
-      expect([sameStillRunning([old], mine), stillRunning([old], mine), sameStillRunning([{ ...now, id: "c" }], mine)]).toEqual([false, false, false]);
+      expect([sameStillRunning([now], mine), stillRunning([now], mine)]).toEqual([true, true]);
+      expect([sameStillRunning([old], mine), stillRunning([old], mine), sameStillRunning([{ ...now, id: "c" }], mine)]).toEqual([false, true, false]);
       expect(waitsForOther({ verdict: "MISMATCH", title: "Red", instruction: "", matched: 0, unreadable: 0, flagged: [1] })).toMatchObject({ verdict: "MISMATCH", title: "Red" });
     });
   });

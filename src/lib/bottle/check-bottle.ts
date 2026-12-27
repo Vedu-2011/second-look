@@ -2,14 +2,14 @@ import { captureCoaching } from "./coaching";
 import { askForFlags, FLAG_READ_UNITS, flagLabel, printsHere, stillSoftened, withFlags, type FlagReader } from "./ai-flag";
 import { agreeReadings, borderline, expectedFragment, MAX_EXTRA_READS, nearMissSide, secondReadImage, spacedImprint } from "./double-read";
 import { mergePillViews } from "@/lib/pill-views";
-import { isPositive } from "@/lib/no-match";
+import { isPositive, withoutMatch } from "@/lib/no-match";
 import { normalizeToken } from "@/lib/match/imprint";
 import { AiUnavailableError, DEFAULT_VISION_MODEL, type ImageInput, type ReadOptions } from "@/lib/ai/client";
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import * as readers from "@/lib/ai/readers";
 import { readLabel, readPill, readPillGroup } from "@/lib/ai/readers";
 import { earlyExit } from "@/lib/check-input";
-import { resolveLabelData, type ResolvedLabelData } from "@/lib/check-service";
+import { resolveLabelData, type CheckResult, type ResolvedLabelData } from "@/lib/check-service";
 import { withLabelDoubt } from "@/lib/label-agreement";
 import { IMPRINT_MIN_CONFIDENCE, type LabelReading, type PillReading } from "@/lib/verdict-engine";
 import { annotatePills, appearanceWarning, decideBottle } from "./decide-bottle";
@@ -23,7 +23,7 @@ import { againstMatched, looksIn, matchedIn } from "./seen-looks";
 import { hearDoubts, type Hearing } from "./stopped";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
 import { leftOpen, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
-import { hearing, hears, missingForBottle, nowAgainst, onlyOnProof, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
+import { hearing, hears, missingForBottle, nowAgainst, onlyOnProof, printNamesIt, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { disagrees, hasPrint, listed, needsSecondLook, settleThree, settleTwo, sureTogether, withUncertainPrint } from "./two-readings";
@@ -222,6 +222,7 @@ function withOpenPrint(pill: BottlePill, looks: readonly (PillReading | null | u
 /** Every FDA print of the labelled medicine, all makers. */
 const printsOf = (resolved: ResolvedLabelData): string[] => [resolved.data?.labelProduct, ...(resolved.data?.sameDrugProducts ?? [])].flatMap((p) => (p?.imprintRaw ? [p.imprintRaw] : []));
 
+const HALVES = "This photo shows only part of the print, and we can't be sure this is the same pill as in your earlier photo. Check it by itself under “Check one pill”.";
 const FLAG_STANDS = "In an earlier photo the AI picked this pill out as another medicine. That still stands, so show it to your pharmacist.";
 /** Reads only the crops in `read`; every other pill keeps the reading it had in the first photo. */
 async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, read: number[], reused: Map<number, BottlePill>, resolved: ResolvedLabelData, send: Send, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Looker, followUp = false, prior = new Map<number, BottlePill>()) {
@@ -251,14 +252,21 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
     let result = kept && !reading ? { ...kept.result, verdict: "UNSURE" as const, matchedProduct: null, identifiedAs: null,
       reasons: ["Earlier photo only. Position cannot confirm the pill in this photo; a new green result requires reading it again."] }
       : await checkBottlePill(label, combined ?? unreadablePill(), resolved);
-    // What was no proof in the earlier photo is none now: then this photo has to prove the pill by itself.
-    if (reading && before?.result.pill.unclear && isPositive(result)) result = await checkBottlePill(label, reading, resolved);
+    // Two photos together can turn a pill red, never green: a pill in a pour may have changed places with another one that looks
+    // the same, and then the two halves of a print come from two pills. So this photo has to prove the pill by itself.
+    let halves = Boolean(kept?.halves);
+    if (reading && combined && combined !== reading && isPositive(result)) {
+      const names = (r: CheckResult, of: PillReading): boolean => isPositive(r) && printNamesIt(r.matchedProduct?.imprintRaw ?? "", of.imprintSides), joined = names(result, combined);
+      result = await checkBottlePill(label, reading, resolved);
+      halves = result.verdict !== "MISMATCH" && joined && !names(result, reading);
+      if (halves) result = withoutMatch(result, HALVES);
+    } else if (before?.halves && result.verdict === "UNSURE") halves = true;
     // One doubtful look among the close-ups is remembered with the pill, whichever of them its print came from.
     const doubts = heard.get(i)?.readings ?? [];
     if (doubts.some((r) => r.unclear)) result = { ...result, pill: { ...result.pill, unclear: true, ...(doubts.some((r) => r.odd) ? { odd: true as const } : {}) } };
     // A reverse view cannot erase an already confident mismatch (including an unreadable/conflicting reverse).
     if (before?.result.verdict === "MISMATCH" && result.verdict !== "MISMATCH") result = { ...result, verdict: "MISMATCH", identifiedAs: null, reasons: [before.aiFlag ? FLAG_STANDS : "The first view already showed an imprint that does not match your label. That mismatch still stands.", ...result.reasons] };
-    const pill: BottlePill = { number: i + 1, box, result, ...(heard.has(i) ? { heard: heard.get(i)! } : {}), ...(before?.aiFlag && result.verdict === "MISMATCH" && !result.identifiedAs ? { aiFlag: true as const } : {}), features: segmented.features[i], ...(segmented.outlines?.[i] ? { outline: segmented.outlines[i] } : {}), ...(reading && followUp ? { reread: true } : {}), ...(kept && !reading ? { carried: true, previousVerdict: kept.previousVerdict ?? kept.result.verdict } : {}) };
+    const pill: BottlePill = { number: i + 1, box, result, ...(halves ? { halves: true as const } : {}), ...(heard.has(i) ? { heard: heard.get(i)! } : {}), ...(before?.aiFlag && result.verdict === "MISMATCH" && !result.identifiedAs ? { aiFlag: true as const } : {}), features: segmented.features[i], ...(segmented.outlines?.[i] ? { outline: segmented.outlines[i] } : {}), ...(reading && followUp ? { reread: true } : {}), ...(kept && !reading ? { carried: true, previousVerdict: kept.previousVerdict ?? kept.result.verdict } : {}) };
     const checked = withDoubleRead(pill, notes.get(i)?.evidence, notes.get(i)?.note);
     // A mismatch carried from the first photo stands; only a fresh reading gets the near-miss second opinion.
     const final = reading && before?.result.verdict !== "MISMATCH" ? await confirmNearMiss(checked, async () => segmented.crops[i], readerOf(i), budget, onUsage) : checked;
@@ -513,14 +521,14 @@ async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRema
   const unresolvedRegions = plan.mode === "reread" ? plan.unresolvedRegions : (previous.unresolvedRegions ?? 0) + (previous.clumps?.filter(c => !c.readAsOne).length ?? 0);
   // Geometry is enough to guide a flip, never to certify a new green bottle. Read all carried pills before green.
   const carriedIndices = pills.flatMap((p, i) => p.carried ? [i] : []);
-  if (carriedIndices.length && !unresolvedRegions && !clumps.some(c => !c.readAsOne) && pills.filter(p => !p.carried).every(p => p.result.verdict === "MATCH" || p.result.verdict === "SAME_MEDICINE_DIFFERENT_MAKER")) {
+  if (carriedIndices.length && !unresolvedRegions && !clumps.some(c => !c.readAsOne) && pills.filter(p => !p.carried).every(p => p.halves || isPositive(p.result))) {
     budget.planned += carriedIndices.length + (look.started ? 0 : wholePhotoUnits(previous.label));
     await budget.reserve(budget.planned + budget.extras);
     const kept = new Map(pills.flatMap((p, i) => p.carried ? [] : [[i, p] as [number, BottlePill]]));
     // A pill that was red in an earlier photo stays red: a second photo of it can show less, never undo what was read.
     const wasRed = new Map(plan.mode === "reread" ? [...plan.reused].flatMap(([i, p]) => ([p.result.verdict, p.previousVerdict].includes("MISMATCH") ? [[i, { ...p, result: { ...p.result, verdict: "MISMATCH" as const } }] as [number, BottlePill]] : [])) : []);
     const verified = await readAndCheck(previous.label, segmented, carriedIndices, new Map(), resolved, send, dependencies, onUsage, budget, look, false, wasRed);
-    pills = annotatePills(verified.map((p, i) => kept.get(i) ?? { ...p, reread: true }));
+    pills = annotatePills(verified.map((p, i) => kept.get(i) ?? { ...p, reread: true, ...(p.result.verdict === "UNSURE" && plan.mode === "reread" && plan.reused.get(i)?.halves ? { halves: true as const } : {}) }));
     read.push(...carriedIndices);
   }
   // A pill that was red in an earlier photo keeps that: no later look softens it.

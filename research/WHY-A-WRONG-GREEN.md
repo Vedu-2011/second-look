@@ -62,10 +62,13 @@ What that means in the code:
 - **Lost answers.** The server writes down what each photo showed before it answers. If the answer never reaches the phone, the next photo in that check still
   knows. The check also runs to its end when the phone is gone, and a reading that never got its answer is judged by the next photo in that check. A check
   that started and never finished counts as open, not as nothing. If the same photo is sent twice, neither copy is called fine
-  while the other is still being read.
+  while the other is still being read. If one of them never came to an end, the check stays open, also when the photo is read again.
 - **Both screens.** One pill and a poured pile are the same bottle. A red on one is shown on the other, and holds it.
 - **The label.** Photos checked against different labels are never added up. If two label photos disagree, or an amount or a name is only partly
   read, the person is asked.
+- **Half a print.** In a pour, one photo has to prove each pill by itself. Two photos that each show half of a print are never added up to green,
+  because a pill that was turned over looks the same as one that changed places with another. They can still add up to red. If a pill can only
+  be proven side by side, the app sends the person to "Check one pill".
 - **Pills nobody numbered.** Another print or another medicine's name anywhere in the photo holds the bottle, also when it lies on no numbered pill.
 - **Other spellings.** The same print written another way (sides swapped, joined, "2½" for "2 1 2") still counts as the label's own, but only when every
   character of the FDA record is there.

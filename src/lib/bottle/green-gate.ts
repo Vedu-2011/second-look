@@ -107,7 +107,7 @@ export function missingFor(pill: BottlePill, look: PhotoEntry | undefined, answe
   const own = [raw], closeUps = heard?.readings ?? [], seen = look ? { ...look, pillVisible: true } as PillReading : null, inPhoto = seen && isFormed(seen) ? seen : null, looks = [...closeUps.filter(isFormed), ...(inPhoto ? [inPhoto] : [])];
   const lacks: Record<Missing, boolean> = {
     match: false, record: false,
-    settled: Boolean(pill.carried || pill.consensus || pill.odd || pill.appearanceWarning || pill.softened || pill.openPrint || pill.aiFlag || pill.fromPile || pill.faceDown || pill.doubleRead?.failed || result.pill.viewConflict),
+    settled: Boolean(pill.halves || result.pill.viewCount || pill.carried || pill.consensus || pill.odd || pill.appearanceWarning || pill.softened || pill.openPrint || pill.aiFlag || pill.fromPile || pill.faceDown || pill.doubleRead?.failed || result.pill.viewConflict),
     closeUp: !closeUps.length || heard?.failed !== 0 || !closeUps.every(isWhole),
     otherPrint: looks.some((r) => foreignPrint(r.imprintSides, own)),
     otherName: closeUps.some((r) => namesAnother(r, product, result.label.drugName)),

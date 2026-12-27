@@ -103,7 +103,7 @@ export function decideBottle(pills: readonly BottlePill[], allClumps: readonly B
   }
   // Pills we could ask to flip where they are, odd ones first: they're the most important to see.
   const oddUnread = odd.filter((p) => !isConfirmed(p)), faceDown = pills.filter((p) => p.faceDown && !p.odd);
-  const otherUnread = pills.filter((p) => p.result.verdict === "UNSURE" && !p.odd && !p.faceDown);
+  const alone = pills.filter((p) => p.halves && p.result.verdict === "UNSURE" && !p.odd && !p.faceDown), otherUnread = pills.filter((p) => p.result.verdict === "UNSURE" && !p.odd && !p.faceDown && !p.halves);
   const needed = [...oddUnread, ...faceDown, ...otherUnread];
   const tooMany = needed.length > MAX_FLIP_ASKS;
   const asks = tooMany ? [] : needed.map((p) => p.number);
@@ -114,6 +114,8 @@ export function decideBottle(pills: readonly BottlePill[], allClumps: readonly B
     : flipText && clumps.length ? `${flipText}, ${nudgeText(clumps, true)}, and snap again.`
     : flipText ? `${flipText} and snap again${toFinish}.`
     : clumps.length ? `${nudgeText(clumps, false)} and snap again.` : "";
+  // Flipping it once more shows the other half again, so this one isn't asked for.
+  const byItself = alone.length ? `We saw the print of ${pillsWord(alone.length)} ${list(alone.map((p) => p.number))} only in parts, in two photos. Check ${alone.length === 1 ? "it" : "each of them"} by itself under “Check one pill”.` : "";
   if (odd.length) {
     const nums = odd.map((p) => p.number);
     const title = nums.length === 1 ? `Pill ${nums[0]} looks different from the others.` : `Pills ${list(nums)} look different from the others.`;
@@ -147,9 +149,9 @@ export function decideBottle(pills: readonly BottlePill[], allClumps: readonly B
   }
   const matchedText = `${matched} ${pillsWord(matched)} ${matched === 1 ? "matches" : "match"}.`;
   if (tooMany) return { ...base, verdict: "UNSURE", title: matched ? `${matchedText} ${needed.length} couldn't be read.` : `We couldn't be sure of ${needed.length} pills in this photo.`, instruction: ending, asks, next };
-  if (faceDown.length && faceDown.length === needed.length && !clumps.length)
+  if (faceDown.length && faceDown.length === needed.length && !clumps.length && !alone.length)
     return { ...base, verdict: "FACE_DOWN", title: `${matchedText} ${faceDown.length} ${faceDown.length === 1 ? "has its" : "have their"} writing face-down.`, instruction: ending, asks, next };
-  const parts = [faceDown.length ? `${faceDown.length} ${faceDown.length === 1 ? "has its" : "have their"} writing face-down` : "", otherUnread.length ? `${otherUnread.length === 1 ? `pill ${otherUnread[0].number}` : `pills ${list(otherUnread.map((p) => p.number))}`} couldn't be read` : ""].filter(Boolean).join("; ");
+  const parts = [faceDown.length ? `${faceDown.length} ${faceDown.length === 1 ? "has its" : "have their"} writing face-down` : "", otherUnread.length ? `${otherUnread.length === 1 ? `pill ${otherUnread[0].number}` : `pills ${list(otherUnread.map((p) => p.number))}`} couldn't be read` : "", alone.length ? `${alone.length === 1 ? `pill ${alone[0].number} needs` : `pills ${list(alone.map((p) => p.number))} need`} a check of ${alone.length === 1 ? "its" : "their"} own` : ""].filter(Boolean).join("; ");
   const title = parts ? `${matchedText} ${parts[0].toUpperCase()}${parts.slice(1)}.` : clumps.length ? `${matchedText} Some pills weren't checked.` : matchedText;
-  return { ...base, verdict: "UNSURE", title, instruction: ending, asks, next };
+  return { ...base, verdict: "UNSURE", title, instruction: [ending, byItself].filter(Boolean).join(" "), asks, next };
 }

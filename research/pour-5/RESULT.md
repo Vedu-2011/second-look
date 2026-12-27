@@ -62,6 +62,7 @@ So about 3 in 4 right pills now get "can't tell" from one photo. A person has to
 **Why right pills get "can't tell"** (counted on one earlier version of the new rule, 311 pills):
 
 - **About 165 lie with the blank side or only the maker's name up.** One photo can't prove those. The next photo, with the pills turned over, can.
+  If neither side names the medicine alone, the app sends the person to "Check one pill".
 - 38 had a look that read another print on them.
 - 21 had a color or shape in the whole photo that didn't fit the record.
 - 13 were picked out by the AI though their print was close to the record.

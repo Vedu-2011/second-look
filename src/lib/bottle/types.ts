@@ -41,6 +41,8 @@ export type BottlePill = {
   odd?: string;
   /** Some look at this pill saw a print, a color or a shape that isn't the label's medicine's, and the pill ended up unsure. */
   openPrint?: true;
+  /** Its print was only ever seen in parts, in more than one photo. A pour can't settle that, "Check one pill" can. */
+  halves?: true;
   /** Red because the AI picked this pill out of the photo, not because we read a print. */
   aiFlag?: true;
   /** Held at "can't tell" because the AI's answer and our reading speak against each other, or because two looks read another print. No later photo makes it fine. */

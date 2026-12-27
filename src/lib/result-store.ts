@@ -89,7 +89,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
       ...(p.features ? { features: { length: p.features.length, width: p.features.width, aspect: p.features.aspect, area: p.features.area, relativeArea: p.features.relativeArea, lab: [p.features.lab[0], p.features.lab[1], p.features.lab[2]] as [number, number, number] } } : {}),
       ...(p.consensus ? { consensus: { confirmedNumbers: p.consensus.confirmedNumbers, partialConsistent: p.consensus.partialConsistent } } : {}),
       ...(p.doubleRead ? { doubleRead: { agreed: p.doubleRead.agreed, ...(p.doubleRead.partial ? { partial: true } : {}), ...(p.doubleRead.failed ? { failed: true } : {}), firstConfidence: p.doubleRead.firstConfidence, secondConfidence: p.doubleRead.secondConfidence, firstImprint: p.doubleRead.firstImprint, secondImprint: p.doubleRead.secondImprint } } : {}),
-      ...(p.carried ? { carried: true } : {}), ...(p.previousVerdict ? { previousVerdict: p.previousVerdict } : {}), ...(p.odd ? { odd: p.odd } : {}), ...(p.faceDown ? { faceDown: true } : {}), ...(p.reread ? { reread: true } : {}), ...(p.fromPile ? { fromPile: true } : {}), ...(p.openPrint ? { openPrint: true as const } : {}), ...(p.aiFlag ? { aiFlag: true as const } : {}), ...(p.softened ? { softened: true as const } : {}), ...(p.shapeNote ? { shapeNote: true } : {}) })),
+      ...(p.carried ? { carried: true } : {}), ...(p.previousVerdict ? { previousVerdict: p.previousVerdict } : {}), ...(p.odd ? { odd: p.odd } : {}), ...(p.faceDown ? { faceDown: true } : {}), ...(p.reread ? { reread: true } : {}), ...(p.fromPile ? { fromPile: true } : {}), ...(p.openPrint ? { openPrint: true as const } : {}), ...(p.halves ? { halves: true as const } : {}), ...(p.aiFlag ? { aiFlag: true as const } : {}), ...(p.softened ? { softened: true as const } : {}), ...(p.shapeNote ? { shapeNote: true } : {}) })),
     checkedAt: value.checkedAt, elapsedMs: value.elapsedMs, usage: value.usage.map((u) => ({ model: u.model, inputTokens: u.inputTokens, outputTokens: u.outputTokens, estimatedUsd: u.estimatedUsd })),
   };
   const stored: StoredBottleResult = JSON.parse(JSON.stringify({ kind: "bottle", result, createdAt: new Date().toISOString(), ...(continuationToken ? { continuationHash: createHash("sha256").update(continuationToken).digest("hex") } : {}), ...(place ? { bottle: place } : {}) }));
@@ -112,26 +112,29 @@ export async function getBottleResult(id: string) {
 // What each photo of one bottle left open, together under the bottle's first photo, so a red can't be left behind by
 // continuing an older photo again. One field per photo: two checks at the same moment can't overwrite each other.
 const noteMemory = new Map<string, { notes: Record<string, BottleNote>; at: number }>();
+/** "Being read" has a field of its own, so a slow write of it can never replace what the photo came to. */
+const noteField = (note: BottleNote): string => (note.running ? `${note.id}:run` : note.id);
+const latest = (saved: Record<string, BottleNote>): BottleNote[] => Object.values(saved).filter((n) => !n.running || !saved[n.id]);
 /** Adds this photo's note, then returns every note of the bottle. `complete` is false when the database didn't answer. */
 export async function noteBottlePhoto(first: string, note: BottleNote): Promise<{ notes: BottleNote[]; complete: boolean }> {
   for (const [k, v] of noteMemory) if (Date.now() - v.at >= RESULT_TTL_MS) noteMemory.delete(k);
-  const mine = { ...noteMemory.get(first)?.notes, [note.id]: note };
+  const field = noteField(note), mine = { ...noteMemory.get(first)?.notes, [field]: note };
   remember(noteMemory, first, { notes: mine, at: Date.now() });
   const redis = getRedis();
-  if (!redis) return { notes: Object.values(mine), complete: true };
+  if (!redis) return { notes: latest(mine), complete: true };
   try {
     const name = key(`bottle-notes:${first}`);
-    await redis.hset(name, { [note.id]: note });
+    await redis.hset(name, { [field]: note });
     await redis.expire(name, RESULT_TTL_MS / 1000);
     const saved = await redis.hgetall<Record<string, BottleNote>>(name);
-    return { notes: Object.values({ ...saved, ...mine }), complete: Boolean(saved?.[note.id]) };
-  } catch { return { notes: Object.values(mine), complete: false }; }
+    return { notes: latest({ ...saved, ...mine }), complete: Boolean(saved?.[field]) };
+  } catch { return { notes: latest(mine), complete: false }; }
 }
 /** Every note under this name. Not `complete` when the database didn't answer. */
 export async function bottleNotes(first: string): Promise<{ notes: BottleNote[]; complete: boolean }> {
   const mine = noteMemory.get(first), local = mine && Date.now() - mine.at < RESULT_TTL_MS ? mine.notes : {}, redis = getRedis();
-  if (!redis) return { notes: Object.values(local), complete: true };
-  try { return { notes: Object.values({ ...await redis.hgetall<Record<string, BottleNote>>(key(`bottle-notes:${first}`)), ...local }), complete: true }; } catch { return { notes: Object.values(local), complete: false }; }
+  if (!redis) return { notes: latest(local), complete: true };
+  try { return { notes: latest({ ...await redis.hgetall<Record<string, BottleNote>>(key(`bottle-notes:${first}`)), ...local }), complete: true }; } catch { return { notes: latest(local), complete: false }; }
 }
 export function clearBottleNotesForTests() { noteMemory.clear(); }
 

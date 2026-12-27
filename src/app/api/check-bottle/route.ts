@@ -183,7 +183,7 @@ export async function POST(request: Request) {
         if (canceled) return;
         console.error("Bottle check failed", { name: "Watchdog", message: `Still running after ${Number(process.env.BOTTLE_WATCHDOG_MS) || WATCHDOG_MS} ms` });
         send({ type: "error", retryable: true, message: "That took too long on our side.", ...(doubt ? { doubt: true as const } : {}) });
-        if (doubt) void keepDoubt();
+        if (doubt) void keepDoubt(); // Without a doubt its note stays "being read" until the work itself ends, and that writes the end note.
         canceled = over = true; controller.close();
       }, Number(process.env.BOTTLE_WATCHDOG_MS) || WATCHDOG_MS);
       // A phone that loses its connection doesn't take the notes of this check with it.
@@ -210,7 +210,7 @@ export async function POST(request: Request) {
             const single = onePill ? await onePillLeft(onePill) : null;
             const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id), all = withLooks(looks, ...tries.map((note) => note.looks ?? []), single?.looks ?? []);
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
-            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : []))], waiting = stillRunning(tries, { id, photos: photoHash }) || Boolean(single?.running);
+            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : []))], waiting = stillRunning(tries, { id }) || Boolean(single?.running);
             waits = waiting || !heard;
             if (tries.length || single?.looks?.length) await noteTry({ open, looks: all });
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
@@ -220,7 +220,7 @@ export async function POST(request: Request) {
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
             const others = openElsewhere(notes, place.pile, [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])]);
             // Without the other photos' notes this one may not be called fine.
-            return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: waiting || stillRunning(notes, { id, photos: photoHash }), looks: withLooks(all, ...notes.map((note) => note.looks ?? [])) };
+            return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: waiting || stillRunning(notes, { id }), looks: withLooks(all, ...notes.map((note) => note.looks ?? [])) };
           };
           const onStopped = (looks: readonly SeenLook[]) => { stoppedLooks = looks; };
           const onDoubt = () => { doubt = true; if (ended === "failed") void keepDoubt(); };

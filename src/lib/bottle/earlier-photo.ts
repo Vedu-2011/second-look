@@ -53,12 +53,9 @@ const LONGEST_CHECK_MS = 310_000;
 const alive = (n: BottleNote): boolean => n.running === true && n.at !== undefined && Date.now() - n.at < LONGEST_CHECK_MS;
 /** Another try of the very same photos is still reading them. It may see what this one didn't, so its end is worth waiting for. */
 export const sameStillRunning = (notes: readonly BottleNote[], mine: { id: string; photos: string }): boolean => notes.some((n) => n.id !== mine.id && n.photos === mine.photos && alive(n));
-/** Another photo of this bottle hasn't come to an end. Whatever it is reading now, or was reading when it broke off, isn't known.
- * One that broke off counts as tried again once the same photos came to an end. One that is still alive says for itself what it saw. */
-export function stillRunning(notes: readonly BottleNote[], mine: { id: string; photos: string }): boolean {
-  const done = new Set(notes.flatMap((n) => (n.photos && !n.running ? [n.photos] : [])));
-  return notes.some((n) => n.running && n.id !== mine.id && (alive(n) || (n.photos !== mine.photos && !done.has(n.photos ?? ""))));
-}
+/** Another photo of this bottle, or an earlier try of this one, never came to an end. What it was reading when it broke off isn't known,
+ * and reading the same photos again doesn't tell: the second answer can be a better one than the first. So nothing is fine until a new check. */
+export const stillRunning = (notes: readonly BottleNote[], mine: { id: string }): boolean => notes.some((n) => n.running && n.id !== mine.id);
 /** Not fine while another photo is unfinished. Nothing is remembered from this: once that one ends, its own note says what it saw. */
 export const waitsForOther = (decision: BottleDecision): BottleDecision => (!GREEN.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "Another photo of this bottle isn't finished.",
   instruction: "We can't call these pills fine before we know what that one shows. Wait for it, then snap again. If it doesn't finish, show the pills to your pharmacist.", asks: [], next: "pour_again" });
