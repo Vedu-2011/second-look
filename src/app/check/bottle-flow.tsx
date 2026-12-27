@@ -253,7 +253,7 @@ export function BottleFlow({ aside = false }: { aside?: boolean }) {
     {(phase === "label" || phase === "bottle" || phase === "again") && <>
       {phase === "label" && (checked || redId) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
         <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts, even with a new label photo.</p>
-        <Button variant="secondary" onClick={otherBottle}>Check a different bottle</Button>
+        <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={otherBottle}>Check a different bottle</Button>
       </section>}
       {phase === "label" && <p className="text-xl text-ink-soft">Fit the whole pharmacy label in the frame. Flat, in good light.</p>}
       {phase === "bottle" && moreOf && <><p className="text-xl font-semibold">Put the pills you already checked back in the bottle first.</p><p className="text-lg text-ink-soft">Then pour out more pills and spread them out, up to 20. We use the same label.</p></>}
