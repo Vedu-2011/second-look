@@ -97,7 +97,8 @@ export type ImprintComparison = {
 };
 
 /** A reader's own words about where the print is ("on cap", "(faint)"). They are not stamped on the pill. */
-const WHERE = /\bon (?:the )?(?:cap|body|top|bottom|left|right)\b/g, IN_BRACKETS = /\([a-z ,-]*\)/g;
+export const WHERE = /\bon (?:the )?(?:(?:white|yellow|orange|pink|red|green|blue|purple|brown|black|gray|grey|beige|tan|turquoise|light|dark|other|top|bottom|left|right|upper|lower) )?(?:cap|body|top|bottom|left|right|half)(?: half)?\b/g;
+const IN_BRACKETS = /\([a-z ,-]*\)/g;
 /** The words such a note is made of. A bracket with any other word in it ("(teva)") can be a name that was stamped on the pill. */
 const NOTE_WORDS = new Set(("a an the of on in at with and or to by is not no very some side sides part partly partially mostly obscured unclear faint fainter blurry blurred worn faded hidden covered cut off "
   + "rotated upside down turned legible illegible readable unreadable visible invisible seen blank plain scored score line lines bar bisect bisected half halves cap body top bottom left right upper lower center middle edge "
@@ -145,13 +146,45 @@ function assemblesFrom(fda: readonly Piece[], pill: readonly string[], unclear: 
  */
 const assembles = (fda: readonly string[], pill: readonly string[], unclear = false): boolean => assemblesFrom(fda.map((text, at) => ({ text, at })), pill, unclear);
 
+/** Letters and a number the FDA wrote as one word though they are two pieces on the pill ("DANDAN5059"). Shorter ones ("L484", "IP190") stay whole. */
+const GLUED_RECORD = /^([A-Z]{3,})(\d{4,})$/;
+/** The FDA record's pieces. */
+export const recordPieces = (raw: string | readonly string[] | null | undefined): string[] => tokenizeImprint(raw).flatMap((t) => t.match(GLUED_RECORD)?.slice(1) ?? [t]);
+
+/** Letters and digits that a stamp draws the same way. Only O and 0: B and 8, or I and 1, are told apart on real pills. */
+const ohs = (text: string): string => text.replace(/0/g, "O");
+/** A print this long is whole enough that a repeat of it, or one O for a 0, can't be another medicine's. */
+const LONG_PRINT = 4, LONG_WITH_OH = 6, OTHER_PIECE = 3;
+const sorted = (tokens: readonly string[]): string => [...tokens].sort().join(";");
+/** "G 0522 G 0522": all of the record's print, stamped around the pill more than once. "93 93 2263" is not that. */
+function isWholeRepeated(whole: string, side: string): boolean {
+  const text = tokenizeImprint(side).join("");
+  return whole.length >= LONG_PRINT && text.length > whole.length && text.length % whole.length === 0 && whole.repeat(text.length / whole.length) === text;
+}
+/**
+ * The same print in the record's own spelling, when the reader only wrote it down another way. Every character still has to be there:
+ * "2½" for "2;1;2", a line for the score in "3 | 20", the whole print twice, "977 GG" for "GG977", and "832 BMO5" for "832;BM05" when all the rest is right.
+ */
+export function inRecordSpelling(fdaRaw: string | readonly string[] | null | undefined, sides: readonly string[]): string[] {
+  const fda = tokenizeImprint(fdaRaw), whole = fda.join("");
+  const halves = fda.some((t, i) => t === "1" && fda[i + 1] === "2") ? sides.map((s) => s.replace(/½|(?<!\d)1\s*\/\s*2(?!\d)/g, " 1 2")) : [...sides];
+  const plain = halves.map((s) => s.replace(/(\d+)\s*\|\s*(?=(\d+))/g, (all, a: string, b: string) => (a.length + b.length >= 3 && fda.includes(a + b) ? `${a} ` : all)))
+    .map((s) => (isWholeRepeated(whole, withoutNotes(s)) ? fda.join(" ") : s));
+  const read = tokenizeImprint(plain.map(withoutNotes)), text = read.join("");
+  if (sorted(read) === sorted(fda)) return plain;
+  const split = fda.flatMap((t) => t.match(/^([A-Z]{2,})(\d{3,})$/)?.slice(1) ?? [t]);
+  const turnedRound = sorted(read) === sorted(split);
+  const oh = text.length >= LONG_WITH_OH && sorted(read.map(ohs)) === sorted(fda.map(ohs)) && fda.some((t) => t.length >= OTHER_PIECE && /\d/.test(t) && !/[0O]/.test(t) && read.includes(t));
+  return turnedRound || oh ? [fda.join(" ")] : plain;
+}
+
 /** Compare what we read on the pill with an FDA imprint. Side order and separators don't matter. */
 export function compareImprint(
   fdaRaw: string | readonly string[] | null | undefined,
-  pillRaw: string | readonly string[] | null | undefined,
+  asRead: string | readonly string[] | null | undefined,
   fold = true,
 ): ImprintComparison {
-  const fda = tokenizeImprint(fdaRaw);
+  const fda = recordPieces(fdaRaw), pillRaw = asRead ? inRecordSpelling(fdaRaw, typeof asRead === "string" ? [asRead] : asRead) : asRead;
   const pill = tokenizeImprint(pillRaw);
   if (fda.length === 0 || pill.length === 0) return { result: "none", partial: false };
 

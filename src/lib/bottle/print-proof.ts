@@ -3,7 +3,7 @@
 // other medicines differ from the label's in just that way: "850" is metformin and "B50" is bicalutamide. So here such a
 // print is "can't tell". This can only ever take a match away.
 import type { CheckResult } from "@/lib/check-service";
-import { compareImprint, displayImprint, tokenizeImprint } from "@/lib/match/imprint";
+import { compareImprint, displayImprint, inRecordSpelling, tokenizeImprint } from "@/lib/match/imprint";
 
 const CONFIRMED: ReadonlySet<string> = new Set(["MATCH", "SAME_MEDICINE_DIFFERENT_MAKER"]);
 const DECIMAL = /\d+\.\d+/g;
@@ -33,7 +33,7 @@ function markInNumber(raw: string, sides: readonly string[]): boolean {
 const NO_MARK = /[®©™°\u2500-\u257f\ufe0f]/g;
 /** A half ("12½"), a letter of another alphabet, or a symbol ("★") that the record doesn't have: more was stamped than the record says. */
 export const hasStrangeMark = (raw: string, sides: readonly string[]): boolean =>
-  sides.some((side) => (side.replace(NO_MARK, "").match(/[^\p{ASCII}\P{L}]|\p{No}|\p{So}|[^\p{ASCII}\P{Sm}]/gu) ?? []).some((mark) => !raw.includes(mark)));
+  inRecordSpelling(raw, sides).some((side) => (side.replace(NO_MARK, "").match(/[^\p{ASCII}\P{L}]|\p{No}|\p{So}|[^\p{ASCII}\P{Sm}]/gu) ?? []).some((mark) => !raw.includes(mark)));
 
 const withPointsClosed = (sides: readonly string[]): string[] => sides.map((side) => side.replace(/(\d)\s*\.\s*(?=\d)/g, "$1."));
 const listedWithoutPoints = (raw: string): string[] => tokenizeImprint(raw.replace(DECIMAL, " "));
@@ -43,13 +43,13 @@ const pointOnlyOnPill = (raw: string, title: string, read: string): boolean =>
 
 /** The pill was seen with a point or another mark that the record doesn't have. A far look can miss a mark, so one that is missing doesn't count here. */
 export function hasOtherMark(raw: string, title: string, asRead: readonly string[]): boolean {
-  const sides = withPointsClosed(asRead);
+  const sides = withPointsClosed(inRecordSpelling(raw, asRead));
   return pointOnlyOnPill(raw, title, sides.join(" ; ")) || markInNumber(raw, sides) || hasStrangeMark(raw, sides);
 }
 
 /** One of the two says 2.5 where the other says 25: ten times the strength. */
 export function pointDiffers(raw: string, title: string, asRead: readonly string[]): boolean {
-  const sides = withPointsClosed(asRead), read = sides.join(" ; "), listed = listedWithoutPoints(raw), seen = tokenizeImprint(sides), strengths = decimalsIn(title);
+  const sides = withPointsClosed(inRecordSpelling(raw, asRead)), read = sides.join(" ; "), listed = listedWithoutPoints(raw), seen = tokenizeImprint(sides), strengths = decimalsIn(title);
   const pointOnlyInRecord = [...new Set([...decimalsIn(raw), ...splitDecimals(raw), ...strengths])].some((d) =>
     listsDecimal(raw, d) && !listsDecimal(read, d) && !listed.includes(withoutPoint(d)) && seen.some((token) => token.endsWith(withoutPoint(d))));
   return pointOnlyOnPill(raw, title, read) || pointOnlyInRecord || markInNumber(raw, sides);

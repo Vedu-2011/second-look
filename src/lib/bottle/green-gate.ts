@@ -3,7 +3,7 @@
 // may still take a green away earlier, but none of them can give one that isn't proven here.
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import { compareFdaColors, normalizeColor, type ColorWord } from "@/lib/match/color";
-import { compareImprint, tokenizeImprint } from "@/lib/match/imprint";
+import { compareImprint, recordPieces, tokenizeImprint } from "@/lib/match/imprint";
 import { compareShapes, normalizeShape, shapeFromCode } from "@/lib/match/shape";
 import type { CheckResult } from "@/lib/check-service";
 import type { Product } from "@/lib/fda/types";
@@ -59,13 +59,15 @@ export function shortPrintWhole(raw: string, sides: readonly string[]): boolean 
 
 /** A piece this long with a number in it says which medicine it is. "93" is a whole maker. */
 const NAMES_IT = 3;
+/** A number this long says it even beside a longer maker's name ("DANDAN;5059"). */
+const LONG_NUMBER = 4;
 /** The print read is on this record as it is, and it is all of it or the piece that tells this medicine from the maker's others. */
 export function printNamesIt(raw: string, sides: readonly string[]): boolean {
   const { result, partial } = compareImprint(raw, sides, false);
   if (result !== "exact" || !shortPrintWhole(raw, sides)) return false;
   if (!partial) return true;
-  const longest = Math.max(...tokenizeImprint(raw).map((t) => t.length));
-  return tokenizeImprint([...sides]).some((t) => t.length >= NAMES_IT && t.length === longest && /\d/.test(t));
+  const pieces = recordPieces(raw), longest = Math.max(...pieces.map((t) => t.length)), number = Math.max(0, ...pieces.filter((t) => /^\d+$/.test(t)).map((t) => t.length));
+  return tokenizeImprint([...sides]).some((t) => (t.length >= NAMES_IT && t.length === longest && /\d/.test(t)) || (/^\d+$/.test(t) && t.length >= LONG_NUMBER && t.length === number));
 }
 
 /**

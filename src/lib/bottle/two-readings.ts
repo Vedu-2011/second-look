@@ -2,7 +2,7 @@
 // with the FDA prints of the labelled medicine. It decides only how sure we are of the print. The engine still owns the
 // verdict: this file never says match or no match.
 import { compareColors, normalizeColor } from "@/lib/match/color";
-import { compareImprint, tokenizeImprint } from "@/lib/match/imprint";
+import { compareImprint, recordPieces, tokenizeImprint } from "@/lib/match/imprint";
 import { compareShapes, normalizeShape } from "@/lib/match/shape";
 import { COLOR_MIN_CONFIDENCE, IMPRINT_MIN_CONFIDENCE, SHAPE_MIN_CONFIDENCE, type PillReading } from "@/lib/verdict-engine";
 import { editDistance } from "./double-read";
@@ -55,7 +55,7 @@ const TURNED: Record<string, string> = { W: "M", "9": "6", "0": "O", D: "O", Q: 
 const turned = (text: string): string => [...text].map((c) => TURNED[c] ?? c).join("");
 /** Print worth comparing on its own: every run of neighbouring FDA pieces ("9;3;1174" → 9, 3, 1174, 93, 31174, 931174). */
 function pieces(raw: string): string[] {
-  const tokens = tokenizeImprint(raw);
+  const tokens = recordPieces(raw);
   return [...new Set(tokens.flatMap((_, from) => tokens.slice(from).map((_t, n) => tokens.slice(from, from + n + 1).join(""))))];
 }
 /** The same print with the pill lying the other way up: 869 reads 698. */
@@ -82,7 +82,7 @@ const MANY_PIECES = 6;
 export function oneSlipOff(reading: PillReading, versions: readonly string[]): boolean {
   const tokens = [...new Set(tokenizeImprint(reading.imprintSides))], whole = joined(reading.imprintSides);
   return versions.some((raw) => {
-    const known = tokenizeImprint(raw);
+    const known = recordPieces(raw);
     return (known.length > 1 && whole.length > 1 && pieces(raw).some((piece) => piece.length > 1 && oneSlip(whole, piece))) || (tokens.length <= Math.min(MANY_PIECES, known.length) && known.length <= 2 * MANY_PIECES && slips(tokens, known) <= 1);
   });
 }

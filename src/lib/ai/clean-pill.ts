@@ -1,5 +1,5 @@
 import { isPlainColor, normalizeColor } from "../match/color";
-import { IMPRINT_STOPWORDS, normalizeToken } from "../match/imprint";
+import { IMPRINT_STOPWORDS, normalizeToken, WHERE } from "../match/imprint";
 import { isPlainShape } from "../match/shape";
 /** Words for "nothing written here", which some answers give in place of an empty print. */
 export const isNoPrint = (side: string): boolean =>
@@ -10,7 +10,7 @@ const isUnread = (side: string): boolean => /^(unreadable|illegible|unknown|n\/?
 const LITTLE = new Set(["AND", "THE", "WITH", "ON", "OF", "ONE", "OTHER"]);
 function hasLittleWords(side: string): boolean {
   const words = side.split(/[\s;,]+/).map(normalizeToken).filter(Boolean);
-  return words.some((w) => LITTLE.has(w)) && !words.some((w) => IMPRINT_STOPWORDS.has(w) && !LITTLE.has(w)) && !/\bon (?:the )?(?:cap|body|top|bottom|left|right)\b|\([a-z ,-]*\)/.test(side);
+  return words.some((w) => LITTLE.has(w)) && !words.some((w) => IMPRINT_STOPWORDS.has(w) && !LITTLE.has(w)) && side.search(WHERE) < 0 && !/\([a-z ,-]*\)/.test(side);
 }
 /** Every field we ask for, or the app itself adds. Any other one can hold anything, also a warning. */
 const ASKED: ReadonlySet<string> = new Set(["imprintSides", "imprintConfidence", "colors", "colorConfidence", "shape", "shapeConfidence", "form", "pillVisible", "multiplePills", "photoProblems", "scored", "guess",
