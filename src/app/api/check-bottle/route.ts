@@ -12,7 +12,7 @@ import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/li
 import { leftOpen, openElsewhere, sameStillRunning, stillRunning, type BottleNote } from "@/lib/bottle/earlier-photo";
 import { STOPPED } from "@/lib/bottle/stopped";
 import { onePillLeft } from "@/lib/flip-tries";
-import { bottleShelf, noteOnShelf } from "@/lib/bottle/shared-notes";
+import { bottleShelf, noteAnswer, noteOnShelf } from "@/lib/bottle/shared-notes";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -202,6 +202,7 @@ export async function POST(request: Request) {
           };
           const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[]) => {
             ended = "noted";
+            const startsOver = !previous && !morePillsOf;
             // A label photo added while this check ran isn't in it.
             const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
             // What this photo came to is known before it asks the others: two tries of the same photos never wait for each other.
@@ -218,7 +219,7 @@ export async function POST(request: Request) {
             const bottle = shelf ? await onShelf(own) : { notes: [], complete: true };
             const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
-            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running);
+            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen, startsOver)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running);
             waits = waiting || !heard;
             held = [open, ...stopped].some((one) => one?.held || one?.question);
             if (tries.length || single?.looks?.length) await noteTry({ open, looks: all });
@@ -227,7 +228,7 @@ export async function POST(request: Request) {
             // That note may have been lost: the photo these pills belong beside is saved, so what it left open is read from there again.
             if (besides) await noteBottlePhoto(place.first, { id: morePillsOf || sameBottleAs, pile: besides.bottle?.pile ?? (morePillsOf || sameBottleAs), after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) });
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
-            const others = openElsewhere(notes, place.pile, seen);
+            const others = openElsewhere(notes, place.pile, seen, startsOver);
             held ||= !complete || others.some((one) => one.held || one.question);
             // Without the other photos' notes this one may not be called fine.
             return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: waiting || stillRunning(notes, { id }), looks: withLooks(all, ...notes.map((note) => note.looks ?? [])) };
@@ -238,10 +239,12 @@ export async function POST(request: Request) {
             : await runBottleCheck(label ?? { mediaType: "image/jpeg", base64: "" }, bottle, reserve, send, { prepared, checkAnyway: true, sameBottle, onDoubt, onStopped, ...readers, ...(declaredLabel ? { label: declaredLabel } : {}) });
           if (!ended) await keepDoubt();
           if (result && photos) result.photos = photos;
+          const fine = result?.decision.verdict === "MATCH" || result?.decision.verdict === "LOOKS_RIGHT";
+          if (result && shelf && !fine) await noteAnswer(shelf, result.decision.verdict === "MISMATCH" ? "red" : "unsure");
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
-            if (result.decision.verdict !== "MATCH" && result.decision.verdict !== "LOOKS_RIGHT" && (held || result.earlier?.held || result.earlier?.question)) send({ type: "held" }); // before the answer, which is the last thing said
-            send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken, id, place), continuationToken, ...(waits ? { waits: true as const } : {}) });
+            if (!fine && (held || result.earlier?.held || result.earlier?.question)) send({ type: "held" }); // before the answer, which is the last thing said
+            send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken, id, { ...place, ...(shelf ? { shelf } : {}) }), continuationToken, ...(waits ? { waits: true as const } : {}) });
           }
         } catch (error) {
           // The kind of error only: its message could quote what was on the label.

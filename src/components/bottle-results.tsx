@@ -5,13 +5,22 @@ import { useState } from "react";
 import { AlertTriangle, Check, EqualApproximately, HelpCircle, RotateCcw, X } from "lucide-react";
 import { BottleResultView } from "@/components/bottle-result";
 import { combineBottle, MAX_PILL_PHOTOS } from "@/lib/bottle/combine";
+import { wasFine } from "@/lib/bottle/display";
 import type { BottleResult } from "@/lib/bottle/types";
 import { cn } from "@/lib/utils";
 
 export type BottlePhotoEntry = { id?: string; result: BottleResult | null; photo?: string };
 const SHORT: Record<BottleResult["decision"]["verdict"], string> = { MATCH: "All match", LOOKS_RIGHT: "Looks right", FACE_DOWN: "Flip some", UNSURE: "Not sure", WARNING: "Looks different", MISMATCH: "Doesn't match" };
 
-export function BottleResults({ entries, shareId, onNext, onRetake, onOther, onMore }: { entries: BottlePhotoEntry[]; shareId?: string; onNext?: () => void; onRetake?: () => void; onOther?: () => void; onMore?: () => void }) {
+/** What a fine photo comes to on a saved page: what was read, and not that it was right. */
+export function SavedReading({ result }: { result: BottleResult }) {
+  return <div className="rounded-[var(--radius-card)] bg-foil p-5 text-lg sm:p-6">
+    <p className="font-semibold">What was in that photo</p>
+    <p className="mt-2">{result.pills.length === 1 ? "1 pill" : `${result.pills.length} pills`}, checked against a label for {[result.label.drugName, result.label.strength].filter(Boolean).join(" ") || "one medicine"}. The photo itself wasn&apos;t kept.</p>
+  </div>;
+}
+
+export function BottleResults({ entries, saved = false, shareId, onNext, onRetake, onOther, onMore }: { entries: BottlePhotoEntry[]; /** On a saved page nothing is shown as fine. */ saved?: boolean; shareId?: string; onNext?: () => void; onRetake?: () => void; onOther?: () => void; onMore?: () => void }) {
   const last = entries.length - 1;
   const [picked, setPicked] = useState<{ count: number; index: number }>({ count: entries.length, index: last });
   // A new photo always opens on itself.
@@ -21,8 +30,8 @@ export function BottleResults({ entries, shareId, onNext, onRetake, onOther, onM
   // Checking more pills makes no sense once a pill doesn't match: don't take any from this bottle.
   const more = onMore && entries.length < MAX_PILL_PHOTOS && combined.verdict !== "MISMATCH" ? onMore : undefined;
   const current = entries[selected];
-  const view = (entry: BottlePhotoEntry, latest: boolean) => entry.result
-    ? <BottleResultView key={entry.id ?? selected} result={entry.result} photo={entry.photo} shareId={latest ? shareId : undefined} onNext={latest ? onNext : undefined} onRetake={latest ? onRetake : undefined} onOther={latest ? onOther : undefined} onMore={latest ? more : undefined} />
+  const view = (entry: BottlePhotoEntry, latest: boolean) => entry.result && saved && wasFine(entry.result) ? <SavedReading result={entry.result} />
+    : entry.result ? <BottleResultView saved={saved} key={entry.id ?? selected} result={entry.result} photo={entry.photo} shareId={latest ? shareId : undefined} onNext={latest ? onNext : undefined} onRetake={latest ? onRetake : undefined} onOther={latest ? onOther : undefined} onMore={latest ? more : undefined} />
     : <p className="rounded-[var(--radius-card)] bg-foil p-5 text-lg">This photo&apos;s result has expired. Results are kept for seven days.</p>;
   if (entries.length === 1) return view(entries[0], true);
   const tone = combined.verdict === "MATCH" ? "match" : combined.verdict === "MISMATCH" ? "mismatch" : combined.verdict === "LOOKS_RIGHT" ? "looksLike" : combined.verdict === "WARNING" ? "warning" : combined.verdict === "FACE_DOWN" ? "calm" : "unsure";
@@ -38,7 +47,7 @@ export function BottleResults({ entries, shareId, onNext, onRetake, onOther, onM
     <div role="tablist" aria-label="Photos of pills" className="flex flex-wrap gap-2 rounded-[var(--radius-photo)] bg-foil p-1.5">
       {entries.map((e, i) => <button key={e.id ?? i} type="button" role="tab" id={`bottle-photo-tab-${i + 1}`} aria-selected={i === selected} aria-controls="bottle-photo-panel" onClick={() => setPicked({ count: entries.length, index: i })}
         className={cn("min-h-12 flex-1 rounded-[calc(var(--radius-photo)-6px)] px-4 py-2 text-left text-lg font-semibold", i === selected ? "bg-white shadow-[var(--shadow-soft)]" : "text-ink-soft")}>
-        Photo {i + 1}<span className="block text-base font-normal">{e.result ? `${e.result.pills.length} pills · ${SHORT[e.result.decision.verdict]}` : "Expired"}</span>
+        Photo {i + 1}<span className="block text-base font-normal">{e.result ? `${e.result.pills.length} pills · ${saved && wasFine(e.result) ? "Read that day" : SHORT[e.result.decision.verdict]}` : "Expired"}</span>
       </button>)}
     </div>
     <div role="tabpanel" id="bottle-photo-panel" aria-labelledby={`bottle-photo-tab-${selected + 1}`} className="space-y-4">

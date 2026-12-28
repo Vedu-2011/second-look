@@ -4,7 +4,8 @@ import type { CheckResult } from "@/lib/check-service";
 import type { Explanation } from "@/lib/ai/guard";
 import type { BottleNote } from "@/lib/bottle/earlier-photo";
 
-export type StoredResult = { result: CheckResult; explanation: Explanation; createdAt: string };
+/** `shelf`: where every check of this bottle leaves its notes, so the saved page can ask what came after it. */
+export type StoredResult = { result: CheckResult; explanation: Explanation; createdAt: string; shelf?: string };
 const memory = new Map<string, StoredResult>();
 const RESULT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 /** Ids this server makes. Anything else never reaches the database. */
@@ -47,7 +48,7 @@ export function clearResultMemoryForTests() { memory.clear(); }
 // Bottle results use a separate discriminator, preserving the original one-pill storage contract.
 export type StoredBottleResult = { kind: "bottle"; result: import("./bottle/types").BottleResult; createdAt: string; continuationHash?: string; bottle?: BottlePlace };
 /** Where a photo sits among the photos of one bottle: the bottle's first photo, the pile it shows, the photos it takes in. */
-export type BottlePlace = { first: string; pile: string; after: string[] };
+export type BottlePlace = { first: string; pile: string; after: string[]; /** Where every check of this bottle leaves its notes. */ shelf?: string };
 const bottleMemory = new Map<string, StoredBottleResult>();
 
 export function canContinueBottle(stored: StoredBottleResult, token: string) {
@@ -118,6 +119,7 @@ const latest = (saved: Record<string, BottleNote>): BottleNote[] => Object.value
 /** Adds this photo's note, then returns every note of the bottle. `complete` is false when the database didn't answer. */
 export async function noteBottlePhoto(first: string, note: BottleNote): Promise<{ notes: BottleNote[]; complete: boolean }> {
   for (const [k, v] of noteMemory) if (Date.now() - v.at >= RESULT_TTL_MS) noteMemory.delete(k);
+  if (!note.running) note = { ...note, at: Date.now() };
   const field = noteField(note), mine = { ...noteMemory.get(first)?.notes, [field]: note };
   remember(noteMemory, first, { notes: mine, at: Date.now() });
   const redis = getRedis();

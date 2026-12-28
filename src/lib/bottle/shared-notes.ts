@@ -29,6 +29,12 @@ export async function noteOnShelf(name: string, note: BottleNote): Promise<{ not
   for (let wait = 250; ; wait *= 2) { const noted = await noteBottlePhoto(name, note); if (noted.complete || wait > 1000) return noted; await pause(wait); }
 }
 
+/** What a check of this bottle told the person, when it wasn't fine. A saved page from before it must say so; a new photo may still settle a "can't tell". */
+export async function noteAnswer(shelf: string, said: "red" | "unsure"): Promise<void> {
+  const id = crypto.randomUUID();
+  await noteOnShelf(shelf, { id, pile: id, after: [], open: null, said });
+}
+
 /** What a photo without exactly one clear pill still showed: its letters, and the medicine the reader named. */
 const looksOf = (read: PillReading): SeenLook[] => {
   if (read.pillVisible === false) return read.guess || read.odd || tokenizeImprint(read.imprintSides).length ? [lookOf({ ...read, colors: [], shape: "" })] : [];

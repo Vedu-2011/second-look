@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FoundRedNotice, useFoundRed } from "@/app/check/found-red";
+import { FoundRedNotice, NoLongerSure, useFoundRed } from "@/app/check/found-red";
 import { Button } from "@/components/button";
 import { ResultView } from "@/components/result-view";
+import { isPositive } from "@/lib/no-match";
 import { COLOR_CODES, SHAPE_CODES } from "@/lib/fda/codes";
 import type { CheckResult } from "@/lib/check-service";
 import { EMPTY_TYPED, typedAnswer, typedProblem, typedRequest, type TypedFields } from "@/lib/typed-check";
@@ -55,5 +56,5 @@ export function TypeForm() {
     </fieldset>
     {error && <p role="alert" className="rounded-[var(--radius-row)] bg-foil p-4 font-semibold">{error}</p>}
     <Button type="submit" size="lg" disabled={loading}>{loading ? "Checking FDA records…" : "Check my pill"}</Button>
-  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none"><h2 className="mb-5 text-2xl font-bold">Here is your result</h2><ResultView result={result} /></div>}</div>;
+  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none">{!sample && red.counts && isPositive(result) ? <NoLongerSure red /> : <><h2 className="mb-5 text-2xl font-bold">Here is your result</h2><ResultView result={result} /></>}</div>}</div>;
 }

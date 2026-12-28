@@ -3,11 +3,15 @@ import type { BottleClump, BottlePill, BottleResult } from './types';
 export type BottleDisplayState = 'match' | 'matchedEarlier' | 'mismatch' | 'faceDown' | 'odd' | 'unsure' | 'looksLike' | 'readAs';
 /** A pill the way it is shown. `openBefore`: another photo of this bottle left a red or a doubt, so no pill of it gets a tick. */
 type ShownPill = BottlePill & { openBefore?: true };
+/** Whether that photo's answer was a fine one. A saved page never repeats it. */
+export const wasFine = ({ decision: { verdict } }: BottleResult): boolean => verdict === 'MATCH' || verdict === 'LOOKS_RIGHT';
 /** The result as it is shown: with something still open from another photo, a pill that was read as the label's is only that. */
 export function shownResult(result: BottleResult): BottleResult {
   const { earlier, decision } = result, fine = decision.verdict === 'MATCH' || decision.verdict === 'LOOKS_RIGHT';
   return !fine && (earlier?.red || earlier?.question || earlier?.held) ? { ...result, pills: result.pills.map((p): ShownPill => ({ ...p, openBefore: true })) } : result;
 }
+/** On a saved page: whatever was read that day says nothing about the pills in the bottle now, so none of them gets a tick. */
+export const savedResult = (result: BottleResult): BottleResult => ({ ...result, pills: result.pills.map((p): ShownPill => ({ ...p, openBefore: true })) });
 export function bottleDisplayState(p: ShownPill): BottleDisplayState {
   const state = ownState(p);
   return p.openBefore && (state === 'match' || state === 'matchedEarlier' || state === 'looksLike') ? 'readAs' : state;
@@ -54,27 +58,27 @@ export function followUpDisplayNote(result: BottleResult) {
   return `${read}${f.reused ? ` The other ${f.reused} ${f.reused === 1 ? 'is' : 'are'} from your first photo.` : ''}`;
 }
 
-const confirmedNow = (p: BottlePill) => !p.carried && ['MATCH', 'SAME_MEDICINE_DIFFERENT_MAKER'].includes(p.result.verdict);
+const confirmedNow = (p: ShownPill) => !p.openBefore && !p.carried && ['MATCH', 'SAME_MEDICINE_DIFFERENT_MAKER'].includes(p.result.verdict);
 export const isRedMode = (pills: readonly BottlePill[]) => pills.some(p => !p.carried && p.result.verdict === 'MISMATCH');
 /** Red mode: the screen is about the wrong pill. Other pins dim; a confirmed match keeps its ✓. */
 export type MarkerState = BottleDisplayState | 'dimMatch' | 'dim';
 export function markerState(p: BottlePill, red: boolean): MarkerState {
   const s = bottleDisplayState(p);
   if (!red || s === 'mismatch') return s;
-  return confirmedNow(p) ? 'dimMatch' : 'dim';
+  return s === 'readAs' ? s : confirmedNow(p) ? 'dimMatch' : 'dim';
 }
 export const MARKER_SYMBOL: Record<MarkerState, string> = { ...BOTTLE_SYMBOL, dimMatch: '✓', dim: '' };
 /** "The other 9 pills: 7 match, 2 not fully checked. It doesn't matter now, this bottle has a wrong pill." */
 export function otherPillsLine(pills: readonly BottlePill[]) {
   const others = pills.filter(p => !(p.result.verdict === 'MISMATCH' && !p.carried));
   if (!others.length) return null;
-  const match = others.filter(confirmedNow).length, rest = others.length - match;
-  const parts = [match ? `${match} match` : '', rest ? `${rest} not fully checked` : ''].filter(Boolean).join(', ');
+  const match = others.filter(confirmedNow).length, readAs = others.filter(p => bottleDisplayState(p) === 'readAs').length, rest = others.length - match - readAs;
+  const parts = [match ? `${match} match` : '', readAs ? `${readAs} read as your medicine in this photo` : '', rest ? `${rest} not fully checked` : ''].filter(Boolean).join(', ');
   return `The other ${others.length} ${others.length === 1 ? 'pill' : 'pills'}: ${parts}. It doesn't matter now, this bottle has a wrong pill.`;
 }
 /** Every mark that appears on screen, in a fixed order, including the dashed "Not read" circle. */
 export function bottleLegend(pills: readonly BottlePill[], clumps: readonly BottleClump[], red: boolean) {
-  const order: MarkerState[] = red ? ['mismatch', 'dimMatch', 'dim'] : ['match', 'mismatch', 'unsure', 'odd', 'faceDown', 'matchedEarlier', 'looksLike', 'readAs'];
+  const order: MarkerState[] = red ? ['mismatch', 'dimMatch', 'readAs', 'dim'] : ['match', 'mismatch', 'unsure', 'odd', 'faceDown', 'matchedEarlier', 'looksLike', 'readAs'];
   const words: Record<MarkerState, string> = { ...BOTTLE_LEGEND, dimMatch: 'Matches', dim: 'Not fully checked' };
   const present = new Set(pills.map(p => markerState(p, red)));
   const items: { key: MarkerState | 'notRead'; symbol: string; label: string }[] = order.filter(s => present.has(s)).map(s => ({ key: s, symbol: MARKER_SYMBOL[s], label: words[s] }));

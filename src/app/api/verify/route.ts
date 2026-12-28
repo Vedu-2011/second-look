@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { cleanPillReading } from "@/lib/ai/clean-pill";
 import { proveOnePill } from "@/lib/bottle/green-gate";
-import { onBottle, type BottleTry } from "@/lib/bottle/shared-notes";
+import { bottleShelf, noteAnswer, onBottle, type BottleTry } from "@/lib/bottle/shared-notes";
 import { runCheck, type CheckResult } from "@/lib/check-service";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import type { FlipTry } from "@/lib/flip-tries";
@@ -47,7 +47,9 @@ export async function POST(request: Request) {
     if (bottleId) { bottle = await onBottle(bottleId, foundRed === true, Promise.resolve(ALONE)); await bottle.reads(readingOf(pill)); }
     const result = await runCheck(parsed.data.label, { ...pill, guess: pill.guess ?? recordedLead(pill) });
     const proven = provenTyped(result, pill);
-    return Response.json(bottle ? await bottle.settle(proven) : proven, { headers: { "cache-control": "no-store" } });
+    const answer = bottle ? await bottle.settle(proven) : proven;
+    if (bottleId && !isPositive(answer)) await noteAnswer(bottleShelf(bottleId), answer.verdict === "MISMATCH" ? "red" : "unsure");
+    return Response.json(answer, { headers: { "cache-control": "no-store" } });
   } catch (err) {
     await bottle?.lost();
     return Response.json({ error: friendlyFdaMessage(err) }, { status: 502 });

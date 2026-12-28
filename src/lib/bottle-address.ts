@@ -69,8 +69,23 @@ export function bottleNumber(): string {
 export function keepRedLink(id: string): void { syncAddress(); if (kept.red && kept.red !== id) gone.add(kept.red); kept = { ...kept, red: id }; syncAddress(); remember(); }
 /** Something seen on this bottle is still open. The server has it under the bottle's number, so that number is what must not get lost. */
 export function keepHeld(): void { syncAddress(); if (kept.bottle) remember(true); }
-/** The saved page of a red answer, opened where nothing about a bottle is known: a check that starts from there counts it. */
-export function keepSavedRed(id: string): void { const now = addressNow(); if (idOf(id) && !now.bottle && !now.red && !gone.has(id)) keepRedLink(id); }
+/** A saved page: its own id, the number of the bottle it is about, and what is known of that bottle when the page is opened. */
+export type SavedPage = { id: string; bottle?: string; now: "red" | "doubt" | "new" };
+/**
+ * A check that starts from a saved page must know what was found in that bottle, on this phone or another one. A red or a doubt
+ * goes along by itself; `asked`: the person chose to check this bottle again. What this browser has open itself is never pushed
+ * out: then no check from here comes out fine either, until the person says it is another bottle.
+ */
+export function keepSavedPage({ id, bottle, now }: SavedPage, asked = false): void {
+  const own = addressNow(), last = remembered(), red = now === "red" ? idOf(id) : undefined, theirs = idOf(bottle);
+  if (theirs && own.bottle === theirs) { if (red && !own.red && !gone.has(red)) keepRedLink(red); else if (now === "doubt") keepHeld(); return; }
+  if (own.red || (last.held && (!own.bottle || last.bottle === own.bottle))) return;
+  if (!asked && (now === "new" || (theirs && gone.has(theirs)) || (red && gone.has(red)))) return;
+  if (!theirs) { if (red && !own.bottle) { gone.delete(red); keepRedLink(red); } return; }
+  gone.delete(theirs); if (red) gone.delete(red);
+  kept = { bottle: theirs, ...(red ? { red } : {}) };
+  syncAddress(); remember(now === "doubt");
+}
 /** Another bottle, and the person said so. */
 export function forgetBottle(): void {
   syncAddress();

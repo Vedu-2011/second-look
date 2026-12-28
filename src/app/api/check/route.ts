@@ -9,7 +9,8 @@ import {
 import { runPhotoCheck, finishPhotoCheck } from "@/lib/photo-check";
 import { saveFlip, getFlip } from "@/lib/flip-store";
 import { startTry } from "@/lib/flip-tries";
-import { onBottle, type BottleTry } from "@/lib/bottle/shared-notes";
+import { bottleShelf, noteAnswer, onBottle, type BottleTry } from "@/lib/bottle/shared-notes";
+import { isPositive } from "@/lib/no-match";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import { consumeCheckLimit, consumePreparationLimit } from "@/lib/rate-limit";
 import { BodyError, boundedJson, crossSite } from "@/lib/request-guard";
@@ -161,7 +162,8 @@ export async function POST(request: Request) {
             return;
           }
           const { result, explanation, timings } = checked;
-          const id = await saveResult({ result, explanation });
+          if (bottle && !isPositive(result)) await noteAnswer(bottleShelf(bottle), result.verdict === "MISMATCH" ? "red" : "unsure");
+          const id = await saveResult({ result, explanation, ...(bottle ? { shelf: bottleShelf(bottle) } : {}) });
           send({ type: "step", step: 3, state: "done" });
           send({
             type: "result",

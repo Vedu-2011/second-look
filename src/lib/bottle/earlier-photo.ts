@@ -45,8 +45,10 @@ export type BottleNote = { id: string; pile: string; after: string[]; open: Earl
   looks?: readonly SeenLook[];
   /** Written when the photo's check starts, and gone when it ends. */
   running?: true;
-  /** When it started, on a running one. */
-  at?: number };
+  /** When it started, on a running one. When it was written, on every other. */
+  at?: number;
+  /** Only what a check of the bottle told the person: red, or no clear answer. For the saved pages, not for a new photo. */
+  said?: "red" | "unsure" };
 /** No check lives longer than this: the platform ends it (maxDuration, 300 s). */
 const LONGEST_CHECK_MS = 310_000;
 /** Still reading, as far as anyone can know. */
@@ -63,13 +65,15 @@ export const waitsForOther = (decision: BottleDecision): BottleDecision => (!GRE
  * What the bottle's OTHER photos left open, for a new photo of `pile`. A photo that a later one already takes in, or
  * that is in `seen` (this photo carries it), says nothing more. For photos of other pills, how many pills were read there
  * doesn't matter here, and good pills here can't settle a question about those, not even when that photo is shown beside this one.
+ * `again`: this photo starts the bottle over. Then a pill nobody could read there still counts: it takes as many pills as before.
  */
-export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: readonly string[]): EarlierPhoto[] {
+export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: readonly string[], again = false): EarlierPhoto[] {
   const later = new Set(notes.flatMap((n) => (n.running ? [] : n.after))), carried = new Set(seen);
   return notes.flatMap(({ id, pile: from, open }) => {
     if (!open || later.has(id)) return [];
     if (from === pile) return carried.has(id) ? [] : [open];
-    return open.red || open.question || open.held ? [{ red: open.red, question: false, held: true as const, pills: 0 }] : [];
+    if (open.red || open.question || open.held) return [{ red: open.red, question: false, held: true as const, pills: 0 }];
+    return again && open.unread ? [open] : [];
   });
 }
 /** The new photo's answer once every other photo of the bottle has had its say. Each can only take a green answer away. */
