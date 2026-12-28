@@ -11,6 +11,7 @@ import { BOTTLE_BODY_BYTES, prepareBottlePhoto } from "@/lib/bottle/upload";
 import { classifyFailure, RETRYING_MESSAGE, type CheckFailure } from "@/lib/bottle/retry";
 import { fieldWord, keptChoices, labelSummary, MAX_LABEL_PHOTOS, type KeyField, type LabelChoices, type LabelConflict } from "@/lib/bottle/label-merge";
 import type { LabelReading } from "@/lib/verdict-engine";
+import { dropSent, keepSent, stillSent } from "@/lib/bottle-address";
 import { FoundRedNotice, HeldNotice, NoLongerSure, type FoundRed } from "./found-red";
 
 type Photo = Awaited<ReturnType<typeof prepareBottlePhoto>>;
@@ -170,6 +171,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       }
     } finally { running.current = false; setRetrying(false); }
   }
+  const heard = (checkId: string) => { tried.current = tried.current.filter((one) => one !== checkId); dropSent((one) => one === checkId); };
   /** One request. Returns why it failed, or nothing when a result or coaching arrived. */
   async function attemptCheck(pills: Photo, previousId: string | undefined, checkAnyway: boolean, checkId: string, attempt: number, ofBottle: number): Promise<CheckFailure | undefined> {
     setSteps(["waiting", "waiting", "waiting", "waiting"]); setProgress({ completed: 0, total: 0 });
@@ -178,6 +180,8 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     const started = performance.now();
     let done = false, failed: CheckFailure | undefined, bytes = 0;
     function receive(event: BottleEvent) {
+      // Both are said before anything in the photo is read, so there is nothing the server could know more about.
+      if (event.type === "coaching" || event.type === "retake") heard(checkId);
       if (event.type === "coaching") { done = true; setCoaching(event.tips); setCoachingPrevious(previousId); setPhase("coaching"); }
       if (event.type === "step") setSteps((s) => s.map((v, i) => i === event.step ? event.state : v));
       if (event.type === "progress") setProgress({ completed: event.completed, total: event.total });
@@ -185,11 +189,11 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       if (event.type === "error" && event.doubt) { doubt(true); red.hold(ofBottle); }
       if (event.type === "held") red.hold(ofBottle);
       if (event.type === "retake" || event.type === "error") { done = true; failed = classifyFailure({ why: "event", event }); }
-      if (event.type === "result") { done = true; doubt(false); if (!event.waits) tried.current = tried.current.filter((one) => one !== checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (isFine(event.result)) red.release(ofBottle); if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId, ofBottle); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
+      if (event.type === "result") { done = true; doubt(false); if (!event.waits) heard(checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (isFine(event.result)) red.release(ofBottle); if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId, ofBottle); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
     }
     let thrown: unknown;
     try {
-      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); if (red.waiting) { form.set("onePill", red.waiting); form.set("onePillTried", red.triedOne().join(",")); } form.set("bottleId", red.number()); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
+      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); const single = red.openOne(); if (single) { form.set("onePill", single.check); form.set("onePillTried", single.tried.join(",")); } form.set("bottleId", red.number()); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current, ...stillSent().filter((one) => !one.includes("/")).reverse()])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
       if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
       else if (useLabelRead && labelRead) { form.set("labelId", labelRead.labelId); form.set("labelToken", labelRead.labelToken); form.set("labelChoices", JSON.stringify(choices)); }
@@ -199,8 +203,9 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       bytes = (await new Response(form).blob()).size;
       if (bytes > BOTTLE_BODY_BYTES) { if (isNew) tried.current = tried.current.filter((one) => one !== checkId); return classifyFailure({ why: "too-large", message: "Those photos are too large together. Please choose them again." }); }
       // Nothing leaves a phone that is offline, and a refused check read nothing: neither can have seen something this page wasn't told.
-      const nothingRead = () => { if (isNew) tried.current = tried.current.filter((one) => one !== checkId); };
+      const nothingRead = () => { if (isNew) heard(checkId); };
       if (navigator.onLine === false) { nothingRead(); return failed = classifyFailure({ why: "network" }); }
+      keepSent(checkId);
       let response: Response;
       try { response = await fetch("/api/check-bottle", { method: "POST", body: form, signal: controller.signal }); }
       catch (e) { thrown = e; failed = classifyFailure({ why: controller.signal.aborted ? "timeout" : "network" }); return failed; }

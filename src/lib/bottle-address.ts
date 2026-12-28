@@ -18,10 +18,14 @@ export function writeAddress(hash: string, { bottle, red }: BottleAddress): stri
   return all ? `#${all}` : "";
 }
 
-/** Where this browser keeps them, and how long. `held`: something about that bottle is still open. */
+/**
+ * Where this browser keeps them, and how long. `held`: something about that bottle is still open. `sent`: photos that went out and
+ * never brought an answer, a pour by its check number, one pill as "check/try". The server may not know of them either.
+ */
 const PLACE = "second-look-bottle";
 export const REMEMBER_MS = 24 * 60 * 60 * 1000;
-type Remembered = BottleAddress & { held?: boolean };
+type Remembered = BottleAddress & { held?: boolean; sent?: string[] };
+const SENT = new RegExp(`^(?:[0-9a-f]{32}|${UUID}/${UUID})$`), MAX_SENT = 40;
 const whole = new RegExp(`^${UUID}$`), idOf = (value: unknown): string | undefined => (typeof value === "string" && whole.test(value) ? value : undefined);
 /** A browser may refuse to keep anything. Then the page address is all there is, as before. */
 function remembered(): Remembered {
@@ -29,14 +33,16 @@ function remembered(): Remembered {
     const found = JSON.parse(window.localStorage.getItem(PLACE) ?? "{}") as Record<string, unknown> | null, age = Date.now() - Number(found?.at);
     if (!(age < REMEMBER_MS)) return {};
     const bottle = idOf(found?.bottle), red = idOf(found?.red);
-    return { ...(bottle ? { bottle } : {}), ...(red ? { red } : {}), ...(found?.held === true ? { held: true } : {}) };
+    const sent = Array.isArray(found?.sent) ? found.sent.filter((one): one is string => typeof one === "string" && SENT.test(one)).slice(-MAX_SENT) : [];
+    return { ...(bottle ? { bottle } : {}), ...(red ? { red } : {}), ...(found?.held === true ? { held: true } : {}), ...(sent.length ? { sent } : {}) };
   } catch { return {}; }
 }
-function remember(held = false): void {
+function remember(held = false, change = (sent: string[]) => sent): void {
   const last = remembered(), same = Boolean(last.bottle) && last.bottle === kept.bottle;
   // A tab with a second bottle in it, about which nothing is known, doesn't push out one with a red or an open doubt.
   if (!same && !kept.red && !held && (last.red || last.held)) return;
-  const next = { ...(kept.bottle ? { bottle: kept.bottle } : {}), ...(kept.red ? { red: kept.red } : {}), ...(held || (same && last.held) ? { held: true } : {}), at: Date.now() };
+  const sent = change((same && last.sent) || []).slice(-MAX_SENT);
+  const next = { ...(kept.bottle ? { bottle: kept.bottle } : {}), ...(kept.red ? { red: kept.red } : {}), ...(held || (same && last.held) ? { held: true } : {}), ...(sent.length ? { sent } : {}), at: Date.now() };
   try { window.localStorage.setItem(PLACE, JSON.stringify(next)); } catch {}
 }
 
@@ -69,6 +75,12 @@ export function bottleNumber(): string {
 export function keepRedLink(id: string): void { syncAddress(); if (kept.red && kept.red !== id) gone.add(kept.red); kept = { ...kept, red: id }; syncAddress(); remember(); }
 /** Something seen on this bottle is still open. The server has it under the bottle's number, so that number is what must not get lost. */
 export function keepHeld(): void { syncAddress(); if (kept.bottle) remember(true); }
+/** A photo of this bottle goes out now. It stays on the list until its answer is here, also when the page is opened again. */
+export function keepSent(one: string): void { bottleNumber(); remember(false, (sent) => [...sent.filter((other) => other !== one), one]); }
+/** These told how they ended. */
+export function dropSent(ended: (one: string) => boolean): void { syncAddress(); if (kept.bottle && remembered().bottle === kept.bottle) remember(false, (sent) => sent.filter((one) => !ended(one))); }
+/** The photos of this bottle nobody heard the end of. */
+export function stillSent(): string[] { const own = addressNow().bottle, last = typeof window === "undefined" ? {} : remembered(); return own && last.bottle === own ? (last.sent ?? []) : []; }
 /** A saved page: its own id, the number of the bottle it is about, and what is known of that bottle when the page is opened. */
 export type SavedPage = { id: string; bottle?: string; now: "red" | "doubt" | "new" };
 /**

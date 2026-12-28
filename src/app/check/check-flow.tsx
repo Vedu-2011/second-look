@@ -73,6 +73,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         red.toldOne(sent);
         throw new Said("You're offline. Connect to the internet, then try again. Your photos are still here.");
       }
+      red.sendsOne(check, sent);
       const response = await fetch("/api/check", {
         signal: controller.signal,
         method: "POST",

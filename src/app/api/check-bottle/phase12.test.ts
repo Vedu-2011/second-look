@@ -297,7 +297,7 @@ describe("one bottle, several photos that each start from the same earlier one",
       for (const [k, v] of Object.entries(from(a))) form.set(k, v);
       expect(verdictOf((await events(await POST(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })))).at(-1))).toBe(WRONG);
     });
-    it("after a fine answer, or only pills that couldn't be read, it can be fine", async () => {
+    it("after a fine answer it can be fine, and after pills that couldn't be read once they are all back in view", async () => {
       expect(verdictOf(await anew(from(await start())))).toBe(FINE);
       vi.mocked(readPill).mockResolvedValue({ ...source.pill, imprintSides: [], imprintConfidence: 0.1 });
       vi.mocked(readPhoto).mockImplementation(sees({ ...source.pill, imprintSides: [], imprintConfidence: 0.1 }));
@@ -306,7 +306,10 @@ describe("one bottle, several photos that each start from the same earlier one",
       const blank = (await events(await POST(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })))).at(-1);
       expect(verdictOf(blank)).not.toBe(FINE);
       vi.mocked(readPill).mockResolvedValue(source.pill); vi.mocked(readPhoto).mockImplementation(sees(source.pill));
-      expect(verdictOf(await anew(from(blank)))).toBe(FINE);
+      // Nine pills there, six here: the one nobody could read may be among those left out. With all nine back it can be fine.
+      const fewer = await anew(from(blank));
+      expect(fewer.result.decision).toMatchObject({ verdict: "UNSURE", title: "Your earlier photo had more pills." });
+      expect(verdictOf(await anew(from(blank), bottle))).toBe(FINE);
     });
   });
   // The check stopped after a look had read something wrong: the limit was used up, or the storage went away.
@@ -398,7 +401,10 @@ describe("one bottle, several photos that each start from the same earlier one",
     it("it saw nothing wrong: the next photo can be fine", async () => {
       expect((await breaksOff(source.pill)).type).toBe("error");
       expect(verdictOf(await once(first("b".repeat(32), A)))).toBe("MATCH");
-      expect(verdictOf(await once(first("c".repeat(32), "d".repeat(32))))).toBe("MATCH"); // it never got here
+    }, 20_000);
+    it("nobody has a note of it: it may have seen anything, so the next photo isn't fine", async () => {
+      const last = await once(first("c".repeat(32), "d".repeat(32)));
+      expect(last.result.decision).toMatchObject({ verdict: "UNSURE", title: "Another photo of this bottle isn't finished." });
     }, 20_000);
     // The page sends the same photo again while the first try still runs on another server, and that one's marks on its readings were lost.
     const overtaken = async (seen: PillReading, waitMs = "") => {

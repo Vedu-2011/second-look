@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/button";
 import { MAX_TRIES } from "@/lib/check-input";
-import { addressNow, bottleNumber, forgetBottle, keepHeld, keepRedLink, writeAddress } from "@/lib/bottle-address";
+import { addressNow, bottleNumber, dropSent, forgetBottle, keepHeld, keepRedLink, keepSent, stillSent, writeAddress } from "@/lib/bottle-address";
 
 /** Links on this page change the address without a hashchange, so it is also looked at now and then. */
 export function onHashChange(change: () => void) {
@@ -33,8 +33,10 @@ export type FoundRed = {
   startOne: () => { check: string; turn: number; sent: string; tried: string[] };
   /** This try told how it ended, or the server refused it before looking at a photo. Every other one stays on the list below. */
   toldOne: (sent: string) => void;
-  /** The tries of that check that never told this page how they ended. */
-  triedOne: () => string[];
+  /** This try leaves the phone now. From here on it counts, also after the page is opened again. */
+  sendsOne: (check: string, sent: string) => void;
+  /** The one-pill check of this bottle without an answer, and its tries that never told how they ended. */
+  openOne: () => { check: string; tried: string[] } | undefined;
   /** The answer to that check is here. An older try at it says nothing about the newest. */
   endOne: (check: string, turn: number) => void;
   /** Something seen on this bottle is still open. A green answer from before that is not shown as one any more. */
@@ -71,20 +73,26 @@ export function useFoundRed(): FoundRed {
     // A reload keeps the red of the bottle being checked now, if there is one.
     if (nextId && !(late && link.current)) { link.current = nextId; keepRedLink(nextId); }
   }, []);
+  const openOne = useCallback(() => {
+    if (one.current.check) return { check: one.current.check, tried: tries.current };
+    // The page was opened again: what it sent before that is in the browser's note about this bottle.
+    const before = stillSent().flatMap((sent) => (sent.includes("/") ? [sent.split("/")] : [])), check = before.at(-1)?.[0];
+    return check ? { check, tried: before.filter((each) => each[0] === check).map((each) => each[1]).slice(-MAX_TRIES) } : undefined;
+  }, []);
   const startOne = useCallback(() => {
-    const check = one.current.check ?? crypto.randomUUID(), turn = one.current.turn + 1;
-    const sent = crypto.randomUUID(), tried = tries.current;
+    const open = openOne(), check = open?.check ?? crypto.randomUUID(), turn = one.current.turn + 1;
+    const sent = crypto.randomUUID(), tried = open?.tried ?? [];
     one.current = { check, turn }; tries.current = [...tried, sent].slice(-MAX_TRIES); setWaiting(check);
     return { check, turn, sent, tried };
-  }, []);
-  const toldOne = useCallback((sent: string) => { tries.current = tries.current.filter((one) => one !== sent); }, []);
-  const triedOne = useCallback(() => tries.current, []);
+  }, [openOne]);
+  const sendsOne = useCallback((check: string, sent: string) => keepSent(`${check}/${sent}`), []);
+  const toldOne = useCallback((sent: string) => { tries.current = tries.current.filter((one) => one !== sent); dropSent((one) => one.endsWith(`/${sent}`)); }, []);
   const endOne = useCallback((check: string, turn: number) => {
     if (one.current.check !== check || one.current.turn !== turn) return;
-    one.current = { turn }; tries.current = []; setWaiting(undefined);
+    one.current = { turn }; tries.current = []; setWaiting(undefined); dropSent((one) => one.startsWith(`${check}/`));
   }, []);
   const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; tries.current = []; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); setHeld(false); link.current = null; forgetBottle(); }, []);
-  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, number: bottleNumber, startOne, toldOne, triedOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, startOne, toldOne, triedOne, endOne, bottle, keep, clear]);
+  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, number: bottleNumber, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear]);
 }
 
 /** `besideRed`: the red answer itself is on screen, so it isn't told twice. */

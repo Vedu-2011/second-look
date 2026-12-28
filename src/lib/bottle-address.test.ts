@@ -113,6 +113,21 @@ describe("a saved page opened on another phone", () => {
     at.keepSavedPage(page, true); expect(at.addressNow()).toEqual({ bottle: own, red: B });
   });
 });
+it("a photo that never brought an answer stays on this bottle's list after a reload and in a new tab, until its answer is here", async () => {
+  const pour = "a".repeat(32), other = "b".repeat(32), one = `${A}/${B}`;
+  let at = await newTab(); expect(at.stillSent()).toEqual([]); at.keepSent(pour); at.keepSent(one); at.keepSent(pour); const { bottle } = at.addressNow();
+  for (const open of [page.load, newTab]) { at = await open(); expect(at.stillSent()).toEqual([one, pour]); }
+  at.keepHeld(); at.keepRedLink(B); at.bottleNumber(); expect(at.stillSent()).toEqual([one, pour]);
+  at.keepSent(other); at.dropSent((sent) => sent === pour); expect((await newTab()).stillSent()).toEqual([one, other]);
+  // It is about this bottle only.
+  page.hash = `#bottle=${A}`; const second = await page.load(); expect(second.addressNow().bottle).not.toBe(bottle); expect(second.stillSent()).toEqual([]);
+  at = await newTab(); at.forgetBottle(); expect(at.stillSent()).toEqual([]); expect((await newTab()).stillSent()).toEqual([]);
+});
+it("takes nothing but whole check numbers from what it finds there, and no more than 40", async () => {
+  const put = (sent: unknown) => store.set("second-look-bottle", JSON.stringify({ bottle: A, sent, at: Date.now() }));
+  for (const bad of ["x", { a: 1 }, [1, null, "a", `${"a".repeat(32)}x`, `${A}/x`, A]]) { put(bad); expect((await newTab()).stillSent()).toEqual([]); }
+  put(Array.from({ length: 60 }, (_, i) => String(i).padStart(32, "0"))); expect((await newTab()).stillSent()).toHaveLength(40);
+});
 it("a browser that keeps nothing works from the address, as before", async () => {
   const { location, history } = window; vi.stubGlobal("window", Object.defineProperties({ location, history }, Object.getOwnPropertyDescriptors(refuses)));
   let at = await page.load(); const bottle = at.bottleNumber(); at.keepRedLink(B); at.keepHeld();
