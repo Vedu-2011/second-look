@@ -30,7 +30,6 @@ const sample = SAMPLE_RESULTS[0].result, data = { labelProduct: sample.labelProd
 type Pill = PillReading & Record<string, unknown>;
 const right = { ...sample.pill, pillVisible: true, multiplePills: false } as Pill, blank = { ...right, imprintSides: [], imprintConfidence: 0 } as Pill;
 const wrong = { ...right, imprintSides: ["TEVA", "5728"], imprintConfidence: 0.95 } as Pill, faint = { ...wrong, imprintConfidence: 0.6 } as Pill;
-const none = { ...blank, colors: [], shape: "", pillVisible: false } as unknown as Pill;
 const label = { ...sample.label, isPrescriptionLabel: true } as LabelReading;
 const photo = { dataUrl: `data:image/png;base64,${(await sharp({ create: { width: 24, height: 24, channels: 3, background: "white" } }).png().toBuffer()).toString("base64")}` };
 let pile = await scene(6);
@@ -100,15 +99,13 @@ describe("a saved page never shows a standing green", () => {
 describe("a later answer about the same bottle takes over the saved page", () => {
   const CHECKS = { "one pill": one, "a pour": pour } as const;
   for (const [saved, first] of Object.entries(CHECKS)) for (const [next, then] of Object.entries(CHECKS)) {
-    it(`${saved}, then ${next}: red, a doubt, and a plain "can't tell"`, async () => {
-      for (const pill of [wrong, faint, blank]) {
-        const bottle = crypto.randomUUID(), before = await first(bottle, right); expect(verdict(before)).toBe("MATCH"); later();
-        const came = verdict(await then(bottle, pill)), says = came === "MISMATCH" ? "red" : "doubt"; expect(came).not.toBe("MATCH"); // many pills with the same faint wrong print are a red
-        if (pill === wrong) expect(says).toBe("red"); if (pill === blank) expect(says).toBe("doubt");
-        const html = await open(idOf(before)); expect(now(html)).toBe(says); expect(html).not.toMatch(FINE);
-        if (says === "red") expect(html).toContain("Another check of this bottle found a pill that doesn");
-        expect(now(await open(idOf(await first(crypto.randomUUID(), right))))).toBe("new"); // another bottle knows nothing of it
-      }
+    for (const [what, pill] of [["a wrong pill", wrong], ["a faint wrong print", faint], ["a plain \"can't tell\"", blank]] as const) it(`${saved}, then ${next}: ${what}`, async () => {
+      const bottle = crypto.randomUUID(), before = await first(bottle, right); expect(verdict(before)).toBe("MATCH"); later();
+      const came = verdict(await then(bottle, pill)), says = came === "MISMATCH" ? "red" : "doubt"; expect(came).not.toBe("MATCH"); // many pills with the same faint wrong print are a red
+      if (pill === wrong) expect(says).toBe("red"); if (pill === blank) expect(says).toBe("doubt");
+      const html = await open(idOf(before)); expect(now(html)).toBe(says); expect(html).not.toMatch(FINE);
+      if (says === "red") expect(html).toContain("Another check of this bottle found a pill that doesn");
+      expect(now(await open(idOf(await first(crypto.randomUUID(), right))))).toBe("new"); // another bottle knows nothing of it
     });
   }
   it("a typed pill counts too, and red stays after a later fine-looking photo", async () => {
