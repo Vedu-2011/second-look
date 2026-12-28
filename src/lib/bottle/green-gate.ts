@@ -3,7 +3,7 @@
 // may still take a green away earlier, but none of them can give one that isn't proven here.
 import type { AiFlags, AiPhotoReading } from "@/lib/ai/schemas";
 import { compareFdaColors, normalizeColor, type ColorWord } from "@/lib/match/color";
-import { compareImprint, recordPieces, tokenizeImprint } from "@/lib/match/imprint";
+import { compareImprint, tokenizeImprint } from "@/lib/match/imprint";
 import { compareShapes, normalizeShape, shapeFromCode } from "@/lib/match/shape";
 import type { CheckResult } from "@/lib/check-service";
 import type { Product } from "@/lib/fda/types";
@@ -59,17 +59,14 @@ export function shortPrintWhole(raw: string, sides: readonly string[]): boolean 
   return fits(words, tokenizeImprint(raw));
 }
 
-/** A piece this long with a number in it says which medicine it is. "93" is a whole maker. */
-const NAMES_IT = 3;
-/** A number this long says it even beside a longer maker's name ("DANDAN;5059"). */
-const LONG_NUMBER = 4;
-/** The print read is on this record as it is, and it is all of it or the piece that tells this medicine from the maker's others. */
-export function printNamesIt(raw: string, sides: readonly string[]): boolean {
+/**
+ * The print read in one photo is all of the print on this record. A piece of it isn't enough, however much it says: from above, the
+ * label's "H;104" and another pill with "104" on it look the same, and a pour shows one side. A record with the same print on both
+ * sides ("229;229") needs both too, because the side that is down may say something else.
+ */
+export function readsWholePrint(raw: string, sides: readonly string[]): boolean {
   const { result, partial } = compareImprint(raw, sides, false);
-  if (result !== "exact" || !shortPrintWhole(raw, sides)) return false;
-  if (!partial) return true;
-  const pieces = recordPieces(raw), longest = Math.max(...pieces.map((t) => t.length)), number = Math.max(0, ...pieces.filter((t) => /^\d+$/.test(t)).map((t) => t.length));
-  return tokenizeImprint([...sides]).some((t) => (t.length >= NAMES_IT && t.length === longest && /\d/.test(t)) || (/^\d+$/.test(t) && t.length >= LONG_NUMBER && t.length === number));
+  return result === "exact" && !partial && shortPrintWhole(raw, sides);
 }
 
 /**
@@ -111,7 +108,7 @@ export function missingFor(pill: BottlePill, look: PhotoEntry | undefined, answe
     closeUp: !closeUps.length || heard?.failed !== 0 || !closeUps.every(isWhole),
     otherPrint: looks.some((r) => foreignPrint(r.imprintSides, own)),
     otherName: closeUps.some((r) => namesAnother(r, product, result.label.drugName)),
-    print: !printNamesIt(raw, result.pill.imprintSides),
+    print: !readsWholePrint(raw, result.pill.imprintSides),
     color: !colorFits(result.pill, product),
     shape: !shapeFits(result.pill, product),
     otherLook: looks.some((r) => colorAgainst(r, product) || shapeAgainst(r, product)),
@@ -134,7 +131,7 @@ const WHY: Record<Exclude<Missing, "match">, string> = {
   closeUp: "We couldn't read every close-up of this pill, so we can't be sure of it.",
   otherPrint: "One look at this pill read a print that isn't on your medicine's FDA record, so we can't be sure of it.",
   otherName: "One look at this pill took it for another medicine, so we can't be sure of it.",
-  print: "We read only part of the print, and that part is on other medicines too. Turn the pill over to see the other side.",
+  print: "We read only part of the print, and another medicine can have that part too. Under “Check one pill” you can show both sides.",
   color: "We couldn't see the color well enough to be sure of this pill.",
   shape: "We couldn't see the shape well enough to be sure of this pill.",
   otherLook: "One look at this pill saw another color or shape than the FDA record says, so we can't be sure of it.",
@@ -151,7 +148,7 @@ export function provePills(pills: readonly BottlePill[], { flags, look }: Asked,
   });
   return { proofs, pills: pills.map((pill, i) => {
     const { heard: _heard, consensus: _consensus, ...kept } = pill, [first] = proofs[i].missing; void _heard; void _consensus;
-    return !first || first === "match" ? kept : { ...kept, result: withoutMatch(kept.result, WHY[first]) };
+    return !first || first === "match" ? kept : { ...kept, result: withoutMatch(kept.result, WHY[first]), ...(first === "print" ? { partPrint: true as const } : {}) };
   }) };
 }
 
@@ -168,7 +165,7 @@ export function proveOnePill(result: CheckResult, views: readonly PillReading[])
     : views.some((r) => foreignPrint(r.imprintSides, [raw])) ? WHY.otherPrint
     : views.some((r) => namesAnother(r, product, result.label.drugName)) ? WHY.otherName
     : views.some((r) => colorAgainst(r, product) || shapeAgainst(r, product)) ? WHY.otherLook
-    : !shortPrintWhole(raw, result.pill.imprintSides) ? WHY.print : !colorFits(result.pill, product) ? WHY.color : !shapeFits(result.pill, product) ? WHY.shape : null;
+    : !shortPrintWhole(raw, result.pill.imprintSides) ? "We couldn't read this short print the way the FDA record has it, so we can't be sure of it." : !colorFits(result.pill, product) ? WHY.color : !shapeFits(result.pill, product) ? WHY.shape : null;
   return why ? withoutMatch(result, why) : result;
 }
 

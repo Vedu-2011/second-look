@@ -65,10 +65,20 @@ describe("a print seen in parts, in two photos", () => {
     bottle("70010-065");
     expect((await snap(METFORMIN, [WHOLE, WHOLE, WHOLE, ELEVEN], await snap(METFORMIN, [WHOLE, WHOLE, WHOLE, G]), "cant_tell")).decision).toMatchObject({ verdict: "MISMATCH", flagged: [4] });
   });
-  it("one photo that shows the whole print, or a side that names the medicine by itself, is still enough", async () => {
+  it("one photo that shows the whole print is still enough, one side with a long number isn't", async () => {
     bottle("70010-065");
     expect((await snap(METFORMIN, [WHOLE, WHOLE, WHOLE, WHOLE], await snap(METFORMIN, [WHOLE, WHOLE, WHOLE, G]))).decision.verdict).toBe("MATCH");
     bottle("0093-2263"); const both = says("93", "2263");
-    expect((await snap(AMOXICILLIN, [both, both, both, says("2263")], await snap(AMOXICILLIN, [both, both, both, says("93")]))).decision.verdict).toBe("MATCH");
+    expect((await snap(AMOXICILLIN, [both, both, both, says("2263")], await snap(AMOXICILLIN, [both, both, both, says("93")]))).decision.verdict).toBe("UNSURE");
+  });
+  it("a pill that shows only the number half of the print is not fine, and the answer says where both sides can be shown", async () => {
+    bottle("0093-2263"); const both = says("93", "2263"), number = says("2263");
+    const one = await snap(AMOXICILLIN, [both, both, both, number]);
+    expect(FINE).not.toContain(one.decision.verdict); expect(one.pills[3].result.verdict).toBe("UNSURE");
+    expect(one.pills[3].result.reasons[0]).toContain("Check one pill"); expect(one.decision.asks).toEqual([4]);
+    // Pouring many of them out again would only show one side again.
+    const all = await snap(AMOXICILLIN, Array.from({ length: 6 }, () => number));
+    expect(all.decision.verdict).toBe("UNSURE"); expect(all.decision.next).toBeUndefined();
+    expect(all.decision.instruction).toContain("Check one pill"); expect(all.decision.instruction).not.toContain("pour them out again");
   });
 });

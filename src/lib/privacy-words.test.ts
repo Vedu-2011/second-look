@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { expect, it } from "vitest";
 import { SiteFooter } from "@/components/site-chrome";
+import { REMEMBER_MS } from "./bottle-address";
 import { FDA_TTL_SECONDS } from "./fda/cache";
 import { READ_CACHE_SECONDS } from "./ai/read-cache";
 import { PRIVACY_CONTACT, PRIVACY_LEAD, PRIVACY_REMOVE, PRIVACY_SECTIONS } from "./privacy-words";
@@ -18,9 +19,14 @@ it("every page's footer links to the privacy page", () => {
 it("names every company that gets something", () => {
   for (const name of ["Anthropic", "Vercel", "Upstash", "RxNav", "DailyMed"]) expect(words).toContain(name);
 });
-it("says no cookies and no browser storage, and the code has none", () => {
-  expect(words).toMatch(/no cookies/);
-  for (const { f, text } of code) expect(text, f).not.toMatch(/document\.cookie|localStorage|sessionStorage|indexedDB|Set-Cookie|next\/headers/i);
+it("says no cookies and one small note in the browser for a day, and the code has just that", () => {
+  expect(words).toMatch(/no cookies/); expect(words).toMatch(/storage keeps one small note for a day/); expect(REMEMBER_MS).toBe(24 * 60 * 60 * 1000);
+  for (const { f, text } of code) {
+    expect(text, f).not.toMatch(/document\.cookie|sessionStorage|indexedDB|Set-Cookie|next\/headers/i);
+    if (!f.endsWith("bottle-address.ts")) expect(text, f).not.toMatch(/localStorage/i);
+  }
+  const keeper = readFileSync("src/lib/bottle-address.ts", "utf8");
+  expect(keeper.match(/setItem\(/g)).toHaveLength(1); expect(keeper).toContain("setItem(PLACE, JSON.stringify(next))");
 });
 it("the times on the page are the times in the code", () => {
   const store = readFileSync("src/lib/result-store.ts", "utf8");

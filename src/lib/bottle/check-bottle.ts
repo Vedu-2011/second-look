@@ -23,7 +23,7 @@ import { againstMatched, looksIn, matchedIn } from "./seen-looks";
 import { hearDoubts, type Hearing } from "./stopped";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
 import { leftOpen, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
-import { hearing, hears, missingForBottle, nowAgainst, onlyOnProof, printNamesIt, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
+import { hearing, hears, missingForBottle, nowAgainst, onlyOnProof, readsWholePrint, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { disagrees, hasPrint, listed, needsSecondLook, settleThree, settleTwo, sureTogether, withUncertainPrint } from "./two-readings";
@@ -256,7 +256,7 @@ async function readAndCheck(label: LabelReading, segmented: SegmentedBottle, rea
     // the same, and then the two halves of a print come from two pills. So this photo has to prove the pill by itself.
     let halves = Boolean(kept?.halves);
     if (reading && combined && combined !== reading && isPositive(result)) {
-      const names = (r: CheckResult, of: PillReading): boolean => isPositive(r) && printNamesIt(r.matchedProduct?.imprintRaw ?? "", of.imprintSides), joined = names(result, combined);
+      const names = (r: CheckResult, of: PillReading): boolean => isPositive(r) && readsWholePrint(r.matchedProduct?.imprintRaw ?? "", of.imprintSides), joined = names(result, combined);
       result = await checkBottlePill(label, reading, resolved);
       halves = result.verdict !== "MISMATCH" && joined && !names(result, reading);
       if (halves) result = withoutMatch(result, HALVES);

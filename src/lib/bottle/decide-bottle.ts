@@ -107,10 +107,13 @@ export function decideBottle(pills: readonly BottlePill[], allClumps: readonly B
   const needed = [...oddUnread, ...faceDown, ...otherUnread];
   const tooMany = needed.length > MAX_FLIP_ASKS;
   const asks = tooMany ? [] : needed.map((p) => p.number);
-  const next: BottleDecision["next"] = tooMany ? "pour_again" : asks.length && clumps.length ? "flip_and_nudge" : asks.length ? "flip" : clumps.length ? "nudge" : undefined;
+  // Pouring them out again shows one side again, so many pills with print on both sides are sent to the check that sees both.
+  const oneSide = tooMany && needed.filter((p) => p.partPrint).length > needed.length - MAX_FLIP_ASKS;
+  const next: BottleDecision["next"] = oneSide ? undefined : tooMany ? "pour_again" : asks.length && clumps.length ? "flip_and_nudge" : asks.length ? "flip" : clumps.length ? "nudge" : undefined;
   const flipText = asks.length === 1 && oddUnread.length === 1 ? "Flip just that one" : asks.length ? `Flip ${pillsWord(asks.length)} ${list(asks)} where ${asks.length === 1 ? "it is" : "they are"}` : "";
   const toFinish = faceDown.length === needed.length && !clumps.length ? " to finish" : "";
-  const ending = tooMany ? "Give the pills a gentle shake, pour them out again, and snap again."
+  const ending = oneSide ? "We read only part of the print on these pills, and a pour shows one side of each. Check them one at a time under “Check one pill”. There you can show both sides."
+    : tooMany ? "Give the pills a gentle shake, pour them out again, and snap again."
     : flipText && clumps.length ? `${flipText}, ${nudgeText(clumps, true)}, and snap again.`
     : flipText ? `${flipText} and snap again${toFinish}.`
     : clumps.length ? `${nudgeText(clumps, false)} and snap again.` : "";

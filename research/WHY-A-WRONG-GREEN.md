@@ -31,7 +31,7 @@ One function now hands out green, at the very end, and nothing else can. It does
 and proof is a fixed, short list. For a pill:
 
 1. A close-up of this pill came back whole and in the right form, and it shows one pill.
-2. The print read is on the FDA record we matched, exactly, and says enough to name the medicine.
+2. The print read is on the FDA record we matched, exactly, and it is all of the print on that record. A part is not enough, also not a long number.
 3. Color and shape were both seen, and both fit that record.
 4. The look at the whole photo has an entry for this pill, and nothing in it speaks against the record.
 5. The AI's yes/no answer for this pill is "matches", and any print it wrote down is on the record too.
@@ -65,12 +65,14 @@ What that means in the code:
   while the other is still being read. If one of them never came to an end, the check stays open, also when the photo is read again.
 - **Both screens, and after a reload.** One pill and a poured pile are the same bottle. The page gives the bottle a random number, and every check leaves its note under it: a red, a doubt, or only
   what the pill looked like. So a red or a doubt on one screen holds the other, also after "Start over", after the page was opened again, and while a check from before is still
-  running. If the notes can't be read, nothing is called fine. The number is in the page address, because the site stores nothing in the browser. "Check a different bottle" takes it out.
+  running. If the notes can't be read, nothing is called fine. The number is in the page address, and this browser keeps it for a day, with the link to a red answer, so a new tab or
+  a saved result page doesn't lose it. "Check a different bottle" takes it out of both.
 - **Typed pills too.** What somebody types on "Type what's on your pill" leaves a note like a photo does, and is held by what the photos showed.
 - **Without a print, too.** In "Check one pill", another medicine's name, or a color or shape that no version of the label's medicine has, now leaves a doubt. It did so in a pour already.
 - **The label.** Photos checked against different labels are never added up. If two label photos disagree, or an amount or a name is only partly
   read, the person is asked.
-- **Half a print.** In a pour, one photo has to prove each pill by itself. Two photos that each show half of a print are never added up to green,
+- **Half a print.** In a pour, one photo has to prove each pill by itself, with the whole print. A pill that shows only "104" of "H;104" was
+  green once, until a tester put another pill with "104" on it in its place. So most pills with print on both sides can't be proven in a pour, and are sent to "Check one pill". Two photos that each show half of a print are never added up to green,
   because a pill that was turned over looks the same as one that changed places with another. They can still add up to red. If a pill can only
   be proven side by side, the app sends the person to "Check one pill".
 - **Pills nobody numbered.** Another print or another medicine's name anywhere in the photo holds the bottle, also when it lies on no numbered pill.

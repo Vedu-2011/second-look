@@ -47,7 +47,7 @@ await Promise.all([[375, 812], [1440, 1000]].map(async ([width, height]) => {
   await page.getByRole("link", { name: "Check one pill" }).click(); await page.waitForTimeout(500);
   check(`${width}: red shows after the result's own one-pill link`, (await page.locator("main").innerText()).includes(title));
   await page.reload({ waitUntil: "networkidle" });
-  const kept = async () => (await page.locator("main").innerText()).includes("Your last check of a bottle ended in red.");
+  const kept = async () => (await page.locator("main").innerText()).includes("The last bottle result on this device was red.");
   check(`${width}: a reload keeps the red`, await kept() && (await page.getByRole("link", { name: "See that result" }).getAttribute("href")) === `/result/${saved.shareId}`); await shot("reloaded");
   await page.goto("about:blank"); await page.goto(`${base}/check`, { waitUntil: "networkidle" }); check(`${width}: a fresh visit says nothing`, !(await kept()));
   doubt = true; await pick(label); await page.getByRole("button", { name: "Next: photo of the pills" }).click();

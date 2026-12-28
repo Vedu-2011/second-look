@@ -1,15 +1,22 @@
-// The page address is all that is left after a reload, so it has to keep the bottle's number and the link to a red answer.
+// After a reload only the page address is left, and in a new tab only what this browser kept. Both have to know the bottle's
+// number and the link to a red answer.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { readAddress, writeAddress } from "./bottle-address";
+import { readAddress, REMEMBER_MS, writeAddress } from "./bottle-address";
 
 const A = "0b6c1f0e-5a53-4a1e-9f0c-1a2b3c4d5e6f", B = "7d9e2c44-1111-4222-8333-444455556666";
 /** A browser page. `load` opens it again: the code starts from nothing and only the address is left. */
+const store = new Map<string, string>();
+const localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+/** A browser that refuses to keep anything. */
+const refuses = { get localStorage(): never { throw new Error("SecurityError"); } };
 const page = { hash: "", load: async () => { vi.resetModules(); return import("./bottle-address"); } };
 beforeEach(() => {
-  page.hash = "";
-  vi.stubGlobal("window", { location: { get hash() { return page.hash; }, pathname: "/check", search: "" }, history: { state: null, replaceState: (_: unknown, __: string, url: string) => { page.hash = url.startsWith("#") ? url : ""; } } });
+  page.hash = ""; store.clear();
+  vi.stubGlobal("window", { localStorage, location: { get hash() { return page.hash; }, pathname: "/check", search: "" }, history: { state: null, replaceState: (_: unknown, __: string, url: string) => { page.hash = url.startsWith("#") ? url : ""; } } });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
+/** A new tab, or an address typed by hand: nothing in the address, and the code starts from nothing. */
+const newTab = async () => { page.hash = ""; return page.load(); };
 
 it("puts the two behind whatever else the address says, and reads them back", () => {
   expect(writeAddress("#one", { bottle: A, red: B })).toBe(`#one&bottle=${A}&red=${B}`);
@@ -32,4 +39,50 @@ it("another bottle gets a new number, and an old address can't bring the first o
   at.forgetBottle(); expect(page.hash).toBe(""); expect(at.addressNow()).toEqual({});
   page.hash = old; at.syncAddress(); expect(page.hash).toBe(""); // Back
   expect(at.bottleNumber()).not.toBe(bottle);
+});
+
+it("a new tab goes on with the same bottle and its red answer", async () => {
+  let at = await page.load(); const bottle = at.bottleNumber();
+  at = await newTab(); expect(at.addressNow()).toEqual({ bottle }); expect(at.bottleNumber()).toBe(bottle);
+  at.keepRedLink(B); at = await newTab(); expect(at.addressNow()).toEqual({ bottle, red: B });
+  at.syncAddress(); expect(page.hash).toBe(`#bottle=${bottle}&red=${B}`);
+});
+it("a tab that was open before the first check takes the bottle over, and the same bottle learns of a red found in another tab", async () => {
+  const early = await newTab(), late = await newTab(); early.syncAddress(); expect(early.addressNow()).toEqual({});
+  const bottle = late.bottleNumber(); page.hash = ""; expect(early.bottleNumber()).toBe(bottle);
+  page.hash = `#bottle=${bottle}`; late.keepRedLink(B); page.hash = `#bottle=${bottle}`; expect(early.addressNow()).toEqual({ bottle, red: B });
+});
+it("another bottle is forgotten here for good, and only when this tab says so", async () => {
+  const first = await newTab(), bottle = first.bottleNumber(); first.keepRedLink(B);
+  const second = await newTab(); second.syncAddress(); second.forgetBottle();
+  expect(second.addressNow()).toEqual({}); expect(store.size).toBe(0);
+  const next = second.bottleNumber(); expect(next).not.toBe(bottle);
+  // The first tab still has its own bottle, and brings it back for itself only.
+  page.hash = `#bottle=${bottle}&red=${B}`; expect(first.bottleNumber()).toBe(bottle);
+  page.hash = `#bottle=${next}`; expect(second.addressNow()).toEqual({ bottle: next });
+});
+it("a second bottle in another tab doesn't push out one with a red or an open doubt", async () => {
+  for (const trouble of ["red", "held"] as const) {
+    store.clear(); const first = await newTab(), bottle = first.bottleNumber();
+    if (trouble === "red") first.keepRedLink(B); else first.keepHeld();
+    page.hash = `#bottle=${A}`; expect((await page.load()).bottleNumber()).toBe(A);
+    expect((await newTab()).bottleNumber(), trouble).toBe(bottle);
+  }
+});
+it("keeps it for a day, and takes nothing but whole numbers from what it finds", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] }); const bottle = (await newTab()).bottleNumber();
+  vi.setSystemTime(Date.now() + REMEMBER_MS - 1); expect((await newTab()).addressNow()).toEqual({ bottle });
+  vi.setSystemTime(Date.now() + 1); expect((await newTab()).addressNow()).toEqual({});
+  for (const bad of ["{", "null", "[]", JSON.stringify({ bottle: `${A}x`, red: "../x", at: Date.now() }), JSON.stringify({ bottle: A })]) { store.set("second-look-bottle", bad); expect((await newTab()).addressNow(), bad).toEqual({}); }
+});
+it("the saved page of a red answer counts for a check that starts from there, not for a bottle already being checked", async () => {
+  let at = await newTab(); at.keepSavedRed("no-number"); expect(at.addressNow()).toEqual({});
+  at.keepSavedRed(B); expect(at.addressNow()).toEqual({ red: B }); at = await newTab(); expect(at.addressNow()).toEqual({ red: B });
+  at.forgetBottle(); at.keepSavedRed(B); expect(at.addressNow()).toEqual({});
+  const bottle = at.bottleNumber(); at.keepSavedRed(A); expect(at.addressNow()).toEqual({ bottle });
+});
+it("a browser that keeps nothing works from the address, as before", async () => {
+  const { location, history } = window; vi.stubGlobal("window", Object.defineProperties({ location, history }, Object.getOwnPropertyDescriptors(refuses)));
+  let at = await page.load(); const bottle = at.bottleNumber(); at.keepRedLink(B); at.keepHeld();
+  at = await page.load(); expect(at.addressNow()).toEqual({ bottle, red: B }); at.forgetBottle(); expect(at.addressNow()).toEqual({});
 });

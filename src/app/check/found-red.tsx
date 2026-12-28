@@ -3,7 +3,7 @@ import { HelpCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/button";
-import { addressNow, bottleNumber, forgetBottle, keepRedLink, writeAddress } from "@/lib/bottle-address";
+import { addressNow, bottleNumber, forgetBottle, keepHeld, keepRedLink, writeAddress } from "@/lib/bottle-address";
 
 /** Links on this page change the address without a hashchange, so it is also looked at now and then. */
 export function onHashChange(change: () => void) {
@@ -57,7 +57,7 @@ export function useFoundRed(): FoundRed {
   const link = useRef<string | null>(null), current = useRef(0);
   const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
   const begun = Boolean(useSyncExternalStore(onHashChange, () => addressNow().bottle, () => undefined));
-  const hold = useCallback((of: number) => { if (of === current.current) setHeld(true); }, []);
+  const hold = useCallback((of: number) => { if (of === current.current) { setHeld(true); keepHeld(); } }, []);
   const release = useCallback((of: number) => { if (of === current.current) setHeld(false); }, []);
   const bottle = useCallback(() => current.current, []);
   const keep = useCallback((next: RedAnswer, nextId: string | undefined, of: number) => {
@@ -84,7 +84,7 @@ export function FoundRedNotice({ red, besideRed = false }: { red: FoundRed; besi
   const now = red.counts && !besideRed;
   if (!now && !red.before) return null;
   return <>
-    {now && <Notice label="What we already found" {...(red.answer ?? { title: "Your last check of a bottle ended in red.", instruction: "Don't take any pills from that bottle; call your pharmacy." })} id={red.answer ? undefined : red.id} />}
+    {now && <Notice label="What we already found" {...(red.answer ?? { title: "The last bottle result on this device was red.", instruction: "Don't take any pills from that bottle; call your pharmacy." })} id={red.answer ? undefined : red.id} />}
     {red.before && <Notice label="The bottle before this one" title="A pill from the bottle before this one doesn't match its label." instruction="Don't take any pills from that bottle. Call your pharmacy." id={red.before.id} />}
   </>;
 }

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { cleanPillReading } from "@/lib/ai/clean-pill";
 import { foreignPrint } from "@/lib/bottle/ai-flag";
-import { printNamesIt } from "@/lib/bottle/green-gate";
+import { readsWholePrint } from "@/lib/bottle/green-gate";
 import { hasOtherMark, hasStrangeMark, pointDiffers } from "@/lib/bottle/print-proof";
 import { compareImprint } from "./imprint";
 
@@ -23,9 +23,9 @@ describe("the record's own print in another spelling", () => {
     ["RP;10", ["RP 10 on white cap half; logo on blue body"]], ["RP;10", ["RP10 with logo on blue half"]],
   ])("%s read as %j", (raw, sides) => { expect(whole(raw, sides)).toBe(true); });
 
-  it("the number side of a print the FDA glued together names the medicine, its letters don't", () => {
-    expect(printNamesIt("DANDAN5059", ["5059"])).toBe(true); expect(foreignPrint(["5059"], ["DANDAN5059"])).toBe(false);
-    expect(printNamesIt("DANDAN5059", ["DAN DAN"])).toBe(false); expect(foreignPrint(["DAN DAN"], ["DANDAN5059"])).toBe(false);
+  it("one side of a print the FDA glued together is not a strange print, and not the whole one either", () => {
+    expect(readsWholePrint("DANDAN5059", ["DAN DAN", "5059"])).toBe(true); expect(readsWholePrint("DANDAN5059", ["5059"])).toBe(false); expect(foreignPrint(["5059"], ["DANDAN5059"])).toBe(false);
+    expect(readsWholePrint("DANDAN5059", ["DAN DAN"])).toBe(false); expect(foreignPrint(["DAN DAN"], ["DANDAN5059"])).toBe(false);
   });
   it("a note about where the print is isn't an unclear answer", () => {
     expect(cleanPillReading({ imprintSides: ["RP10 on white cap half"], colors: [], shape: "capsule" })).not.toHaveProperty("unclear");
@@ -44,7 +44,7 @@ describe("another print stays another print", () => {
     ["RP;10", ["RP 10 ON BLUE HALF"]], ["RP;10", ["RP 10 on teva half"]], ["RP;10", ["RP 10 on white 5 half"]], ["G;12", ["G 12 *"]], ["G;12", ["G 12 +"]], ["G;12", ["G", "12 #"]],
   ])("%s is not %j", (raw, sides) => { expect(whole(raw, sides)).toBe(false); });
 
-  it("and a short, faint or foreign piece never names the medicine", () => {
-    for (const [raw, side] of [["DANDAN5059", "505"], ["DANDAN5059", "5050"], ["MYLAN;184", "184"], ["L484", "484"], ["IP190", "190"], ["93;2263", "93"], ["832;BM05", "BMO5"]] as const) expect(printNamesIt(raw, [side]), `${raw} ${side}`).toBe(false);
+  it("and a piece, short or long, is never the whole print", () => {
+    for (const [raw, side] of [["DANDAN5059", "505"], ["DANDAN5059", "5050"], ["MYLAN;184", "184"], ["L484", "484"], ["IP190", "190"], ["93;2263", "93"], ["832;BM05", "BMO5"]] as const) expect(readsWholePrint(raw, [side]), `${raw} ${side}`).toBe(false);
   });
 });

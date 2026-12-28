@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { CheckResult } from "@/lib/check-service";
 import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
-import { missingFor, missingForBottle, namesAnother, onlyOnProof, printNamesIt, proveOnePill, provePills, speaksAgainstAll, stillHeld, type BottleMissing } from "./green-gate";
+import { missingFor, missingForBottle, namesAnother, onlyOnProof, readsWholePrint, proveOnePill, provePills, speaksAgainstAll, stillHeld, type BottleMissing } from "./green-gate";
 import type { BottlePill } from "./types";
 
 const PRODUCT = { title: "Amoxicillin 500 mg", imprintRaw: "93;2263", colorCodes: ["C48325"], colorText: "white", shapeCode: "C48345" } as unknown as Product;
@@ -95,9 +95,9 @@ describe("the bottle", () => {
 });
 
 it("a short print is made of whole pieces, side by side or glued, and nothing else", () => {
-  for (const sides of [["G", "12"], ["G 12"], ["G12"], ["12", "G"], ["G/12"]]) expect(printNamesIt("G;12", sides), sides.join()).toBe(true);
-  for (const sides of [["G1", "2"], ["G", "1", "2"], ["G", "1 2 2"], ["G", "12", "2"]]) expect(printNamesIt("G;12", sides), sides.join()).toBe(false);
-  expect(printNamesIt("I2", ["I 2"])).toBe(true); expect(printNamesIt("I2", ["I", "2"])).toBe(false);
+  for (const sides of [["G", "12"], ["G 12"], ["G12"], ["12", "G"], ["G/12"]]) expect(readsWholePrint("G;12", sides), sides.join()).toBe(true);
+  for (const sides of [["G1", "2"], ["G", "1", "2"], ["G", "1 2 2"], ["G", "12", "2"]]) expect(readsWholePrint("G;12", sides), sides.join()).toBe(false);
+  expect(readsWholePrint("I2", ["I 2"])).toBe(true); expect(readsWholePrint("I2", ["I", "2"])).toBe(false);
   expect(proveOnePill({ ...match(read({ imprintSides: ["G1", "2"] })), matchedProduct: { ...PRODUCT, imprintRaw: "G;12" } }, [read({ imprintSides: [] })]).verdict).toBe("UNSURE");
 });
 
@@ -142,10 +142,12 @@ it("an empty entry in the look at the whole photo is no look", () => {
   expect(missingFor(pill(), seen({ imprintSides: [], imprintConfidence: 0 }), YES)).not.toContain("photo");
 });
 
-it("a piece of the print counts only when it names the medicine", () => {
-  expect(printNamesIt("93;2263", ["93", "2263"])).toBe(true); expect(printNamesIt("93;2263", ["2263"])).toBe(true);
-  for (const sides of [["93"], [], ["226"], ["2264"], ["93", "2264"]]) expect(printNamesIt("93;2263", sides), sides.join()).toBe(false);
-  expect(printNamesIt("TEVA;5728", ["TEVA"])).toBe(false); expect(printNamesIt("G;12", ["12"])).toBe(false);
+it("a piece of the print never counts as the print, however much it says", () => {
+  expect(readsWholePrint("93;2263", ["93", "2263"])).toBe(true); expect(readsWholePrint("H;104", ["H", "104"])).toBe(true);
+  for (const number of ["104", "474", "221", "244", "107"]) expect(readsWholePrint(`H;${number}`, [number]), number).toBe(false);
+  expect(readsWholePrint("229;229", ["229"])).toBe(false); expect(readsWholePrint("229;229", ["229", "229"])).toBe(true);
+  for (const sides of [["2263"], ["93"], [], ["226"], ["2264"], ["93", "2264"]]) expect(readsWholePrint("93;2263", sides), sides.join()).toBe(false);
+  expect(readsWholePrint("TEVA;5728", ["TEVA"])).toBe(false); expect(readsWholePrint("G;12", ["12"])).toBe(false);
 });
 
 it("another medicine's name counts, unless the whole of a long enough print is the record's own", () => {

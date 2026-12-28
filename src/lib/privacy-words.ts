@@ -41,8 +41,10 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
     "The server also writes down which AI model ran and how much text it used, with nothing about who asked. These notes sit in Vercel's records, and Vercel's own rules say how long.",
   ] },
   { id: "device", title: "What stays on your device", points: [
-    "The site sets no cookies and saves nothing in your browser's storage. Your browser's history keeps the pages you opened, including any result links.",
-    "The bottle's random number, and the link to a red answer, are put at the end of the page address, so a reload doesn't forget them. They stay in your browser's history. If you send someone that address, they get them too, and with the link to a red answer they can open that result. “Check a different bottle” takes both out of the address.",
+    "The site sets no cookies. Your browser's history keeps the pages you opened, including any result links.",
+    "Your browser's storage keeps one small note for a day after your last check: the bottle's random number, whether something about it is still open, and the link to a red answer if there was one. It is there so a new tab doesn't forget what was already found. Opening a saved red result keeps its link the same way. “Check a different bottle” deletes the note.",
+    "Someone else who uses this browser within that day sees that there was a check, and can open a red answer. On a shared computer, press “Check a different bottle” when you are done.",
+    "The bottle's random number, and the link to a red answer, are put at the end of the page address, so a reload doesn't forget them. They stay in your browser's history. If you send someone that address, they get them too, and with the link to a red answer they can open that result. “Check a different bottle” takes both out of the address too.",
   ] },
   { id: "links", title: "Links to other sites", points: [
     "Links to DailyMed, PubMed, GitHub and other sites open those sites, which have their own privacy rules.",
