@@ -67,6 +67,11 @@ What that means in the code:
   what the pill looked like. So a red or a doubt on one screen holds the other, also after "Start over", after the page was opened again, and while a check from before is still
   running. If the notes can't be read, nothing is called fine. The number is in the page address, and this browser keeps it for a day, with the link to a red answer, so a new tab or
   a saved result page doesn't lose it. "Check a different bottle" takes it out of both.
+- **Saved and shared pages.** A saved result page never says the pills are fine, whatever the check said that day. It shows the date, what was read, and that a new check is needed. If another
+  check of the same bottle came out red or without a clear answer, the page says that instead, each time it is opened. It also hands the bottle's number to the browser that opens it, so a doubt goes along to a second phone.
+- **A try nobody heard the end of.** The page numbers its tries. If an earlier one never brought an answer and left no note either (the storage was away the whole time), the next answer says so and isn't
+  fine. A phone that lost its connection while sending can land here too, with the right pill. That is the safe side.
+- **Starting over with fewer pills.** A pill nobody could read still counts after "Start over": the new photo has to show at least as many pills before it can be fine.
 - **Typed pills too.** What somebody types on "Type what's on your pill" leaves a note like a photo does, and is held by what the photos showed.
 - **Without a print, too.** In "Check one pill", another medicine's name, or a color or shape that no version of the label's medicine has, now leaves a doubt. It did so in a pour already.
 - **The label.** Photos checked against different labels are never added up. If two label photos disagree, or an amount or a name is only partly
