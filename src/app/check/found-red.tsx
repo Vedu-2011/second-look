@@ -3,6 +3,7 @@ import { HelpCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/button";
+import { MAX_TRIES } from "@/lib/check-input";
 import { addressNow, bottleNumber, forgetBottle, keepHeld, keepRedLink, writeAddress } from "@/lib/bottle-address";
 
 /** Links on this page change the address without a hashchange, so it is also looked at now and then. */
@@ -29,7 +30,11 @@ export type FoundRed = {
   /** A single pill of this bottle was checked and its answer hasn't reached this page. The server may still know what it saw. */
   waiting: string | undefined;
   /** The id a one-pill check is sent under: the one still without an answer, or a new one. */
-  startOne: () => { check: string; turn: number };
+  startOne: () => { check: string; turn: number; sent: string; tried: string[] };
+  /** This try told how it ended, or the server refused it before looking at a photo. Every other one stays on the list below. */
+  toldOne: (sent: string) => void;
+  /** The tries of that check that never told this page how they ended. */
+  triedOne: () => string[];
   /** The answer to that check is here. An older try at it says nothing about the newest. */
   endOne: (check: string, turn: number) => void;
   /** Something seen on this bottle is still open. A green answer from before that is not shown as one any more. */
@@ -52,7 +57,7 @@ export function useFoundRed(): FoundRed {
   const [answer, setAnswer] = useState<RedAnswer>();
   const [before, setBefore] = useState<{ id?: string }>();
   const [waiting, setWaiting] = useState<string>();
-  const one = useRef<{ check?: string; turn: number }>({ turn: 0 });
+  const one = useRef<{ check?: string; turn: number }>({ turn: 0 }), tries = useRef<string[]>([]);
   const [held, setHeld] = useState(false);
   const link = useRef<string | null>(null), current = useRef(0);
   const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
@@ -68,15 +73,18 @@ export function useFoundRed(): FoundRed {
   }, []);
   const startOne = useCallback(() => {
     const check = one.current.check ?? crypto.randomUUID(), turn = one.current.turn + 1;
-    one.current = { check, turn }; setWaiting(check);
-    return { check, turn };
+    const sent = crypto.randomUUID(), tried = tries.current;
+    one.current = { check, turn }; tries.current = [...tried, sent].slice(-MAX_TRIES); setWaiting(check);
+    return { check, turn, sent, tried };
   }, []);
+  const toldOne = useCallback((sent: string) => { tries.current = tries.current.filter((one) => one !== sent); }, []);
+  const triedOne = useCallback(() => tries.current, []);
   const endOne = useCallback((check: string, turn: number) => {
     if (one.current.check !== check || one.current.turn !== turn) return;
-    one.current = { turn }; setWaiting(undefined);
+    one.current = { turn }; tries.current = []; setWaiting(undefined);
   }, []);
-  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); setHeld(false); link.current = null; forgetBottle(); }, []);
-  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, number: bottleNumber, startOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, startOne, endOne, bottle, keep, clear]);
+  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; tries.current = []; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); setHeld(false); link.current = null; forgetBottle(); }, []);
+  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, number: bottleNumber, startOne, toldOne, triedOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, startOne, toldOne, triedOne, endOne, bottle, keep, clear]);
 }
 
 /** `besideRed`: the red answer itself is on screen, so it isn't told twice. */

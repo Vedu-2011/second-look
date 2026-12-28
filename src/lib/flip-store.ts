@@ -41,7 +41,9 @@ export async function getFlip(id: string): Promise<SavedFlip | null> {
  * What one try at a check came to. The same check can be sent again, and its first photo continued more than once; each try
  * leaves its note. `read`: what its own photo showed, noted as soon as it was read, so it outlives an answer nobody got. `first`: it brought the first side. "asked": it ended with a question for the person, not with an answer.
  */
-export type FlipNote = { try: string; at: number; first?: true; end?: "red" | "open" | "fine" | "lost" | "asked"; red?: CheckResult; read?: PillReading };
+export type FlipNote = { try: string; at: number;
+  /** The number the page gave this try. A try the page sent and nobody has a note of never told what it saw. */
+  sent?: string; first?: true; end?: "red" | "open" | "fine" | "lost" | "asked"; red?: CheckResult; read?: PillReading };
 const tries = new Map<string, { notes: Record<string, FlipNote>; expires: number }>();
 /** As long as an answer is kept: a red the person never got to hear must still be there when they come back to it. */
 const NOTES_TTL = 7 * 24 * 3600;

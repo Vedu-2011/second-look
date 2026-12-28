@@ -29,6 +29,12 @@ export async function noteOnShelf(name: string, note: BottleNote): Promise<{ not
   for (let wait = 250; ; wait *= 2) { const noted = await noteBottlePhoto(name, note); if (noted.complete || wait > 1000) return noted; await pause(wait); }
 }
 
+/** A check the page sent and never got an answer to, that left no note anywhere. The bottle keeps it as one that never ended. */
+export async function noteNeverEnded(name: string, tries: readonly string[]): Promise<boolean> {
+  const noted = await Promise.all(tries.map((id) => noteOnShelf(name, { id, pile: `never-${id}`, after: [], open: null, running: true, at: 0 })));
+  return noted.every((one) => one.complete);
+}
+
 /** What a check of this bottle told the person, when it wasn't fine. A saved page from before it must say so; a new photo may still settle a "can't tell". */
 export async function noteAnswer(shelf: string, said: "red" | "unsure"): Promise<void> {
   const id = crypto.randomUUID();
@@ -69,6 +75,7 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
     },
     async settle(result, judge) {
       const answer = await inner.settle(result, judge);
+      const kept = await noteNeverEnded(name, inner.never?.() ?? []);
       // The two sides together can speak against the label where neither does alone.
       const mixed = !isPositive(result) && result.features.some((row) => row.result === "mismatch");
       const { notes, complete } = await end(answer.verdict === "MISMATCH" ? RED : await weigh(judge) ?? (mixed ? STOPPED : null));
@@ -77,7 +84,7 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
       if (!isPositive(answer)) return answer;
       const doubt = opens.some((open) => open.held || open.question) || againstMatched(others.flatMap((note) => note.looks ?? []), answer.matchedProduct ? [answer.matchedProduct] : [], answer.label.drugName);
       if (doubt) held = true;
-      const why = foundRed || opens.some((open) => open.red) ? WHY.red : doubt ? WHY.held : !complete ? WHY.storage : stillRunning(others, { id }) ? WHY.running : null;
+      const why = foundRed || opens.some((open) => open.red) ? WHY.red : doubt ? WHY.held : !complete || !kept ? WHY.storage : stillRunning(others, { id }) ? WHY.running : null;
       return why ? withoutMatch(answer, why) : answer;
     },
     async asks(judge) {

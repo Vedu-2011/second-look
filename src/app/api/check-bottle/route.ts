@@ -11,8 +11,9 @@ import { segmentBottle, SegmentationError } from "@/lib/bottle/segment";
 import { BOTTLE_BODY_BYTES, BOTTLE_UPLOAD_BYTES, LABEL_UPLOAD_BYTES } from "@/lib/bottle/upload";
 import { leftOpen, openElsewhere, sameStillRunning, stillRunning, type BottleNote } from "@/lib/bottle/earlier-photo";
 import { STOPPED } from "@/lib/bottle/stopped";
+import { MAX_TRIES } from "@/lib/check-input";
 import { onePillLeft } from "@/lib/flip-tries";
-import { bottleShelf, noteAnswer, noteOnShelf } from "@/lib/bottle/shared-notes";
+import { bottleShelf, noteAnswer, noteNeverEnded, noteOnShelf } from "@/lib/bottle/shared-notes";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
   // Counted before the photos are even received, so a refused visitor costs us nothing more.
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", shelf = "", tried: string[] = [];
+  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", onePillTried: string[] = [], shelf = "", tried: string[] = [];
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "", sameBottleAs = "";
   try {
     const form = await boundedBottleForm(request);
@@ -58,6 +59,7 @@ export async function POST(request: Request) {
     foundRed = form.get("foundRed") === "1";
     // A single pill of this bottle was checked and the page never got the answer.
     const single = form.get("onePill"); onePill = typeof single === "string" && /^[0-9a-f-]{36}$/i.test(single) ? single : "";
+    onePillTried = String(form.get("onePillTried") ?? "").split(",").filter((one) => /^[0-9a-f-]{36}$/i.test(one)).slice(-MAX_TRIES);
     // The bottle these pills are from: one number for both screens, also after the page was opened again.
     const bottleId = form.get("bottleId"); shelf = typeof bottleId === "string" && /^[0-9a-f-]{36}$/i.test(bottleId) ? bottleShelf(bottleId) : ""; unfinished ||= Boolean(bottleId) && !shelf;
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
@@ -212,14 +214,17 @@ export async function POST(request: Request) {
             let asked = await ask();
             while (!open?.red && !canceled && Date.now() < until && asked.some((one) => sameStillRunning(one.notes, { id, photos: photoHash }))) { await new Promise((next) => setTimeout(next, 500)); asked = await ask(); }
             const heard = asked.every((one) => one.complete);
-            const single = onePill ? await onePillLeft(onePill) : null;
+            const single = onePill ? await onePillLeft(onePill, onePillTried) : null;
+            // Checks the page sent and never heard of, that left no note at all: nobody knows what those photos showed.
+            const never = [...tried.filter((one, i) => one !== checkId && asked[i].complete && !asked[i].notes.length), ...(single?.never ?? [])];
+            const kept = !shelf || await noteNeverEnded(shelf, never);
             const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id);
             const own = withLooks(looks, ...tries.map((note) => note.looks ?? []), single?.looks ?? []);
             // Every other check of this bottle, on either screen and from before the page was opened again.
             const bottle = shelf ? await onShelf(own) : { notes: [], complete: true };
             const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
-            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen, startsOver)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running);
+            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete || !kept ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen, startsOver)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running) || never.length > 0;
             waits = waiting || !heard;
             held = [open, ...stopped].some((one) => one?.held || one?.question);
             if (tries.length || single?.looks?.length) await noteTry({ open, looks: all });

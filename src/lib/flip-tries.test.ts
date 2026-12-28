@@ -100,7 +100,7 @@ it("a first side that got lost is made up for by the next one, so the other side
   expect((await tryOnce("MATCH", false)).verdict).toBe("MATCH");
 });
 it("what a pour hears of a single pill without an answer", async () => {
-  expect(await onePillLeft(id)).toEqual({ red: false, running: false, complete: true, looks: [] });
+  expect(await onePillLeft(id)).toEqual({ red: false, running: false, complete: true, looks: [], never: [] });
   const first = await startTry(id, "first"); expect(await onePillLeft(id)).toMatchObject({ red: false, running: true });
   await first.settle(as("MISMATCH")); expect(await onePillLeft(id)).toMatchObject({ red: true, running: false });
   redis.on = true; redis.down = true;
@@ -119,4 +119,12 @@ it("a photo that couldn't be judged now is judged by the try after", async () =>
   expect((await second.settle(as("MATCH"), async () => { throw new Error("FDA down"); })).verdict).toBe("UNSURE"); expect(second.waits()).toBe(true);
   expect((await (await startTry(id, "first")).settle(as("MATCH"), async () => ({ red: as("MISMATCH") }))).verdict).toBe("MISMATCH");
   expect((await tryOnce("MATCH")).verdict).toBe("MISMATCH");
+});
+it("a try the page sent that nobody has a note of is a doubt that stays, and a red still wins", async () => {
+  const lost = crypto.randomUUID(), mine = crypto.randomUUID(), page = { sent: mine, tried: [lost, mine] };
+  const now = await startTry(id, "first", page), result = await now.settle(as("MATCH"));
+  expect(result).toMatchObject({ verdict: "UNSURE", matchedProduct: null }); expect(result.reasons[0]).toContain("never ended"); expect(now.never?.()).toEqual([lost]);
+  expect((await tryOnce("MATCH")).verdict).toBe("UNSURE"); // it has a note now
+  expect(await onePillLeft(id)).toMatchObject({ complete: false }); expect((await onePillLeft(crypto.randomUUID(), [lost])).never).toEqual([lost]);
+  expect((await (await startTry(id, "first", { tried: [crypto.randomUUID()] })).settle(as("MISMATCH"))).verdict).toBe("MISMATCH");
 });

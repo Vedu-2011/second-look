@@ -48,7 +48,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
     if (!photos.label || !photos.pill) return;
     const run = ++runs.current, bottle = red.bottle();
     // Until an answer has arrived, every try belongs to the same check, whatever photo it brings: the lost answer may have been a red.
-    const { check, turn } = red.startOne();
+    const { check, turn, sent, tried } = red.startOne();
     act({ type: "start", run, photos: skipFlip ? { ...photos, otherSide: undefined } : photos });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 65000);
@@ -57,6 +57,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       if (["result", "early_exit", "error", "flip"].includes(event.type))
         terminal = true;
       if (event.type === "result") {
+        red.toldOne(sent);
         if (!event.waits) red.endOne(check, turn);
         const { verdict, shareId } = event.result as CheckResult & { shareId?: string };
         if (isPositive(event.result as CheckResult)) red.release(bottle);
@@ -67,12 +68,19 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       act({ type: "event", run, event });
     };
     try {
+      // Nothing leaves a phone that is offline, so there is no try the server could know more about.
+      if (navigator.onLine === false) {
+        red.toldOne(sent);
+        throw new Said("You're offline. Connect to the internet, then try again. Your photos are still here.");
+      }
       const response = await fetch("/api/check", {
         signal: controller.signal,
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           bottleId: red.number(),
+          tryId: sent,
+          tried,
           ...(red.counts ? { foundRed: true } : {}),
           ...(continuation
             ? {
@@ -90,6 +98,8 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       });
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
+        // Refused before anything was read.
+        if (response.status < 500) red.toldOne(sent);
         // The first side is kept for ten minutes. After that the check starts with the first photos again.
         if (response.status === 410) act({ type: "gone", run });
         throw new Said(

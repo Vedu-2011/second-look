@@ -138,7 +138,7 @@ export async function POST(request: Request) {
         // What this photo shows also counts for every other check of the same bottle, and what those showed counts here.
         const bottle = previous?.bottle ?? parsed.data.bottleId;
         try {
-          const started = startTry(checkId, !previous ? "first" : otherImage ? "other" : null);
+          const started = startTry(checkId, !previous ? "first" : otherImage ? "other" : null, { sent: parsed.data.tryId, tried: parsed.data.tried });
           attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started) : started);
           const checked = previous
             ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt)

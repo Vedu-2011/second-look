@@ -1,10 +1,14 @@
 import { z } from "zod";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
+/** More lost tries than this in one check says nothing new. */
+export const MAX_TRIES = 20;
 export const imagePayloadSchema = z.object({
   dataUrl: z.string().min(30).max(3_000_000),
 });
 
+/** `tryId`: the page's own number for this try. `tried`: its earlier tries of this check that never brought it an answer. They can only take a green answer away. */
+const tries = { tryId: z.string().uuid().optional(), tried: z.array(z.string().uuid()).max(MAX_TRIES).optional() };
 export const checkRequestSchema = z.union([
   z.object({
     labelImage: imagePayloadSchema,
@@ -16,6 +20,7 @@ export const checkRequestSchema = z.union([
     bottleId: z.string().uuid().optional(),
     /** The page already has a red about this bottle. It can only take a green answer away. */
     foundRed: z.boolean().optional(),
+    ...tries,
   }),
   z
     .object({
@@ -24,6 +29,7 @@ export const checkRequestSchema = z.union([
       skipFlip: z.boolean().optional(),
       bottleId: z.string().uuid().optional(),
       foundRed: z.boolean().optional(),
+      ...tries,
     })
     .refine(
       (v) => Boolean(v.otherSideImage) !== Boolean(v.skipFlip),

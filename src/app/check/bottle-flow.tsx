@@ -189,7 +189,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     }
     let thrown: unknown;
     try {
-      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); if (red.waiting) form.set("onePill", red.waiting); form.set("bottleId", red.number()); form.set("checkId", checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
+      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); if (red.waiting) { form.set("onePill", red.waiting); form.set("onePillTried", red.triedOne().join(",")); } form.set("bottleId", red.number()); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
       if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
       else if (useLabelRead && labelRead) { form.set("labelId", labelRead.labelId); form.set("labelToken", labelRead.labelToken); form.set("labelChoices", JSON.stringify(choices)); }
@@ -197,11 +197,14 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       if (!previousId && !moreOf && lastAnswer.current) { form.set("sameBottleAs", lastAnswer.current.id); form.set("continuationToken", lastAnswer.current.token); }
       // Browser-generated multipart overhead is bounded before sending, under the platform's cap.
       bytes = (await new Response(form).blob()).size;
-      if (bytes > BOTTLE_BODY_BYTES) return classifyFailure({ why: "too-large", message: "Those photos are too large together. Please choose them again." });
+      if (bytes > BOTTLE_BODY_BYTES) { if (isNew) tried.current = tried.current.filter((one) => one !== checkId); return classifyFailure({ why: "too-large", message: "Those photos are too large together. Please choose them again." }); }
+      // Nothing leaves a phone that is offline, and a refused check read nothing: neither can have seen something this page wasn't told.
+      const nothingRead = () => { if (isNew) tried.current = tried.current.filter((one) => one !== checkId); };
+      if (navigator.onLine === false) { nothingRead(); return failed = classifyFailure({ why: "network" }); }
       let response: Response;
       try { response = await fetch("/api/check-bottle", { method: "POST", body: form, signal: controller.signal }); }
       catch (e) { thrown = e; failed = classifyFailure({ why: controller.signal.aborted ? "timeout" : "network" }); return failed; }
-      if (!response.ok) { const body = await response.json().catch(() => ({})); failed = classifyFailure({ why: "http", status: response.status, error: body.error }); return failed; }
+      if (!response.ok) { if (response.status < 500) nothingRead(); const body = await response.json().catch(() => ({})); failed = classifyFailure({ why: "http", status: response.status, error: body.error }); return failed; }
       if (!response.body) { failed = classifyFailure({ why: "ended-early" }); return failed; }
       const reader = response.body.getReader(), decoder = new TextDecoder(); let buffer = "";
       try {

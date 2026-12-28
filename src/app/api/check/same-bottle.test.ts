@@ -176,3 +176,36 @@ describe("typed on /type", () => {
     expect(verdict(await pour(id, right))).toBe("MISMATCH");
   });
 });
+
+describe("a check the page never heard the end of", () => {
+  const hex = () => crypto.randomUUID().replace(/-/g, "");
+  it("one pill: a try that left no note at all is told, and nothing of this bottle is fine after it, on either screen", async () => {
+    const bottle = crypto.randomUUID(), next = await one(bottle, right, { tryId: crypto.randomUUID(), tried: [crypto.randomUUID()] });
+    expect(verdict(next)).toBe("UNSURE"); expect(answer(next).result.reasons[0]).toContain("An earlier try of this check never ended");
+    expect(verdict(await one(bottle, right))).toBe("UNSURE"); expect(verdict(await pour(bottle, right))).toBe("UNSURE");
+    expect(verdict(await one(bottle, wrong))).toBe("MISMATCH");
+  });
+  it("one pill: also when the other side, or skipping it, is what comes next", async () => {
+    const asked = async (bottle: string) => { vi.mocked(readPill).mockResolvedValue(blank as never); return answer(await events(await post({ labelImage: photo, pillImage: photo, checkId: crypto.randomUUID(), bottleId: bottle }))); };
+    for (const more of [{ otherSideImage: photo }, { skipFlip: true }]) {
+      const first = await asked(crypto.randomUUID()); expect(first.type).toBe("flip"); vi.mocked(readPill).mockResolvedValue(right as never);
+      expect(verdict(await events(await post({ continuationId: first.continuationId, tried: [crypto.randomUUID()], ...more })))).not.toBe("MATCH");
+    }
+  });
+  it("one pill: a try whose note is there is not one of those", async () => {
+    const bottle = crypto.randomUUID(), checkId = crypto.randomUUID(), lost = crypto.randomUUID();
+    await one(bottle, right, { checkId, tryId: lost });
+    expect(verdict(await one(bottle, right, { checkId, tryId: crypto.randomUUID(), tried: [lost] }))).toBe("MATCH");
+    expect(verdict(await pour(bottle, right, { onePill: checkId, onePillTried: lost }))).toBe("MATCH");
+  });
+  it("a pour after such a try of one pill, or of a pour, waits for it, and so does everything after", async () => {
+    const lost: Record<string, string>[] = [{ onePill: crypto.randomUUID(), onePillTried: crypto.randomUUID() }, { checkId: hex(), tried: hex() }];
+    for (const more of lost) {
+      const bottle = crypto.randomUUID(), next = await pour(bottle, right, more);
+      expect(answer(next).result.decision).toMatchObject({ verdict: "UNSURE", title: "Another photo of this bottle isn't finished." }); expect(next.at(-1)).toMatchObject({ waits: true });
+      expect(verdict(await one(bottle, right))).toBe("UNSURE"); expect(verdict(await pour(bottle, right))).toBe("UNSURE");
+    }
+    const bottle = crypto.randomUUID(), checkId = hex(); await pour(bottle, right, { checkId });
+    expect(verdict(await pour(bottle, right, { checkId: hex(), tried: checkId }))).toBe("MATCH");
+  });
+});
