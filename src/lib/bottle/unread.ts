@@ -49,17 +49,36 @@ function pillsOf(checks: readonly string[], notes: readonly BottleNote[]): numbe
   }
   return pills.filter((one) => one.checks.some((check) => checks.includes(check))).length;
 }
+/** The other notes this one took over whole: their unread pills are among its own pills. */
+const tookOver = (note: BottleNote): string[] => (note.settles ?? []).flatMap((one) => (one.all && one.id !== note.id ? [one.id] : []));
+/** Every note that a later one took over. Two tries of the same photo that end together each take over the other: then one of them stays, whichever it is, or the pill would be in neither. */
+function takenOver(done: readonly BottleNote[]): Set<string> {
+  const over = new Set<string>();
+  for (const { id } of [...done].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (over.has(id)) continue;
+    const reached = new Set([id]); // Goes on while it grows. The note it starts at is never taken over by this.
+    for (const from of reached) for (const note of done) if (note.id === from) for (const one of tookOver(note)) reached.add(one);
+    for (const one of reached) if (one !== id) over.add(one);
+  }
+  return over;
+}
+/** What is left of a note without the things no look saw a pill in. Not when it took over a pill that somebody saw: the thing may only stand where that pill was. */
+function withoutThings(note: BottleNote, notes: readonly BottleNote[], known: Set<string> = new Set()): EarlierPhoto["without"] {
+  known.add(note.id);
+  const fair = tookOver(note).every((id) => { const its = notes.find((one) => one.id === id); return known.has(id) || (its && withoutThings(its, notes, known)?.blank === 0); });
+  return fair ? note.open?.without : undefined;
+}
 /** Every note with a pill that nobody read, and that nobody has spoken for since. */
 export function stillUnread(notes: readonly BottleNote[]): { open: StillUnread[]; out: boolean } {
-  const done = notes.filter((note) => !note.running), later = new Set(done.flatMap((note) => note.after)), settled = done.flatMap((note) => note.settles ?? []);
+  const done = notes.filter((note) => !note.running), later = new Set(done.flatMap((note) => note.after)), settled = done.flatMap((note) => note.settles ?? []), over = takenOver(done);
   let out = false;
   const open = notes.flatMap((note): StillUnread[] => {
     if (note.running || !onlyUnread(note.open) || later.has(note.id)) return [];
-    const about = settled.filter((one) => one.id === note.id), words = about.filter((one) => !one.none), { without, ...own } = note.open;
+    const about = settled.filter((one) => one.id === note.id), words = about.filter((one) => !one.none), own = note.open, without = withoutThings(note, notes);
     if (words.some((one) => one.out)) out = true;
     // "That was no pill" is no word about any other pill of that note, and none at all where the app saw nothing but pills.
     const told = without && about.length > words.length, { blank = 0, pills } = told ? without : own;
-    const left = words.some((one) => one.all || one.out) ? 0 : blank - pillsOf(words.map((one) => one.by), notes);
+    const left = over.has(note.id) || words.some((one) => one.out) ? 0 : blank - pillsOf(words.flatMap((one) => (one.all ? [] : [one.by])), notes);
     return left > 0 ? [{ id: note.id, left, pills, doubted: without && !told ? Math.min(left, blank - without.blank) : 0, note }] : [];
   });
   return { open, out };

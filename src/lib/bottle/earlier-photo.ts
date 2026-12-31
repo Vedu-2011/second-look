@@ -44,6 +44,8 @@ export const standsIn = ({ pills }: Pick<BottleResult, "pills">): boolean => { c
 /** At least how many pills lie in a spot of the photo that nobody read: pills that touch, a pill cut off at the edge, the rest of a pile and a pill that may be hidden under it. */
 const pillsNotRead = (c: BottleClump): number => (c.pile ? Math.max(pileHidden(c) ? 1 : 0, c.pile.count - c.pile.read) : c.minor || c.readAsOne ? 0 : c.kind === "touching" && (c.relativeArea ?? Infinity) > ONE_PILL_REGION ? 2 : 1);
 
+/** It has an unread pill that somebody saw, not only things no look saw a pill in. Of two such photos nobody can say which thing is which: one may have shown a pill where the other saw nothing. So then nothing is "no pill". */
+const sawUnread = (one: EarlierPhoto | null | undefined): boolean => ((one?.without ?? one)?.blank ?? 0) > 0;
 export function leftOpen(previous: BottleResult, versions: readonly string[]): EarlierPhoto | null {
   const { earlier, pills, decision, strayPrint } = previous, fine = GREEN.has(decision.verdict), clumps = fine ? [] : (previous.clumps ?? []);
   // Such a spot may be a thread or a packet, so a later photo doesn't have to show more pills because of it: `pills` counts only what had a number.
@@ -54,9 +56,9 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
   const held = earlier?.held === true || pills.some((p) => p.softened || appearanceWarning(p));
   const count = pills.length + (strayPrint ? 1 : 0), blank = fine ? 0 : Math.max(earlier?.blank ?? 0, unreadPills(pills).length + spots), most = Math.max(earlier?.pills ?? 0, count);
   // The same without what no look saw a pill in (no-pill.ts), here and in the earlier photo.
-  const real = pills.filter((p) => !p.noPill), before = earlier?.without ?? earlier;
-  const without = { blank: Math.max(before?.blank ?? 0, unreadPills(real).length + clumps.reduce((sum, c) => sum + (c.noPill ? 0 : pillsNotRead(c)), 0)), pills: Math.max(before?.pills ?? 0, count - pills.length + real.length) };
-  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}), ...(without.blank < blank ? { without } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: most } : null;
+  const real = pills.filter((p) => !p.noPill), before = earlier?.without ?? earlier, seen = unreadPills(real).length + clumps.reduce((sum, c) => sum + (c.noPill ? 0 : pillsNotRead(c)), 0);
+  const without = seen && sawUnread(earlier) ? null : { blank: Math.max(before?.blank ?? 0, seen), pills: Math.max(before?.pills ?? 0, count - pills.length + real.length) };
+  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}), ...(without && without.blank < blank ? { without } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: most } : null;
 }
 
 /**
@@ -117,8 +119,8 @@ export function withOtherPhotos(now: { decision: BottleDecision; earlier: Earlie
     const { decision, earlier: left } = withEarlierPhoto(so.decision, other, pills), kept = so.earlier;
     if (!left || !kept) return { decision, earlier: left ?? kept };
     const most = (one: EarlierPhoto, two: EarlierPhoto | NonNullable<EarlierPhoto["without"]>) => ({ blank: Math.max(one.blank ?? 0, two.blank ?? 0), pills: Math.max(one.pills, two.pills) });
-    const all = most(left, kept), { blank } = all, without = most({ ...left, ...left.without }, { ...kept, ...kept.without });
-    return { decision, earlier: { red: left.red || kept.red, question: left.question || kept.question, ...(left.unread || kept.unread ? { unread: true as const, ...(blank ? { blank } : {}), ...(without.blank < blank ? { without } : {}) } : {}), ...(left.held || kept.held ? { held: true as const } : {}), pills: all.pills } };
+    const all = most(left, kept), { blank } = all, without = sawUnread(left) && sawUnread(kept) ? null : most({ ...left, ...left.without }, { ...kept, ...kept.without });
+    return { decision, earlier: { red: left.red || kept.red, question: left.question || kept.question, ...(left.unread || kept.unread ? { unread: true as const, ...(blank ? { blank } : {}), ...(without && without.blank < blank ? { without } : {}) } : {}), ...(left.held || kept.held ? { held: true as const } : {}), pills: all.pills } };
   }, now);
 }
 

@@ -8,7 +8,7 @@ import type { DrugGroup } from "@/lib/fda/rxnav";
 import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
-import { leftOpen, standsIn, withEarlierPhoto } from "./earlier-photo";
+import { leftOpen, standsIn, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { pileCropBox, pilePills } from "./pile";
 import { segmentBottle } from "./segment";
@@ -227,6 +227,14 @@ describe("what a photo leaves open without the things the app saw no pill in", (
     const seen = await base(), thing = { ...seen, pills: seen.pills.map((p, i) => (i === 3 ? { ...p, noPill: true as const } : p)) };
     expect(leftOpen({ ...thing, earlier: { red: false, question: false, unread: true, blank: 2, pills: 8 } }, ["93;2263"])).toEqual({ red: false, question: false, unread: true, blank: 2, pills: 8 });
     expect(leftOpen({ ...thing, earlier: { red: false, question: false, unread: true, blank: 1, pills: 6, without: { blank: 0, pills: 5 } } }, ["93;2263"])).toMatchObject({ blank: 1, without: { blank: 0, pills: 5 } });
+  });
+  it("nothing is \"no pill\" once each of two photos has a pill somebody saw and a thing nobody did: they may have changed places", async () => {
+    const seen = await base(), thing: BottleResult = { ...seen, clumps: [{ kind: "touching", box: { x: 0.6, y: 0.8, width: 0.2, height: 0.1 }, relativeArea: 1, noPill: true }] }; // One unread pill, and a packet.
+    const open = leftOpen(thing, ["93;2263"])!; expect(open).toMatchObject({ blank: 2, without: { blank: 1 } });
+    const next = leftOpen({ ...thing, earlier: open }, ["93;2263"]); expect(next).toMatchObject({ blank: 2 }); expect(next).not.toHaveProperty("without");
+    const decision = { verdict: "UNSURE", title: "", instruction: "", asks: [] } as unknown as BottleDecision;
+    const both = withOtherPhotos({ decision, earlier: open }, [open], 6).earlier; expect(both).toMatchObject({ blank: 2 }); expect(both).not.toHaveProperty("without");
+    const packet = { ...open, blank: 1, without: { blank: 0, pills: 5 } }; expect(withOtherPhotos({ decision, earlier: open }, [packet], 6).earlier).toMatchObject({ blank: 2, without: { blank: 1 } });
   });
 });
 

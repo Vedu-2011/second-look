@@ -46,6 +46,26 @@ describe("pills nobody could read", () => {
     expect(settling(open, both, { id: "n", by: "n", pills: 6 })).toEqual([{ id: "m", by: "n", none: true }, { id: "m", by: "n", all: true }]);
     expect(settling(open, both, { id: "n", by: "n", pills: 5 })).toEqual([{ id: "m", by: "n", none: true }]);
   });
+  it("of notes that took each other over, one stays open: the same photo sent twice, or more often, that ended at the same moment", () => {
+    const takes = (id: string, ...others: string[]) => note(id, UNREAD, { settles: others.map((one) => ({ id: one, by: id, all: true as const })) });
+    for (const ring of [[takes("a", "b"), takes("b", "a")], [takes("b", "a"), takes("a", "b")], [takes("a", "b"), takes("b", "c"), takes("c", "a")], [takes("a", "b", "c"), takes("b", "a", "c"), takes("c", "a")], [takes("a", "b", "c"), takes("b", "a", "c"), takes("c", "a", "b")]]) {
+      expect(ids(ring)).toHaveLength(1);
+      const [[left]] = ids(ring) as [[string, number]]; expect(ids([...ring, says("z", [{ id: left, by: "z", all: true }])])).toEqual([]); // A later photo takes that one over, and it is done.
+      expect(ids([...ring, takes("0", left)])).toEqual([["0", 1]]); expect(ids([...ring, note("lone", UNREAD)])).toHaveLength(2);
+    }
+    expect(ids([takes("c", "b"), takes("b", "a"), takes("a")])).toEqual([["c", 1]]); expect(ids([takes("a", "a")])).toEqual([["a", 1]]);
+  });
+  it("a photo that took over a pill somebody saw can't say that its own thing was no pill: the thing may stand where that pill was", () => {
+    const thing = (id: string, ...took: string[]) => note(id, { ...pile(1, 5), without: { blank: 0, pills: 4 } }, { settles: took.map((one) => ({ id: one, by: id, all: true as const })) }), no = (...of: string[]) => says("n", of.map((id) => ({ id, by: "n", none: true as const })));
+    const doubted = (notes: BottleNote[]) => stillUnread(notes).open.map((one) => [one.id, one.left, one.doubted]);
+    const seen = note("s", pile(1, 5)), some = note("m", { ...pile(2, 6), without: { blank: 1, pills: 5 } });
+    for (const first of [seen, some, note("s1", UNREAD)]) { expect(doubted([first, thing("t", first.id)])).toEqual([["t", 1, 0]]); expect(doubted([first, thing("t", first.id), no("t", first.id)])).toEqual([["t", 1, 0]]); }
+    expect(doubted([seen, thing("t", "s"), thing("u", "t")])).toEqual([["u", 1, 0]]); expect(doubted([seen, thing("t", "s"), thing("u", "t"), no("s", "t", "u")])).toEqual([["u", 1, 0]]);
+    expect(doubted([thing("t", "gone")])).toEqual([["t", 1, 0]]);
+    // The same packet in both photos, or in one photo sent twice, is still no pill.
+    expect(doubted([thing("t"), thing("u", "t")])).toEqual([["u", 1, 1]]); expect(doubted([thing("t"), thing("u", "t"), no("u")])).toEqual([]);
+    expect(doubted([thing("t", "u"), thing("u", "t")])).toEqual([["t", 1, 1]]); expect(doubted([thing("t", "u"), thing("u", "t"), no("t")])).toEqual([]);
+  });
   it("the page may ask \"was that a pill?\" only about those", () => {
     const { open } = stillUnread([note("p", { ...pile(1, 5), without: { blank: 0, pills: 4 } }), note("m", { ...pile(3, 7), without: { blank: 2, pills: 6 } }), note("r", pile(1, 5))]);
     expect(maybeNoPill(open, "p")).toEqual({ noPill: { ids: ["p"], count: 1, all: true } }); expect(maybeNoPill(open, "m")).toEqual({ noPill: { ids: ["m"], count: 1 } });

@@ -162,6 +162,14 @@ describe("a pill nobody could read", () => {
     expect(unread(first)?.mine).toBeTruthy();
     expect(verdict(await pour(bottle, right, { previousId: shareId, continuationToken }, await pills(230)))).toBe("MATCH"); expect(verdict(await one(bottle, right))).toBe("MATCH");
   });
+  it("also when its photo was sent twice, as after a lost connection, and both tries ended together", async () => {
+    const bottle = crypto.randomUUID(), checkId = "a".repeat(32), sheet = await scene(1); await mixed(crypto.randomUUID(), [blank]); // Now the readers know that picture.
+    const twice = await Promise.all([1, 2].map(async () => { const form = new FormData(); form.set("labelImage", blob(sheet), "label.png"); form.set("bottleImage", blob(grain), "bottle.png"); form.set("bottleId", bottle); form.set("checkId", checkId); return events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form }))); }));
+    for (const its of twice) expect(verdict(its)).not.toBe("MATCH");
+    const next = await one(bottle, right); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)).toMatchObject({ pills: 1 }); expect(verdict(await one(bottle, right, { unread: { same: unread(next)!.others } }))).toBe("MATCH");
+    const alone = crypto.randomUUID(), body = { labelImage: photo, pillImage: await shoot(), checkId: crypto.randomUUID(), bottleId: alone, allowFlip: false }; vi.mocked(readPill).mockResolvedValue(blank as never); await Promise.all([1, 2].map(async () => events(await post(body))));
+    const after = await one(alone, right); expect(verdict(after)).toBe("UNSURE"); expect(unread(after)).toMatchObject({ pills: 1 });
+  });
   it("also when the page asked for its other side and never got it", async () => {
     const bottle = crypto.randomUUID(), asked = await one(bottle, blank, { allowFlip: true }); expect(answer(asked).type).toBe("flip");
     expect(verdict(await one(bottle, right))).toBe("UNSURE");
@@ -175,7 +183,7 @@ describe("something the app itself saw no pill in", () => {
   const SMALL: typeof PACKET = { cx: 900, cy: 760 };
   const nothing = { ...blank, pillVisible: false, colors: [], colorConfidence: 0, shapeConfidence: 0 } as Pill;
   /** Four right pills and a packet. `close`: what the close-ups of the packet say. `look`, `flags`: whether that look at the whole photo has a pill there. */
-  const beside = async (bottleId: string, { close = nothing, look = false, flags = false, packet: thing = PACKET, broken }: { close?: Pill; look?: boolean; flags?: boolean; packet?: typeof PACKET; broken?: "readPhoto" | "readFlags" } = {}) => {
+  const beside = async (bottleId: string, { close = nothing, look = false, flags = false, packet: thing = PACKET, broken, fields = {} }: { fields?: Record<string, string>; close?: Pill; look?: boolean; flags?: boolean; packet?: typeof PACKET; broken?: "readPhoto" | "readFlags" } = {}) => {
     const shot = await grainy(await layout([...PILLS, thing])), { boxes, clumps, crops } = await segmentBottle(shot); expect([boxes.length, clumps.length]).toEqual(thing === SMALL ? [5, 0] : [4, 1]);
     const at = (b: { x: number; y: number; width: number; height: number }) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 }), isPill = (b: { x: number; y: number; width: number; height: number }) => at(b).y < 0.7;
     const whose = new Map(crops.map((crop, i) => [crop.toString("base64"), isPill(boxes[i]) ? right : close]));
@@ -186,7 +194,7 @@ describe("something the app itself saw no pill in", () => {
     vi.mocked(readPillGroup).mockResolvedValue({ pills: there ? [{ ...close, center: { x: 0.5, y: 0.5 }, box: { x: 0.1, y: 0.1, width: 0.8, height: 0.8 }, colorConfidence: 0.95, shapeConfidence: 0.95, form: "tablet", partlyHidden: false, photoProblems: [] }] : [], pileCount: there ? 1 : 0, countConfidence: 0.9, somePillsMayBeHidden: false } as never);
     vi.mocked(readPhoto).mockResolvedValue({ pills: seen(look).map((p) => inPhoto(right, p)) } as never); vi.mocked(readFlags).mockResolvedValue(allMatch(seen(flags)) as never);
     if (broken) vi.mocked({ readPhoto, readFlags }[broken]).mockRejectedValue(new Error("gone"));
-    const form = new FormData(); form.set("labelImage", blob(await scene(1)), "label.png"); form.set("bottleImage", blob(shot), "bottle.png"); form.set("bottleId", bottleId);
+    const form = new FormData(); form.set("labelImage", blob(await scene(1)), "label.png"); form.set("bottleImage", blob(shot), "bottle.png"); form.set("bottleId", bottleId); for (const [name, value] of Object.entries(fields)) form.set(name, value);
     return events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })));
   };
   const usual = () => { vi.mocked(readFlags).mockImplementation(agrees); };
@@ -214,6 +222,12 @@ describe("something the app itself saw no pill in", () => {
     const form = new FormData(); form.set("labelImage", blob(await scene(1)), "label.png"); form.set("bottleImage", blob(shot), "bottle.png"); form.set("bottleId", bottle);
     const first = await events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form }))), { mine, noPill } = unread(first)!; expect(verdict(first)).toBe("UNSURE"); expect(mine).toBeTruthy(); expect(noPill).toBeUndefined(); usual();
     const told = await one(bottle, right, { unread: { none: [mine!] } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)!.others).toEqual([mine]);
+  });
+  it.each([["photographed again as the same pills", false], ["sent again, the very same try", true]])("doesn't stand in for a pill that was seen before and couldn't be read: %s", async (_, retry) => {
+    const bottle = crypto.randomUUID(), checkId = "a".repeat(32), first = await beside(bottle, { packet: SMALL, close: blank, look: true, flags: true, fields: { checkId } }), { mine } = unread(first)!; expect(mine).toBeTruthy(); expect(unread(first)!.noPill).toBeUndefined();
+    const second = await beside(bottle, { packet: SMALL, fields: retry ? { checkId } : { unreadSame: mine! } }), its = unread(second)!; expect(verdict(second)).toBe("UNSURE"); expect(its).toMatchObject({ mine: expect.any(String), others: [] }); expect(its.noPill).toBeUndefined(); usual();
+    const told = await one(bottle, right, { unread: { none: [its.mine!, mine!] } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)).toMatchObject({ others: [its.mine], pills: 1 }); expect(unread(told)!.noPill).toBeUndefined();
+    expect(verdict(await one(bottle, right, { unread: { same: [its.mine!] } }))).toBe("MATCH");
   });
   it("it says nothing about a real pill nobody could read, in that photo or another", async () => {
     const bottle = crypto.randomUUID(), lone = unread(await one(bottle, blank))!.mine!, { mine } = unread(await beside(bottle))!; usual();
