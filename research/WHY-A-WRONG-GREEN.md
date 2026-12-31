@@ -1,7 +1,7 @@
 # Why a wrong pill could ever be called fine
 
 Dec 26, 2026. Written before changing the rule. It is about the design, not about one bug. The part "What the break-in rounds added" was
-written on Dec 27, after the change, and added to until Dec 30.
+written on Dec 27, after the change, and added to until Dec 31.
 
 ## The short answer
 
@@ -89,7 +89,8 @@ What that means in the code:
   character of the FDA record is there.
 
 - **A red is written down in two places.** Every red, and everything else that isn't settled, is kept with its time in the browser's own record of that bottle, not only on the page that showed
-  it. Every open tab hears it at once, a new tab and a reload read it first, and opening another bottle's page or going back can't push it out. On the server it is told under every number
+  it. In a browser that lets a page store something, every open tab hears it at once, a reload and a new tab read it first, and opening another bottle's page or going back can't push it out.
+  Each tab also keeps the numbers of its own bottle, so another tab that goes on to a new bottle doesn't take them away. A browser that refuses to store anything leaves each tab with only what it knows itself, and that lives through a reload but not in a new tab. On the server it is told under every number
   the bottle goes by, up to 20, also when there are too many to join.
 - **A pill nobody could read is not forgotten because the next one reads fine.** Until Dec 30 this was left open on purpose. Now the next answer is on hold, on both screens, for typed pills and on a second phone that knows
   the bottle. It ends when the person photographs that pill again (the button under the answer, its other side, the very same photo, or one tap on "It is this same pill"), or says that they took it out of the bottle. Then this
@@ -98,8 +99,13 @@ What that means in the code:
   of one pill stands in for one, however often it is sent, and only when exactly one pill was seen in it and held against a label. What a person says can never clear a red, a print that doesn't fit, or a check that never ended.
   Pills that touch, a pill cut off at the edge, the rest of a pile and a pile that may hide a pill count as unread too, when nobody read them. And adding other pills
   with "Check more pills from this bottle" doesn't answer for a pill of the first photo that nobody could read.
+- **A pill of which only a part was read counts as unread, when others beside it were read fully.** Until Dec 31 it was forgotten: a pour with nine right pills and one that showed half of its print ended in "can't tell", and the next
+  photo could be fine without it. Now it holds the bottle like a blank one, and ends the same way. When no pill in the photo was read fully, nothing is held, because most prints have two sides and a pour shows one: the
+  page then says in words that no pill is checked yet, with no green and no check mark. And a pill read only in part never closes an earlier one that nobody could read: it takes that one's place and stays open itself.
+- **"That was no pill".** A packet or a thread holds the bottle too, because nobody could read it. The person can say that it was no pill, but only where the app saw none itself: every close-up of that spot and both looks at the whole
+  photo came back, found the other pills, and none of them has a pill there. For anything a look took for a pill the button isn't there, and the same words sent by hand do nothing.
 
-What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind (it can't stand in for an unread pill either). A pill of which one side was read, and that side fits, doesn't hold the next pill either.
+What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind (it can't stand in for an unread pill either). Pills read only in part, when none in their photo was read fully or when one was photographed alone, hold nothing either: the page says that they aren't checked.
 A small dark spot at the edge of the photo is taken for a shadow and leaves nothing. And the app believes the person: it can't see whether the pill in the new photo is really the one from before. After a pour
 it checks only that the new photo shows as many pills as the old one had numbers, and no fewer than nobody could read. For pills that touched and never got a number it has mostly the person's word.
 
@@ -112,9 +118,10 @@ Counted in taps, from the code and the tests. How often each one happens with re
 | A pill nobody could read holds the next answer | The next right pill ends on hold instead of "Matches" | One tap, no new photo. No tap if the photo was taken again with the button under the answer. It counts as one of the hour's checks |
 | The same, after a pour with blank sides up | Each right pill checked by itself afterwards is on hold until all of those are accounted for | Turn them over and photograph the pour again, check each one, or one tap if they were taken out |
 | Pills that touch or lie at the edge, and a new pour instead of the next photo of the same one | The new pour is on hold | One tap, no new photo. Nothing if the answer asked to nudge them apart, they were nudged where they lay, the rest stayed in place, and the photo was taken with "Snap again". If the pills moved more, "Snap again" asks to start over, and that new pour takes the one tap |
-| Something that is no pill, like a packet or a thread, seen as a spot nobody could read | The next answer is on hold | One tap. The buttons only speak of pills; none says "that was no pill". With two or more such things in one photo the app can ask for more pills than there are, and then only "I took them out of the bottle" ends it |
+| One pill read only in part, in a pour where others were read fully | The next answer is on hold. Until Dec 31 it wasn't | Turn that pill over and "Snap again", check it alone under "Check one pill" with both sides, or one tap if it was taken out. A medicine with print on both sides meets this in every pour in which some pills happen to be proven and some aren't |
+| Something that is no pill, like a packet or a thread, seen as a spot nobody could read | The next answer is on hold | One tap on "That was no pill", when no look saw a pill there. When one did, or a look failed, the button isn't there: take the thing out and tap "I took it out of the bottle". One that is as big as a pill but has another color or shape is a pill that looks different to the app, and that ends only with a new check |
 | "Check more pills" after a pour with an unread pill | The second photo is on hold until the first one's pill is settled | One tap to say what happened to that pill. A new pour of all of them takes that tap too |
-| A pour where only one side of each print shows | Nothing. "Check one pill" still says "Matches" for each | Nothing |
+| A pour where only one side of each print shows, on every pill | Nothing is held. The page says that no pill is checked yet, and "Check one pill" still says "Matches" for each | Nothing |
 | The person's words are lost with a reload | The question is asked again | One more tap |
 | A later "can't tell", or a pill that couldn't be read and waits for its other side, is told to every open tab | An older "matches" of the same bottle leaves the screen in all of them | One new check that ends fine |
 | A saved page that is opened counts for the bottle in hand | Another bottle's red or doubt can hold yours | "Check a different bottle" |
