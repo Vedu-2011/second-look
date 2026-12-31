@@ -98,7 +98,7 @@ export type AboutPill = { said?: Said; photo?: string; first?: string; by?: stri
 
 /** `foundRed`: the page already has a red about this bottle. `also`: the other numbers it goes by there. Made-up ones can only take a green answer away. */
 export async function onBottle(bottle: string, foundRed: boolean, start: Promise<FlipTry>, also: readonly (string | undefined)[] = [], about: AboutPill = {}): Promise<BottleTry> {
-  const name = bottleShelf(bottle), others = otherShelves(name, also), id = crypto.randomUUID(), base = { id, pile: `one-${id}`, after: [], open: null, ...(about.photo ? { photos: about.photo } : {}) };
+  const name = bottleShelf(bottle), others = otherShelves(name, also), id = crypto.randomUUID(), base = { id, pile: `one-${id}`, after: [], open: null, check: about.by || id, ...(about.photo ? { photos: about.photo } : {}) };
   let looks: SeenLook[] = [], own: PillReading | null = null, ended = false, held = false, unread: UnreadNow = { others: [], pills: 0 }, waiting: CheckResult | null = null;
   const at = Date.now(), running = (): BottleNote => ({ ...base, looks, running: true, at });
   // The bottle must know of this photo. It keeps being told while the photo is read, which starts after a few seconds either way.
@@ -109,10 +109,7 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
   /** This try has ended. Then it hears every other note of the bottle, and writes down which unread pills it speaks for. `compared`: one pill in it was held against a label. */
   const endAndHear = async (open: EarlierPhoto | null, compared: boolean) => {
     const mine = await end(open), all = await notesTogether([name, ...others]), rest = all.notes.filter((note) => note.id !== id);
-    // One photo is one pill, however often it is sent and under whatever check. What is still open here goes on standing in for the other.
-    const photos = [about.photo, rest.find((note) => note.id === about.first)?.photos].filter(Boolean);
-    const before = rest.filter((note) => photos.includes(note.photos)).flatMap((note) => note.settles ?? []).find((word) => !word.all && !word.out)?.by;
-    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: before || about.by || id, photos: about.photo, first: about.first, silent: !open && !compared });
+    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: base.check, photos: about.photo, first: about.first, silent: !open && !compared });
     const told = !settles.length || (await noteOnShelf(name, { ...base, open, looks, settles })).complete;
     const left = stillUnread([...rest, { ...base, open, looks, settles }]);
     unread = { ...(open === UNREAD ? { mine: id } : {}), ...othersUnread(left.open, [id]) };

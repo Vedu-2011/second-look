@@ -46,6 +46,8 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
 export type BottleNote = { id: string; pile: string; after: string[]; open: EarlierPhoto | null;
   /** The photos it reads (a hash), so a retry of the same ones doesn't wait on itself. */
   photos?: string;
+  /** The check of one pill that this photo, side or answer is part of. */
+  check?: string;
   /** Every look this photo and the photos it follows had. */
   looks?: readonly SeenLook[];
   /** Written when the photo's check starts, and gone when it ends. */

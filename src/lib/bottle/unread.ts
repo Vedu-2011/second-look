@@ -25,12 +25,26 @@ export const cantRead = (pill: PillReading | null | undefined): boolean => Boole
   && (!tokenizeImprint(pill.imprintSides).length || pill.imprintConfidence < IMPRINT_MIN_CONFIDENCE));
 export const UNREAD: EarlierPhoto = { red: false, question: false, unread: true, blank: 1, pills: 0 };
 
-/** One closing word about an unread note. `by`: one check, however often it is sent, closes one pill. `out`: taken out of the bottle, all of them. */
+/** One closing word about an unread note. `by`: the check it was said in, which is about one pill. `all`: every pill of that note. `out`: taken out of the bottle, all of them. */
 export type Settled = { id: string; by: string; all?: true; out?: true };
 /** Nothing else is wrong there. A pile that was fine as a whole left no such pill: those that lay face down looked like the ones we read. */
 export const onlyUnread = (open: EarlierPhoto | null): open is EarlierPhoto => Boolean(open?.unread && open.blank && !open.red && !open.question && !open.held);
 
 export type StillUnread = { id: string; left: number; /** How many pills its photo had, when it was a poured pile. */ pills: number; note: BottleNote };
+/**
+ * How many pills these checks were about. The same photo in two of them is the same pill, on whichever side and however often it was
+ * sent. It is worked out from what every check left behind, so it doesn't matter which of them ended first or carried the photo.
+ */
+function pillsOf(checks: readonly string[], notes: readonly BottleNote[]): number {
+  const photos = new Map<string, Set<string>>(); // the photos of each check
+  for (const { check, photos: photo } of notes) if (check && photo) photos.set(check, (photos.get(check) ?? new Set()).add(photo));
+  let pills: { checks: string[]; photos: Set<string> }[] = [];
+  for (const [check, its] of new Map([...[...photos], ...checks.filter((one) => !photos.has(one)).map((one): [string, Set<string>] => [one, new Set()])])) {
+    const shares = pills.filter((one) => [...its].some((photo) => one.photos.has(photo)));
+    pills = [...pills.filter((one) => !shares.includes(one)), { checks: [check, ...shares.flatMap((one) => one.checks)], photos: new Set([...its, ...shares.flatMap((one) => [...one.photos])]) }];
+  }
+  return pills.filter((one) => one.checks.some((check) => checks.includes(check))).length;
+}
 /** Every note with a pill that nobody read, and that nobody has spoken for since. */
 export function stillUnread(notes: readonly BottleNote[]): { open: StillUnread[]; out: boolean } {
   const done = notes.filter((note) => !note.running), later = new Set(done.flatMap((note) => note.after)), settled = done.flatMap((note) => note.settles ?? []);
@@ -39,7 +53,7 @@ export function stillUnread(notes: readonly BottleNote[]): { open: StillUnread[]
     if (note.running || !onlyUnread(note.open) || later.has(note.id)) return [];
     const words = settled.filter((one) => one.id === note.id);
     if (words.some((one) => one.out)) out = true;
-    const left = words.some((one) => one.all || one.out) ? 0 : (note.open.blank ?? 0) - new Set(words.map((one) => one.by)).size;
+    const left = words.some((one) => one.all || one.out) ? 0 : (note.open.blank ?? 0) - pillsOf(words.map((one) => one.by), notes);
     return left > 0 ? [{ id: note.id, left, pills: note.open.pills, note }] : [];
   });
   return { open, out };
@@ -79,4 +93,4 @@ export const TOOK_OUT = "You told us that you took the pill we couldn't read out
 const FINE: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
 /** The pour's answer while a pill of another photo is still unread. The bottle's notes remember it, so the answer itself doesn't. */
 export const holdsUnread = (decision: BottleDecision, needs?: number): BottleDecision => (!FINE.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "A pill in another photo couldn't be read.",
-  instruction: needs ? `That photo had more pills than this one. Put all ${needs} in view and start over with a new photo, or tell us that you took that pill out of the bottle.` : "These pills fit your label, but this answer is on hold until we know about that one.", asks: [], next: undefined });
+  instruction: needs ? `This photo shows fewer pills than the photos you told us about: those had up to ${needs}. Put all ${needs} in view and start over with a new photo, or tell us below what else happened to them.` : "These pills fit your label, but this answer is on hold until we know about that one.", asks: [], next: undefined });

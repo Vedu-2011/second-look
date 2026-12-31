@@ -30,8 +30,13 @@ describe("what the page asks about pills nobody could read", () => {
     expect(asked({ others: ["p", "q"], pills: 6 }, "pour").press).toEqual({ "They are all in this photo": { same: ["p", "q"] }, "It was these same pills each time": { same: ["p", "q"], each: true }, "I took them all out of the bottle": { out: ["p", "q"] } });
     expect(Object.keys(asked({ others: ["p", "q"], pills: 6 }, "pour", { same: ["p", "q"] }).press)).toEqual(["It was these same pills each time", "I took them all out of the bottle"]);
   });
+  it("a photo they didn't speak of yet can still be the same pill, in words that say so", () => {
+    expect(asked({ others: ["b"], pills: 1 }, "one", { same: ["a"] }).press).toEqual({ "It was this same pill each time": { same: ["b"], each: true }, "I took it out of the bottle": { out: ["b"] } });
+    expect(asked({ others: ["q"], pills: 3 }, "pour", { same: ["p"] }).press).toEqual({ "It was these same pills each time": { same: ["q"], each: true }, "I took them all out of the bottle": { out: ["q"] } });
+  });
   it("never asks again what didn't help", () => {
     expect(Object.keys(asked({ others: ["a"], pills: 1 }, "one", { same: ["a"] }).press)).toEqual(["I took it out of the bottle"]);
+    expect(Object.keys(asked({ others: ["p"], pills: 1 }, "one", { same: ["p"] }).press)).toEqual(["I took it out of the bottle"]);
     expect(Object.keys(asked({ others: ["a", "b"], pills: 2 }, "one", { same: ["a", "b"], each: true }).press)).toEqual(["I took them all out of the bottle"]);
   });
 });

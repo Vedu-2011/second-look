@@ -215,6 +215,19 @@ describe("only a photo of that pill can stand in for it", () => {
     for (let i = 0; i < 2; i++) { const next = await one(bottle, right, { pillImage, unread: { same: [mine] } }); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)!.pills).toBe(1); }
     expect(verdict(await one(bottle, right, { unread: { same: [mine] } }))).toBe("MATCH");
   });
+  it.each([2, 3])("also when it is said under each answer: one photo in %i checks", async (pills) => {
+    const bottle = crypto.randomUUID(), pillImage = await shoot(); await pour(bottle, blank, {}, await scene(pills));
+    for (let i = 0; i < pills; i++) {
+      const { again, others } = unread(await one(bottle, right, { pillImage }))!, said = await events(await post({ continuationId: again, skipFlip: true, unread: { same: others } }));
+      expect(verdict(said)).toBe("UNSURE"); expect(unread(said)?.pills).toBe(pills - 1);
+    }
+    for (let i = 1; i < pills; i++) { const { again, others } = unread(await one(bottle, right))!, said = await events(await post({ continuationId: again, skipFlip: true, unread: { same: others } })); expect(verdict(said)).toBe(i === pills - 1 ? "MATCH" : "UNSURE"); }
+  });
+  it("one pill that couldn't be read twice: its good photo says so once, and one tap says it was the same one each time", async () => {
+    const bottle = crypto.randomUUID(); await one(bottle, blank); const { mine } = unread(await one(bottle, blank))!;
+    const { again, others } = unread(await one(bottle, right, { unread: { same: [mine] } }))!; expect(others).toHaveLength(1);
+    expect(verdict(await events(await post({ continuationId: again, skipFlip: true, unread: { same: others, each: true } })))).toBe("MATCH");
+  });
   it("so is one typed pill, sent twice", async () => {
     const bottle = crypto.randomUUID(), { mine } = unread(await pour(bottle, blank, {}, await scene(2)))!, checkId = crypto.randomUUID();
     for (let i = 0; i < 2; i++) expect(await typed(bottle, right, { checkId, unread: { same: [mine] } })).toMatchObject({ verdict: "UNSURE", unread: { pills: 1 } });

@@ -22,6 +22,14 @@ describe("pills nobody could read", () => {
     expect(ids([three, ...["1", "2", "3"].map((by) => says(by, [{ id: "p", by }]))])).toEqual([]);
     expect(ids([three, says("a", [{ id: "p", by: "a", all: true }])])).toEqual([]);
   });
+  it("checks that share a photo, on either side and in any order, were about one pill", () => {
+    const four = note("p", pile(4, 6)), shot = (id: string, check: string, photos: string) => ({ ...note(id, null), check, photos }), all = ["1", "2", "3", "4"].map((by) => says(by, [{ id: "p", by }]));
+    expect(ids([four, ...all, shot("a", "1", "x"), shot("b", "2", "y"), shot("c", "3", "z"), shot("d", "4", "w")])).toEqual([]);
+    expect(ids([four, ...all, shot("a", "1", "x"), shot("b", "2", "x")])).toEqual([["p", 1]]);
+    const chain = [shot("a", "1", "x"), shot("b", "2", "y"), shot("c", "3", "x"), shot("d", "3", "y")]; // the third check has a side of each
+    for (const notes of [chain, [...chain].reverse(), [chain[2], chain[0], chain[3], chain[1]]]) expect(ids([four, ...all, ...notes])).toEqual([["p", 2]]);
+    expect(ids([note("p", UNREAD), says("1", [{ id: "p", by: "1" }]), shot("a", "9", "x")])).toEqual([]);
+  });
   it("a check that is still running, or never ended, speaks for nothing", () => {
     expect(ids([note("p", UNREAD), { ...says("a", [{ id: "p", by: "a", out: true }]), running: true }])).toEqual([["p", 1]]);
   });

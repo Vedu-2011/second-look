@@ -36,6 +36,8 @@ export function UnreadNotice({ red, unread, screen, typed = false, told, onAgain
   const say = (said: Said) => () => { red.say(said, screen); onAgain(); };
   // One pill is one of them, so it speaks for one of the photos. Only the person knows whether it was the same pill in all of them.
   const same = pour || !many ? others : others.slice(0, 1);
+  // They said so of one photo, and there is another they didn't speak of: it can still be the same pill, and only these words say that plainly.
+  const more = told?.same && others.some((one) => !told.same!.includes(one));
   return <section aria-label="Another pill we couldn't read" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
     <div>
       <h2 className="text-2xl font-bold">{many ? (single ? `We couldn't read ${pills} pills from this bottle.` : `There are up to ${pills} pills from this bottle that we couldn't read.`) : "We couldn't read one pill from this bottle."}</h2>
@@ -43,7 +45,7 @@ export function UnreadNotice({ red, unread, screen, typed = false, told, onAgain
     </div>
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       {!told?.same && <Button variant="secondary" className={soft} onClick={say({ same })}>{pour ? (many ? "They are all in this photo" : "It is in this photo") : many ? "This is one of them" : "It is this same pill"}</Button>}
-      {!single && !told?.each && <Button variant="secondary" className={soft} onClick={say({ same: others, each: true })}>{pour ? "It was these same pills each time" : "It was this same pill each time"}</Button>}
+      {(more || (!single && !told?.each)) && <Button variant="secondary" className={soft} onClick={say({ same: others, each: true })}>{pour ? "It was these same pills each time" : "It was this same pill each time"}</Button>}
       <Button variant="secondary" className={soft} onClick={say({ out: others })}>{many ? "I took them all out of the bottle" : "I took it out of the bottle"}</Button>
     </div>
     <p className="text-lg">Still in the bottle? Then check {many ? "those pills" : "that pill"} next.</p>

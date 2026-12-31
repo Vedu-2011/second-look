@@ -184,10 +184,11 @@ describe("two phones gave one bottle a number each, and a saved page brought the
 });
 
 describe("starting over with fewer pills", () => {
-  it("a pill nobody could read still counts: fewer pills are not fine, as many are, and \"more pills\" stays as it was", async () => {
+  it("pills nobody could read still count: no later pour is fine by itself, fewer pills can't stand in for them, and as many can once the person says it's them", async () => {
     const bottle = crypto.randomUUID(), mixed = await scene(6), fewer = await scene(5); expect(mixed).not.toEqual(fewer);
-    expect(verdict(await pour(bottle, blank))).not.toBe("MATCH"); later();
-    pile = fewer; const less = await pour(bottle, right); expect(verdict(less)).toBe("UNSURE"); expect(JSON.stringify(answer(less).result.decision)).toContain("Put all 6 back in view");
-    pile = mixed; later(); expect(verdict(await pour(bottle, right))).toBe("MATCH");
+    const first = await pour(bottle, blank), unreadSame = (first.find((event) => event.type === "unread") as { unread: { mine: string } }).unread.mine; expect(verdict(first)).not.toBe("MATCH"); later();
+    pile = fewer; expect(verdict(await pour(bottle, right))).toBe("UNSURE"); later();
+    const less = await pour(bottle, right, { unreadSame }); expect(verdict(less)).toBe("UNSURE"); expect(JSON.stringify(answer(less).result.decision)).toContain("Put all 6 in view"); later();
+    pile = mixed; expect(verdict(await pour(bottle, right))).toBe("UNSURE"); later(); expect(verdict(await pour(bottle, right, { unreadSame }))).toBe("MATCH");
   });
 });

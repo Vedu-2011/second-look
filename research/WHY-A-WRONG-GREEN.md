@@ -93,7 +93,8 @@ What that means in the code:
   the bottle goes by, up to 20, also when there are too many to join.
 - **A pill nobody could read is not forgotten because the next one reads fine.** Until Dec 30 this was left open on purpose. Now the next answer is on hold, on both screens, for typed pills and on a second phone that knows
   the bottle. It ends when the person photographs that pill again (the button under the answer, its other side, the very same photo, or one tap on "It is this same pill"), or says that they took it out of the bottle. Then this
-  answer and all later ones say so in words. A pour can stand in for an earlier pour only if it shows at least as many pills. A photo
+  answer and all later ones say so in words. A pour can stand in for an earlier pour only if it shows at least as many pills, and for several
+  pours as many as all of them together, unless the person says it was the same pile each time. A photo
   of one pill stands in for one, however often it is sent, and only when exactly one pill was seen in it and held against a label. What a person says can never clear a red, a print that doesn't fit, or a check that never ended.
 
 What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind (it can't stand in for an unread pill either). A pill of which one side was read, and that side fits, doesn't hold the next pill either. And the app believes the
