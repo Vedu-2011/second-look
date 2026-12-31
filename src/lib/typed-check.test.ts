@@ -13,6 +13,10 @@ describe("public typed check", () => {
     expect(request).toMatchObject({ bottleId: number, foundRed: true }); expect(verifyInputSchema.safeParse({ ...request, label: { ndc: "0113-0517" } }).data).toMatchObject({ bottleId: number, sameBottles: request.sameBottles }); expect(request.sameBottles).toHaveLength(1);
     expect(typedRequest(EMPTY_TYPED)).not.toHaveProperty("bottleId"); expect(typedRequest(EMPTY_TYPED, { own: number, also: [], red: false })).toEqual({ ...typedRequest(EMPTY_TYPED), bottleId: number });
   });
+  it("says what became of a pill nobody could read, and the server takes it", () => {
+    const own = crypto.randomUUID(), unread = { same: [crypto.randomUUID()], out: [crypto.randomUUID()] }, request = typedRequest({ ...EMPTY_TYPED, ndc: "0113-0517", side1: "I2" }, { own, also: [], red: false, unread });
+    expect(verifyInputSchema.safeParse(request).data).toMatchObject({ unread }); expect(verifyInputSchema.safeParse({ ...request, unread: { out: ["all"] } }).success).toBe(false);
+  });
   it("sends the medicine name without a stale NDC", () => {
     expect(typedRequest({ ...EMPTY_TYPED, mode: "name", ndc: "0113-0517", drugName: "Ibuprofen", strength: "200 mg" }).label).toEqual({ drugName: "Ibuprofen", strength: "200 mg", form: "tablet" });
   });

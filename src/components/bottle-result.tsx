@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Check, EqualApproximately, HelpCircle, Plus, RotateCcw, X } from "lucide-react";
 import { Button, ButtonLink } from "@/components/button";
+import { TookOut } from "@/components/took-out";
 import { layoutMarks, pixelCrop, RING_PAD, undrawable, type MarkShape } from "@/lib/bottle/overlay";
 import type { BottleDecision, BottlePill, BottleResult } from "@/lib/bottle/types";
 import { BOTTLE_SYMBOL as SYMBOL, BOTTLE_WORD, bottleDisplayState as state, bottleLegend, bottleSummary, followUpDisplayNote, isRedMode, MARKER_SYMBOL, markerState, mismatchLead, needsAttention, otherPillsLine, savedResult, shownResult, type MarkerState } from "@/lib/bottle/display";
@@ -118,6 +119,7 @@ export function BottleResultView({ result: given, saved = false, photo, shareId,
       {tone === "looksLike" && <p className="mb-2 text-lg font-bold text-match">Looks right</p>}
       <h2 id="bottle-verdict" className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">{decision.title}</h2>
       <p className="mt-4 text-xl">{decision.instruction}</p>
+      {result.tookOut && <TookOut plain />}
       {followUp && <p className="mt-4 text-lg">{followUp}</p>}
       {nextLabel && onNext && <Button size="lg" className="mt-6 w-full text-lg sm:w-auto" variant={decision.verdict === "MISMATCH" ? "secondary" : "primary"} onClick={onNext}><RotateCcw aria-hidden />{nextLabel}</Button>}
       {onMore && <Button size="lg" variant="secondary" className={cn("mt-6 h-auto min-h-14 w-full whitespace-normal py-3 text-lg max-sm:px-4 sm:w-auto", nextLabel && onNext && "sm:ml-3")} onClick={onMore}><Plus aria-hidden />Check more pills from this bottle</Button>}

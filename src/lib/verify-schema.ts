@@ -1,5 +1,6 @@
 // Input for POST /api/verify: what phase 2's photo reading will produce. Validated before anything runs.
 import * as z from "zod";
+import { saidSchema } from "@/lib/bottle/unread";
 import { isPlausibleNdc } from "@/lib/fda/ndc";
 
 const text = (max: number) => z.string().trim().max(max);
@@ -39,6 +40,7 @@ export const verifyInputSchema = z.object({
   sameBottles: z.array(z.uuid()).max(20).optional(),
   /** The page already has a red about this bottle. A made-up one can only take a green answer away. */
   foundRed: z.boolean().optional(),
+  unread: saidSchema,
 });
 
 export type VerifyInput = z.infer<typeof verifyInputSchema>;

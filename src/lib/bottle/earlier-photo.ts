@@ -9,6 +9,7 @@
 import type { PillReading } from "@/lib/verdict-engine";
 import { appearanceWarning, isConfirmed } from "./decide-bottle";
 import { hasPrint, listed } from "./two-readings";
+import type { Settled } from "./unread";
 import type { BottleDecision, BottlePill, BottleResult, EarlierPhoto, SeenLook } from "./types";
 
 const GREEN: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
@@ -31,7 +32,7 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
   const question = earlier?.question === true || strayPrint === true || decision.verdict === "WARNING" || pills.some((p) => hasOpenPrint(p, versions));
   const unread = earlier?.unread === true || pills.some((p) => !isConfirmed(p));
   const held = earlier?.held === true || pills.some((p) => p.softened || appearanceWarning(p));
-  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
+  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(GREEN.has(decision.verdict) ? {} : { blank: Math.max(1, pills.filter((p) => !isConfirmed(p)).length) }) } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
 }
 
 /**
@@ -49,6 +50,8 @@ export type BottleNote = { id: string; pile: string; after: string[]; open: Earl
   at?: number;
   /** Only what a check of the bottle told the person: red, or no clear answer. For the saved pages, not for a new photo. */
   said?: "red" | "unsure";
+  /** Unread pills of other photos that the person spoke for in this check (unread.ts). */
+  settles?: readonly Settled[];
   /** The name of another shelf with notes of the same bottle: two phones each gave it a number. */
   with?: string };
 /** No check lives longer than this: the platform ends it (maxDuration, 300 s). */
@@ -68,14 +71,15 @@ export const waitsForOther = (decision: BottleDecision): BottleDecision => (!GRE
  * that is in `seen` (this photo carries it), says nothing more. For photos of other pills, how many pills were read there
  * doesn't matter here, and good pills here can't settle a question about those, not even when that photo is shown beside this one.
  * `again`: this photo starts the bottle over. Then a pill nobody could read there still counts: it takes as many pills as before.
+ * `known`: the page gave the bottle a number. Then unread.ts keeps the pills nobody could read, and they don't count twice.
  */
-export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: readonly string[], again = false): EarlierPhoto[] {
+export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: readonly string[], again = false, known = false): EarlierPhoto[] {
   const later = new Set(notes.flatMap((n) => (n.running ? [] : n.after))), carried = new Set(seen);
   return notes.flatMap(({ id, pile: from, open }) => {
     if (!open || later.has(id)) return [];
     if (from === pile) return carried.has(id) ? [] : [open];
     if (open.red || open.question || open.held) return [{ red: open.red, question: false, held: true as const, pills: 0 }];
-    return again && open.unread ? [open] : [];
+    return again && open.unread && !(known && open.blank) ? [open] : [];
   });
 }
 /** The new photo's answer once every other photo of the bottle has had its say. Each can only take a green answer away. */

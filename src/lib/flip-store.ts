@@ -2,16 +2,16 @@ import { getRedis, key } from "./redis";
 import type { CheckResult } from "./check-service";
 import type { PillReading } from "./verdict-engine";
 /** `check`: the check this first side belongs to, where every try leaves its note. */
-/** `bottle`: the bottle the page said the pill is from. */
-export type SavedFlip = { result: CheckResult; check: string; bottle?: string };
+/** `bottle`: the bottle the page said the pill is from. `note`: the note this photo left there (shared-notes.ts). */
+export type SavedFlip = { result: CheckResult; check: string; bottle?: string; note?: string };
 const memory = new Map<string, SavedFlip & { expires: number }>();
 const ttl = 600;
 function prune() {
   for (const [id, v] of memory) if (v.expires <= Date.now()) memory.delete(id);
   while (memory.size > 100) memory.delete(memory.keys().next().value!);
 }
-export async function saveFlip(result: CheckResult, check: string, bottle?: string) {
-  const id = crypto.randomUUID(), saved: SavedFlip = { result, check, ...(bottle ? { bottle } : {}) };
+export async function saveFlip(result: CheckResult, check: string, bottle?: string, note?: string) {
+  const id = crypto.randomUUID(), saved: SavedFlip = { result, check, ...(bottle ? { bottle } : {}), ...(note ? { note } : {}) };
   prune();
   memory.set(id, { ...saved, expires: Date.now() + ttl * 1000 });
   const redis = getRedis();
@@ -26,7 +26,7 @@ export async function saveFlip(result: CheckResult, check: string, bottle?: stri
 export async function getFlip(id: string): Promise<SavedFlip | null> {
   prune();
   const local = memory.get(id);
-  if (local) return { result: local.result, check: local.check, ...(local.bottle ? { bottle: local.bottle } : {}) };
+  if (local) return { result: local.result, check: local.check, ...(local.bottle ? { bottle: local.bottle } : {}), ...(local.note ? { note: local.note } : {}) };
   const redis = getRedis();
   if (!redis) return null;
   try {

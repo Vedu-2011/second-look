@@ -79,6 +79,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
     ...(value.photos?.length ? { photos: value.photos.filter((p) => /^[0-9a-f-]{36}$/i.test(p)).slice(0, 2) } : {}),
     image: { width: value.image.width, height: value.image.height },
     ...(value.strayPrint ? { strayPrint: true as const } : {}),
+    ...(value.tookOut ? { tookOut: true as const } : {}),
     ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const } : {}), ...(value.earlier.held ? { held: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
     ...(value.looks ? { looks: value.looks.map(({ imprintSides, imprintConfidence, colors, shape, guess, odd }) => ({ imprintSides, imprintConfidence, colors, shape, ...(guess ? { guess: { drugName: guess.drugName, strength: guess.strength } } : {}), ...(odd ? { odd: true as const } : {}) })) } : {}),
     ...(value.unresolvedRegions ? { unresolvedRegions: value.unresolvedRegions } : {}),

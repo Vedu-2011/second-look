@@ -1,0 +1,77 @@
+// A pill nobody could read stays with its bottle. The next pill may read fine, but that says nothing about this one, so no answer
+// about the bottle is fine until the person says what became of it: they photographed it again, or they took it out of the bottle.
+// "Again" can be the button under the answer, the other side of the same pill, or the very same photo sent once more.
+// This only ever holds a green answer back. A red, a print that doesn't fit and an open question can't be cleared like this.
+import * as z from "zod";
+import { tokenizeImprint } from "@/lib/match/imprint";
+import { IMPRINT_MIN_CONFIDENCE, type PillReading } from "@/lib/verdict-engine";
+import type { BottleNote } from "./earlier-photo";
+import type { BottleDecision, EarlierPhoto } from "./types";
+
+/** What the person said about unread pills, by the number of the note each was left in. Made-up numbers belong to no note. */
+export const MAX_SAID = 20;
+const ids = z.array(z.uuid()).max(MAX_SAID).optional();
+/** `same`: the unread pill is the one in this photo. `out`: it was taken out of the bottle. */
+export const saidSchema = z.object({ same: ids, out: ids }).optional();
+export type Said = { same?: readonly string[]; out?: readonly string[] };
+/** What a check tells the page. `mine`: a pill in this very photo couldn't be read. `others`: other photos with such pills, still open, and `pills`: how many
+ * pills that is. */
+export type UnreadNow = { mine?: string; others: string[]; pills: number;
+  /** This photo was fine by itself. With this number the page can ask again without a new reading. */
+  again?: string };
+
+/** One pill, seen but without a print anyone could read. A photo without exactly one pill is taken again before it is checked. */
+export const cantRead = (pill: PillReading | null | undefined): boolean => Boolean(pill && pill.pillVisible !== false && !pill.multiplePills
+  && (!tokenizeImprint(pill.imprintSides).length || pill.imprintConfidence < IMPRINT_MIN_CONFIDENCE));
+export const UNREAD: EarlierPhoto = { red: false, question: false, unread: true, blank: 1, pills: 0 };
+
+/** One closing word about an unread note. `by`: one check, however often it is sent, closes one pill. `out`: taken out of the bottle, all of them. */
+export type Settled = { id: string; by: string; all?: true; out?: true };
+/** Nothing else is wrong there. A pile that was fine as a whole left no such pill: those that lay face down looked like the ones we read. */
+export const onlyUnread = (open: EarlierPhoto | null): open is EarlierPhoto => Boolean(open?.unread && open.blank && !open.red && !open.question && !open.held);
+
+export type StillUnread = { id: string; left: number; /** How many pills its photo had, when it was a poured pile. */ pills: number; note: BottleNote };
+/** Every note with a pill that nobody read, and that nobody has spoken for since. */
+export function stillUnread(notes: readonly BottleNote[]): { open: StillUnread[]; out: boolean } {
+  const done = notes.filter((note) => !note.running), later = new Set(done.flatMap((note) => note.after)), settled = done.flatMap((note) => note.settles ?? []);
+  let out = false;
+  const open = notes.flatMap((note): StillUnread[] => {
+    if (note.running || !onlyUnread(note.open) || later.has(note.id)) return [];
+    const words = settled.filter((one) => one.id === note.id);
+    if (words.some((one) => one.out)) out = true;
+    const left = words.some((one) => one.all || one.out) ? 0 : (note.open.blank ?? 0) - new Set(words.map((one) => one.by)).size;
+    return left > 0 ? [{ id: note.id, left, pills: note.open.pills, note }] : [];
+  });
+  return { open, out };
+}
+
+/** What a check tells the page about the unread pills of the others. `known`: photos it already carries. */
+export const othersUnread = (open: readonly StillUnread[], known: readonly string[]): Pick<UnreadNow, "others" | "pills"> => {
+  const others = open.filter((one) => !known.includes(one.id));
+  return { others: others.map((one) => one.id), pills: others.reduce((sum, one) => sum + one.left, 0) };
+};
+
+/** What this check says about the unread pills of the others. `mine`: its own note. `pills`: how many it photographed, for a poured pile. */
+export function settling(open: readonly StillUnread[], said: Said, mine: { id: string; by: string; photos?: string; first?: string; pills?: number }): Settled[] {
+  const same = open.filter((one) => said.same?.includes(one.id)), out = open.filter((one) => said.out?.includes(one.id));
+  // The same photo once more, or another photo of the other side of the same pill.
+  const itself = open.filter(({ id, note }) => id === mine.first || (mine.photos && note.photos === mine.photos) || (mine.first && note.settles?.some((one) => one.id === mine.first)));
+  const words = [...out.map(({ id }): Settled => ({ id, by: mine.id, out: true })), ...itself.map(({ id }): Settled => ({ id, by: mine.id, all: true }))];
+  if (mine.pills === undefined) return [...words, ...same.map(({ id }): Settled => ({ id, by: mine.by }))];
+  const enough = holdsAll(same, mine.pills);
+  return enough ? [...words, ...same.map(({ id }): Settled => ({ id, by: mine.id, all: true }))] : words;
+}
+/** A pile can only hold the pills of other piles if it shows at least as many. */
+const holdsAll = (same: readonly StillUnread[], pills: number): boolean => pills >= Math.max(0, ...same.map((one) => one.pills)) && pills >= same.reduce((sum, one) => sum + one.left, 0);
+/** How many pills a photo must show before it can be the one with these unread pills in it, when this one shows fewer. */
+export const tooFew = (open: readonly StillUnread[], said: Said, pills: number): number | undefined => {
+  const same = open.filter((one) => said.same?.includes(one.id));
+  return holdsAll(same, pills) ? undefined : Math.max(...same.map((one) => one.pills), same.reduce((sum, one) => sum + one.left, 0));
+};
+
+export const ON_HOLD = "This pill's print fits, but there is another pill from this bottle that nobody could read. Until we know about that one, this answer is on hold.";
+export const TOOK_OUT = "You told us that you took the pill we couldn't read out of this bottle. This answer isn't about that pill. Don't take it before your pharmacist has seen it.";
+const FINE: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
+/** The pour's answer while a pill of another photo is still unread. The bottle's notes remember it, so the answer itself doesn't. */
+export const holdsUnread = (decision: BottleDecision, needs?: number): BottleDecision => (!FINE.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "A pill in another photo couldn't be read.",
+  instruction: needs ? `That photo had more pills than this one. Put all ${needs} in view and start over with a new photo, or tell us that you took that pill out of the bottle.` : "These pills fit your label, but this answer is on hold until we know about that one.", asks: [], next: undefined });

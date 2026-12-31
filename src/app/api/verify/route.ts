@@ -43,13 +43,14 @@ export async function POST(request: Request) {
 
   let bottle: BottleTry | null = null;
   try {
-    const { pill, sameBottles = [], bottleId = sameBottles[0], foundRed } = parsed.data;
-    if (bottleId) { bottle = await onBottle(bottleId, foundRed === true, Promise.resolve(ALONE), sameBottles); await bottle.reads(readingOf(pill)); }
+    const { pill, sameBottles = [], bottleId = sameBottles[0], foundRed, unread } = parsed.data;
+    if (bottleId) { bottle = await onBottle(bottleId, foundRed === true, Promise.resolve(ALONE), sameBottles, { said: unread }); await bottle.reads(readingOf(pill)); }
     const result = await runCheck(parsed.data.label, { ...pill, guess: pill.guess ?? recordedLead(pill) });
     const proven = provenTyped(result, pill);
     const answer = bottle ? await bottle.settle(proven) : proven;
     if (bottleId && !isPositive(answer)) await noteAnswer(bottleShelf(bottleId), otherShelves(bottleShelf(bottleId), sameBottles), answer.verdict === "MISMATCH" ? "red" : "unsure");
-    return Response.json({ ...answer, ...(!isPositive(answer) && bottle?.held() ? { held: true } : {}) }, { headers: { "cache-control": "no-store" } });
+    const open = bottle?.unread();
+    return Response.json({ ...answer, ...(!isPositive(answer) && bottle?.held() ? { held: true } : {}), ...(open?.mine || open?.others.length ? { unread: open } : {}) }, { headers: { "cache-control": "no-store" } });
   } catch (err) {
     await bottle?.lost();
     return Response.json({ error: friendlyFdaMessage(err) }, { status: 502 });

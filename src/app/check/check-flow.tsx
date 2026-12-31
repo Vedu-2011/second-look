@@ -13,6 +13,7 @@ import type { CheckResult } from "@/lib/check-service";
 import { ONE_PILL_START, onePill, shownAnswer, type OnePillPhoto as Photo } from "@/lib/one-pill-screen";
 import { cn } from "@/lib/utils";
 import { isPositive } from "@/lib/no-match";
+import { UnreadNotice, UnreadSaid } from "./unread-notice";
 import { FoundRedNotice, HeldNotice, NoLongerSure, SameBottle, type FoundRed } from "./found-red";
 
 const CAPTURE = {
@@ -34,22 +35,28 @@ class Said extends Error {}
 
 export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void }) {
   const [state, act] = useReducer(onePill, ONE_PILL_START);
-  const { phase, photos, steps, continuation, reading, earlyMessage, error } = state;
+  const { phase, photos, steps, continuation, reading, earlyMessage, error, unread } = state;
   const answer = shownAnswer(state), result = answer?.result;
   const headingRef = useRef<HTMLDivElement>(null);
   const previousPhase = useRef(phase);
   const runs = useRef(0);
+  /** The answer on hold is asked for once more by this id, without a new reading. */
+  const [again, setAgain] = useState<string>();
+  const [sentSame, setSentSame] = useState(false);
   useEffect(() => {
     if (previousPhase.current !== phase) headingRef.current?.focus();
     previousPhase.current = phase;
   }, [phase]);
 
-  async function checkPhotos(skipFlip = false) {
+  /** `onHold`: the same photos once more, now that the person said what became of a pill nobody could read. */
+  async function checkPhotos(skipFlip = false, onHold?: string) {
     if (!photos.label || !photos.pill) return;
+    const said = red.said("one"), readBefore = onHold ?? continuation?.id;
     const run = ++runs.current, bottle = red.asks();
     // Until an answer has arrived, every try belongs to the same check, whatever photo it brings: the lost answer may have been a red.
     const { check, turn, sent, tried } = red.startOne();
-    act({ type: "start", run, photos: skipFlip ? { ...photos, otherSide: undefined } : photos });
+    act({ type: "start", run, photos: skipFlip && !onHold ? { ...photos, otherSide: undefined } : photos, ...(onHold ? { again: true } : {}) });
+    setAgain(undefined); setSentSame(Boolean(said.same));
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 65000);
     let terminal = false;
@@ -57,7 +64,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       if (["result", "early_exit", "error", "flip"].includes(event.type))
         terminal = true;
       if (event.type === "result") {
-        red.toldOne(sent);
+        red.toldOne(sent); red.say(null, "one");
         if (!event.waits) red.endOne(check, turn);
         const { verdict, shareId } = event.result as CheckResult & { shareId?: string };
         if (isPositive(event.result as CheckResult)) red.release(bottle);
@@ -66,6 +73,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, shareId, bottle);
       }
       if (event.type === "held") red.hold(bottle);
+      if (event.type === "unread") setAgain(event.unread.again);
       act({ type: "event", run, event });
     };
     try {
@@ -86,9 +94,10 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           tryId: sent,
           tried,
           ...(red.counts ? { foundRed: true } : {}),
-          ...(continuation
+          unread: said,
+          ...(readBefore
             ? {
-                continuationId: continuation.id,
+                continuationId: readBefore,
                 ...(skipFlip
                   ? { skipFlip: true }
                   : { otherSideImage: { dataUrl: photos.otherSide!.dataUrl } }),
@@ -163,6 +172,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         {which === "label" && (red.counts || red.waiting || red.begun) && (
           <SameBottle red={red} onOther={other} />
         )}
+        {which === "pill" && <UnreadSaid red={red} screen="one" />}
         <Capture
           kind={which}
           photo={photos[which]}
@@ -304,13 +314,15 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
       {earlyMessage && (
         <EarlyExit
           message={earlyMessage}
-          onRetake={() =>
+          onRetake={() => {
+            // It is that same pill's photo that is taken again.
+            if (unread?.mine) red.say({ same: [unread.mine] }, "one");
             act({ type: "restart", which:
               earlyMessage.includes("label") ||
                 earlyMessage.includes("medicine")
                 ? "label"
-                : "pill" })
-          }
+                : "pill" });
+          }}
         />
       )}
       {error && (
@@ -340,8 +352,10 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
             otherPhoto={answer.photos.otherSide?.preview}
             explanation={answer.explanation}
           />
+          <UnreadNotice red={red} unread={unread ?? undefined} screen="one" sentSame={sentSame}
+            onAgain={() => void checkPhotos(true, again)} onRetake={() => act({ type: "restart", which: "pill" })} />
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button variant="secondary" onClick={() => act({ type: "restart" })}>
+            <Button variant="secondary" onClick={() => { red.say(null, "one"); act({ type: "restart" }); }}>
               <RotateCcw aria-hidden />
               Start over
             </Button>

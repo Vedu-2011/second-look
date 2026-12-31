@@ -14,6 +14,7 @@ import { STOPPED } from "@/lib/bottle/stopped";
 import { MAX_TRIES } from "@/lib/check-input";
 import { onePillLeft } from "@/lib/flip-tries";
 import { bottleShelf, joinShelves, noteAnswer, noteNeverEnded, noteOnShelf, notesTogether, otherShelves } from "@/lib/bottle/shared-notes";
+import { onlyUnread, othersUnread, settling, stillUnread, tooFew, MAX_SAID, type Said, type UnreadNow } from "@/lib/bottle/unread";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
   // Counted before the photos are even received, so a refused visitor costs us nothing more.
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", onePillTried: string[] = [], shelf = "", alsoShelves: string[] = [], tried: string[] = [];
+  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", onePillTried: string[] = [], shelf = "", alsoShelves: string[] = [], tried: string[] = [], said: Said = {};
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "", sameBottleAs = "";
   try {
     const form = await boundedBottleForm(request);
@@ -65,6 +66,9 @@ export async function POST(request: Request) {
     // The other numbers it goes by on that page: a saved page from another phone brought them.
     const numbers = String(form.get("sameBottles") ?? "").split(",").filter(Boolean), whole = numbers.filter((one) => /^[0-9a-f-]{36}$/i.test(one));
     alsoShelves = shelf ? otherShelves(shelf, whole) : []; unfinished ||= whole.length < numbers.length || (!shelf && numbers.length > 0);
+    // Pills nobody could read, and what the person says became of them. Anything else than such a list says nothing, so they stay open.
+    const spokeFor = (name: string) => String(form.get(name) ?? "").split(",").filter((one) => /^[0-9a-f-]{36}$/i.test(one)).slice(0, MAX_SAID);
+    said = { same: spokeFor("unreadSame"), out: spokeFor("unreadOut") };
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";
@@ -155,7 +159,7 @@ export async function POST(request: Request) {
   };
   const initial = await reserveUnits(1);
   if (initial) return Response.json({ error: initial.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let canceled = false, doubt = false, waits = false, over = false, held = false, stoppedLooks: readonly SeenLook[] = [];
+  let canceled = false, doubt = false, waits = false, over = false, held = false, unread: UnreadNow = { others: [], pills: 0 }, stoppedLooks: readonly SeenLook[] = [];
   /** "noted": the bottle knows everything this photo saw, a red too, so a later error may not write over that. */
   let ended = "" as "" | "noted" | "failed";
   const triedKey = (one: string): string => `tried-${one}`;
@@ -207,13 +211,13 @@ export async function POST(request: Request) {
             const denied = await reserveUnits(bottleCheckUnits(count));
             if (denied) throw new BottleQuotaError(denied.message);
           };
-          const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[]) => {
+          const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[], pills: number) => {
             ended = "noted";
             const startsOver = !previous && !morePillsOf;
             // A label photo added while this check ran isn't in it.
             const session = labelId ? await getLabelSession(labelId) : null, labelMoved = Boolean(labelId) && (!session || session.pending > 0 || session.readings.length !== labelPhotos);
             // What this photo came to is known before it asks the others: two tries of the same photos never wait for each other.
-            const seen = [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])], onShelf = (all: readonly SeenLook[]) => noteOnShelf(shelf, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
+            const seen = [id, ...place.after, ...(photos ?? previous?.result.photos ?? [])], noteOf = (all: readonly SeenLook[]): BottleNote => ({ id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash }), onShelf = (all: readonly SeenLook[]) => noteOnShelf(shelf, noteOf(all));
             await Promise.all([noteTry({ open, looks }), ...(shelf ? [onShelf(looks)] : [])]);
             const ask = () => Promise.all(tried.map((one) => bottleNotes(triedKey(one)))), until = Math.min(deadline, Date.now() + (Number(process.env.BOTTLE_SAME_WAIT_MS) || SAME_PHOTOS_WAIT_MS));
             let asked = await ask();
@@ -228,21 +232,27 @@ export async function POST(request: Request) {
             // Every other check of this bottle, on either screen and from before the page was opened again.
             const joined = await joining || await joinShelves(shelf, alsoShelves), mine = shelf ? await onShelf(own) : { complete: true };
             const together = shelf ? await notesTogether([shelf, ...alsoShelves]) : { notes: [], complete: true }, bottle = { notes: together.notes, complete: joined && mine.complete && together.complete };
+            // Pills of the bottle's other photos that nobody could read, and which of them the person speaks for with this one.
+            const rest = bottle.notes.filter((note) => note.id !== id), before = stillUnread(rest).open, settles = settling(before, said, { id, by: id, photos: photoHash, pills });
+            if (settles.length) bottle.complete &&= (await noteOnShelf(shelf, { ...noteOf(own), settles })).complete;
+            const left = stillUnread([...rest, { ...noteOf(own), settles }]), needs = tooFew(before, said, pills);
+            unread = { ...(left.open.some((one) => one.id === id) ? { mine: id } : {}), ...othersUnread(left.open, seen) };
+            const blanks = { unread: unread.others, tookOut: left.out, ...(needs ? { needs } : {}) };
             const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
-            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete || !kept ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen, startsOver)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running) || never.length > 0;
+            const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete || !kept ? [STOPPED] : []), ...tries.flatMap((note) => (note.open && !(shelf && onlyUnread(note.open)) ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen, startsOver, true)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running) || never.length > 0;
             waits = waiting || !heard;
             held = [open, ...stopped].some((one) => one?.held || one?.question);
             if (tries.length || single?.looks?.length) await noteTry({ open, looks: all });
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
-            if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open, looks: all }); return { open: stopped, running: waiting, looks: all }; }
+            if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open, looks: all }); return { open: stopped, running: waiting, looks: all, ...blanks }; }
             // That note may have been lost: the photo these pills belong beside is saved, so what it left open is read from there again.
             if (besides) await noteBottlePhoto(place.first, { id: morePillsOf || sameBottleAs, pile: besides.bottle?.pile ?? (morePillsOf || sameBottleAs), after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) });
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
-            const others = openElsewhere(notes, place.pile, seen, startsOver);
+            const others = openElsewhere(notes, place.pile, seen, startsOver, Boolean(shelf));
             held ||= !complete || others.some((one) => one.held || one.question);
             // Without the other photos' notes this one may not be called fine.
-            return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: waiting || stillRunning(notes, { id }), looks: withLooks(all, ...notes.map((note) => note.looks ?? [])) };
+            return { open: complete ? [...stopped, ...others] : [...others, STOPPED], running: waiting || stillRunning(notes, { id }), looks: withLooks(all, ...notes.map((note) => note.looks ?? [])), ...blanks };
           };
           const onStopped = (looks: readonly SeenLook[]) => { stoppedLooks = looks; };
           const onDoubt = () => { doubt = true; if (ended === "failed") void keepDoubt(); };
@@ -255,6 +265,7 @@ export async function POST(request: Request) {
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
             if (!fine && (held || result.earlier?.held || result.earlier?.question)) send({ type: "held" }); // before the answer, which is the last thing said
+            if (shelf && (unread.mine || unread.others.length)) send({ type: "unread", unread });
             send({ type: "result", result, shareId: await saveBottleResult(result, continuationToken, id, { ...place, ...(shelf ? { shelf } : {}) }), continuationToken, ...(waits ? { waits: true as const } : {}) });
           }
         } catch (error) {

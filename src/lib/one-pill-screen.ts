@@ -1,3 +1,4 @@
+import type { UnreadNow } from "@/lib/bottle/unread";
 import type { CheckEvent } from "@/lib/check-input";
 import type { CheckResult } from "@/lib/check-service";
 
@@ -22,6 +23,8 @@ export type OnePillState = {
   earlyMessage: string | null;
   error: string | null;
   answer: OnePillAnswer | null;
+  /** Pills of this bottle nobody could read, as this check left them. */
+  unread: UnreadNow | null;
   /** The check on screen, and whether it has already said how it ended. */
   run: number;
   ended: boolean;
@@ -32,14 +35,14 @@ export type OnePillAction =
   | { type: "go"; to: "label" | "pill" }
   | { type: "restart"; which?: "label" | "pill" }
   | { type: "tryAgain" }
-  | { type: "start"; run: number; photos: OnePillPhotos }
+  | { type: "start"; run: number; photos: OnePillPhotos; /** The same photos, already read. */ again?: true }
   | { type: "event"; run: number; event: CheckEvent }
   /** The server doesn't have the first side any more: the check starts with the first photos again. */
   | { type: "gone"; run: number }
   | { type: "failed"; run: number; message: string };
 
 const WAITING: Step[] = ["waiting", "waiting", "waiting", "waiting"];
-export const ONE_PILL_START: OnePillState = { phase: "label", photos: {}, steps: WAITING, continuation: null, reading: {}, earlyMessage: null, error: null, answer: null, run: 0, ended: false };
+export const ONE_PILL_START: OnePillState = { phase: "label", photos: {}, steps: WAITING, continuation: null, reading: {}, earlyMessage: null, error: null, answer: null, unread: null, run: 0, ended: false };
 /** Nothing is still happening after an error. */
 const stopped = (steps: Step[]) => steps.map((step): Step => (step === "working" ? "failed" : step));
 
@@ -60,8 +63,10 @@ export function onePill(state: OnePillState, action: OnePillAction): OnePillStat
       return { ...state, error: null, answer: null, phase: state.continuation ? "flip" : state.photos.label && state.photos.pill ? "pill" : "label" };
     case "start":
       // Exactly the photos that are sent, whatever was chosen in the same moment. With another side, the label was read the first time.
-      return { ...state, run: action.run, ended: false, phase: "checking", photos: action.photos, answer: null, error: null, earlyMessage: null, reading: state.continuation ? state.reading : {}, steps: [state.continuation ? "done" : "working", "working", "waiting", "waiting"] };
+      return { ...state, run: action.run, ended: false, phase: "checking", photos: action.photos, answer: null, unread: null, error: null, earlyMessage: null, reading: action.again || state.continuation ? state.reading : {}, steps: [action.again || state.continuation ? "done" : "working", "working", "waiting", "waiting"] };
   }
+  // Told right after "take that photo again" too, so the next photo can be of that same pill.
+  if (action.type === "event" && action.event.type === "unread") return action.run === state.run ? { ...state, unread: action.event.unread } : state;
   // From here on it is about one check. An older one, or one that already said how it ended, changes nothing.
   if (action.run !== state.run || state.ended) return state;
   if (action.type === "gone") return { ...state, continuation: null, photos: { ...state.photos, otherSide: undefined } };

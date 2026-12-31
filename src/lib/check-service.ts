@@ -18,6 +18,8 @@ export type CheckResult = EngineResult & {
   labelProduct: Product | null;
   /** DailyMed title + published date for every label we cite, by setId */
   labels: Record<string, LabelMeta>;
+  /** The person said that they took a pill nobody could read out of this bottle. The answer says so in words. */
+  tookOut?: true;
   checkedAt: string;
   timings: { label: number; drug: number; guess: number; dailymed: number; total: number };
 };

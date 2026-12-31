@@ -23,6 +23,7 @@ import { againstMatched, looksIn, matchedIn } from "./seen-looks";
 import { hearDoubts, type Hearing } from "./stopped";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
 import { leftOpen, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
+import { holdsUnread } from "./unread";
 import { hearing, hears, missingForBottle, nowAgainst, onlyOnProof, readsWholePrint, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
 import { neighbourSupport } from "./neighbours";
 import { withoutMakerOnlyMatches } from "./maker-mark";
@@ -65,7 +66,7 @@ export type BottleDependencies = {
   prepared?: SegmentedBottle;
   checkAnyway?: boolean;
   /** Notes what this photo leaves open and what it saw, and returns the same of the other photos of the bottle. `versions`: every listed print of the label's medicine. */
-  sameBottle?: (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[]) => Promise<OtherPhotos>;
+  sameBottle?: (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[], pills: number) => Promise<OtherPhotos>;
   /** Called once, the moment any answer doesn't fit the label's medicine, so a check that stops can't hide it. */
   onDoubt?: () => void;
   /** Called when a check stops with an error, with every look it still got. */
@@ -73,15 +74,20 @@ export type BottleDependencies = {
   /** What each pill and the bottle still lacked for a green answer, for measuring what each rule costs. */
   onProof?: (pills: readonly Proof[], bottle: readonly BottleMissing[]) => void;
 };
-/** What the other photos of the bottle left open, every look they had, and whether one of them hasn't ended yet. */
-export type OtherPhotos = { open: EarlierPhoto[]; looks?: readonly SeenLook[]; running: boolean };
+/**
+ * What the other photos of the bottle left open, every look they had, and whether one of them hasn't ended yet. `unread`: pills of
+ * other photos nobody could read, still open. `needs`: the person says one is in this photo, but the photo shows fewer than this many
+ * pills. `tookOut`: they said they took one out.
+ */
+export type OtherPhotos = { open: EarlierPhoto[]; looks?: readonly SeenLook[]; running: boolean; unread?: readonly string[]; needs?: number; tookOut?: boolean };
 /** The finished answer, with what every other photo of the same bottle left open. */
 async function withSameBottle(result: BottleResult, versions: readonly string[], sameBottle: BottleDependencies["sameBottle"]): Promise<BottleResult> {
-  const others = await sameBottle?.(leftOpen(result, versions), versions, looksIn(result));
+  const others = await sameBottle?.(leftOpen(result, versions), versions, looksIn(result), result.pills.length);
   if (!others) return result;
   const against = againstMatched(others.looks ?? [], matchedIn(result.pills), result.label.drugName), pills = result.pills.length;
   const { decision, earlier } = withOtherPhotos({ decision: against ? nowAgainst(result.decision) : result.decision, earlier: stillHeld(result.earlier, against, pills) }, others.open, pills);
-  return { ...result, decision: others.running ? waitsForOther(decision) : decision, ...(earlier ? { earlier } : {}) };
+  const ended = others.running ? waitsForOther(decision) : decision;
+  return { ...result, decision: others.unread?.length ? holdsUnread(ended, others.needs) : ended, ...(earlier ? { earlier } : {}), ...(others.tookOut ? { tookOut: true as const } : {}) };
 }
 export function runBottleCheck(
   labelImage: ImageInput,

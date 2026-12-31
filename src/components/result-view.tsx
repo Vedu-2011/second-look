@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { CopyScript } from "@/components/copy-script";
+import { TookOut } from "@/components/took-out";
 import { FeatureTable } from "@/components/feature-table";
 import { PillDrawing, type PillHighlight } from "@/components/pill-drawing";
 import { RxNormBadge, SourceBadge } from "@/components/source-badge";
@@ -142,6 +143,7 @@ export function ResultView({
   return (
     <article className="result-view flex flex-col gap-5 sm:gap-6" aria-label="Check result">
       <VerdictField verdict={r.verdict} instruction={instructionFor(r)} />
+      {r.tookOut && <TookOut />}
 
       {inactiveOwn && <p className="rounded-[var(--radius-row)] bg-foil p-4 text-sm text-ink-soft">The FDA lists this exact package as no longer marketed; the pill matches its record.</p>}
       <div className="result-comparison grid gap-4 sm:grid-cols-2">

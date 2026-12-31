@@ -52,4 +52,15 @@ describe("the one-pill screen: an answer belongs to its own check and photos", (
     expect(now.photos.pill?.preview).toBe("right pill");
     expect(play([{ type: "photo", which: "pill", photo: photo("late") }], green).photos.pill?.preview).toBe("right pill");
   });
+  it("hears of a pill nobody could read also after 'take that photo again', and only from its own check", () => {
+    const told = (run: number): OnePillAction => ({ type: "event", run, event: { type: "unread", unread: { mine: "n1", others: [], pills: 0 } } as CheckEvent });
+    const again = play([...second, { type: "event", run: 2, event: { type: "early_exit", kind: "label", code: "x", message: "again" } as CheckEvent }, told(2)], green);
+    expect(again.unread?.mine).toBe("n1"); expect(play([told(1)], play(second, green)).unread).toBeNull();
+    expect(play([{ type: "start", run: 3, photos: {} }], again).unread).toBeNull();
+  });
+  it("asking again about photos that were read keeps what they showed", () => {
+    const shown = { ...green, reading: { label: {} } } as unknown as OnePillState;
+    expect(play([{ type: "start", run: 2, photos: green.photos, again: true }], shown)).toMatchObject({ reading: shown.reading, steps: ["done", "working", "waiting", "waiting"], answer: null });
+    expect(play([{ type: "start", run: 2, photos: green.photos }], shown).reading).toEqual({});
+  });
 });

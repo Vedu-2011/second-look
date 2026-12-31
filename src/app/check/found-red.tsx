@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/button";
 import { MAX_TRIES } from "@/lib/check-input";
+import type { Said } from "@/lib/bottle/unread";
 import { addressNow, alsoNumbers, bottleNumber, dropSent, forgetBottle, FOUND_EVENT, joinedBy, keepRedLink, keepSent, noteFound, stillOpen, stillSent, writeAddress, type StillOpen } from "@/lib/bottle-address";
 
 /** Links on this page change the address without a hashchange, and another tab may write what it found, so both are also looked at now and then. */
@@ -20,6 +21,7 @@ export function openInAddress(one: boolean) {
   window.history.replaceState(window.history.state, "", writeAddress(one ? "#one" : "", addressNow()) || pathname + search);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
+type Screen = "one" | "pour";
 type RedAnswer = { title: string; instruction: string };
 /** One check, from the moment it starts: which bottle this page was on, when, and the numbers it was sent under. What it finds is kept under those. */
 export type Asked = { turn: number; at: number; numbers: string[] };
@@ -57,6 +59,10 @@ export type FoundRed = {
   numbers: (asked: Asked) => { own: string; also: string[] };
   /** Why there are any. */
   joined: "saved" | "more" | undefined;
+  /** What the person said became of a pill nobody could read. It goes along with the next check, until an answer has come. */
+  say: (said: Said | null, screen: Screen) => void;
+  /** Which pill is in the photo was said about one screen's photo. That a pill was taken out counts on both. */
+  said: (screen: Screen) => Said;
   asks: () => Asked;
   keep: (answer: RedAnswer, id: string | undefined, asked: Asked) => void;
   clear: () => void;
@@ -68,6 +74,10 @@ export function useFoundRed(): FoundRed {
   const [before, setBefore] = useState<{ id?: string }>();
   const [waiting, setWaiting] = useState<string>();
   const one = useRef<{ check?: string; turn: number }>({ turn: 0 }), tries = useRef<string[]>([]);
+  const [spoken, setSpoken] = useState<Said & { screen?: Screen }>({}), spokenNow = useRef<Said & { screen?: Screen }>({});
+  // Read at once by the check that is sent with the same tap, and shown above the camera.
+  const say = useCallback((said: Said | null, screen: Screen) => { spokenNow.current = said ? { ...said, screen } : {}; setSpoken(spokenNow.current); }, []);
+  const said = useCallback((screen: Screen): Said => { const { same, out, screen: on } = spokenNow.current; return { ...(same && on === screen ? { same } : {}), ...(out ? { out } : {}) }; }, []);
   const link = useRef<string | null>(null), current = useRef(0);
   const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
   const joined = useSyncExternalStore(onHashChange, joinedBy, () => undefined);
@@ -102,10 +112,10 @@ export function useFoundRed(): FoundRed {
     if (one.current.check !== check || one.current.turn !== turn) return;
     one.current = { turn }; tries.current = []; setWaiting(undefined); dropSent((one) => one.startsWith(`${check}/`));
   }, []);
-  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; tries.current = []; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); link.current = null; forgetBottle(); }, []);
+  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; tries.current = []; setWaiting(undefined); spokenNow.current = {}; setSpoken({}); setAnswer(undefined); setBefore(undefined); link.current = null; forgetBottle(); }, []);
   const counts = Boolean(answer || (id && !before) || open === "red");
-  return useMemo(() => ({ answer, before, id, counts, waiting, held: open === "held", noLonger: counts ? "red" as const : open, hold, unsure, release, begun, joined, numbers, startOne, sendsOne, toldOne, openOne, endOne, asks, keep, clear }),
-    [answer, before, id, counts, waiting, open, hold, unsure, release, begun, joined, numbers, startOne, sendsOne, toldOne, openOne, endOne, asks, keep, clear]);
+  return useMemo(() => ({ answer, before, id, counts, waiting, held: open === "held", noLonger: counts ? "red" as const : open, hold, unsure, release, begun, joined, numbers, startOne, sendsOne, toldOne, openOne, endOne, say, said, asks, keep, clear }),
+    [answer, before, id, counts, waiting, open, hold, unsure, release, begun, joined, numbers, startOne, sendsOne, toldOne, openOne, endOne, spoken, say, said, asks, keep, clear]); // eslint-disable-line react-hooks/exhaustive-deps -- `spoken` is what `said` answers with
 }
 
 /** `besideRed`: the red answer itself is on screen, so it isn't told twice. */

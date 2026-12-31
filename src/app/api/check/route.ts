@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { after, connection } from "next/server";
 import { AiUnavailableError } from "@/lib/ai/client";
 import {
@@ -140,7 +141,9 @@ export async function POST(request: Request) {
         const also = [parsed.data.bottleId, ...(parsed.data.sameBottles ?? [])];
         try {
           const started = startTry(checkId, !previous ? "first" : otherImage ? "other" : null, { sent: parsed.data.tryId, tried: parsed.data.tried });
-          attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started, also) : started);
+          attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started, also, { said: parsed.data.unread, by: checkId, first: previous?.note,
+            // Which photo it was, never the photo itself: the same one sent once more is the same pill.
+            ...("pillImage" in parsed.data ? { photo: createHash("sha256").update(parsed.data.pillImage.dataUrl).digest("hex") } : {}) }) : started);
           const checked = previous
             ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt)
             : await runPhotoCheck(
@@ -153,11 +156,14 @@ export async function POST(request: Request) {
                 {},
                 attempt,
               );
+          const open = attempt.unread?.();
+          const tellUnread = (again?: string) => { if (open?.mine || open?.others.length) send({ type: "unread", unread: { ...open, ...(again ? { again } : {}) } }); };
           if (!checked.ok) {
+            tellUnread();
             if ("flip" in checked && checked.flip)
               send({
                 type: "flip",
-                continuationId: await saveFlip(checked.flip, checkId, bottle),
+                continuationId: await saveFlip(checked.flip, checkId, bottle, attempt.note),
                 reason: checked.reason,
               });
             return;
@@ -165,6 +171,8 @@ export async function POST(request: Request) {
           const { result, explanation, timings } = checked;
           if (bottle && !isPositive(result)) await noteAnswer(bottleShelf(bottle), otherShelves(bottleShelf(bottle), also), result.verdict === "MISMATCH" ? "red" : "unsure");
           const id = await saveResult({ result, explanation, ...(bottle ? { shelf: bottleShelf(bottle) } : {}) });
+          const fine = attempt.waiting?.();
+          tellUnread(fine ? await saveFlip(fine, checkId, bottle, attempt.note) : undefined);
           send({ type: "step", step: 3, state: "done" });
           send({
             type: "result",

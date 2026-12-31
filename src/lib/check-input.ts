@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { saidSchema, type UnreadNow } from "@/lib/bottle/unread";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
 /** More lost tries than this in one check says nothing new. */
@@ -23,6 +24,7 @@ export const checkRequestSchema = z.union([
     sameBottles,
     /** The page already has a red about this bottle. It can only take a green answer away. */
     foundRed: z.boolean().optional(),
+    unread: saidSchema,
     ...tries,
   }),
   z
@@ -33,6 +35,7 @@ export const checkRequestSchema = z.union([
       bottleId: z.string().uuid().optional(),
       sameBottles,
       foundRed: z.boolean().optional(),
+      unread: saidSchema,
       ...tries,
     })
     .refine(
@@ -69,6 +72,8 @@ export type CheckEvent =
     }
   /** Something seen on this bottle, in this photo or another, is still open. */
   | { type: "held" }
+  /** Pills of this bottle that nobody could read, and nobody has spoken for yet (unread.ts). */
+  | { type: "unread"; unread: UnreadNow }
   | { type: "error"; message: string };
 
 export function parseImageDataUrl(dataUrl: string) {

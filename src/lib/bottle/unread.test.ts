@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import type { BottleNote } from "./earlier-photo";
+import { cantRead, holdsUnread, onlyUnread, othersUnread, settling, stillUnread, tooFew, UNREAD, type Settled } from "./unread";
+import type { BottleDecision, EarlierPhoto } from "./types";
+
+const note = (id: string, open: EarlierPhoto | null, more: Partial<BottleNote> = {}): BottleNote => ({ id, pile: id, after: [], open, ...more });
+const pile = (blank: number, pills: number): EarlierPhoto => ({ red: false, question: false, unread: true, blank, pills });
+const says = (id: string, settles: Settled[]) => note(id, null, { settles });
+const ids = (notes: BottleNote[]) => stillUnread(notes).open.map((one) => [one.id, one.left]);
+
+describe("pills nobody could read", () => {
+  it("one pill without a clear print; not a red, a doubt or a photo with no pill or several", () => {
+    const pill = { imprintSides: ["A 1"], imprintConfidence: 0.9 } as never as Parameters<typeof cantRead>[0] & object;
+    expect(cantRead(pill)).toBe(false); expect(cantRead({ ...pill, imprintSides: [] })).toBe(true); expect(cantRead({ ...pill, imprintConfidence: 0.4 })).toBe(true);
+    expect(cantRead({ ...pill, imprintSides: [], multiplePills: true })).toBe(false); expect(cantRead({ ...pill, imprintSides: [], pillVisible: false })).toBe(false); expect(cantRead(null)).toBe(false);
+    for (const open of [{ ...UNREAD, red: true }, { ...UNREAD, question: true }, { ...UNREAD, held: true as const }, { ...UNREAD, blank: undefined }, null]) expect(onlyUnread(open)).toBe(false);
+    expect(onlyUnread(UNREAD)).toBe(true);
+  });
+  it("stay open until each is spoken for, once per check", () => {
+    const three = note("p", pile(3, 6)); expect(ids([three, note("fine", null)])).toEqual([["p", 3]]);
+    expect(ids([three, says("a", [{ id: "p", by: "one" }]), says("b", [{ id: "p", by: "one" }])])).toEqual([["p", 2]]);
+    expect(ids([three, ...["1", "2", "3"].map((by) => says(by, [{ id: "p", by }]))])).toEqual([]);
+    expect(ids([three, says("a", [{ id: "p", by: "a", all: true }])])).toEqual([]);
+  });
+  it("a check that is still running, or never ended, speaks for nothing", () => {
+    expect(ids([note("p", UNREAD), { ...says("a", [{ id: "p", by: "a", out: true }]), running: true }])).toEqual([["p", 1]]);
+  });
+  it("remembers that one was taken out, not that one was photographed again", () => {
+    expect(stillUnread([note("p", UNREAD), says("a", [{ id: "p", by: "a", out: true }])])).toEqual({ open: [], out: true });
+    expect(stillUnread([note("p", UNREAD), says("a", [{ id: "p", by: "a" }])])).toEqual({ open: [], out: false });
+    expect(stillUnread([says("a", [{ id: "made up", by: "a", out: true }])]).out).toBe(false);
+  });
+  it("a pile speaks for another only when it shows as many pills, and says how many it takes", () => {
+    const { open } = stillUnread([note("p", pile(2, 8)), note("q", pile(3, 4))]), same = { same: ["p", "q"] };
+    expect(settling(open, same, { id: "n", by: "n", pills: 7 })).toEqual([]); expect(tooFew(open, same, 7)).toBe(8);
+    expect(settling(open, same, { id: "n", by: "n", pills: 8 }).map((one) => one.id)).toEqual(["p", "q"]); expect(tooFew(open, same, 8)).toBeUndefined();
+    expect(settling(open, { out: ["p"] }, { id: "n", by: "n", pills: 1 })).toEqual([{ id: "p", by: "n", out: true }]);
+  });
+  it("tells the page only of the others", () => {
+    const { open } = stillUnread([note("p", pile(2, 8)), note("q", UNREAD)]); expect(othersUnread(open, ["q"])).toEqual({ others: ["p"], pills: 2 });
+  });
+  it("only ever takes a green answer away", () => {
+    const decision = (verdict: BottleDecision["verdict"]) => ({ verdict, title: "t", instruction: "i", asks: [] }) as unknown as BottleDecision;
+    for (const verdict of ["MATCH", "LOOKS_RIGHT"] as const) expect(holdsUnread(decision(verdict)).verdict).toBe("UNSURE");
+    for (const verdict of ["MISMATCH", "WARNING", "UNSURE"] as const) expect(holdsUnread(decision(verdict))).toEqual(decision(verdict));
+    expect(holdsUnread(decision("MATCH"), 8).instruction).toContain("Put all 8 in view");
+  });
+});

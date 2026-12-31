@@ -1,3 +1,4 @@
+import type { UnreadNow } from "./unread";
 import type { CheckResult } from "@/lib/check-service";
 import type { LabelReading, PillReading } from "@/lib/verdict-engine";
 
@@ -82,7 +83,9 @@ export type BottleDecision = {
  * `unread`: a pill there was never confirmed; a photo with at least `pills` pills must come out fine to close it.
  * `held`: a pill there was held at "can't tell" against something that spoke for red; no later photo closes that, only a new check.
  */
-export type EarlierPhoto = { red: boolean; question: boolean; unread?: true; held?: true; pills: number };
+export type EarlierPhoto = { red: boolean; question: boolean; unread?: true; held?: true; pills: number;
+  /** How many pills nobody could read (unread.ts). */
+  blank?: number };
 /** What one look at a pill said, kept for as long as the bottle is checked (seen-looks.ts). */
 export type SeenLook = Pick<PillReading, "imprintSides" | "imprintConfidence" | "colors" | "shape" | "guess" | "odd">;
 export type BottleResult = {
@@ -105,6 +108,8 @@ export type BottleResult = {
   strayPrint?: true;
   /** What an earlier photo of this bottle left open; a later photo may not quietly undo it. */
   earlier?: EarlierPhoto;
+  /** The person took a pill that nobody could read out of this bottle. */
+  tookOut?: true;
   /** Every different look at a pill of this bottle so far, this photo's and those of the photos it follows. */
   looks?: SeenLook[];
   usage: { model: string; inputTokens: number; outputTokens: number; estimatedUsd: number | null }[];
@@ -120,6 +125,8 @@ export type BottleEvent =
   | { type: "error"; message: string; retryable?: boolean; doubt?: true }
   /** After the answer: something seen on this bottle, in this photo or another, is still open. */
   | { type: "held" }
+  /** Before the answer: pills of this bottle that nobody could read, and that nobody has spoken for. */
+  | { type: "unread"; unread: UnreadNow }
   | { type: "result"; result: BottleResult; shareId: string; continuationToken?: string;
       /** The answer waits for another try of this check: the next photo still has to ask what that one saw. */
       waits?: true };

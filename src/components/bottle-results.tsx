@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { AlertTriangle, Check, EqualApproximately, HelpCircle, RotateCcw, X } from "lucide-react";
 import { BottleResultView } from "@/components/bottle-result";
+import { TookOut } from "@/components/took-out";
 import { combineBottle, MAX_PILL_PHOTOS } from "@/lib/bottle/combine";
 import { wasFine } from "@/lib/bottle/display";
 import type { BottleResult } from "@/lib/bottle/types";
@@ -17,6 +18,7 @@ export function SavedReading({ result }: { result: BottleResult }) {
   return <div className="rounded-[var(--radius-card)] bg-foil p-5 text-lg sm:p-6">
     <p className="font-semibold">What was in that photo</p>
     <p className="mt-2">{result.pills.length === 1 ? "1 pill" : `${result.pills.length} pills`}, checked against a label for {[result.label.drugName, result.label.strength].filter(Boolean).join(" ") || "one medicine"}. The photo itself wasn&apos;t kept.</p>
+    {result.tookOut && <TookOut plain />}
   </div>;
 }
 
@@ -42,6 +44,7 @@ export function BottleResults({ entries, saved = false, shareId, onNext, onRetak
       <Icon aria-hidden className={cn("mb-4 size-9", tone === "match" ? "text-match" : tone === "mismatch" ? "text-mismatch" : "text-ink")} />
       <h2 id="bottle-combined" className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">{combined.title}</h2>
       <p className="mt-4 text-xl">{combined.instruction}</p>
+      {known.some((one) => one.tookOut) && <TookOut plain />}
       {known.length < entries.length && <p className="mt-4 text-lg font-semibold">One photo&apos;s result has expired, so this isn&apos;t the whole bottle.</p>}
     </section>
     <div role="tablist" aria-label="Photos of pills" className="flex flex-wrap gap-2 rounded-[var(--radius-photo)] bg-foil p-1.5">
