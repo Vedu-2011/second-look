@@ -73,7 +73,11 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, shareId, bottle);
       }
       if (event.type === "held") red.hold(bottle);
-      if (event.type === "unread") setAgain(event.unread.again);
+      if (event.type === "unread") {
+        setAgain(event.unread.again);
+        // Told at once: the check may go on to ask for the other side, or for a new photo, and never get either.
+        if (event.unread.mine) red.unsure(bottle);
+      }
       act({ type: "event", run, event });
     };
     try {

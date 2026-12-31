@@ -86,12 +86,16 @@ export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: 
     return again && open.unread && !(known && open.blank) ? [open] : [];
   });
 }
+/** Not fine while more bottles count as this one than anybody can have in hand. A photo can't change that, so it isn't an open question. */
+export const tooManyBottles = (decision: BottleDecision): BottleDecision => (!GREEN.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "Too many bottles count as this one.",
+  instruction: "More than 8 other bottles were checked or opened on this device. If you haven't checked this bottle here before, press “Check a different bottle”. If you have, show the pills to your pharmacist.", asks: [], next: undefined });
 /** The new photo's answer once every other photo of the bottle has had its say. Each can only take a green answer away. */
 export function withOtherPhotos(now: { decision: BottleDecision; earlier: EarlierPhoto | null }, others: readonly EarlierPhoto[], pills: number): { decision: BottleDecision; earlier: EarlierPhoto | null } {
   return others.reduce((so, other) => {
     const { decision, earlier: left } = withEarlierPhoto(so.decision, other, pills), kept = so.earlier;
     if (!left || !kept) return { decision, earlier: left ?? kept };
-    return { decision, earlier: { red: left.red || kept.red, question: left.question || kept.question, ...(left.unread || kept.unread ? { unread: true as const } : {}), ...(left.held || kept.held ? { held: true as const } : {}), pills: Math.max(left.pills, kept.pills) } };
+    const blank = Math.max(left.blank ?? 0, kept.blank ?? 0);
+    return { decision, earlier: { red: left.red || kept.red, question: left.question || kept.question, ...(left.unread || kept.unread ? { unread: true as const, ...(blank ? { blank } : {}) } : {}), ...(left.held || kept.held ? { held: true as const } : {}), pills: Math.max(left.pills, kept.pills) } };
   }, now);
 }
 

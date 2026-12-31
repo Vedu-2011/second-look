@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BottleNote } from "./earlier-photo";
-import { cantRead, holdsUnread, onlyUnread, othersUnread, settling, stillUnread, tooFew, UNREAD, type Settled } from "./unread";
+import { cantRead, holdsUnread, onlyUnread, othersUnread, saidSchema, settling, stillUnread, tooFew, UNREAD, type Settled } from "./unread";
 import type { BottleDecision, EarlierPhoto } from "./types";
 
 const note = (id: string, open: EarlierPhoto | null, more: Partial<BottleNote> = {}): BottleNote => ({ id, pile: id, after: [], open, ...more });
@@ -35,6 +35,15 @@ describe("pills nobody could read", () => {
     expect(settling(open, same, { id: "n", by: "n", pills: 7 })).toEqual([]); expect(tooFew(open, same, 7)).toBe(8);
     expect(settling(open, same, { id: "n", by: "n", pills: 8 }).map((one) => one.id)).toEqual(["p", "q"]); expect(tooFew(open, same, 8)).toBeUndefined();
     expect(settling(open, { out: ["p"] }, { id: "n", by: "n", pills: 1 })).toEqual([{ id: "p", by: "n", out: true }]);
+  });
+  it("a photo that shows no pill to compare speaks for none, but taken out is taken out; the same pile with a pill less isn't the same", () => {
+    const { open } = stillUnread([note("p", UNREAD, { photos: "x" }), note("q", pile(2, 6), { photos: "y" })]);
+    expect(settling(open, { same: ["p"], out: ["q"] }, { id: "n", by: "n", photos: "x", first: "p", silent: true })).toEqual([{ id: "q", by: "n", out: true }]);
+    expect(settling(open, {}, { id: "n", by: "n", photos: "y", pills: 5 })).toEqual([]); expect(settling(open, {}, { id: "n", by: "n", photos: "y", pills: 6 })).toHaveLength(1);
+  });
+  it("never hands the page more of them than it can answer about, and still says how many there are", () => {
+    const many = Array.from({ length: 23 }, () => note(crypto.randomUUID(), UNREAD)), told = othersUnread(stillUnread(many).open, []);
+    expect(told.pills).toBe(23); expect(saidSchema.safeParse({ same: told.others }).success).toBe(true);
   });
   it("tells the page only of the others", () => {
     const { open } = stillUnread([note("p", pile(2, 8)), note("q", UNREAD)]); expect(othersUnread(open, ["q"])).toEqual({ others: ["p"], pills: 2 });

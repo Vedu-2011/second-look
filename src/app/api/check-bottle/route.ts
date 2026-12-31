@@ -13,7 +13,7 @@ import { leftOpen, openElsewhere, sameStillRunning, stillRunning, type BottleNot
 import { STOPPED } from "@/lib/bottle/stopped";
 import { MAX_TRIES } from "@/lib/check-input";
 import { onePillLeft } from "@/lib/flip-tries";
-import { bottleShelf, joinShelves, noteAnswer, noteNeverEnded, noteOnShelf, notesTogether, otherShelves } from "@/lib/bottle/shared-notes";
+import { bottleShelf, joinShelves, noteAnswer, noteNeverEnded, noteOnShelf, notesTogether, otherShelves, tooMany } from "@/lib/bottle/shared-notes";
 import { onlyUnread, othersUnread, settling, stillUnread, tooFew, MAX_SAID, type Said, type UnreadNow } from "@/lib/bottle/unread";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
@@ -231,13 +231,13 @@ export async function POST(request: Request) {
             const own = withLooks(looks, ...tries.map((note) => note.looks ?? []), single?.looks ?? []);
             // Every other check of this bottle, on either screen and from before the page was opened again.
             const joined = await joining || await joinShelves(shelf, alsoShelves), mine = shelf ? await onShelf(own) : { complete: true };
-            const together = shelf ? await notesTogether([shelf, ...alsoShelves]) : { notes: [], complete: true }, bottle = { notes: together.notes, complete: joined && mine.complete && together.complete };
+            const together = shelf ? await notesTogether([shelf, ...alsoShelves]) : { notes: [], complete: true, many: false }, many = tooMany(alsoShelves) || together.many, bottle = { notes: together.notes, complete: joined && mine.complete && (together.complete || together.many) };
             // Pills of the bottle's other photos that nobody could read, and which of them the person speaks for with this one.
             const rest = bottle.notes.filter((note) => note.id !== id), before = stillUnread(rest).open, settles = settling(before, said, { id, by: id, photos: photoHash, pills });
             if (settles.length) bottle.complete &&= (await noteOnShelf(shelf, { ...noteOf(own), settles })).complete;
             const left = stillUnread([...rest, { ...noteOf(own), settles }]), needs = tooFew(before, said, pills);
             unread = { ...(left.open.some((one) => one.id === id) ? { mine: id } : {}), ...othersUnread(left.open, seen) };
-            const blanks = { unread: unread.others, tookOut: left.out, ...(needs ? { needs } : {}) };
+            const blanks = { unread: unread.others, tookOut: left.out, many, ...(needs ? { needs } : {}) };
             const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
             const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete || !kept ? [STOPPED] : []), ...tries.flatMap((note) => (note.open && !(shelf && onlyUnread(note.open)) ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen, startsOver, true)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running) || never.length > 0;

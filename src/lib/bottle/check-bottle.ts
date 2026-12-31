@@ -22,7 +22,7 @@ import { everyReading, lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeRe
 import { againstMatched, looksIn, matchedIn } from "./seen-looks";
 import { hearDoubts, type Hearing } from "./stopped";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
-import { leftOpen, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
+import { leftOpen, tooManyBottles, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
 import { holdsUnread } from "./unread";
 import { hearing, hears, missingForBottle, nowAgainst, onlyOnProof, readsWholePrint, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
 import { neighbourSupport } from "./neighbours";
@@ -77,16 +77,16 @@ export type BottleDependencies = {
 /**
  * What the other photos of the bottle left open, every look they had, and whether one of them hasn't ended yet. `unread`: pills of
  * other photos nobody could read, still open. `needs`: the person says one is in this photo, but the photo shows fewer than this many
- * pills. `tookOut`: they said they took one out.
+ * pills. `tookOut`: they said they took one out. `many`: more bottles count as this one than can be right.
  */
-export type OtherPhotos = { open: EarlierPhoto[]; looks?: readonly SeenLook[]; running: boolean; unread?: readonly string[]; needs?: number; tookOut?: boolean };
+export type OtherPhotos = { open: EarlierPhoto[]; looks?: readonly SeenLook[]; running: boolean; unread?: readonly string[]; needs?: number; tookOut?: boolean; many?: boolean };
 /** The finished answer, with what every other photo of the same bottle left open. */
 async function withSameBottle(result: BottleResult, versions: readonly string[], sameBottle: BottleDependencies["sameBottle"]): Promise<BottleResult> {
   const others = await sameBottle?.(leftOpen(result, versions), versions, looksIn(result), result.pills.length);
   if (!others) return result;
   const against = againstMatched(others.looks ?? [], matchedIn(result.pills), result.label.drugName), pills = result.pills.length;
   const { decision, earlier } = withOtherPhotos({ decision: against ? nowAgainst(result.decision) : result.decision, earlier: stillHeld(result.earlier, against, pills) }, others.open, pills);
-  const ended = others.running ? waitsForOther(decision) : decision;
+  const ended = others.running ? waitsForOther(decision) : others.many ? tooManyBottles(decision) : decision;
   return { ...result, decision: others.unread?.length ? holdsUnread(ended, others.needs) : ended, ...(earlier ? { earlier } : {}), ...(others.tookOut ? { tookOut: true as const } : {}) };
 }
 export function runBottleCheck(

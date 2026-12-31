@@ -191,4 +191,19 @@ describe("what a check found is kept with its time, per bottle number", () => {
     store.set("second-look-bottle", JSON.stringify({ [A]: { set: A, found: { red: "x", held: {}, other: 5, unsure: 7 }, at: Date.now() } }));
     at = await newTab(); expect(at.stillOpen()).toBe("unsure"); at.bottleNumber(); expect(kept()[A]).toMatchObject({ found: { unsure: 7 } });
   });
+  it.each(["red", "held", "unsure"] as const)("another tab that slept through a %s still hears it after this one went on to another bottle", async (what) => {
+    const asleep = await newTab(), own = asleep.bottleNumber(), started = Date.now(); asleep.noteFound([own], "fine", started); const place = page.hash;
+    page.hash = ""; const at = await page.load(); at.syncAddress(); at.noteFound([at.bottleNumber()], what, started + 5); if (what === "red") at.keepRedLink(B); at.keepSent("a".repeat(32));
+    at.forgetBottle(); expect(at.stillOpen()).toBeUndefined(); expect(at.addressNow()).toEqual({});
+    expect(Object.keys(kept())).toEqual([own]); expect(Object.keys(kept()[own]).sort()).toEqual(["at", "found", "left", "set"]); // no link, no checks
+    const next = at.bottleNumber(); expect(next).not.toBe(own); expect(at.stillOpen()).toBeUndefined();
+    page.hash = place; expect(asleep.stillOpen()).toBe(what); expect(asleep.alsoNumbers()).toEqual([]);
+    const fresh = await newTab(); expect(fresh.addressNow()).toEqual({ bottle: next }); expect(fresh.stillOpen()).toBeUndefined();
+    page.hash = place; expect((await page.load()).stillOpen()).toBe(what); // a reload of the tab that slept
+  });
+  it("a page that heard it keeps it, also when the record is a day old", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: 1_800_000_000_000 }); const here = await newTab(), own = here.bottleNumber(); here.noteFound([own], "fine"); const place = page.hash;
+    page.hash = ""; const other = await page.load(); other.syncAddress(); other.noteFound([own], "red", Date.now() + 5); page.hash = place; expect(here.stillOpen()).toBe("red");
+    vi.setSystemTime(Date.now() + REMEMBER_MS + 1000); expect(here.stillOpen()).toBe("red");
+  });
 });

@@ -25,14 +25,15 @@ export function writeAddress(hash: string, { bottle, also, red }: BottleAddress)
  * Where this browser keeps them, and how long: one record for each bottle number. `set`: the numbers that are checked as one bottle
  * share it. `red`: the link of a red answer. `sent`: photos that went out and never brought an answer, a pour by its check number,
  * one pill as "check/try"; the server may not know of them either. `saved`: a saved page was opened, and its number is one of the set.
- * `found`: when a check of this number last came to each of these, on any screen and in any tab.
+ * `found`: when a check of this number last came to each of these, on any screen and in any tab. `left`: the person went on to another
+ * bottle. Only what was wrong is still kept then, for a tab that has this bottle open, maybe asleep. No new tab takes it over.
  */
 const PLACE = "second-look-bottle";
 export const REMEMBER_MS = 24 * 60 * 60 * 1000;
 /** A red, a doubt that a later photo can't take back, an answer that was only "can't tell", and when the last check that ended fine was started. */
 const FOUND = ["red", "held", "unsure", "fine"] as const;
 type Found = Partial<Record<(typeof FOUND)[number], number>>;
-type BottleRecord = { set: string; red?: string; sent?: string[]; saved?: true; found?: Found; at: number };
+type BottleRecord = { set: string; red?: string; sent?: string[]; saved?: true; found?: Found; left?: true; at: number };
 type Records = Record<string, BottleRecord>;
 const SENT = new RegExp(`^(?:[0-9a-f]{32}|${UUID}/${UUID})$`), MAX_SENT = 40;
 /**
@@ -53,7 +54,7 @@ function records(): Records {
       const at = Number(one?.at);
       if (!idOf(number) || !(Date.now() - at < REMEMBER_MS)) continue;
       const red = idOf(one?.red), sent = Array.isArray(one?.sent) ? one.sent.filter((each): each is string => typeof each === "string" && SENT.test(each)).slice(-MAX_SENT) : [], found = both(one?.found as Found | undefined, undefined);
-      all[number] = { set: idOf(one?.set) ?? number, ...(red ? { red } : {}), ...(sent.length ? { sent } : {}), ...(one?.saved === true ? { saved: true } : {}), ...(Object.keys(found).length ? { found } : {}), at };
+      all[number] = { set: idOf(one?.set) ?? number, ...(red ? { red } : {}), ...(sent.length ? { sent } : {}), ...(one?.saved === true ? { saved: true } : {}), ...(Object.keys(found).length ? { found } : {}), ...(one?.left === true ? { left: true } : {}), at };
     }
   } catch {}
   return all;
@@ -78,7 +79,7 @@ function current(): Kept {
   const here = readAddress(window.location.hash), all = records(), numbers = inOrder(all);
   const own = [...kept.bottles, ...(here.bottle ? [here.bottle] : []), ...(here.also ?? [])];
   const sets = new Set(own.flatMap((one) => (all[one] ? [all[one].set] : []))), any = !kept.bottles.length && !sets.size;
-  const bottles = [...new Set([...own, ...numbers.filter((one) => any || sets.has(all[one].set))])].filter((one) => !gone.has(one));
+  const bottles = [...new Set([...own, ...numbers.filter((one) => (any ? !all[one].left : sets.has(all[one].set)))])].filter((one) => !gone.has(one));
   const red = [kept.red, here.red, ...bottles.map((one) => all[one]?.red)].find((one) => one && !gone.has(one));
   return { bottles: bottles.slice(0, MAX_NUMBERS), ...(red ? { red } : {}), ...(kept.saved || bottles.some((one) => all[one]?.saved) ? { saved: true } : {}) };
 }
@@ -135,7 +136,10 @@ export const FOUND_EVENT = "second-look-found";
 export type StillOpen = "red" | "held" | "unsure" | undefined;
 export function stillOpen(): StillOpen {
   if (typeof window === "undefined") return;
-  const all = records(), { bottles } = current(), sets = new Set(bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
+  const all = records(), { bottles } = current();
+  // Heard is kept in this tab too. A record ends after a day, and this page may still be open then.
+  for (const one of Object.keys(all)) if (all[one].found) told[one] = both(all[one].found, told[one]);
+  const sets = new Set(bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
   const found = [...new Set([...bottles, ...Object.keys(all).filter((one) => sets.has(all[one].set) && !gone.has(one))])].map((one) => both(all[one]?.found, told[one]));
   return (["red", "held", "unsure"] as const).find((what) => found.some((one) => one[what] && (what === "red" || one[what] > (one.fine ?? 0))));
 }
@@ -171,11 +175,18 @@ export function keepSavedPage({ id, bottle, now }: SavedPage): void {
   kept = { bottles: bottles.slice(0, MAX_NUMBERS), ...(kept.red ?? red ? { red: kept.red ?? red } : {}), ...(kept.saved || !known ? { saved: true } : {}) };
   if (red) noteFound([theirs ?? kept.bottles[0]], "red"); else { remember(); syncAddress(); }
 }
-/** Another bottle, and the person said so. The records of a bottle that is open in another tab stay for that tab. */
+/**
+ * Another bottle, and the person said so. The records of this one go, with the link of a red answer. Of a number whose checks found
+ * something, only that and when stays, for another tab that still shows a green answer about it and may not have been awake to hear.
+ */
 export function forgetBottle(): void {
   syncAddress();
   const all = records(), sets = new Set(kept.bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
   for (const id of [...kept.bottles, kept.red, ...Object.entries(all).flatMap(([number, { red }]) => [number, red])]) if (id) gone.add(id);
-  write(Object.fromEntries(Object.entries(all).filter(([number, { set }]) => !kept.bottles.includes(number) && !sets.has(set))));
+  write(Object.fromEntries(Object.entries(all).flatMap(([number, one]): [string, BottleRecord][] => {
+    if (!kept.bottles.includes(number) && !sets.has(one.set)) return [[number, one]];
+    const { set, at } = one, found = both(one.found, told[number]);
+    return found.red || found.held || found.unsure ? [[number, { set, found, left: true, at }]] : [];
+  })));
   kept = { bottles: [] }; syncAddress(); window.dispatchEvent(new Event(FOUND_EVENT));
 }

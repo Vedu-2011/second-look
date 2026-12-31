@@ -45,18 +45,23 @@ export function stillUnread(notes: readonly BottleNote[]): { open: StillUnread[]
   return { open, out };
 }
 
-/** What a check tells the page about the unread pills of the others. `known`: photos it already carries. */
+/** What a check tells the page about the unread pills of the others. `known`: photos it already carries. No more of them than the page may answer about at once. */
 export const othersUnread = (open: readonly StillUnread[], known: readonly string[]): Pick<UnreadNow, "others" | "pills"> => {
   const others = open.filter((one) => !known.includes(one.id));
-  return { others: others.map((one) => one.id), pills: others.reduce((sum, one) => sum + one.left, 0) };
+  return { others: others.slice(0, MAX_SAID).map((one) => one.id), pills: others.reduce((sum, one) => sum + one.left, 0) };
 };
 
-/** What this check says about the unread pills of the others. `mine`: its own note. `pills`: how many it photographed, for a poured pile. */
-export function settling(open: readonly StillUnread[], said: Said, mine: { id: string; by: string; photos?: string; first?: string; pills?: number }): Settled[] {
+/**
+ * What this check says about the unread pills of the others. `mine`: its own note. `pills`: how many it photographed, for a poured pile.
+ * `silent`: this photo didn't show one pill that was held against a label, so it can't stand in for the unread one, whatever was said about it.
+ */
+export function settling(open: readonly StillUnread[], said: Said, mine: { id: string; by: string; photos?: string; first?: string; pills?: number; silent?: boolean }): Settled[] {
   const same = open.filter((one) => said.same?.includes(one.id)), out = open.filter((one) => said.out?.includes(one.id));
   // The same photo once more, or another photo of the other side of the same pill.
-  const itself = open.filter(({ id, note }) => id === mine.first || (mine.photos && note.photos === mine.photos) || (mine.first && note.settles?.some((one) => one.id === mine.first)));
-  const words = [...out.map(({ id }): Settled => ({ id, by: mine.id, out: true })), ...itself.map(({ id }): Settled => ({ id, by: mine.id, all: true }))];
+  const itself = open.filter(({ id, note, pills }) => id === mine.first || (mine.photos && note.photos === mine.photos && (mine.pills ?? pills) >= pills) || (mine.first && note.settles?.some((one) => one.id === mine.first)));
+  const gone = out.map(({ id }): Settled => ({ id, by: mine.id, out: true }));
+  if (mine.silent) return gone;
+  const words = [...gone, ...itself.map(({ id }): Settled => ({ id, by: mine.id, all: true }))];
   if (mine.pills === undefined) return [...words, ...same.map(({ id }): Settled => ({ id, by: mine.by }))];
   const enough = holdsAll(same, mine.pills);
   return enough ? [...words, ...same.map(({ id }): Settled => ({ id, by: mine.id, all: true }))] : words;

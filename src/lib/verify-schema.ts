@@ -41,6 +41,8 @@ export const verifyInputSchema = z.object({
   /** The page already has a red about this bottle. A made-up one can only take a green answer away. */
   foundRed: z.boolean().optional(),
   unread: saidSchema,
+  /** The pill that was typed. The same one, sent once more, is still one pill. */
+  checkId: z.uuid().optional(),
 });
 
 export type VerifyInput = z.infer<typeof verifyInputSchema>;

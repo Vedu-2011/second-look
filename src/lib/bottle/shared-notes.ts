@@ -23,6 +23,7 @@ const WHY = {
   held: "Another check of this bottle showed something that doesn't fit your label, so we can't be sure of this pill. Show it to your pharmacist.",
   running: "Another photo of this bottle was never checked to the end, so we can't be sure of this pill yet.",
   storage: "We couldn't look up your other photos of this bottle, so we can't be sure of this pill. Try again in a minute.",
+  many: "More than 8 other bottles count as this one on this device, so we can't be sure of this pill. If you haven't checked this bottle here before, press “Check a different bottle”. If you have, show the pill to your pharmacist.",
 } as const;
 const pause = (ms: number) => new Promise<void>((next) => setTimeout(next, ms));
 
@@ -41,22 +42,21 @@ export async function noteNeverEnded(name: string, tries: readonly string[]): Pr
 const MAX_JOINED = 8, MAX_SHELVES = 24, MAX_TOLD = 20;
 /** The shelves of the other numbers a page sent along, without its own. */
 export const otherShelves = (own: string, numbers: readonly (string | undefined)[]): string[] => [...new Set(numbers.flatMap((one) => (one ? [bottleShelf(one)] : [])))].filter((one) => one !== own);
-/**
- * From now on each of these shelves says where the other's notes are, so a check of either, and a saved page of either, hears of
- * both. With too many the answer here is no, and that check can't be fine. They are joined all the same: what it finds may be bad.
- */
+/** Then no check can be fine. They are joined all the same: what it finds may be bad. */
+export const tooMany = (others: readonly string[]): boolean => others.length > MAX_JOINED;
+/** From now on each of these shelves says where the other's notes are, so a check of either, and a saved page of either, hears of both. */
 export async function joinShelves(own: string, others: readonly string[]): Promise<boolean> {
   const link = (from: string, to: string) => noteOnShelf(from, { id: `with-${to}`, pile: `with-${to}`, after: [], open: null, with: to });
   const noted = await Promise.all(others.slice(0, MAX_TOLD).flatMap((other) => [link(own, other), link(other, own)]));
-  return others.length <= MAX_JOINED && noted.every((one) => one.complete);
+  return noted.every((one) => one.complete);
 }
-/** Every note about the bottle, from these shelves and all that are joined to them. Not `complete` when one of them couldn't be read. */
-export async function notesTogether(names: readonly string[]): Promise<{ notes: BottleNote[]; complete: boolean }> {
+/** Every note about the bottle, from these shelves and all that are joined to them. Not `complete` when one of them couldn't be read, or, `many`, only because there are too many. */
+export async function notesTogether(names: readonly string[]): Promise<{ notes: BottleNote[]; complete: boolean; many: boolean }> {
   const read = async (name: string) => { const first = await bottleNotes(name); if (first.complete) return first; await pause(250); return bottleNotes(name); };
   const seen = new Set<string>(), notes: BottleNote[] = [];
-  let next = [...new Set(names)], complete = true;
+  let next = [...new Set(names)], complete = true, many = false;
   while (next.length) {
-    if (seen.size + next.length > MAX_SHELVES) { complete = false; next = next.slice(0, MAX_SHELVES - seen.size); }
+    if (seen.size + next.length > MAX_SHELVES) { many = true; next = next.slice(0, MAX_SHELVES - seen.size); }
     next.forEach((name) => seen.add(name));
     const found = await Promise.all(next.map(read));
     complete &&= found.every((one) => one.complete);
@@ -64,7 +64,7 @@ export async function notesTogether(names: readonly string[]): Promise<{ notes: 
     notes.push(...all.filter((note) => !note.with));
     next = [...new Set(all.flatMap((note) => (note.with ? [note.with] : [])))].filter((name) => !seen.has(name));
   }
-  return { notes, complete };
+  return { notes, complete: complete && !many, many: complete && many };
 }
 
 /**
@@ -106,19 +106,21 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
   const joining = joinShelves(name, others);
   const [inner] = await Promise.all([start, Promise.race([Promise.all([told, joining]), pause(3000)])]);
   const end = (open: EarlierPhoto | null) => { ended = true; held ||= open === STOPPED; return noteOnShelf(name, { ...base, open, looks }); };
-  /** This try has ended. Then it hears every other note of the bottle, and writes down which unread pills it speaks for. */
-  const endAndHear = async (open: EarlierPhoto | null) => {
+  /** This try has ended. Then it hears every other note of the bottle, and writes down which unread pills it speaks for. `compared`: one pill in it was held against a label. */
+  const endAndHear = async (open: EarlierPhoto | null, compared: boolean) => {
     const mine = await end(open), all = await notesTogether([name, ...others]), rest = all.notes.filter((note) => note.id !== id);
-    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: about.by ?? id, photos: about.photo, first: about.first });
+    // One photo is one pill, however often it is sent and under whatever check. What is still open here goes on standing in for the other.
+    const photo = about.photo ?? rest.find((note) => note.id === about.first)?.photos, before = photo && rest.find((note) => note.photos === photo && note.settles?.length)?.settles?.[0].by;
+    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: before || about.by || id, photos: about.photo, first: about.first, silent: !open && !compared });
     const told = !settles.length || (await noteOnShelf(name, { ...base, open, looks, settles })).complete;
     const left = stillUnread([...rest, { ...base, open, looks, settles }]);
     unread = { ...(open === UNREAD ? { mine: id } : {}), ...othersUnread(left.open, [id]) };
-    return { rest, tookOut: left.out, complete: mine.complete && all.complete && told };
+    return { rest, tookOut: left.out, many: all.many, complete: mine.complete && (all.complete || all.many) && told };
   };
   /** What this try's own photo says against the label, whatever the answer is about. A photo that can't be judged now keeps its look for the next one. */
-  const weigh = async (judge: Judge | undefined): Promise<EarlierPhoto | null> => {
-    const judged = own && judge ? await judge(own).catch(() => null) : null;
-    return judged === "doubt" ? STOPPED : judged && typeof judged === "object" ? RED : null;
+  const weigh = async (judge: Judge | undefined, pill: PillReading | null): Promise<{ open: EarlierPhoto | null; compared: boolean }> => {
+    const judged = own && judge ? await judge(own).catch(() => "later" as const) : null;
+    return { open: judged === "doubt" ? STOPPED : judged && typeof judged === "object" ? RED : null, compared: judged !== "later" && Boolean(pill && pill.pillVisible !== false && !pill.multiplePills) };
   };
   return {
     ...inner,
@@ -133,13 +135,14 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
       const mixed = !isPositive(result) && result.features.some((row) => row.result === "mismatch");
       const joined = await joining || await joinShelves(name, others);
       const blank = !isPositive(result) && cantRead(result.pill);
-      const heard = await endAndHear(answer.verdict === "MISMATCH" ? RED : await weigh(judge) ?? (mixed ? STOPPED : blank ? UNREAD : null));
+      const weighed = await weigh(judge, own ?? result.pill);
+      const heard = await endAndHear(answer.verdict === "MISMATCH" ? RED : weighed.open ?? (mixed ? STOPPED : blank ? UNREAD : null), weighed.compared && Boolean(result.expected));
       const { rest, tookOut } = heard, complete = joined && heard.complete, opens = rest.flatMap((note) => (note.running || !note.open ? [] : [note.open]));
       if (opens.some((open) => open.held || open.question)) held = true;
       if (!isPositive(answer)) return answer;
       const doubt = opens.some((open) => open.held || open.question) || againstMatched(rest.flatMap((note) => note.looks ?? []), answer.matchedProduct ? [answer.matchedProduct] : [], answer.label.drugName);
       if (doubt) held = true;
-      const why = foundRed || opens.some((open) => open.red) ? WHY.red : doubt ? WHY.held : !complete || !kept ? WHY.storage : stillRunning(rest, { id }) ? WHY.running : null;
+      const why = foundRed || opens.some((open) => open.red) ? WHY.red : doubt ? WHY.held : !complete || !kept ? WHY.storage : tooMany(others) || heard.many ? WHY.many : stillRunning(rest, { id }) ? WHY.running : null;
       const right = tookOut ? { ...answer, tookOut: true as const } : answer;
       if (why) return withoutMatch(answer, why);
       if (!unread.others.length) return right;
@@ -148,7 +151,8 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
     },
     async asks(judge) {
       const red = await inner.asks(judge);
-      await endAndHear(red ? RED : await weigh(judge) ?? (cantRead(own) ? UNREAD : null));
+      const weighed = await weigh(judge, own);
+      await endAndHear(red ? RED : weighed.open ?? (cantRead(own) ? UNREAD : null), weighed.compared);
       return red;
     },
     async lost() {

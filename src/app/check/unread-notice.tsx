@@ -32,15 +32,16 @@ export function UnreadNotice({ red, unread, screen, typed = false, sentSame, onA
     </section>;
   }
   if (!others.length) return null;
-  const say = (what: "same" | "out") => () => { red.say({ [what]: others }, screen); onAgain(); };
-  const many = pills > 1, single = others.length === 1;
+  const many = pills > 1, single = others.length === 1, oneOf = !pour && pills > others.length;
+  // One pill can only be one of a pile, so it speaks for one of the photos.
+  const say = (what: "same" | "out") => () => { red.say({ [what]: what === "same" && oneOf ? others.slice(0, 1) : others }, screen); onAgain(); };
   return <section aria-label="Another pill we couldn't read" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
     <div>
       <h2 className="text-2xl font-bold">{many ? `We couldn't read ${pills} pills from this bottle.` : "We couldn't read one pill from this bottle."}</h2>
       <p className="mt-2 text-lg">{single ? "That was in another photo or check." : `That was in ${others.length} other photos or checks.`} What happened to {many ? "them" : "it"}?</p>
     </div>
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      {!sentSame && <Button variant="secondary" className={soft} onClick={say("same")}>{pour ? (many ? "They are all in this photo" : "It is in this photo") : single ? "It is this same pill" : "It was this same pill each time"}</Button>}
+      {!sentSame && <Button variant="secondary" className={soft} onClick={say("same")}>{pour ? (many ? "They are all in this photo" : "It is in this photo") : oneOf ? "This is one of them" : single ? "It is this same pill" : "It was this same pill each time"}</Button>}
       <Button variant="secondary" className={soft} onClick={say("out")}>{many ? "I took them all out of the bottle" : "I took it out of the bottle"}</Button>
     </div>
     <p className="text-lg">Still in the bottle? Then check {many ? "those pills" : "that pill"} next.</p>

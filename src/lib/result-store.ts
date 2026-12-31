@@ -80,7 +80,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
     image: { width: value.image.width, height: value.image.height },
     ...(value.strayPrint ? { strayPrint: true as const } : {}),
     ...(value.tookOut ? { tookOut: true as const } : {}),
-    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const } : {}), ...(value.earlier.held ? { held: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
+    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const, ...(value.earlier.blank ? { blank: Number(value.earlier.blank) } : {}) } : {}), ...(value.earlier.held ? { held: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
     ...(value.looks ? { looks: value.looks.map(({ imprintSides, imprintConfidence, colors, shape, guess, odd }) => ({ imprintSides, imprintConfidence, colors, shape, ...(guess ? { guess: { drugName: guess.drugName, strength: guess.strength } } : {}), ...(odd ? { odd: true as const } : {}) })) } : {}),
     ...(value.unresolvedRegions ? { unresolvedRegions: value.unresolvedRegions } : {}),
     pills: value.pills.map((p) => ({ number: p.number, box: safeBox(p.box), result: safeCheck(p.result), ...(p.appearanceWarning ? { appearanceWarning: p.appearanceWarning } : {}),

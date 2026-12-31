@@ -66,7 +66,7 @@ What that means in the code:
 - **Both screens, and after a reload.** One pill and a poured pile are the same bottle. The page gives the bottle a random number, and every check leaves its note under it: a red, a doubt, or only
   what the pill looked like. So a red or a doubt on one screen holds the other, also after "Start over", after the page was opened again, and while a check from before is still
   running. If the notes can't be read, nothing is called fine. The number is in the page address, and this browser keeps a record of each bottle number for a day, with the link to a red answer, so a new tab or
-  a saved result page doesn't lose it. "Check a different bottle" takes it out of both.
+  a saved result page doesn't lose it. "Check a different bottle" takes it out of both. Of a bottle whose checks weren't fine, the record then keeps only that and when, so another tab of it still hears it, also one that was asleep.
 - **Saved and shared pages.** A saved result page never says the pills are fine, whatever the check said that day. It shows the date, what was read, and that a new check is needed. If another
   check of the same bottle came out red or without a clear answer, the page says that instead, each time it is opened. It also hands the bottle's number to the browser that opens it, so a doubt goes along to a second phone.
   Two people who check the same bottle on two phones start with two numbers. The browser keeps a separate record for each number, so opening a saved page adds its number and never pushes out what this browser already knew. The next check sends all of them, the server
@@ -93,9 +93,10 @@ What that means in the code:
   the bottle goes by, up to 20, also when there are too many to join.
 - **A pill nobody could read is not forgotten because the next one reads fine.** Until Dec 30 this was left open on purpose. Now the next answer is on hold, on both screens, for typed pills and on a second phone that knows
   the bottle. It ends when the person photographs that pill again (the button under the answer, its other side, the very same photo, or one tap on "It is this same pill"), or says that they took it out of the bottle. Then this
-  answer and all later ones say so in words. A pour can stand in for an earlier pour only if it shows at least as many pills. What a person says can never clear a red, a print that doesn't fit, or a check that never ended.
+  answer and all later ones say so in words. A pour can stand in for an earlier pour only if it shows at least as many pills. A photo
+  of one pill stands in for one, however often it is sent, and only when exactly one pill was seen in it and held against a label. What a person says can never clear a red, a print that doesn't fit, or a check that never ended.
 
-What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind. A pill of which one side was read, and that side fits, doesn't hold the next pill either. And the app believes the
+What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind (it can't stand in for an unread pill either). A pill of which one side was read, and that side fits, doesn't hold the next pill either. And the app believes the
 person: it can't see whether the pill in the new photo is really the one from before.
 
 ### What the newest rules cost somebody with the right pills
@@ -108,9 +109,9 @@ Counted in taps, from the code and the tests. How often each one happens with re
 | The same, after a pour with blank sides up | Each right pill checked by itself afterwards is on hold until all of those are accounted for | Turn them over and photograph the pour again, check each one, or one tap if they were taken out |
 | A pour where only one side of each print shows | Nothing. "Check one pill" still says "Matches" for each | Nothing |
 | The person's words are lost with a reload | The question is asked again | One more tap |
-| A later "can't tell" is told to every open tab | An older "matches" of the same bottle leaves the screen in all of them | One new check that ends fine |
+| A later "can't tell", or a pill that waits for its other side, is told to every open tab | An older "matches" of the same bottle leaves the screen in all of them | One new check that ends fine |
 | A saved page that is opened counts for the bottle in hand | Another bottle's red or doubt can hold yours | "Check a different bottle" |
-| More than 8 other numbers joined to one bottle | Always "can't tell" | "Check a different bottle". It takes nine saved pages or bottles in one browser within a day |
+| More than 8 other numbers joined to one bottle | Always "can't tell", and the answer says why | "Check a different bottle", if this bottle wasn't checked here before. If it was, the pharmacist. It takes nine saved pages or bottles in one browser within a day |
 
 The second row is the one ordinary people will meet. A pour with several blank sides up ends in "can't tell" anyway and asks for another photo, but somebody who goes on with single pills will not see "Matches" until every one of those pills was looked at or taken out.
 

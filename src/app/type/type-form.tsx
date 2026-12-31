@@ -24,13 +24,15 @@ export function TypeForm() {
   const [sample, setSample] = useState(false);
   const red = useFoundRed();
   const [sentSame, setSentSame] = useState(false);
+  /** The pill that is typed in. "Check my pill" starts another one; an answer on hold is asked about the same. */
+  const pill = useRef("");
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const set = <K extends keyof TypedFields>(key: K, value: TypedFields[K]) => { setFields(f => ({ ...f, [key]: value })); setResult(null); setSample(false); };
   async function submit(event?: React.FormEvent) {
-    event?.preventDefault(); const bottle = red.asks(), unread = red.said("one"); setSentSame(Boolean(unread.same)); setLoading(true); setError(""); setResult(null);
+    event?.preventDefault(); if (event || !pill.current) pill.current = crypto.randomUUID(); const bottle = red.asks(), unread = red.said("one"); setSentSame(Boolean(unread.same)); setLoading(true); setError(""); setResult(null);
     try {
-      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields, sample ? undefined : { ...red.numbers(bottle), red: red.counts, unread })) });
+      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields, sample ? undefined : { ...red.numbers(bottle), red: red.counts, unread, pill: pill.current })) });
       const answer = await typedAnswer(response);
       setResult(answer);
       if (!sample) red.say(null, "one");
