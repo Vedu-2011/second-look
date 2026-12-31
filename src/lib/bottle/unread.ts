@@ -62,10 +62,12 @@ function takenOver(done: readonly BottleNote[]): Set<string> {
   }
   return over;
 }
-/** What is left of a note without the things no look saw a pill in. Not when it took over a pill that somebody saw: the thing may only stand where that pill was. */
-function withoutThings(note: BottleNote, notes: readonly BottleNote[], known: Set<string> = new Set()): EarlierPhoto["without"] {
-  known.add(note.id);
-  const fair = tookOver(note).every((id) => { const its = notes.find((one) => one.id === id); return known.has(id) || (its && withoutThings(its, notes, known)?.blank === 0); });
+/** What is left of a note without the things no look saw a pill in. Not when it, or a photo it goes on from ("Snap again"), took over a pill that somebody saw: the thing may only stand where that pill was.
+ * What the photo right before it left open is counted in its own note already (earlier-photo.ts). */
+function withoutThings(note: BottleNote, notes: readonly BottleNote[]): EarlierPhoto["without"] {
+  const before = new Set([note.id]), taken = new Set<string>(); // `before` goes on while it grows.
+  for (const id of before) for (const one of notes) if (one.id === id) { for (const its of tookOver(one)) { before.add(its); taken.add(its); } for (const its of one.after) before.add(its); }
+  const fair = [...taken].every((id) => id === note.id || notes.some((one) => one.id === id && one.open?.without?.blank === 0));
   return fair ? note.open?.without : undefined;
 }
 /** Every note with a pill that nobody read, and that nobody has spoken for since. */

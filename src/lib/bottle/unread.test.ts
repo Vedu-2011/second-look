@@ -66,6 +66,15 @@ describe("pills nobody could read", () => {
     expect(doubted([thing("t"), thing("u", "t")])).toEqual([["u", 1, 1]]); expect(doubted([thing("t"), thing("u", "t"), no("u")])).toEqual([]);
     expect(doubted([thing("t", "u"), thing("u", "t")])).toEqual([["t", 1, 1]]); expect(doubted([thing("t", "u"), thing("u", "t"), no("t")])).toEqual([]);
   });
+  it("nor can the next photo of that same pour (\"Snap again\"), however many come between", () => {
+    const thing = (id: string, { after = [], took = [] }: { after?: string[]; took?: string[] }) => note(id, { ...pile(1, 5), without: { blank: 0, pills: 4 } }, { after, settles: took.map((one) => ({ id: one, by: id, all: true as const })) });
+    const doubted = (notes: BottleNote[]) => stillUnread(notes).open.map((one) => [one.id, one.left, one.doubted]), no = (id: string) => says("n", [{ id, by: "n", none: true as const }]);
+    const seen = note("s", pile(1, 5)), t = thing("t", { took: ["s"] });
+    expect(doubted([seen, t, thing("u", { after: ["t"] }), no("u")])).toEqual([["u", 1, 0]]); expect(doubted([seen, t, thing("u", { after: ["t"] }), thing("v", { after: ["t", "u"] }), no("v")])).toEqual([["v", 1, 0]]);
+    expect(doubted([seen, t, thing("u", { after: ["t"] }), thing("w", { took: ["u"] }), no("w")])).toEqual([["w", 1, 0]]); expect(doubted([t, thing("u", { after: ["t"] }), no("u")])).toEqual([["u", 1, 0]]);
+    // A pill of the photo before it is that photo's own matter: what this one left open already counts it (earlier-photo.ts).
+    expect(doubted([seen, thing("u", { after: ["s"] })])).toEqual([["u", 1, 1]]); expect(doubted([thing("t", {}), thing("u", { after: ["t"] }), no("u")])).toEqual([]);
+  });
   it("the page may ask \"was that a pill?\" only about those", () => {
     const { open } = stillUnread([note("p", { ...pile(1, 5), without: { blank: 0, pills: 4 } }), note("m", { ...pile(3, 7), without: { blank: 2, pills: 6 } }), note("r", pile(1, 5))]);
     expect(maybeNoPill(open, "p")).toEqual({ noPill: { ids: ["p"], count: 1, all: true } }); expect(maybeNoPill(open, "m")).toEqual({ noPill: { ids: ["m"], count: 1 } });

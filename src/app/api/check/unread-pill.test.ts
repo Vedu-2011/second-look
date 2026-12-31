@@ -184,7 +184,7 @@ describe("something the app itself saw no pill in", () => {
   const nothing = { ...blank, pillVisible: false, colors: [], colorConfidence: 0, shapeConfidence: 0 } as Pill;
   /** Four right pills and a packet. `close`: what the close-ups of the packet say. `look`, `flags`: whether that look at the whole photo has a pill there. */
   const beside = async (bottleId: string, { close = nothing, look = false, flags = false, packet: thing = PACKET, broken, fields = {} }: { fields?: Record<string, string>; close?: Pill; look?: boolean; flags?: boolean; packet?: typeof PACKET; broken?: "readPhoto" | "readFlags" } = {}) => {
-    const shot = await grainy(await layout([...PILLS, thing])), { boxes, clumps, crops } = await segmentBottle(shot); expect([boxes.length, clumps.length]).toEqual(thing === SMALL ? [5, 0] : [4, 1]);
+    const shot = await grainy(await layout([...PILLS, thing])), { boxes, clumps, crops } = await segmentBottle(shot); expect([boxes.length, clumps.length]).toEqual(thing.rect ? [4, 1] : [5, 0]);
     const at = (b: { x: number; y: number; width: number; height: number }) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 }), isPill = (b: { x: number; y: number; width: number; height: number }) => at(b).y < 0.7;
     const whose = new Map(crops.map((crop, i) => [crop.toString("base64"), isPill(boxes[i]) ? right : close]));
     const seen = (packet: boolean) => [...boxes, ...clumps.map((c) => c.box)].filter((b) => packet || isPill(b)).map(at);
@@ -228,6 +228,18 @@ describe("something the app itself saw no pill in", () => {
     const second = await beside(bottle, { packet: SMALL, fields: retry ? { checkId } : { unreadSame: mine! } }), its = unread(second)!; expect(verdict(second)).toBe("UNSURE"); expect(its).toMatchObject({ mine: expect.any(String), others: [] }); expect(its.noPill).toBeUndefined(); usual();
     const told = await one(bottle, right, { unread: { none: [its.mine!, mine!] } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)).toMatchObject({ others: [its.mine], pills: 1 }); expect(unread(told)!.noPill).toBeUndefined();
     expect(verdict(await one(bottle, right, { unread: { same: [its.mine!] } }))).toBe("MATCH");
+  });
+  it.each([["photographed again as the same pills", false], ["sent again, the very same try", true]])("nor does it in the next photo of that pour, after \"Snap again\": %s", async (_, retry) => {
+    const bottle = crypto.randomUUID(), checkId = "b".repeat(32), { mine } = unread(await beside(bottle, { packet: SMALL, close: blank, look: true, flags: true, fields: { checkId } }))!;
+    const second = await beside(bottle, { packet: SMALL, fields: retry ? { checkId } : { unreadSame: mine! } }), { shareId, continuationToken } = answer(second) as never as { shareId: string; continuationToken: string };
+    const third = await beside(bottle, { packet: { cx: 930, cy: 750 }, fields: { previousId: shareId, continuationToken } }), its = unread(third)!; expect(verdict(third)).toBe("UNSURE"); expect(its.mine).toBeTruthy(); expect(its.noPill).toBeUndefined(); usual();
+    const told = await one(bottle, right, { unread: { none: [its.mine!] } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)).toMatchObject({ others: [its.mine], pills: 1 }); expect(unread(told)!.noPill).toBeUndefined();
+    expect(verdict(await one(bottle, right, { unread: { same: [its.mine!] } }))).toBe("MATCH");
+  });
+  it("after \"Snap again\" it can still be called no pill when no photo before it had a pill that was seen", async () => {
+    const bottle = crypto.randomUUID(), { shareId, continuationToken } = answer(await beside(bottle, { packet: SMALL })) as never as { shareId: string; continuationToken: string };
+    const next = await beside(bottle, { packet: { cx: 930, cy: 750 }, fields: { previousId: shareId, continuationToken } }), { mine, noPill } = unread(next)!; expect(noPill).toMatchObject({ ids: [mine], all: true }); usual();
+    expect(verdict(await one(bottle, right, { unread: { none: [mine!] } }))).toBe("MATCH");
   });
   it("it says nothing about a real pill nobody could read, in that photo or another", async () => {
     const bottle = crypto.randomUUID(), lone = unread(await one(bottle, blank))!.mine!, { mine } = unread(await beside(bottle))!; usual();
