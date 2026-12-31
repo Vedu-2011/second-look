@@ -16,6 +16,12 @@ const input = "min-h-14 w-full rounded-[var(--radius-row)] bg-white px-4 text-lg
 function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) { return <label className="flex flex-col gap-2"><span className="text-base font-semibold">{label}</span>{children}{hint && <span className="text-sm text-ink-soft">{hint}</span>}</label>; }
 function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: React.ReactNode }) { return <button type="button" aria-pressed={selected} onClick={onClick} className={cn("flex min-h-12 items-center gap-2 rounded-full px-4 text-base font-semibold transition-colors", selected ? "bg-ink text-label" : "bg-white text-ink shadow-[var(--shadow-soft)] hover:bg-foil-deep")}>{children}</button>; }
 
+/** A sample's answer can be green, and that says nothing about the pill in the person's hand. */
+export function ResultHeading({ sample }: { sample: boolean }) {
+  return sample ? <div role="note" className="mb-5 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6"><h2 className="text-2xl font-bold">This is a sample, not your pill</h2><p className="mt-2 text-lg">The answer below is about the demo bottle you picked. To check your own pill, type in what your label and your pill say.</p></div>
+    : <h2 className="mb-5 text-2xl font-bold">Here is your result</h2>;
+}
+
 export function TypeForm() {
   const [fields, setFields] = useState<TypedFields>(EMPTY_TYPED);
   const [loading, setLoading] = useState(false);
@@ -65,5 +71,5 @@ export function TypeForm() {
     </fieldset>
     {error && <p role="alert" className="rounded-[var(--radius-row)] bg-foil p-4 font-semibold">{error}</p>}
     <Button type="submit" size="lg" disabled={loading}>{loading ? "Checking FDA records…" : "Check my pill"}</Button>
-  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none">{noLonger ? <NoLongerSure red={red} onOther={other} /> : <><h2 className="mb-5 text-2xl font-bold">Here is your result</h2><ResultView result={result} />{!sample && <div className="mt-6 empty:hidden"><UnreadNotice red={red} unread={result.unread} screen="one" typed told={told} onAgain={() => void submit()} onRetake={() => { setResult(null); formRef.current?.scrollIntoView({ block: "start" }); formRef.current?.querySelector<HTMLInputElement>("input:not([type=checkbox])")?.focus({ preventScroll: true }); }} /></div>}</>}</div>}</div>;
+  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none">{noLonger ? <NoLongerSure red={red} onOther={other} /> : <><ResultHeading sample={sample} /><ResultView result={result} />{!sample && <div className="mt-6 empty:hidden"><UnreadNotice red={red} unread={result.unread} screen="one" typed told={told} onAgain={() => void submit()} onRetake={() => { setResult(null); formRef.current?.scrollIntoView({ block: "start" }); formRef.current?.querySelector<HTMLInputElement>("input:not([type=checkbox])")?.focus({ preventScroll: true }); }} /></div>}</>}</div>}</div>;
 }
