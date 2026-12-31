@@ -1,7 +1,7 @@
 # Why a wrong pill could ever be called fine
 
 Dec 26, 2026. Written before changing the rule. It is about the design, not about one bug. The part "What the break-in rounds added" was
-written on Dec 27, after the change.
+written on Dec 27, after the change, and added to until Dec 30.
 
 ## The short answer
 
@@ -88,8 +88,31 @@ What that means in the code:
 - **Other spellings.** The same print written another way (sides swapped, joined, "2½" for "2 1 2") still counts as the label's own, but only when every
   character of the FDA record is there.
 
-One thing I left open on purpose: a pill that was only "can't tell" because its blank side was up can still be cleared by a later photo that proves every pill.
-Without that nobody could ever finish a check.
+- **A red is written down in two places.** Every red, and everything else that isn't settled, is kept with its time in the browser's own record of that bottle, not only on the page that showed
+  it. Every open tab hears it at once, a new tab and a reload read it first, and opening another bottle's page or going back can't push it out. On the server it is told under every number
+  the bottle goes by, up to 20, also when there are too many to join.
+- **A pill nobody could read is not forgotten because the next one reads fine.** Until Dec 30 this was left open on purpose. Now the next answer is on hold, on both screens, for typed pills and on a second phone that knows
+  the bottle. It ends when the person photographs that pill again (the button under the answer, its other side, the very same photo, or one tap on "It is this same pill"), or says that they took it out of the bottle. Then this
+  answer and all later ones say so in words. A pour can stand in for an earlier pour only if it shows at least as many pills. What a person says can never clear a red, a print that doesn't fit, or a check that never ended.
+
+What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind. A pill of which one side was read, and that side fits, doesn't hold the next pill either. And the app believes the
+person: it can't see whether the pill in the new photo is really the one from before.
+
+### What the newest rules cost somebody with the right pills
+
+Counted in taps, from the code and the tests. How often each one happens with real photos is not measured.
+
+| Rule | What happens to right pills | What it takes |
+|---|---|---|
+| A pill nobody could read holds the next answer | The next right pill ends on hold instead of "Matches" | One tap, no new photo. No tap if the photo was taken again with the button under the answer. It counts as one of the hour's checks |
+| The same, after a pour with blank sides up | Each right pill checked by itself afterwards is on hold until all of those are accounted for | Turn them over and photograph the pour again, check each one, or one tap if they were taken out |
+| A pour where only one side of each print shows | Nothing. "Check one pill" still says "Matches" for each | Nothing |
+| The person's words are lost with a reload | The question is asked again | One more tap |
+| A later "can't tell" is told to every open tab | An older "matches" of the same bottle leaves the screen in all of them | One new check that ends fine |
+| A saved page that is opened counts for the bottle in hand | Another bottle's red or doubt can hold yours | "Check a different bottle" |
+| More than 8 other numbers joined to one bottle | Always "can't tell" | "Check a different bottle". It takes nine saved pages or bottles in one browser within a day |
+
+The second row is the one ordinary people will meet. A pour with several blank sides up ends in "can't tell" anyway and asks for another photo, but somebody who goes on with single pills will not see "Matches" until every one of those pills was looked at or taken out.
 
 To look for paths nobody thought of, a test makes up thousands of checks with random answers, good and broken, in random order, and
 fails if a wrong pill ever comes out fine (`src/lib/bottle/many-answers.test.ts`).

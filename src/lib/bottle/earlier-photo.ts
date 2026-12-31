@@ -6,7 +6,7 @@
 // named another medicine or saw another print, color or shape. An answer that only says "I can't tell" is an open question, and
 // answering it is what a second photo is for: it closes when that photo proves every pill (green-gate.ts), and at least as many.
 // This can only ever take a green answer away.
-import type { PillReading } from "@/lib/verdict-engine";
+import { IMPRINT_MIN_CONFIDENCE, type PillReading } from "@/lib/verdict-engine";
 import { appearanceWarning, isConfirmed } from "./decide-bottle";
 import { hasPrint, listed } from "./two-readings";
 import type { Settled } from "./unread";
@@ -26,13 +26,17 @@ function hasOpenPrint(pill: BottlePill, versions: readonly string[]): boolean {
   });
 }
 
+/** Its letters were read well, though they don't prove it yet: most prints have a second side, and a pour shows one side of each. */
+const wasRead = ({ result: { pill } }: BottlePill): boolean => hasPrint(pill) && pill.imprintConfidence >= IMPRINT_MIN_CONFIDENCE;
+
 export function leftOpen(previous: BottleResult, versions: readonly string[]): EarlierPhoto | null {
   const { earlier, pills, decision, strayPrint } = previous;
   const red = earlier?.red === true || decision.verdict === "MISMATCH" || pills.some(wasRed);
   const question = earlier?.question === true || strayPrint === true || decision.verdict === "WARNING" || pills.some((p) => hasOpenPrint(p, versions));
   const unread = earlier?.unread === true || pills.some((p) => !isConfirmed(p));
   const held = earlier?.held === true || pills.some((p) => p.softened || appearanceWarning(p));
-  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(GREEN.has(decision.verdict) ? {} : { blank: Math.max(1, pills.filter((p) => !isConfirmed(p)).length) }) } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
+  const blank = GREEN.has(decision.verdict) ? 0 : Math.max(earlier?.blank ?? 0, pills.filter((p) => !isConfirmed(p) && !wasRead(p)).length);
+  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
 }
 
 /**

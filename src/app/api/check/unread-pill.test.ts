@@ -98,6 +98,11 @@ describe("a pill nobody could read", () => {
     const bottle = crypto.randomUUID(), first = await pour(bottle, blank); expect(verdict(first)).toBe("UNSURE"); expect(unread(first)!.mine).toBeTruthy();
     const next = await one(bottle, right); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)!.pills).toBeGreaterThan(1);
   });
+  it.each(["G", "12"])("a pour that shows only \"%s\" of each \"G;12\" is something else: checked one at a time, right pills are fine", async (side) => {
+    const bottle = crypto.randomUUID(), half = { ...right, imprintSides: [side] } as Pill; expect(right.imprintSides).toEqual(["G", "12"]);
+    const poured = await pour(bottle, half); expect(verdict(poured)).toBe("UNSURE"); expect(unread(poured)).toBeUndefined();
+    const next = await one(bottle, right); expect(verdict(next)).toBe("MATCH"); expect(unread(next)).toBeUndefined();
+  });
   it("also when the page asked for its other side and never got it", async () => {
     const bottle = crypto.randomUUID(), asked = await one(bottle, blank, { allowFlip: true }); expect(answer(asked).type).toBe("flip");
     expect(verdict(await one(bottle, right))).toBe("UNSURE");
