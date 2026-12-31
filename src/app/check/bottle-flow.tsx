@@ -6,6 +6,7 @@ import { Button } from "@/components/button";
 import { BottleResults, type BottlePhotoEntry } from "@/components/bottle-results";
 import { CheckingSteps, type StepState } from "@/components/checking-steps";
 import type { BottleEvent, BottleResult } from "@/lib/bottle/types";
+import { noPillWhere } from "@/lib/bottle/display";
 import { pillRingPosition } from "@/lib/bottle/overlay";
 import { BOTTLE_BODY_BYTES, prepareBottlePhoto } from "@/lib/bottle/upload";
 import { classifyFailure, RETRYING_MESSAGE, type CheckFailure } from "@/lib/bottle/retry";
@@ -202,7 +203,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     }
     let thrown: unknown;
     try {
-      form.set("unreadSame", (said.same ?? []).join(",")); form.set("unreadEach", said.each ? "1" : ""); form.set("unreadOut", (said.out ?? []).join(",")); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); const single = red.openOne(); if (single) { form.set("onePill", single.check); form.set("onePillTried", single.tried.join(",")); } const numbers = red.numbers(ofBottle); form.set("bottleId", numbers.own); form.set("sameBottles", numbers.also.join(",")); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current, ...stillSent().filter((one) => !one.includes("/")).reverse()])]; form.set("tried", tried.current.join(",")); setChecked(true); if (!onHold) form.set("bottleImage", pills.blob, "pills.jpg");
+      form.set("unreadSame", (said.same ?? []).join(",")); form.set("unreadEach", said.each ? "1" : ""); form.set("unreadOut", (said.out ?? []).join(",")); form.set("unreadNone", (said.none ?? []).join(",")); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); const single = red.openOne(); if (single) { form.set("onePill", single.check); form.set("onePillTried", single.tried.join(",")); } const numbers = red.numbers(ofBottle); form.set("bottleId", numbers.own); form.set("sameBottles", numbers.also.join(",")); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current, ...stillSent().filter((one) => !one.includes("/")).reverse()])]; form.set("tried", tried.current.join(",")); setChecked(true); if (!onHold) form.set("bottleImage", pills.blob, "pills.jpg");
       if (onHold) { /* The rest is what was sent before. */ }
       else if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
@@ -283,7 +284,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       ? <div className="mt-4 flex flex-col gap-3 sm:flex-row"><Button onClick={() => void check(lastCheck.current.previousId, lastCheck.current.checkAnyway, lastCheck.current.checkId, lastCheck.current.onHold)}>Try again</Button>{backToResult && <Button variant="secondary" onClick={backToResult}>Back to my result</Button>}{failure.kind === "blocked" && <Button variant="ghost" onClick={newCheck}>Start a new check</Button>}</div>
       : <div className="mt-4 flex flex-col gap-3"><Button variant="secondary" onClick={() => setPhase(lastCheck.current.previousId ? "again" : "bottle")}>Retake pills photo</Button>{!backToResult && <Button variant="ghost" onClick={() => setPhase("label")}>Retake label photo</Button>}{backToResult && <Button variant="ghost" onClick={backToResult}>Back to my result</Button>}</div>)}</div>}
     {noLonger && <NoLongerSure red={red} onOther={otherBottle} onAgain={() => { dropResults(); setPhase("bottle"); }} />}
-    {phase === "result" && !noLonger && <UnreadNotice red={red} unread={unread} screen="pour" told={told} onAgain={askAgain} onRetake={() => { dropResults(); setPhase("bottle"); }} />}
+    {phase === "result" && !noLonger && <UnreadNotice red={red} unread={unread} screen="pour" where={result ? noPillWhere(result) : undefined} told={told} onAgain={askAgain} onRetake={() => { dropResults(); setPhase("bottle"); }} />}
     {phase === "result" && result && !noLonger && <BottleResults entries={[...earlier, { id: shareId, result, photo: bottle?.preview }]} shareId={shareId} onNext={result.decision.next && shareId && continuationToken ? () => { setAgain(undefined); setError(""); setPhase("again"); } : undefined}
       onRetake={() => { dropResults(); setPhase("bottle"); }} onOther={otherBottle} onMore={shareId && continuationToken ? checkMore : undefined} />}
   </div>;

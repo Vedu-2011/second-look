@@ -41,6 +41,20 @@ describe("what the page asks about pills nobody could read", () => {
   });
 });
 
+describe("something the app itself saw no pill in", () => {
+  const NONE = { ids: ["a"], count: 1, all: true as const };
+  it("only then the person can say that it was no pill", () => {
+    expect(asked({ others: ["a"], pills: 1, noPill: NONE }, "one").press).toEqual({ "It is this same pill": { same: ["a"] }, "I took it out of the bottle": { out: ["a"] }, "That was no pill": { none: ["a"] } });
+    expect(asked({ mine: "a", others: [], pills: 0, noPill: NONE }, "pour").press["That was no pill"]).toEqual({ none: ["a"] });
+    for (const unread of [{ others: ["a"], pills: 1 }, { mine: "a", others: [], pills: 0 }]) expect(Object.keys(asked(unread, "pour").press).join()).not.toContain("no pill");
+  });
+  it("beside others, it says how many it is about, and takes back nothing they said before", () => {
+    expect(asked({ others: ["a", "b"], pills: 3, noPill: { ids: ["a"], count: 1 } }, "pour", { same: ["a", "b"], each: true }).press["One of them was no pill"]).toEqual({ same: ["a", "b"], each: true, none: ["a"] });
+    expect(Object.keys(asked({ others: ["a", "b"], pills: 4, noPill: { ids: ["a", "b"], count: 2 } }, "one").press)).toContain("2 of them were no pills");
+  });
+  it("isn't asked twice", () => { expect(Object.keys(asked({ others: ["a"], pills: 1, noPill: NONE }, "one", { none: ["a"] }).press).join()).not.toContain("no pill"); });
+});
+
 describe("an answer that was taken back", () => {
   const buttons = (noLonger: FoundRed["noLonger"], onAgain?: () => void) => {
     const onOther = vi.fn(), shown = NoLongerSure({ red: { noLonger } as unknown as FoundRed, onOther, onAgain });

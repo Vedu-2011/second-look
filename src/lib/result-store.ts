@@ -72,7 +72,7 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
   });
   const result: import("./bottle/types").BottleResult = {
     kind: "bottle", label: safeLabel(value.label), decision: { verdict: value.decision.verdict, title: value.decision.title, instruction: value.decision.instruction, matched: value.decision.matched, unreadable: value.decision.unreadable, flagged: value.decision.flagged, ...(value.decision.asks ? { asks: value.decision.asks } : {}), ...(value.decision.next ? { next: value.decision.next } : {}) },
-    ...(value.clumps ? { clumps: value.clumps.map((c) => ({ kind: c.kind, box: safeBox(c.box), ...(c.minor ? { minor: true } : {}), ...(c.readAsOne ? { readAsOne: true } : {}), ...(typeof c.relativeArea === "number" ? { relativeArea: Number(c.relativeArea) } : {}), ...(c.pile ? { pile: { read: Number(c.pile.read), count: Number(c.pile.count), countConfidence: Number(c.pile.countConfidence), mayBeHidden: Boolean(c.pile.mayBeHidden) } } : {}) })) } : {}),
+    ...(value.clumps ? { clumps: value.clumps.map((c) => ({ kind: c.kind, box: safeBox(c.box), ...(c.minor ? { minor: true } : {}), ...(c.readAsOne ? { readAsOne: true } : {}), ...(c.noPill ? { noPill: true as const } : {}), ...(typeof c.relativeArea === "number" ? { relativeArea: Number(c.relativeArea) } : {}), ...(c.pile ? { pile: { read: Number(c.pile.read), count: Number(c.pile.count), countConfidence: Number(c.pile.countConfidence), mayBeHidden: Boolean(c.pile.mayBeHidden) } } : {}) })) } : {}),
     ...(value.followUp ? { followUp: { mode: value.followUp.mode, reread: value.followUp.reread, reused: value.followUp.reused, note: value.followUp.note } } : {}),
     ...(typeof value.highestNumber === "number" ? { highestNumber: Number(value.highestNumber) } : {}),
     // Earlier photos of other pills from the same bottle: ids this server issued, never photos.
@@ -80,14 +80,14 @@ export async function saveBottleResult(value: import("./bottle/types").BottleRes
     image: { width: value.image.width, height: value.image.height },
     ...(value.strayPrint ? { strayPrint: true as const } : {}),
     ...(value.tookOut ? { tookOut: true as const } : {}),
-    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const, ...(value.earlier.blank ? { blank: Number(value.earlier.blank) } : {}) } : {}), ...(value.earlier.held ? { held: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
+    ...(value.earlier ? { earlier: { red: Boolean(value.earlier.red), question: Boolean(value.earlier.question), ...(value.earlier.unread ? { unread: true as const, ...(value.earlier.blank ? { blank: Number(value.earlier.blank) } : {}), ...(value.earlier.without ? { without: { blank: Number(value.earlier.without.blank), pills: Number(value.earlier.without.pills) } } : {}) } : {}), ...(value.earlier.held ? { held: true as const } : {}), pills: Number(value.earlier.pills) } } : {}),
     ...(value.looks ? { looks: value.looks.map(({ imprintSides, imprintConfidence, colors, shape, guess, odd }) => ({ imprintSides, imprintConfidence, colors, shape, ...(guess ? { guess: { drugName: guess.drugName, strength: guess.strength } } : {}), ...(odd ? { odd: true as const } : {}) })) } : {}),
     ...(value.unresolvedRegions ? { unresolvedRegions: value.unresolvedRegions } : {}),
     pills: value.pills.map((p) => ({ number: p.number, box: safeBox(p.box), result: safeCheck(p.result), ...(p.appearanceWarning ? { appearanceWarning: p.appearanceWarning } : {}),
       // Silhouette numbers only (size, shape, average color): needed to match pills after "Flip and snap again".
       ...(p.outline ? { outline: { cx: Number(p.outline.cx), cy: Number(p.outline.cy), angle: Number(p.outline.angle), length: Number(p.outline.length), width: Number(p.outline.width) } } : {}),
       ...(p.boxGuessed ? { boxGuessed: true } : {}),
-      ...(p.fromRegion ? { fromRegion: true } : {}),
+      ...(p.fromRegion ? { fromRegion: true } : {}), ...(p.noPill ? { noPill: true as const } : {}),
       ...(p.features ? { features: { length: p.features.length, width: p.features.width, aspect: p.features.aspect, area: p.features.area, relativeArea: p.features.relativeArea, lab: [p.features.lab[0], p.features.lab[1], p.features.lab[2]] as [number, number, number] } } : {}),
       ...(p.consensus ? { consensus: { confirmedNumbers: p.consensus.confirmedNumbers, partialConsistent: p.consensus.partialConsistent } } : {}),
       ...(p.doubleRead ? { doubleRead: { agreed: p.doubleRead.agreed, ...(p.doubleRead.partial ? { partial: true } : {}), ...(p.doubleRead.failed ? { failed: true } : {}), firstConfidence: p.doubleRead.firstConfidence, secondConfidence: p.doubleRead.secondConfidence, firstImprint: p.doubleRead.firstImprint, secondImprint: p.doubleRead.secondImprint } } : {}),

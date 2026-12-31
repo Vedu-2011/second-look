@@ -90,6 +90,16 @@ export function readingsInside(look: AiPhotoReading | null, regions: readonly No
   const { stretch } = place(look, boxes, image);
   return regions.map((b) => look.pills.filter(({ x, y }) => inBox(x, y * stretch, b)).map(asReading));
 }
+/**
+ * For each of these spots: the look has nothing there. Null when that means little: it didn't find every pill in `boxes`, or it saw
+ * something else that belongs to no pill and to no spot, so nobody knows what it was about.
+ */
+export function nothingThere(look: Points, boxes: readonly NormalizedBox[], spots: readonly NormalizedBox[], image: Size): boolean[] | null {
+  const placed = placeReadings(look, boxes, image);
+  if (!placed.length || placed.includes(null)) return null;
+  const { stretch } = place(look, boxes, image), left = look.pills.filter((_, i) => !placed.includes(i)).map(({ x, y }) => spots.map((b) => inBox(x, y * stretch, b)));
+  return left.every((where) => where.includes(true)) ? spots.map((_, i) => !left.some((where) => where[i])) : null;
+}
 /** Past the end of a pill, in half-lengths of its box: a point out here is about something else. */
 const PAST_THE_PILL = 1;
 /** Its points land on the pills, or at least most of what it saw does (it may have left some pills out). */

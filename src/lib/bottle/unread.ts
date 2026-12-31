@@ -11,12 +11,15 @@ import type { BottleDecision, EarlierPhoto } from "./types";
 /** What the person said about unread pills, by the number of the note each was left in. Made-up numbers belong to no note. */
 export const MAX_SAID = 20;
 const ids = z.array(z.uuid()).max(MAX_SAID).optional();
-/** `same`: the unread pill is the one in this photo. `each`: the same pills were in every one of those photos, so they are counted once. `out`: it was taken out of the bottle. */
-export const saidSchema = z.object({ same: ids, each: z.literal(true).optional(), out: ids }).optional();
-export type Said = { same?: readonly string[]; each?: true; out?: readonly string[] };
+/** `same`: the unread pill is the one in this photo. `each`: the same pills were in every one of those photos, so they are counted once. `out`: it was taken out of the bottle.
+ * `none`: what the app itself saw no pill in was no pill. About anything else that word does nothing. */
+export const saidSchema = z.object({ same: ids, each: z.literal(true).optional(), out: ids, none: ids }).optional();
+export type Said = { same?: readonly string[]; each?: true; out?: readonly string[]; none?: readonly string[] };
 /** What a check tells the page. `mine`: a pill in this very photo couldn't be read. `others`: other photos with such pills, still open, and `pills`: how many
  * pills that is. */
 export type UnreadNow = { mine?: string; others: string[]; pills: number;
+  /** Among them, `count` things the app itself saw no pill in, by the notes they are in: `mine`, or the others when there is no `mine`. `all`: there is nothing else. Only about these the page may ask whether they were pills. */
+  noPill?: { ids: string[]; count: number; all?: true };
   /** This photo was fine by itself. With this number the page can ask again without a new reading. */
   again?: string };
 
@@ -26,12 +29,12 @@ export const cantRead = (pill: PillReading | null | undefined): boolean => Boole
   && (!tokenizeImprint(pill.imprintSides).length || pill.imprintConfidence < IMPRINT_MIN_CONFIDENCE));
 export const UNREAD: EarlierPhoto = { red: false, question: false, unread: true, blank: 1, pills: 0 };
 
-/** One closing word about an unread note. `by`: the check it was said in, which is about one pill. `all`: every pill of that note. `out`: taken out of the bottle, all of them. */
-export type Settled = { id: string; by: string; all?: true; out?: true };
+/** One closing word about an unread note. `by`: the check it was said in, which is about one pill. `all`: every pill of that note. `out`: taken out of the bottle, all of them. `none`: only that what the app saw no pill in was none. */
+export type Settled = { id: string; by: string; all?: true; out?: true; none?: true };
 /** Nothing else is wrong there. A pile that was fine as a whole left no such pill: those that lay face down looked like the ones we read. */
 export const onlyUnread = (open: EarlierPhoto | null): open is EarlierPhoto => Boolean(open?.unread && open.blank && !open.red && !open.question && !open.held);
 
-export type StillUnread = { id: string; left: number; /** How many pills its photo had, when it was a poured pile. */ pills: number; note: BottleNote };
+export type StillUnread = { id: string; left: number; /** How many pills its photo had, when it was a poured pile. */ pills: number; /** How many of those `left` the app saw no pill in, while nobody has said what they were. */ doubted: number; note: BottleNote };
 /**
  * How many pills these checks were about. The same photo in two of them is the same pill, on whichever side and however often it was
  * sent. It is worked out from what every check left behind, so it doesn't matter which of them ended first or carried the photo.
@@ -52,10 +55,12 @@ export function stillUnread(notes: readonly BottleNote[]): { open: StillUnread[]
   let out = false;
   const open = notes.flatMap((note): StillUnread[] => {
     if (note.running || !onlyUnread(note.open) || later.has(note.id)) return [];
-    const words = settled.filter((one) => one.id === note.id);
+    const about = settled.filter((one) => one.id === note.id), words = about.filter((one) => !one.none), { without, ...own } = note.open;
     if (words.some((one) => one.out)) out = true;
-    const left = words.some((one) => one.all || one.out) ? 0 : (note.open.blank ?? 0) - pillsOf(words.map((one) => one.by), notes);
-    return left > 0 ? [{ id: note.id, left, pills: note.open.pills, note }] : [];
+    // "That was no pill" is no word about any other pill of that note, and none at all where the app saw nothing but pills.
+    const told = without && about.length > words.length, { blank = 0, pills } = told ? without : own;
+    const left = words.some((one) => one.all || one.out) ? 0 : blank - pillsOf(words.map((one) => one.by), notes);
+    return left > 0 ? [{ id: note.id, left, pills, doubted: without && !told ? Math.min(left, blank - without.blank) : 0, note }] : [];
   });
   return { open, out };
 }
@@ -66,15 +71,24 @@ export const othersUnread = (open: readonly StillUnread[], known: readonly strin
   return { others: others.slice(0, MAX_SAID).map((one) => one.id), pills: others.reduce((sum, one) => sum + one.left, 0) };
 };
 
+/** The things in these notes, or only in `mine`, that the app itself saw no pill in. */
+export const maybeNoPill = (open: readonly StillUnread[], mine?: string): Pick<UnreadNow, "noPill"> => {
+  const rest = mine ? open.filter((one) => one.id === mine) : open, about = rest.slice(0, MAX_SAID), count = about.reduce((sum, one) => sum + one.doubted, 0);
+  return count ? { noPill: { ids: about.flatMap((one) => (one.doubted ? [one.id] : [])), count, ...(rest.every((one) => one.left === one.doubted) ? { all: true as const } : {}) } } : {};
+};
+/** These notes once what the person called no pill isn't counted any more. */
+const withoutThose = (open: readonly StillUnread[], said: Said): StillUnread[] =>
+  open.map((one) => (one.doubted && said.none?.includes(one.id) ? { ...one, left: one.left - one.doubted, pills: one.note.open?.without?.pills ?? one.pills } : one));
+
 /**
  * What this check says about the unread pills of the others. `mine`: its own note. `pills`: how many it photographed, for a poured pile.
  * `silent`: this photo didn't show one pill that was held against a label, so it can't stand in for the unread one, whatever was said about it. Nor can a pile with a half-read pill that nothing remembers.
  */
-export function settling(open: readonly StillUnread[], said: Said, mine: { id: string; by: string; photos?: string; first?: string; pills?: number; silent?: boolean }): Settled[] {
-  const same = open.filter((one) => said.same?.includes(one.id)), out = open.filter((one) => said.out?.includes(one.id));
+export function settling(all: readonly StillUnread[], said: Said, mine: { id: string; by: string; photos?: string; first?: string; pills?: number; silent?: boolean }): Settled[] {
+  const open = withoutThose(all, said), same = open.filter((one) => said.same?.includes(one.id)), out = open.filter((one) => said.out?.includes(one.id));
   // The same photo once more, or another photo of the other side of the same pill.
   const itself = open.filter(({ id, note, pills }) => id === mine.first || (mine.photos && note.photos === mine.photos && (mine.pills ?? pills) >= pills) || (mine.first && note.settles?.some((one) => one.id === mine.first)));
-  const gone = out.map(({ id }): Settled => ({ id, by: mine.id, out: true }));
+  const none = all.filter((one) => one.doubted && said.none?.includes(one.id)), gone = [...out.map(({ id }): Settled => ({ id, by: mine.id, out: true })), ...none.map(({ id }): Settled => ({ id, by: mine.id, none: true }))];
   if (mine.silent) return gone;
   const words = [...gone, ...itself.map(({ id }): Settled => ({ id, by: mine.id, all: true }))];
   if (mine.pills === undefined) return [...words, ...same.map(({ id }): Settled => ({ id, by: mine.by }))];
@@ -85,7 +99,7 @@ export function settling(open: readonly StillUnread[], said: Said, mine: { id: s
 const pillsIn = (same: readonly StillUnread[], each?: true): number => Math.max(0, ...same.map((one) => Math.max(one.pills, one.left)), each ? 0 : same.reduce((sum, one) => sum + one.left, 0));
 /** How many pills a photo must show before it can be the one with these unread pills in it, when this one shows fewer. */
 export const tooFew = (open: readonly StillUnread[], said: Said, pills: number): number | undefined => {
-  const needs = pillsIn(open.filter((one) => said.same?.includes(one.id)), said.each);
+  const needs = pillsIn(withoutThose(open, said).filter((one) => said.same?.includes(one.id)), said.each);
   return pills >= needs ? undefined : needs;
 };
 

@@ -14,7 +14,7 @@ import { STOPPED } from "@/lib/bottle/stopped";
 import { MAX_TRIES } from "@/lib/check-input";
 import { onePillLeft } from "@/lib/flip-tries";
 import { bottleShelf, joinShelves, noteAnswer, noteNeverEnded, noteOnShelf, notesTogether, otherShelves, tooMany } from "@/lib/bottle/shared-notes";
-import { onlyUnread, othersUnread, settling, stillUnread, tooFew, MAX_SAID, type Said, type UnreadNow } from "@/lib/bottle/unread";
+import { maybeNoPill, onlyUnread, othersUnread, settling, stillUnread, tooFew, MAX_SAID, type Said, type UnreadNow } from "@/lib/bottle/unread";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     alsoShelves = shelf ? otherShelves(shelf, whole) : []; unfinished ||= whole.length < numbers.length || (!shelf && numbers.length > 0);
     // Pills nobody could read, and what the person says became of them. Anything else than such a list says nothing, so they stay open.
     const spokeFor = (name: string) => String(form.get(name) ?? "").split(",").filter((one) => /^[0-9a-f-]{36}$/i.test(one)).slice(0, MAX_SAID);
-    said = { same: spokeFor("unreadSame"), ...(form.get("unreadEach") === "1" ? { each: true as const } : {}), out: spokeFor("unreadOut") };
+    said = { same: spokeFor("unreadSame"), ...(form.get("unreadEach") === "1" ? { each: true as const } : {}), out: spokeFor("unreadOut"), none: spokeFor("unreadNone") };
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";
@@ -239,7 +239,8 @@ export async function POST(request: Request) {
             const rest = bottle.notes.filter((note) => note.id !== id), before = stillUnread(rest).open, settles = settling(before, said, { id, by: id, photos: photoHash, pills, silent: !standsIn });
             if (settles.length) bottle.complete &&= (await noteOnShelf(shelf, { ...noteOf(own), settles })).complete;
             const left = stillUnread([...rest, { ...noteOf(own), settles }]), needs = tooFew(before, said, pills);
-            unread = { ...(left.open.some((one) => one.id === id) ? { mine: id } : {}), ...othersUnread(left.open, [id]) };
+            const here = left.open.some((one) => one.id === id) ? id : undefined;
+            unread = { ...(here ? { mine: here } : {}), ...othersUnread(left.open, [id]), ...maybeNoPill(left.open, here) };
             const blanks = { unread: unread.others, tookOut: left.out, many, ...(needs ? { needs } : {}) };
             const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];

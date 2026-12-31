@@ -22,6 +22,8 @@ export type BottleClump = {
   relativeArea?: number;
   /** A "touching" region about one pill in size that the single-pill reader read as ONE pill (it is that pill now). */
   readAsOne?: boolean;
+  /** Every look the app took at this spot came back, and none saw a pill in it: a packet or a thread, maybe (no-pill.ts). */
+  noPill?: true;
 };
 /** What the pile reader saw in one touching region. `read` pills became numbered pills (fromPile). */
 export type BottlePile = { read: number; count: number; countConfidence: number; mayBeHidden: boolean };
@@ -36,6 +38,8 @@ export type BottlePill = {
   outline?: PillOutline;
   /** A "touching" region about one pill in size, read as one pill by the single-pill reader. */
   fromRegion?: boolean;
+  /** It got a number, but every look the app took at it came back and none saw a pill (no-pill.ts). */
+  noPill?: true;
   /** Pile pills: the group reader's box couldn't be trusted, so we don't draw a mark on a guessed spot. */
   boxGuessed?: boolean;
   /** Unlike the main group in this photo, e.g. "a different shape and size". */
@@ -85,7 +89,9 @@ export type BottleDecision = {
  */
 export type EarlierPhoto = { red: boolean; question: boolean; unread?: true; held?: true; pills: number;
   /** How many pills nobody could read (unread.ts). A pill of which only a part was read is one of those when another pill of the same photo was read fully (earlier-photo.ts). */
-  blank?: number };
+  blank?: number;
+  /** The same two counts without the things no look saw a pill in. Only there when that makes fewer unread ones: then the person may say that those were no pills. */
+  without?: { blank: number; pills: number } };
 /** What one look at a pill said, kept for as long as the bottle is checked (seen-looks.ts). */
 export type SeenLook = Pick<PillReading, "imprintSides" | "imprintConfidence" | "colors" | "shape" | "guess" | "odd">;
 export type BottleResult = {

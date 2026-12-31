@@ -216,6 +216,20 @@ describe("what an earlier photo left open", () => {
   });
 });
 
+describe("what a photo leaves open without the things the app saw no pill in", () => {
+  const base = async () => snap(FIRST, with4(BLANK));
+  it("is only there when there is such a thing, and never counts out a real unread pill", async () => {
+    const seen = await base(); expect(leftOpen(seen, ["93;2263"])).toMatchObject({ blank: 1, pills: 6 }); expect(leftOpen(seen, ["93;2263"])).not.toHaveProperty("without");
+    const thing = { ...seen, pills: seen.pills.map((p, i) => (i === 3 ? { ...p, noPill: true as const } : p)) }; expect(leftOpen(thing, ["93;2263"])).toMatchObject({ blank: 1, pills: 6, without: { blank: 0, pills: 5 } });
+    const clumps: BottleClump[] = [{ kind: "touching", box: { x: 0.6, y: 0.8, width: 0.2, height: 0.1 }, relativeArea: 3, noPill: true }]; expect(leftOpen({ ...seen, clumps }, ["93;2263"])).toMatchObject({ blank: 3, pills: 6, without: { blank: 1, pills: 6 } });
+  });
+  it("an unread pill of an earlier photo stays in it", async () => {
+    const seen = await base(), thing = { ...seen, pills: seen.pills.map((p, i) => (i === 3 ? { ...p, noPill: true as const } : p)) };
+    expect(leftOpen({ ...thing, earlier: { red: false, question: false, unread: true, blank: 2, pills: 8 } }, ["93;2263"])).toEqual({ red: false, question: false, unread: true, blank: 2, pills: 8 });
+    expect(leftOpen({ ...thing, earlier: { red: false, question: false, unread: true, blank: 1, pills: 6, without: { blank: 0, pills: 5 } } }, ["93;2263"])).toMatchObject({ blank: 1, without: { blank: 0, pills: 5 } });
+  });
+});
+
 describe("piles", () => {
   const listedPill = (x: number, sides: string[]): AiPillGroupReading["pills"][number] => ({ center: { x, y: 0.5 }, box: { x: x - 0.1, y: 0.4, width: 0.2, height: 0.2 }, imprintSides: sides, imprintConfidence: 0.9,
     colors: ["white"], colorConfidence: 0.9, shape: "oval", shapeConfidence: 0.9, scored: false, photoProblems: [] } as unknown as AiPillGroupReading["pills"][number]);

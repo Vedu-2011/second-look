@@ -85,3 +85,10 @@ export function bottleLegend(pills: readonly BottlePill[], clumps: readonly Bott
   if (clumps.some(c => !c.pile && !c.minor && !c.readAsOne)) items.push({ key: 'notRead', symbol: '◌', label: 'Not read' });
   return items;
 }
+/** Where in this photo the app itself saw no pill, so the person knows which thing they are asked about. */
+export function noPillWhere({ pills, clumps = [] }: BottleResult): string | undefined {
+  const at = pills.filter(p => p.noPill).map(p => p.number), dashed = clumps.filter(c => !c.pile && !c.minor && !c.readAsOne), empty = dashed.filter(c => c.noPill).length;
+  const circles = !empty ? '' : dashed.length === 1 ? 'in the dashed circle' : empty === dashed.length ? 'in the dashed circles' : `in ${empty} of the ${dashed.length} dashed circles`;
+  const spots = [at.length ? `at ${at.length === 1 ? 'number' : 'numbers'} ${numbers(at)}` : '', circles].filter(Boolean).join(' and ');
+  return spots ? `We saw no pill ${spots}.` : undefined;
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BottleNote } from "./earlier-photo";
-import { cantRead, holdsUnread, onlyUnread, othersUnread, saidSchema, settling, stillUnread, tooFew, UNREAD, type Settled } from "./unread";
+import { cantRead, holdsUnread, maybeNoPill, onlyUnread, othersUnread, saidSchema, settling, stillUnread, tooFew, UNREAD, type Settled } from "./unread";
 import type { BottleDecision, EarlierPhoto } from "./types";
 
 const note = (id: string, open: EarlierPhoto | null, more: Partial<BottleNote> = {}): BottleNote => ({ id, pile: id, after: [], open, ...more });
@@ -29,6 +29,28 @@ describe("pills nobody could read", () => {
     const chain = [shot("a", "1", "x"), shot("b", "2", "y"), shot("c", "3", "x"), shot("d", "3", "y")]; // the third check has a side of each
     for (const notes of [chain, [...chain].reverse(), [chain[2], chain[0], chain[3], chain[1]]]) expect(ids([four, ...all, ...notes])).toEqual([["p", 2]]);
     expect(ids([note("p", UNREAD), says("1", [{ id: "p", by: "1" }]), shot("a", "9", "x")])).toEqual([]);
+  });
+  it("\"that was no pill\" closes only what the app itself saw no pill in, and nothing in a note without such a thing", () => {
+    const packet = note("p", { ...pile(1, 5), without: { blank: 0, pills: 4 } }), mixed = note("m", { ...pile(3, 7), without: { blank: 2, pills: 6 } }), read = note("r", pile(1, 5));
+    const no = says("n", ["p", "m", "r"].map((id) => ({ id, by: "n", none: true as const })));
+    const left = stillUnread([packet, mixed, read, no]); expect(left.open.map((one) => [one.id, one.left, one.pills, one.doubted])).toEqual([["m", 2, 6, 0], ["r", 1, 5, 0]]); expect(left.out).toBe(false);
+    // One pill of it was photographed again too, before or after that word. The word itself is about no pill, however often it is said.
+    expect(ids([mixed, says("one", [{ id: "m", by: "one" }]), no, says("n2", [{ id: "m", by: "n2", none: true }])])).toEqual([["m", 1]]);
+    expect(ids([note("one", UNREAD), says("n", [{ id: "one", by: "n", none: true }])])).toEqual([["one", 1]]);
+  });
+  it("what the person says is no pill is passed on only where the app doubted it, also from a photo that shows no pill itself", () => {
+    const { open } = stillUnread([note("p", { ...pile(1, 5), without: { blank: 0, pills: 4 } }), note("m", { ...pile(3, 7), without: { blank: 2, pills: 6 } }), note("r", pile(1, 5))]), none = ["p", "m", "r", "made up"];
+    for (const silent of [false, true]) expect(settling(open, { none }, { id: "n", by: "n", silent })).toEqual([{ id: "p", by: "n", none: true }, { id: "m", by: "n", none: true }]);
+    // The photo needn't show the packet again: six pills are all there were.
+    const both = { none: ["m"], same: ["m"] }; expect(tooFew(open, both, 6)).toBeUndefined(); expect(tooFew(open, both, 5)).toBe(6); expect(tooFew(open, { same: ["m"] }, 6)).toBe(7);
+    expect(settling(open, both, { id: "n", by: "n", pills: 6 })).toEqual([{ id: "m", by: "n", none: true }, { id: "m", by: "n", all: true }]);
+    expect(settling(open, both, { id: "n", by: "n", pills: 5 })).toEqual([{ id: "m", by: "n", none: true }]);
+  });
+  it("the page may ask \"was that a pill?\" only about those", () => {
+    const { open } = stillUnread([note("p", { ...pile(1, 5), without: { blank: 0, pills: 4 } }), note("m", { ...pile(3, 7), without: { blank: 2, pills: 6 } }), note("r", pile(1, 5))]);
+    expect(maybeNoPill(open, "p")).toEqual({ noPill: { ids: ["p"], count: 1, all: true } }); expect(maybeNoPill(open, "m")).toEqual({ noPill: { ids: ["m"], count: 1 } });
+    expect(maybeNoPill(open, "r")).toEqual({}); expect(maybeNoPill(open)).toEqual({ noPill: { ids: ["p", "m"], count: 2 } }); expect(maybeNoPill(open.slice(0, 1))).toEqual({ noPill: { ids: ["p"], count: 1, all: true } });
+    expect(maybeNoPill(stillUnread([note("r", pile(1, 5))]).open)).toEqual({});
   });
   it("a check that is still running, or never ended, speaks for nothing", () => {
     expect(ids([note("p", UNREAD), { ...says("a", [{ id: "p", by: "a", out: true }]), running: true }])).toEqual([["p", 1]]);

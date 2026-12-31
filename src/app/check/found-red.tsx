@@ -61,7 +61,7 @@ export type FoundRed = {
   joined: "saved" | "more" | undefined;
   /** What the person said became of a pill nobody could read. It goes along with the next check, until an answer has come. */
   say: (said: Said | null, screen: Screen) => void;
-  /** Which pill is in the photo was said about one screen's photo. That a pill was taken out counts on both. */
+  /** Which pill is in the photo was said about one screen's photo. That one was taken out, or was no pill, counts on both. */
   said: (screen: Screen) => Said;
   asks: () => Asked;
   keep: (answer: RedAnswer, id: string | undefined, asked: Asked) => void;
@@ -77,7 +77,7 @@ export function useFoundRed(): FoundRed {
   const [spoken, setSpoken] = useState<Said & { screen?: Screen }>({}), spokenNow = useRef<Said & { screen?: Screen }>({});
   // Read at once by the check that is sent with the same tap, and shown above the camera.
   const say = useCallback((said: Said | null, screen: Screen) => { spokenNow.current = said ? { ...said, screen } : {}; setSpoken(spokenNow.current); }, []);
-  const said = useCallback((screen: Screen): Said => { const { same, each, out, screen: on } = spokenNow.current; return { ...(same && on === screen ? { same, ...(each ? { each } : {}) } : {}), ...(out ? { out } : {}) }; }, []);
+  const said = useCallback((screen: Screen): Said => { const { same, each, out, none, screen: on } = spokenNow.current; return { ...(same && on === screen ? { same, ...(each ? { each } : {}) } : {}), ...(out ? { out } : {}), ...(none ? { none } : {}) }; }, []);
   const link = useRef<string | null>(null), current = useRef(0);
   const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
   const joined = useSyncExternalStore(onHashChange, joinedBy, () => undefined);

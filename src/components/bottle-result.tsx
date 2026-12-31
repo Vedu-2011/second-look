@@ -132,7 +132,7 @@ export function BottleResultView({ result: given, saved = false, photo, shareId,
       <div ref={overlay} data-bottle-overlay className="relative mt-4 w-full overflow-hidden rounded-[var(--radius-photo)] bg-foil" style={{ aspectRatio: `${result.image.width} / ${result.image.height}` }} aria-describedby="bottle-photo-help">
         {photo && <img src={photo} alt="Your photo of the pills, with a ring on each pill we found" className="absolute inset-0 h-full w-full" />}
         {!photo && result.pills.map((p, i) => marks[i].shape && <div key={`shape-${p.number}`} aria-hidden className={cn("pointer-events-none absolute rounded-full", red && markerState(p, red) !== "mismatch" ? "bg-ink/8" : "bg-ink/15")} style={capsule(marks[i].shape!, 0, size)} />)}
-        {clumps.map((c, i) => <div key={`clump-${i}`} role="img" aria-label={c.kind === "touching" ? "Dashed: pills touching, not read" : "Dashed: pill cut off at the edge, not read"} className="pointer-events-none absolute rounded-full border-[3px] border-dashed border-amber shadow-[0_0_0_2px_#fff8]" style={box(c.box, 0.08)} />)}
+        {clumps.map((c, i) => <div key={`clump-${i}`} role="img" aria-label={c.noPill ? "Dashed: we saw no pill here" : c.kind === "touching" ? "Dashed: pills touching, not read" : "Dashed: pill cut off at the edge, not read"} className="pointer-events-none absolute rounded-full border-[3px] border-dashed border-amber shadow-[0_0_0_2px_#fff8]" style={box(c.box, 0.08)} />)}
         {/* The ring is ON the pill and is its button; tapping it opens the row. */}
         {result.pills.map((pill, i) => {
           const shape = marks[i].shape, m = markerState(pill, red), wrong = m === "mismatch";

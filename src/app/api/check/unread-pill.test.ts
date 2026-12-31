@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { layout, scene } from "@/lib/bottle/test-scenes";
 import { segmentBottle } from "@/lib/bottle/segment";
-import { agrees, inPhoto, sees } from "@/lib/bottle/test-witness";
+import { agrees, allMatch, inPhoto, sees } from "@/lib/bottle/test-witness";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { decide, type LabelReading, type PillReading } from "@/lib/verdict-engine";
 import { requireWholePrint } from "@/lib/whole-print";
@@ -69,7 +69,7 @@ const mixed = async (bottleId: string, pills: readonly Pill[], more: Record<stri
   return events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })));
 };
 const verdict = (all: { type: string }[]) => { const last = answer(all); return last.type !== "result" ? last.type : last.result.decision?.verdict ?? last.result.verdict; };
-type Unread = { mine?: string; others: string[]; pills: number; again?: string };
+type Unread = { mine?: string; others: string[]; pills: number; again?: string; noPill?: { ids: string[]; count: number; all?: true } };
 const unread = (all: { type: string }[]) => (all.find((event) => event.type === "unread") as never as { unread: Unread } | undefined)?.unread;
 const words = (all: { type: string }[]) => JSON.stringify(answer(all).result);
 /** As /type sends it when the person says that the letters are hard to read. */
@@ -169,6 +169,50 @@ describe("a pill nobody could read", () => {
 });
 
 const part = (...sides: string[]) => ({ ...right, imprintSides: sides }) as Pill;
+describe("something the app itself saw no pill in", () => {
+  const PILLS = [{ cx: 200, cy: 300 }, { cx: 500, cy: 300 }, { cx: 800, cy: 300 }, { cx: 500, cy: 600 }], PACKET: Parameters<typeof layout>[0][number] = { cx: 900, cy: 760, rx: 130, ry: 80, rect: true, color: "#e8e4da" };
+  /** Cotton as big and as pale as a pill, so its outline gets a number. In another color it would be a pill that looks different. */
+  const SMALL: typeof PACKET = { cx: 900, cy: 760 };
+  const nothing = { ...blank, pillVisible: false, colors: [], colorConfidence: 0, shapeConfidence: 0 } as Pill;
+  /** Four right pills and a packet. `close`: what the close-ups of the packet say. `look`, `flags`: whether that look at the whole photo has a pill there. */
+  const beside = async (bottleId: string, { close = nothing, look = false, flags = false, packet: thing = PACKET, broken }: { close?: Pill; look?: boolean; flags?: boolean; packet?: typeof PACKET; broken?: "readPhoto" | "readFlags" } = {}) => {
+    const shot = await grainy(await layout([...PILLS, thing])), { boxes, clumps, crops } = await segmentBottle(shot); expect([boxes.length, clumps.length]).toEqual(thing === SMALL ? [5, 0] : [4, 1]);
+    const at = (b: { x: number; y: number; width: number; height: number }) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 }), isPill = (b: { x: number; y: number; width: number; height: number }) => at(b).y < 0.7;
+    const whose = new Map(crops.map((crop, i) => [crop.toString("base64"), isPill(boxes[i]) ? right : close]));
+    const seen = (packet: boolean) => [...boxes, ...clumps.map((c) => c.box)].filter((b) => packet || isPill(b)).map(at);
+    clearReadCacheForTests();
+    vi.mocked(readPill).mockImplementation(async (crop) => structuredClone(whose.get(crop.base64) ?? close) as never);
+    const there = close.pillVisible !== false;
+    vi.mocked(readPillGroup).mockResolvedValue({ pills: there ? [{ ...close, center: { x: 0.5, y: 0.5 }, box: { x: 0.1, y: 0.1, width: 0.8, height: 0.8 }, colorConfidence: 0.95, shapeConfidence: 0.95, form: "tablet", partlyHidden: false, photoProblems: [] }] : [], pileCount: there ? 1 : 0, countConfidence: 0.9, somePillsMayBeHidden: false } as never);
+    vi.mocked(readPhoto).mockResolvedValue({ pills: seen(look).map((p) => inPhoto(right, p)) } as never); vi.mocked(readFlags).mockResolvedValue(allMatch(seen(flags)) as never);
+    if (broken) vi.mocked({ readPhoto, readFlags }[broken]).mockRejectedValue(new Error("gone"));
+    const form = new FormData(); form.set("labelImage", blob(await scene(1)), "label.png"); form.set("bottleImage", blob(shot), "bottle.png"); form.set("bottleId", bottleId);
+    return events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })));
+  };
+  const usual = () => { vi.mocked(readFlags).mockImplementation(agrees); };
+  const SIZES = [["a big one", PACKET], ["one as big as a pill", SMALL]] as const;
+  it.each(SIZES)("holds the bottle until the person says that it was no pill: %s", async (_, packet) => {
+    const bottle = crypto.randomUUID(), first = await beside(bottle, { packet }), { mine, noPill } = unread(first)!; expect(verdict(first)).toBe("UNSURE"); expect(noPill).toMatchObject({ ids: [mine], all: true }); usual();
+    const next = await one(bottle, right); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)).toMatchObject({ others: [mine], noPill: { ids: [mine], all: true } });
+    const told = await one(bottle, right, { unread: { none: [mine!] } }); expect(verdict(told)).toBe("MATCH"); expect(unread(told)).toBeUndefined(); expect(words(told)).not.toContain("took");
+    expect(verdict(await one(bottle, right))).toBe("MATCH"); expect(verdict(await pour(bottle, right))).toBe("MATCH");
+  });
+  it("also said with the next pour, or beside typed letters", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await beside(bottle))!; usual(); expect(verdict(await pour(bottle, right, { unreadNone: mine! }))).toBe("MATCH");
+    const other = crypto.randomUUID(), its = unread(await beside(other))!; expect((await typed(other, right)).unread?.pills).toBeGreaterThan(0); const said = await typed(other, right, { unread: { none: [its.mine!] } }); expect(said.unread).toBeUndefined(); expect(said.tookOut).toBeUndefined();
+  });
+  it.each(SIZES.flatMap(([size, packet]) => [["a close-up saw a blank pill", { close: blank }], ["a close-up read a print", { close: part("G") }], ["a close-up was blurry, but saw a pill", { close: { ...right, imprintConfidence: 0.3 } as Pill }], ["the look at the whole photo has a pill there", { look: true }], ["the other look at it has a pill there", { flags: true }],
+    ["the look at the whole photo didn't come back", { broken: "readPhoto" as const }], ["the other look at it didn't come back", { broken: "readFlags" as const }]].map(([what, how]) => [`${what}, ${size}`, { ...how as object, packet }] as const)))("is never offered, and does nothing, when %s", async (_, how) => {
+    const bottle = crypto.randomUUID(), first = await beside(bottle, how); expect(["UNSURE", "FACE_DOWN"]).toContain(verdict(first)); expect(unread(first)?.noPill).toBeUndefined(); usual();
+    const next = await one(bottle, right), open = unread(next)!; expect(verdict(next)).toBe("UNSURE"); expect(open.noPill).toBeUndefined(); expect(open.others).toHaveLength(1);
+    const told = await one(bottle, right, { unread: { none: open.others } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)!.others).toEqual(open.others);
+  });
+  it("it says nothing about a real pill nobody could read, in that photo or another", async () => {
+    const bottle = crypto.randomUUID(), lone = unread(await one(bottle, blank))!.mine!, { mine } = unread(await beside(bottle))!; usual();
+    const told = await one(bottle, right, { unread: { none: [mine!, lone] } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)).toMatchObject({ others: [lone], pills: 1 }); expect(unread(told)!.noPill).toBeUndefined();
+  });
+});
+
 describe("a pill of which only a part was read", () => {
   it.each([["one side of its print", part("G")], ["the other side", part("12")], ["its print, but blurry", { ...right, imprintConfidence: 0.4 } as Pill],
     ["its print, and no color", { ...right, colors: [], colorConfidence: 0 } as Pill]])("holds the bottle when the others were read fully: %s", async (_, half) => {

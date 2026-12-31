@@ -13,7 +13,7 @@ import { stillRunning, type BottleNote } from "./earlier-photo";
 import { againstMatched, lookOf } from "./seen-looks";
 import { STOPPED } from "./stopped";
 import type { EarlierPhoto, SeenLook } from "./types";
-import { cantRead, ON_HOLD, othersUnread, settling, stillUnread, UNREAD, type Said, type Settled, type UnreadNow } from "./unread";
+import { cantRead, maybeNoPill, ON_HOLD, othersUnread, settling, stillUnread, UNREAD, type Said, type Settled, type UnreadNow } from "./unread";
 
 export const bottleShelf = (bottle: string): string => `bottle-${bottle.toLowerCase()}`;
 /** What a red in "Check one pill" leaves on its bottle. */
@@ -110,10 +110,10 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
    * `full`: and it was read fully. One of which only a part was read can be the unread pill, but then it is still unread, and this note takes it over. */
   const endAndHear = async (seen: EarlierPhoto | null, compared: boolean, full: boolean) => {
     const mine = await end(seen), all = await notesTogether([name, ...others]), rest = all.notes.filter((note) => note.id !== id);
-    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: base.check, photos: about.photo, first: about.first, silent: !seen && !compared }), open = seen ?? (!full && settles.some((word) => !word.out) ? UNREAD : null);
+    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: base.check, photos: about.photo, first: about.first, silent: !seen && !compared }), open = seen ?? (!full && settles.some((word) => !word.out && !word.none) ? UNREAD : null);
     const told = !settles.length || (await noteOnShelf(name, { ...base, open, looks, settles })).complete;
     const left = stillUnread([...rest, { ...base, open, looks, settles }]);
-    unread = { ...(open === UNREAD ? { mine: id } : {}), ...othersUnread(left.open, [id]) };
+    unread = { ...(open === UNREAD ? { mine: id } : {}), ...othersUnread(left.open, [id]), ...maybeNoPill(left.open, open === UNREAD ? id : undefined) };
     return { rest, tookOut: left.out, many: all.many, complete: mine.complete && (all.complete || all.many) && told };
   };
   /** What this try's own photo says against the label, whatever the answer is about. A photo that can't be judged now keeps its look for the next one. */

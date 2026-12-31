@@ -52,8 +52,11 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
   const question = earlier?.question === true || strayPrint === true || decision.verdict === "WARNING" || pills.some((p) => hasOpenPrint(p, versions));
   const unread = earlier?.unread === true || spots > 0 || pills.some((p) => !isConfirmed(p));
   const held = earlier?.held === true || pills.some((p) => p.softened || appearanceWarning(p));
-  const blank = fine ? 0 : Math.max(earlier?.blank ?? 0, unreadPills(pills).length + spots);
-  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
+  const count = pills.length + (strayPrint ? 1 : 0), blank = fine ? 0 : Math.max(earlier?.blank ?? 0, unreadPills(pills).length + spots), most = Math.max(earlier?.pills ?? 0, count);
+  // The same without what no look saw a pill in (no-pill.ts), here and in the earlier photo.
+  const real = pills.filter((p) => !p.noPill), before = earlier?.without ?? earlier;
+  const without = { blank: Math.max(before?.blank ?? 0, unreadPills(real).length + clumps.reduce((sum, c) => sum + (c.noPill ? 0 : pillsNotRead(c)), 0)), pills: Math.max(before?.pills ?? 0, count - pills.length + real.length) };
+  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}), ...(without.blank < blank ? { without } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: most } : null;
 }
 
 /**
@@ -113,8 +116,9 @@ export function withOtherPhotos(now: { decision: BottleDecision; earlier: Earlie
   return others.reduce((so, other) => {
     const { decision, earlier: left } = withEarlierPhoto(so.decision, other, pills), kept = so.earlier;
     if (!left || !kept) return { decision, earlier: left ?? kept };
-    const blank = Math.max(left.blank ?? 0, kept.blank ?? 0);
-    return { decision, earlier: { red: left.red || kept.red, question: left.question || kept.question, ...(left.unread || kept.unread ? { unread: true as const, ...(blank ? { blank } : {}) } : {}), ...(left.held || kept.held ? { held: true as const } : {}), pills: Math.max(left.pills, kept.pills) } };
+    const most = (one: EarlierPhoto, two: EarlierPhoto | NonNullable<EarlierPhoto["without"]>) => ({ blank: Math.max(one.blank ?? 0, two.blank ?? 0), pills: Math.max(one.pills, two.pills) });
+    const all = most(left, kept), { blank } = all, without = most({ ...left, ...left.without }, { ...kept, ...kept.without });
+    return { decision, earlier: { red: left.red || kept.red, question: left.question || kept.question, ...(left.unread || kept.unread ? { unread: true as const, ...(blank ? { blank } : {}), ...(without.blank < blank ? { without } : {}) } : {}), ...(left.held || kept.held ? { held: true as const } : {}), pills: all.pills } };
   }, now);
 }
 
