@@ -233,6 +233,9 @@ export async function POST(request: Request) {
             const joined = await joining || await joinShelves(shelf, alsoShelves), mine = shelf ? await onShelf(own) : { complete: true };
             const together = shelf ? await notesTogether([shelf, ...alsoShelves]) : { notes: [], complete: true, many: false }, many = tooMany(alsoShelves) || together.many, bottle = { notes: together.notes, complete: joined && mine.complete && (together.complete || together.many) };
             // Pills of the bottle's other photos that nobody could read, and which of them the person speaks for with this one.
+            // The photo these pills belong beside is saved. If its note never reached the bottle, what it left open is read from there.
+            const beside: BottleNote | null = besides && { id: morePillsOf || sameBottleAs, pile: besides.bottle?.pile ?? (morePillsOf || sameBottleAs), after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) };
+            if (shelf && beside && !bottle.notes.some((note) => note.id === beside.id)) { bottle.notes = [...bottle.notes, beside]; bottle.complete &&= (await noteOnShelf(shelf, beside)).complete; }
             const rest = bottle.notes.filter((note) => note.id !== id), before = stillUnread(rest).open, settles = settling(before, said, { id, by: id, photos: photoHash, pills });
             if (settles.length) bottle.complete &&= (await noteOnShelf(shelf, { ...noteOf(own), settles })).complete;
             const left = stillUnread([...rest, { ...noteOf(own), settles }]), needs = tooFew(before, said, pills);
@@ -247,7 +250,7 @@ export async function POST(request: Request) {
             // The first photo leaves its own note too. No other photo can have left one yet, so it waits on nothing else.
             if (place.first === id) { await noteBottlePhoto(id, { id, pile: place.pile, after: place.after, open, looks: all }); return { open: stopped, running: waiting, looks: all, ...blanks }; }
             // That note may have been lost: the photo these pills belong beside is saved, so what it left open is read from there again.
-            if (besides) await noteBottlePhoto(place.first, { id: morePillsOf || sameBottleAs, pile: besides.bottle?.pile ?? (morePillsOf || sameBottleAs), after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) });
+            if (beside) await noteBottlePhoto(place.first, beside);
             const { notes, complete } = await noteBottlePhoto(place.first, { id, pile: place.pile, after: place.after, open, looks: all, photos: photoHash });
             const others = openElsewhere(notes, place.pile, seen, startsOver, Boolean(shelf));
             held ||= !complete || others.some((one) => one.held || one.question);

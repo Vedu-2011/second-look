@@ -96,11 +96,12 @@ What that means in the code:
   answer and all later ones say so in words. A pour can stand in for an earlier pour only if it shows at least as many pills, and for several
   pours as many as all of them together, unless the person says it was the same pile each time. A photo
   of one pill stands in for one, however often it is sent, and only when exactly one pill was seen in it and held against a label. What a person says can never clear a red, a print that doesn't fit, or a check that never ended.
-  Pills that touch, a pill cut off at the edge and the rest of a pile count as unread too, when nobody read them. And adding other pills
+  Pills that touch, a pill cut off at the edge, the rest of a pile and a pile that may hide a pill count as unread too, when nobody read them. And adding other pills
   with "Check more pills from this bottle" doesn't answer for a pill of the first photo that nobody could read.
 
-What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind (it can't stand in for an unread pill either). A pill of which one side was read, and that side fits, doesn't hold the next pill either. And the app believes the
-person: it can't see whether the pill in the new photo is really the one from before.
+What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind (it can't stand in for an unread pill either). A pill of which one side was read, and that side fits, doesn't hold the next pill either.
+A small dark spot at the edge of the photo is taken for a shadow and leaves nothing. And the app believes the person: it can't see whether the pill in the new photo is really the one from before. After a pour
+it checks only that the new photo shows as many pills as the old one had numbers. Pills that touched or lay in a pile had no number, so for those it has only the person's word.
 
 ### What the newest rules cost somebody with the right pills
 
@@ -110,8 +111,9 @@ Counted in taps, from the code and the tests. How often each one happens with re
 |---|---|---|
 | A pill nobody could read holds the next answer | The next right pill ends on hold instead of "Matches" | One tap, no new photo. No tap if the photo was taken again with the button under the answer. It counts as one of the hour's checks |
 | The same, after a pour with blank sides up | Each right pill checked by itself afterwards is on hold until all of those are accounted for | Turn them over and photograph the pour again, check each one, or one tap if they were taken out |
-| Pills that touch or lie at the edge, and a new pour instead of the next photo of the same one | The new pour is on hold | One tap, no new photo. Nothing if they were nudged apart and photographed with "Snap again" |
-| "Check more pills" after a pour with an unread pill | The second photo is on hold until the first one's pill is settled | "Snap again" for the first photo, or one tap |
+| Pills that touch or lie at the edge, and a new pour instead of the next photo of the same one | The new pour is on hold | One tap, no new photo. Nothing if they were nudged apart where they lay, the rest stayed in place, and the photo was taken with "Snap again". If the pills moved more, "Snap again" asks to start over, and that new pour takes the one tap |
+| Something that is no pill, like a packet or a thread, seen as a spot nobody could read | The next answer is on hold | One tap. The buttons only speak of pills; none says "that was no pill" |
+| "Check more pills" after a pour with an unread pill | The second photo is on hold until the first one's pill is settled | One tap to say what happened to that pill. A new pour of all of them takes that tap too |
 | A pour where only one side of each print shows | Nothing. "Check one pill" still says "Matches" for each | Nothing |
 | The person's words are lost with a reload | The question is asked again | One more tap |
 | A later "can't tell", or a pill that couldn't be read and waits for its other side, is told to every open tab | An older "matches" of the same bottle leaves the screen in all of them | One new check that ends fine |

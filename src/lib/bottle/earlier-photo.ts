@@ -7,8 +7,8 @@
 // answering it is what a second photo is for: it closes when that photo proves every pill (green-gate.ts), and at least as many.
 // This can only ever take a green answer away.
 import { IMPRINT_MIN_CONFIDENCE, type PillReading } from "@/lib/verdict-engine";
-import { appearanceWarning, isConfirmed } from "./decide-bottle";
-import { oneSizedRegion } from "./segment";
+import { appearanceWarning, isConfirmed, pileHidden } from "./decide-bottle";
+import { ONE_PILL_REGION } from "./segment";
 import { hasPrint, listed } from "./two-readings";
 import type { Settled } from "./unread";
 import type { BottleClump, BottleDecision, BottlePill, BottleResult, EarlierPhoto, SeenLook } from "./types";
@@ -30,19 +30,19 @@ function hasOpenPrint(pill: BottlePill, versions: readonly string[]): boolean {
 /** Its letters were read well, though they don't prove it yet: most prints have a second side, and a pour shows one side of each. */
 const wasRead = ({ result: { pill } }: BottlePill): boolean => hasPrint(pill) && pill.imprintConfidence >= IMPRINT_MIN_CONFIDENCE;
 
-/** At least how many pills lie in a spot of the photo that nobody read: pills that touch, a pill cut off at the edge, the rest of a pile. */
-const pillsNotRead = (c: BottleClump): number => (c.pile ? Math.max(0, c.pile.count - c.pile.read) : c.minor || c.readAsOne ? 0 : c.kind === "touching" && !oneSizedRegion(c.relativeArea) ? 2 : 1);
+/** At least how many pills lie in a spot of the photo that nobody read: pills that touch, a pill cut off at the edge, the rest of a pile and a pill that may be hidden under it. */
+const pillsNotRead = (c: BottleClump): number => (c.pile ? Math.max(pileHidden(c) ? 1 : 0, c.pile.count - c.pile.read) : c.minor || c.readAsOne ? 0 : c.kind === "touching" && (c.relativeArea ?? Infinity) > ONE_PILL_REGION ? 2 : 1);
 
 export function leftOpen(previous: BottleResult, versions: readonly string[]): EarlierPhoto | null {
   const { earlier, pills, decision, strayPrint } = previous, fine = GREEN.has(decision.verdict), clumps = fine ? [] : (previous.clumps ?? []);
-  // Something at the edge may be no pill, and a pile's count is a guess, so a later photo doesn't have to show as many as those would make.
-  const spots = clumps.reduce((sum, c) => sum + pillsNotRead(c), 0), touching = clumps.reduce((sum, c) => sum + (c.kind === "touching" && !c.pile ? pillsNotRead(c) : 0), 0);
+  // Such a spot may be a thread or a packet, so a later photo doesn't have to show more pills because of it: `pills` counts only what had a number.
+  const spots = clumps.reduce((sum, c) => sum + pillsNotRead(c), 0);
   const red = earlier?.red === true || decision.verdict === "MISMATCH" || pills.some(wasRed);
   const question = earlier?.question === true || strayPrint === true || decision.verdict === "WARNING" || pills.some((p) => hasOpenPrint(p, versions));
   const unread = earlier?.unread === true || spots > 0 || pills.some((p) => !isConfirmed(p));
   const held = earlier?.held === true || pills.some((p) => p.softened || appearanceWarning(p));
   const blank = fine ? 0 : Math.max(earlier?.blank ?? 0, pills.filter((p) => !isConfirmed(p) && !wasRead(p)).length + spots);
-  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + touching + (strayPrint ? 1 : 0)) } : null;
+  return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
 }
 
 /**

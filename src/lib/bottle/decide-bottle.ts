@@ -83,7 +83,8 @@ function regionEstimate(c: BottleClump, pills: readonly BottlePill[]) {
   const typical = areas[Math.floor(areas.length / 2)];
   return typical ? Math.max(2, Math.round((c.box.width * c.box.height) / typical)) : 2;
 }
-const pileHidden = (c: BottleClump) => Boolean(c.pile && (c.pile.mayBeHidden || c.pile.countConfidence < PILE_COUNT_MIN_CONFIDENCE || c.pile.count > c.pile.read));
+/** A pile the app itself says may hold a pill that nobody saw. */
+export const pileHidden = (c: BottleClump) => Boolean(c.pile && (c.pile.mayBeHidden || c.pile.countConfidence < PILE_COUNT_MIN_CONFIDENCE || c.pile.count > c.pile.read));
 
 export function decideBottle(pills: readonly BottlePill[], allClumps: readonly BottleClump[] = []): BottleDecision {
   pills = pills.map(requireBottleEvidence);
