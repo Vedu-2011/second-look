@@ -101,7 +101,7 @@ What that means in the code:
 
 What still slips through here: a photo with no pill or several pills in it is only asked for again, and leaves nothing behind (it can't stand in for an unread pill either). A pill of which one side was read, and that side fits, doesn't hold the next pill either.
 A small dark spot at the edge of the photo is taken for a shadow and leaves nothing. And the app believes the person: it can't see whether the pill in the new photo is really the one from before. After a pour
-it checks only that the new photo shows as many pills as the old one had numbers. Pills that touched or lay in a pile had no number, so for those it has only the person's word.
+it checks only that the new photo shows as many pills as the old one had numbers, and no fewer than nobody could read. For pills that touched and never got a number it has mostly the person's word.
 
 ### What the newest rules cost somebody with the right pills
 
@@ -111,8 +111,8 @@ Counted in taps, from the code and the tests. How often each one happens with re
 |---|---|---|
 | A pill nobody could read holds the next answer | The next right pill ends on hold instead of "Matches" | One tap, no new photo. No tap if the photo was taken again with the button under the answer. It counts as one of the hour's checks |
 | The same, after a pour with blank sides up | Each right pill checked by itself afterwards is on hold until all of those are accounted for | Turn them over and photograph the pour again, check each one, or one tap if they were taken out |
-| Pills that touch or lie at the edge, and a new pour instead of the next photo of the same one | The new pour is on hold | One tap, no new photo. Nothing if they were nudged apart where they lay, the rest stayed in place, and the photo was taken with "Snap again". If the pills moved more, "Snap again" asks to start over, and that new pour takes the one tap |
-| Something that is no pill, like a packet or a thread, seen as a spot nobody could read | The next answer is on hold | One tap. The buttons only speak of pills; none says "that was no pill" |
+| Pills that touch or lie at the edge, and a new pour instead of the next photo of the same one | The new pour is on hold | One tap, no new photo. Nothing if the answer asked to nudge them apart, they were nudged where they lay, the rest stayed in place, and the photo was taken with "Snap again". If the pills moved more, "Snap again" asks to start over, and that new pour takes the one tap |
+| Something that is no pill, like a packet or a thread, seen as a spot nobody could read | The next answer is on hold | One tap. The buttons only speak of pills; none says "that was no pill". With two or more such things in one photo the app can ask for more pills than there are, and then only "I took them out of the bottle" ends it |
 | "Check more pills" after a pour with an unread pill | The second photo is on hold until the first one's pill is settled | One tap to say what happened to that pill. A new pour of all of them takes that tap too |
 | A pour where only one side of each print shows | Nothing. "Check one pill" still says "Matches" for each | Nothing |
 | The person's words are lost with a reload | The question is asked again | One more tap |
