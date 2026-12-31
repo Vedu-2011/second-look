@@ -88,7 +88,8 @@ export function onePill(state: OnePillState, action: OnePillAction): OnePillStat
       return { ...state, ended: true, error: event.message, phase: "error", steps: stopped(state.steps) };
     case "result": {
       const { shareId, ...result } = event.result as CheckResult & { shareId?: string };
-      return { ...state, ended: true, answer: { result: result as CheckResult, shareId, explanation: event.explanation as Explanation, photos: state.photos }, phase: "done" };
+      // The answer came, so nothing is still being read: "Skip" uses the first side, and no step says so.
+      return { ...state, ended: true, steps: state.steps.map((step): Step => (step === "failed" ? step : "done")), answer: { result: result as CheckResult, shareId, explanation: event.explanation as Explanation, photos: state.photos }, phase: "done" };
     }
     default:
       return state;

@@ -14,6 +14,12 @@ describe("the one-pill screen: an answer belongs to its own check and photos", (
   it("shows an answer with the photos that were sent", () => {
     expect(shownAnswer(green)).toMatchObject({ result: { verdict: "MATCH" }, shareId: "a", photos: { pill: { preview: "right pill" } } });
   });
+  it("beside an answer nothing is still being read, also when the other side was skipped", () => {
+    const step = (step: number, state: string) => ({ type: "event", run: 1, event: { type: "step", step, state } as CheckEvent }) as const;
+    const flip: OnePillAction = { type: "event", run: 1, event: { type: "flip", continuationId: "c", reason: "r" } };
+    const skipped = play([...first, step(0, "done"), flip, { type: "start", run: 2, photos: {} }, { type: "event", run: 2, event: answer("UNSURE") }]);
+    expect(shownAnswer(skipped)?.result.verdict).toBe("UNSURE"); expect(skipped.steps).toEqual(["done", "done", "done", "done"]);
+  });
   it("keeps the answer when the line breaks just after it", () => {
     const after = play([LOST], green);
     expect(after.error).toBeNull(); expect(shownAnswer(after)?.result.verdict).toBe("MATCH");
