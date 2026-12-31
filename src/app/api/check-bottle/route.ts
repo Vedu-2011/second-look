@@ -236,7 +236,7 @@ export async function POST(request: Request) {
             const rest = bottle.notes.filter((note) => note.id !== id), before = stillUnread(rest).open, settles = settling(before, said, { id, by: id, photos: photoHash, pills });
             if (settles.length) bottle.complete &&= (await noteOnShelf(shelf, { ...noteOf(own), settles })).complete;
             const left = stillUnread([...rest, { ...noteOf(own), settles }]), needs = tooFew(before, said, pills);
-            unread = { ...(left.open.some((one) => one.id === id) ? { mine: id } : {}), ...othersUnread(left.open, seen) };
+            unread = { ...(left.open.some((one) => one.id === id) ? { mine: id } : {}), ...othersUnread(left.open, [id]) };
             const blanks = { unread: unread.others, tookOut: left.out, many, ...(needs ? { needs } : {}) };
             const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];

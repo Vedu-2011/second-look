@@ -2,7 +2,7 @@
 // the same, on every screen and on a second phone, until the person photographed it again or says they took it out of the bottle.
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { scene } from "@/lib/bottle/test-scenes";
+import { layout, scene } from "@/lib/bottle/test-scenes";
 import { agrees, sees } from "@/lib/bottle/test-witness";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { decide, type LabelReading, type PillReading } from "@/lib/verdict-engine";
@@ -102,6 +102,30 @@ describe("a pill nobody could read", () => {
     const bottle = crypto.randomUUID(), half = { ...right, imprintSides: [side] } as Pill; expect(right.imprintSides).toEqual(["G", "12"]);
     const poured = await pour(bottle, half); expect(verdict(poured)).toBe("UNSURE"); expect(unread(poured)).toBeUndefined();
     const next = await one(bottle, right); expect(verdict(next)).toBe("MATCH"); expect(unread(next)).toBeUndefined();
+  });
+  it("also when other pills are added to that pour with \"Check more pills\"", async () => {
+    const bottle = crypto.randomUUID(), first = await pour(bottle, blank), { shareId, continuationToken } = answer(first) as never as { shareId: string; continuationToken: string };
+    const more = await pour(bottle, right, { morePillsOf: shareId, continuationToken }, await scene(4));
+    expect(verdict(more)).toBe("UNSURE"); expect(unread(more)!.others).toEqual([unread(first)!.mine]); expect(verdict(await one(bottle, right))).toBe("UNSURE");
+    const again = await pour(bottle, right, { previousId: shareId, continuationToken }); expect(verdict(again)).toBe("MATCH"); // The first photo's own next photo settles it.
+    expect(verdict(await one(bottle, right))).toBe("MATCH");
+  });
+  it("adding pills to a pour that was fine is fine", async () => {
+    const bottle = crypto.randomUUID(), { shareId, continuationToken } = answer(await pour(bottle, right)) as never as { shareId: string; continuationToken: string };
+    const more = await pour(bottle, right, { morePillsOf: shareId, continuationToken }, await scene(4)); expect(verdict(more)).toBe("MATCH"); expect(unread(more)).toBeUndefined();
+  });
+  it.each([["pills that touch", 2, 6, () => scene(6, { touching: true })], ["a pill cut off at the edge", 1, 4, () => layout([{ cx: 200, cy: 300 }, { cx: 500, cy: 300 }, { cx: 800, cy: 300 }, { cx: 500, cy: 600 }, { cx: 1190, cy: 600 }])]] as const)("so do %s, that nobody read", async (_, some, atLeast, shot) => {
+    const bottle = crypto.randomUUID(), first = await pour(bottle, right, {}, await shot()); expect(verdict(first)).toBe("UNSURE"); expect(unread(first)?.mine).toBeTruthy();
+    const next = await one(bottle, right); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)!.pills).toBe(some);
+    expect(verdict(await pour(bottle, right, {}, await scene(atLeast)))).toBe("UNSURE");
+    const few = await pour(bottle, right, { unreadSame: unread(first)!.mine! }, await scene(atLeast - 1)); expect(verdict(few)).toBe("UNSURE");
+    expect(verdict(await pour(bottle, right, { unreadSame: unread(first)!.mine! }, await scene(atLeast)))).toBe("MATCH"); expect(verdict(await one(bottle, right))).toBe("MATCH");
+  });
+  it("nudged apart and snapped again, pills that touched hold nothing", async () => {
+    const pills = (second: number) => layout([{ cx: 130, cy: 200 }, { cx: second, cy: 200 }, { cx: 560, cy: 200 }, { cx: 800, cy: 200 }, { cx: 560, cy: 500 }].map((p) => ({ ...p, rx: 42, ry: 27 })));
+    const bottle = crypto.randomUUID(), first = await pour(bottle, right, {}, await pills(185)), { shareId, continuationToken } = answer(first) as never as { shareId: string; continuationToken: string };
+    expect(unread(first)?.mine).toBeTruthy();
+    expect(verdict(await pour(bottle, right, { previousId: shareId, continuationToken }, await pills(230)))).toBe("MATCH"); expect(verdict(await one(bottle, right))).toBe("MATCH");
   });
   it("also when the page asked for its other side and never got it", async () => {
     const bottle = crypto.randomUUID(), asked = await one(bottle, blank, { allowFlip: true }); expect(answer(asked).type).toBe("flip");

@@ -69,8 +69,8 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
   const picked = useRef(0), step = useRef(0);
   const [stoppedOnDoubt, setStoppedOnDoubt] = useState(false);
   const doubt = (on: boolean) => { unfinished.current = on; setStoppedOnDoubt(on); };
-  /** Pills of this bottle nobody could read, as the last answer left them, and the request that brought it. */
-  const [unread, setUnread] = useState<UnreadNow>(), [told, setTold] = useState<Said>(), lastForm = useRef<FormData | null>(null);
+  /** Pills of this bottle nobody could read, as the last answer left them, and the request that brought that answer: a later one that failed has no say in what this one is asked. */
+  const [unread, setUnread] = useState<UnreadNow>(), [told, setTold] = useState<Said>(), answeredForm = useRef<FormData | null>(null);
   const [error, setError] = useState("");
   const [coaching, setCoaching] = useState<string[]>([]);
   const [coachingPrevious, setCoachingPrevious] = useState<string>();
@@ -176,7 +176,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     } finally { running.current = false; setRetrying(false); }
   }
   /** The answer on hold, asked for once more now that the person said what became of a pill nobody could read. Every reading is reused. */
-  const askAgain = () => { const id = lastForm.current?.get("checkId"); if (typeof id === "string") void check(undefined, false, id, true); };
+  const askAgain = () => { const id = answeredForm.current?.get("checkId"); if (typeof id === "string") void check(undefined, false, id, true); };
   const heard = (checkId: string) => { tried.current = tried.current.filter((one) => one !== checkId); dropSent((one) => one === checkId); };
   /** One request. Returns why it failed, or nothing when a result or coaching arrived. */
   async function attemptCheck(pills: Photo, previousId: string | undefined, checkAnyway: boolean, checkId: string, attempt: number, ofBottle: Asked, onHold = false): Promise<CheckFailure | undefined> {
@@ -185,6 +185,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     const timer = setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
     const started = performance.now();
     const said = red.said("pour"); let left: UnreadNow | undefined;
+    const form = onHold && answeredForm.current ? answeredForm.current : new FormData();
     let done = false, failed: CheckFailure | undefined, bytes = 0;
     function receive(event: BottleEvent) {
       // Both are said before anything in the photo is read, so there is nothing the server could know more about.
@@ -197,11 +198,11 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
       if (event.type === "held") red.hold(ofBottle);
       if (event.type === "unread") left = event.unread;
       if (event.type === "retake" || event.type === "error") { done = true; failed = classifyFailure({ why: "event", event }); }
-      if (event.type === "result") { done = true; doubt(false); red.say(null, "pour"); setUnread(left); setTold(said); if (!event.waits) heard(checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (isFine(event.result)) red.release(ofBottle); else if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId, ofBottle); else red.unsure(ofBottle); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
+      if (event.type === "result") { done = true; answeredForm.current = form; doubt(false); red.say(null, "pour"); setUnread(left); setTold(said); if (!event.waits) heard(checkId); lastAnswer.current = { id: event.shareId, token: event.continuationToken ?? "" }; if (isFine(event.result)) red.release(ofBottle); else if (event.result.decision.verdict === "MISMATCH") red.keep(event.result.decision, event.shareId, ofBottle); else red.unsure(ofBottle); if (previousId) { setBottle(pills); setAgain(undefined); } else if (moreOf) { const from = moreOf; setEarlier((e) => [...e, { id: from.id, result: from.result, photo: from.photo?.preview }]); setMoreOf(undefined); } setResult(event.result); setShareId(event.shareId); setContinuationToken(event.continuationToken); setPhase("result"); }
     }
     let thrown: unknown;
     try {
-      const form = onHold && lastForm.current ? lastForm.current : new FormData(); lastForm.current = form; form.set("unreadSame", (said.same ?? []).join(",")); form.set("unreadEach", said.each ? "1" : ""); form.set("unreadOut", (said.out ?? []).join(",")); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); const single = red.openOne(); if (single) { form.set("onePill", single.check); form.set("onePillTried", single.tried.join(",")); } const numbers = red.numbers(ofBottle); form.set("bottleId", numbers.own); form.set("sameBottles", numbers.also.join(",")); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current, ...stillSent().filter((one) => !one.includes("/")).reverse()])]; form.set("tried", tried.current.join(",")); setChecked(true); if (!onHold) form.set("bottleImage", pills.blob, "pills.jpg");
+      form.set("unreadSame", (said.same ?? []).join(",")); form.set("unreadEach", said.each ? "1" : ""); form.set("unreadOut", (said.out ?? []).join(",")); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); const single = red.openOne(); if (single) { form.set("onePill", single.check); form.set("onePillTried", single.tried.join(",")); } const numbers = red.numbers(ofBottle); form.set("bottleId", numbers.own); form.set("sameBottles", numbers.also.join(",")); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current, ...stillSent().filter((one) => !one.includes("/")).reverse()])]; form.set("tried", tried.current.join(",")); setChecked(true); if (!onHold) form.set("bottleImage", pills.blob, "pills.jpg");
       if (onHold) { /* The rest is what was sent before. */ }
       else if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
