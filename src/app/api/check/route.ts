@@ -9,7 +9,7 @@ import {
 import { runPhotoCheck, finishPhotoCheck } from "@/lib/photo-check";
 import { saveFlip, getFlip } from "@/lib/flip-store";
 import { startTry } from "@/lib/flip-tries";
-import { bottleShelf, noteAnswer, onBottle, type BottleTry } from "@/lib/bottle/shared-notes";
+import { bottleShelf, noteAnswer, onBottle, otherShelves, type BottleTry } from "@/lib/bottle/shared-notes";
 import { isPositive } from "@/lib/no-match";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import { consumeCheckLimit, consumePreparationLimit } from "@/lib/rate-limit";
@@ -137,9 +137,10 @@ export async function POST(request: Request) {
         const checkId = previous?.check ?? ("checkId" in parsed.data ? parsed.data.checkId : undefined) ?? crypto.randomUUID();
         // What this photo shows also counts for every other check of the same bottle, and what those showed counts here.
         const bottle = previous?.bottle ?? parsed.data.bottleId ?? parsed.data.sameBottles?.[0];
+        const also = [parsed.data.bottleId, ...(parsed.data.sameBottles ?? [])];
         try {
           const started = startTry(checkId, !previous ? "first" : otherImage ? "other" : null, { sent: parsed.data.tryId, tried: parsed.data.tried });
-          attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started, [parsed.data.bottleId, ...(parsed.data.sameBottles ?? [])]) : started);
+          attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started, also) : started);
           const checked = previous
             ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt)
             : await runPhotoCheck(
@@ -162,7 +163,7 @@ export async function POST(request: Request) {
             return;
           }
           const { result, explanation, timings } = checked;
-          if (bottle && !isPositive(result)) await noteAnswer(bottleShelf(bottle), result.verdict === "MISMATCH" ? "red" : "unsure");
+          if (bottle && !isPositive(result)) await noteAnswer(bottleShelf(bottle), otherShelves(bottleShelf(bottle), also), result.verdict === "MISMATCH" ? "red" : "unsure");
           const id = await saveResult({ result, explanation, ...(bottle ? { shelf: bottleShelf(bottle) } : {}) });
           send({ type: "step", step: 3, state: "done" });
           send({

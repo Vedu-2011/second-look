@@ -251,7 +251,7 @@ export async function POST(request: Request) {
           if (!ended) await keepDoubt();
           if (result && photos) result.photos = photos;
           const fine = result?.decision.verdict === "MATCH" || result?.decision.verdict === "LOOKS_RIGHT";
-          if (result && shelf && !fine) await noteAnswer(shelf, result.decision.verdict === "MISMATCH" ? "red" : "unsure");
+          if (result && shelf && !fine) await noteAnswer(shelf, alsoShelves, result.decision.verdict === "MISMATCH" ? "red" : "unsure");
           if (result && !canceled) {
             const continuationToken = randomBytes(32).toString("hex");
             if (!fine && (held || result.earlier?.held || result.earlier?.question)) send({ type: "held" }); // before the answer, which is the last thing said

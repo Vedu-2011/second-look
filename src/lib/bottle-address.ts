@@ -31,8 +31,12 @@ export const REMEMBER_MS = 24 * 60 * 60 * 1000;
 type BottleRecord = { set: string; red?: string; sent?: string[]; saved?: true; at: number };
 type Records = Record<string, BottleRecord>;
 const SENT = new RegExp(`^(?:[0-9a-f]{32}|${UUID}/${UUID})$`), MAX_SENT = 40;
-/** The server takes in one number less than this. With more it says it can't tell, so the ones left out here can't make anything fine. */
-const MAX_NUMBERS = 10;
+/**
+ * This bottle's own number and 20 others, which is all the server takes in. What a check finds is told under every one of them. A
+ * page opened now is about the pills in the person's hand, so its number goes next to the first; the ones not opened for longest
+ * are left out. With more than 8 others the server says it can't tell, so the ones left out can't make anything fine.
+ */
+const MAX_NUMBERS = 21;
 const whole = new RegExp(`^${UUID}$`), idOf = (value: unknown): string | undefined => (typeof value === "string" && whole.test(value) ? value : undefined);
 /** A browser may refuse to keep anything. Then the page address is all there is, as before. */
 function records(): Records {
@@ -74,12 +78,13 @@ function current(): Kept {
 function remember(change = (sent: string[]) => sent): void {
   const all = records(), [first] = kept.bottles, at = Date.now();
   if (!first) return;
-  const sets = new Set(kept.bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
+  const sets = new Set(kept.bottles.flatMap((one) => (all[one] ? [all[one].set] : []))), mine: Records = {};
   for (const one of new Set([...kept.bottles, ...Object.keys(all).filter((each) => sets.has(all[each].set))])) {
     const sent = change(all[one]?.sent ?? []);
-    all[one] = { set: first, ...(one === first && kept.red ? { red: kept.red } : {}), ...(sent.length ? { sent: sent.slice(-MAX_SENT) } : {}), ...(kept.saved ? { saved: true } : {}), at };
+    mine[one] = { set: first, ...(one === first && kept.red ? { red: kept.red } : {}), ...(sent.length ? { sent: sent.slice(-MAX_SENT) } : {}), ...(kept.saved ? { saved: true } : {}), at };
   }
-  write(all);
+  // In this tab's order, which is what a new tab starts with.
+  write({ ...mine, ...Object.fromEntries(Object.entries(all).filter(([one]) => !mine[one])) });
 }
 const address = ({ bottles: [bottle, ...also], red }: Kept): BottleAddress => ({ ...(bottle ? { bottle } : {}), ...(also.length ? { also } : {}), ...(red ? { red } : {}) });
 
@@ -136,7 +141,8 @@ export function keepSavedPage({ id, bottle, now }: SavedPage, asked = false): vo
   if (asked) for (const one of [theirs, red]) if (one) gone.delete(one);
   if (theirs ? gone.has(theirs) : !red || gone.has(red)) return;
   // The red answer of a page from before bottles had a number is kept under a number made here.
-  const known = theirs ? kept.bottles.includes(theirs) : false, bottles = known ? kept.bottles : theirs ? [...kept.bottles, theirs] : kept.bottles.length ? kept.bottles : [crypto.randomUUID()];
+  const known = theirs ? kept.bottles.includes(theirs) : false, [first, ...rest] = kept.bottles;
+  const bottles = theirs && first ? (theirs === first ? kept.bottles : [first, theirs, ...rest.filter((one) => one !== theirs)]) : theirs ? [theirs] : kept.bottles.length ? kept.bottles : [crypto.randomUUID()];
   kept = { bottles: bottles.slice(0, MAX_NUMBERS), ...(kept.red ?? (red && !gone.has(red)) ? { red: kept.red ?? red } : {}), ...(kept.saved || !known ? { saved: true } : {}) };
   remember(); syncAddress();
 }

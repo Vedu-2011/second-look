@@ -36,13 +36,16 @@ export async function noteNeverEnded(name: string, tries: readonly string[]): Pr
 }
 
 /** Two phones can each give one bottle a number, and a saved page brings the one to the other. More numbers than this for one bottle can't be right. */
-const MAX_JOINED = 8, MAX_SHELVES = 24;
+const MAX_JOINED = 8, MAX_SHELVES = 24, MAX_TOLD = 20;
 /** The shelves of the other numbers a page sent along, without its own. */
 export const otherShelves = (own: string, numbers: readonly (string | undefined)[]): string[] => [...new Set(numbers.flatMap((one) => (one ? [bottleShelf(one)] : [])))].filter((one) => one !== own);
-/** From now on each of these shelves says where the other's notes are, so a check of either, and a saved page of either, hears of both. */
+/**
+ * From now on each of these shelves says where the other's notes are, so a check of either, and a saved page of either, hears of
+ * both. With too many the answer here is no, and that check can't be fine. They are joined all the same: what it finds may be bad.
+ */
 export async function joinShelves(own: string, others: readonly string[]): Promise<boolean> {
   const link = (from: string, to: string) => noteOnShelf(from, { id: `with-${to}`, pile: `with-${to}`, after: [], open: null, with: to });
-  const noted = await Promise.all(others.slice(0, MAX_JOINED).flatMap((other) => [link(own, other), link(other, own)]));
+  const noted = await Promise.all(others.slice(0, MAX_TOLD).flatMap((other) => [link(own, other), link(other, own)]));
   return others.length <= MAX_JOINED && noted.every((one) => one.complete);
 }
 /** Every note about the bottle, from these shelves and all that are joined to them. Not `complete` when one of them couldn't be read. */
@@ -62,10 +65,13 @@ export async function notesTogether(names: readonly string[]): Promise<{ notes: 
   return { notes, complete };
 }
 
-/** What a check of this bottle told the person, when it wasn't fine. A saved page from before it must say so; a new photo may still settle a "can't tell". */
-export async function noteAnswer(shelf: string, said: "red" | "unsure"): Promise<void> {
+/**
+ * What a check of this bottle told the person, when it wasn't fine. A saved page from before it must say so; a new photo may still
+ * settle a "can't tell". It is told under every number the bottle goes by, and doesn't count on the shelves having been joined.
+ */
+export async function noteAnswer(own: string, others: readonly string[], said: "red" | "unsure"): Promise<void> {
   const id = crypto.randomUUID();
-  await noteOnShelf(shelf, { id, pile: id, after: [], open: null, said });
+  await Promise.all([own, ...others.slice(0, MAX_TOLD)].map((shelf) => noteOnShelf(shelf, { id, pile: id, after: [], open: null, said })));
 }
 
 /** What a photo without exactly one clear pill still showed: its letters, and the medicine the reader named. */

@@ -110,12 +110,24 @@ describe("a saved page opened on another phone", () => {
   it("a second page joins the first, and another tab on the same bottle learns of both", async () => {
     const at = await newTab(), own = at.bottleNumber(), other = await page.load(); other.syncAddress();
     at.keepSavedPage({ id: C, bottle: A, now: "new" }); at.keepSavedPage({ id: C, bottle: B, now: "red" });
-    page.hash = `#bottle=${own}`; expect(other.addressNow()).toEqual({ bottle: own, also: [A, B], red: C });
+    page.hash = `#bottle=${own}`; expect(other.addressNow()).toEqual({ bottle: own, also: [B, A], red: C });
   });
-  it("more numbers than the server takes in are still sent, so it can say it can't tell", async () => {
-    const at = await newTab(); at.bottleNumber(); at.keepSent("a".repeat(32));
-    for (let i = 0; i < 30; i++) at.keepSavedPage({ id: B, bottle: crypto.randomUUID(), now: "new" });
-    expect(at.alsoNumbers()).toHaveLength(9); expect((await newTab()).alsoNumbers()).toHaveLength(9); at.forgetBottle(); expect(store.size).toBe(0); expect(at.addressNow()).toEqual({});
+  it("the page opened last is never the one left out, however many bottles this browser has, also in a new tab", async () => {
+    for (const many of [5, 10, 40]) {
+      store.clear();
+      for (let i = 0; i < many; i++) { store.set("second-look-bottle", JSON.stringify({ ...kept(), ...await (async () => { const before = kept(); store.clear(); (await newTab()).bottleNumber(); return { ...before, ...kept() }; })() })); }
+      expect(Object.keys(kept())).toHaveLength(many);
+      let at = await newTab(); const own = at.addressNow().bottle; at.keepSavedPage({ id: C, bottle: A, now: "new" });
+      for (const open of [async () => at, page.load, newTab, newTab]) { at = await open(); expect(at.bottleNumber()).toBe(own); expect(at.alsoNumbers()[0], `${many}`).toBe(A); expect(at.alsoNumbers()).toHaveLength(Math.min(many, 20)); }
+      at.keepSavedPage({ id: C, bottle: B, now: "new" }); at = await newTab(); expect(at.alsoNumbers().slice(0, 2)).toEqual([B, A]);
+      at.keepSavedPage({ id: C, bottle: A, now: "new" }); expect((await newTab()).alsoNumbers().slice(0, 2)).toEqual([A, B]);
+    }
+  });
+  it("more numbers than the server takes in are still sent, so it can say it can't tell, and the oldest are left out", async () => {
+    const at = await newTab(), pages = Array.from({ length: 30 }, () => crypto.randomUUID()); at.bottleNumber(); at.keepSent("a".repeat(32));
+    for (const bottle of pages) at.keepSavedPage({ id: B, bottle, now: "new" });
+    const last = pages.slice(-20).reverse();
+    expect(at.alsoNumbers()).toEqual(last); expect((await newTab()).alsoNumbers()).toEqual(last); at.forgetBottle(); expect(store.size).toBe(0); expect(at.addressNow()).toEqual({});
   });
   it("learns of a red about its own bottle, and brings a bottle back only when asked", async () => {
     const at = await newTab(), own = at.bottleNumber(), page = { id: B, bottle: own, now: "red" as const };

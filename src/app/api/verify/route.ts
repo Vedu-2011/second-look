@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { cleanPillReading } from "@/lib/ai/clean-pill";
 import { proveOnePill } from "@/lib/bottle/green-gate";
-import { bottleShelf, noteAnswer, onBottle, type BottleTry } from "@/lib/bottle/shared-notes";
+import { bottleShelf, noteAnswer, onBottle, otherShelves, type BottleTry } from "@/lib/bottle/shared-notes";
 import { runCheck, type CheckResult } from "@/lib/check-service";
 import { friendlyFdaMessage } from "@/lib/fda/http";
 import type { FlipTry } from "@/lib/flip-tries";
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     const result = await runCheck(parsed.data.label, { ...pill, guess: pill.guess ?? recordedLead(pill) });
     const proven = provenTyped(result, pill);
     const answer = bottle ? await bottle.settle(proven) : proven;
-    if (bottleId && !isPositive(answer)) await noteAnswer(bottleShelf(bottleId), answer.verdict === "MISMATCH" ? "red" : "unsure");
+    if (bottleId && !isPositive(answer)) await noteAnswer(bottleShelf(bottleId), otherShelves(bottleShelf(bottleId), sameBottles), answer.verdict === "MISMATCH" ? "red" : "unsure");
     return Response.json(answer, { headers: { "cache-control": "no-store" } });
   } catch (err) {
     await bottle?.lost();

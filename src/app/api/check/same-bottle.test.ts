@@ -209,3 +209,15 @@ describe("a check the page never heard the end of", () => {
     expect(verdict(await pour(bottle, right, { checkId: hex(), tried: checkId }))).toBe("MATCH");
   });
 });
+describe("a page that brings many numbers along", () => {
+  const others = Array.from({ length: 20 }, () => crypto.randomUUID());
+  const ways = { "one pill": (own: string, pill: Pill) => one(own, pill, { sameBottles: others }), pour: (own: string, pill: Pill) => pour(own, pill, { sameBottles: others.join(",") }),
+    typed: (own: string, pill: Pill) => TYPED(new Request("http://localhost/api/verify", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ label: { drugName: sample.label.drugName, strength: sample.label.strength ?? undefined }, pill: { ...pill, guess: undefined }, bottleId: own, sameBottles: others }) })).then((response) => response.json()) };
+  it.each(Object.entries(ways))("a red found by %s is told under every one of them, also the last", async (_, check) => {
+    await check(crypto.randomUUID(), wrong);
+    for (const number of [others[0], others[9], others[19]]) { const next = await one(number, right); expect(verdict(next)).toBe("UNSURE"); expect(JSON.stringify(next)).toContain("found a pill that doesn't match"); }
+    others.splice(0, 20, ...Array.from({ length: 20 }, () => crypto.randomUUID()));
+  });
+  it("and with that many a right pill is never fine", async () => { for (const check of [ways["one pill"], ways.pour]) expect(verdict(await check(crypto.randomUUID(), right))).toBe("UNSURE"); });
+});
