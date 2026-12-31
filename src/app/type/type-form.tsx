@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FoundRedNotice, NoLongerSure, SameBottle, useFoundRed } from "@/app/check/found-red";
+import { FoundRedNotice, HeldNotice, NoLongerSure, SameBottle, useFoundRed } from "@/app/check/found-red";
 import { Button } from "@/components/button";
 import { ResultView } from "@/components/result-view";
 import { isPositive } from "@/lib/no-match";
@@ -26,19 +26,26 @@ export function TypeForm() {
   const resultRef = useRef<HTMLDivElement>(null);
   const set = <K extends keyof TypedFields>(key: K, value: TypedFields[K]) => { setFields(f => ({ ...f, [key]: value })); setResult(null); setSample(false); };
   async function submit(event: React.FormEvent) {
-    event.preventDefault(); const bottle = red.bottle(); setLoading(true); setError(""); setResult(null);
+    event.preventDefault(); const bottle = red.asks(); setLoading(true); setError(""); setResult(null);
     try {
-      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields, sample ? undefined : { number: red.number(), also: red.also(), red: red.counts })) });
+      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields, sample ? undefined : { ...red.numbers(bottle), red: red.counts })) });
       const answer = await typedAnswer(response);
       setResult(answer);
-      if (!sample && answer.verdict === "MISMATCH") red.keep({ title: "The pill you typed in doesn't match your label.", instruction: "Don't take any pills from that bottle; call your pharmacy." }, undefined, bottle);
+      if (!sample && answer.held) red.hold(bottle);
+      if (!sample && isPositive(answer)) red.release(bottle);
+      else if (!sample && answer.verdict !== "MISMATCH") red.unsure(bottle);
+      else if (!sample) red.keep({ title: "The pill you typed in doesn't match your label.", instruction: "Don't take any pills from that bottle; call your pharmacy." }, undefined, bottle);
       requestAnimationFrame(() => resultRef.current?.focus());
     } catch (error) { setError(typedProblem(error)); }
     finally { setLoading(false); }
   }
+  const other = () => { red.clear(); setResult(null); setError(""); };
+  /** A check of the same bottle found something this answer couldn't know, on another screen or in another tab. */
+  const noLonger = Boolean(!sample && result && isPositive(result) && red.noLonger);
   return <div className="space-y-10">
     <FoundRedNotice red={red} besideRed={!sample && result?.verdict === "MISMATCH"} />
-    {(red.counts || red.begun) && <SameBottle red={red} disabled={loading} onOther={() => { red.clear(); setResult(null); setError(""); }} />}
+    {(!result || noLonger) && <HeldNotice red={red} onOther={other} />}
+    {(red.counts || red.begun) && <SameBottle red={red} disabled={loading} onOther={other} />}
     <section aria-label="Real demo bottle prefills"><p className="text-base text-ink-soft">Try the real demo bottles with typed readings:</p><div className="mt-3 flex flex-wrap gap-2">{SCENARIOS.map(s=><Button key={s.id} variant="secondary" disabled={loading} onClick={()=>{setFields({...EMPTY_TYPED,ndc:s.label.ndc??"",form:s.label.form??"tablet",side1:s.pill.imprintSides[0]??"",side2:s.pill.imprintSides[1]??"",colors:s.pill.colors,shape:s.pill.shape});setResult(null);setError("");setSample(true);}}>{s.title}</Button>)}</div></section><form onSubmit={submit} className="space-y-8" aria-busy={loading}>
     <fieldset disabled={loading} className="rounded-[var(--radius-photo)] bg-foil p-5 sm:p-7"><legend className="sr-only">Your bottle label</legend><h2 className="text-2xl font-bold">1. Your bottle label</h2>
       <div className="mt-5 flex flex-wrap gap-2"><Chip selected={fields.mode === "ndc"} onClick={() => set("mode", "ndc")}>Use the NDC</Chip><Chip selected={fields.mode === "name"} onClick={() => set("mode", "name")}>Use medicine name</Chip></div>
@@ -53,5 +60,5 @@ export function TypeForm() {
     </fieldset>
     {error && <p role="alert" className="rounded-[var(--radius-row)] bg-foil p-4 font-semibold">{error}</p>}
     <Button type="submit" size="lg" disabled={loading}>{loading ? "Checking FDA records…" : "Check my pill"}</Button>
-  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none">{!sample && red.counts && isPositive(result) ? <NoLongerSure red /> : <><h2 className="mb-5 text-2xl font-bold">Here is your result</h2><ResultView result={result} /></>}</div>}</div>;
+  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none">{noLonger ? <NoLongerSure red={red} onOther={other} /> : <><h2 className="mb-5 text-2xl font-bold">Here is your result</h2><ResultView result={result} /></>}</div>}</div>;
 }

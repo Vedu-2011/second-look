@@ -34,10 +34,10 @@ export function SavedNotice({ page, state, checkedAt, servedAt, children }: { pa
     if (shown.has(servedAt)) again();
     shown.add(servedAt);
     const timer = setInterval(again, AGAIN_MS);
-    const back = (event: PageTransitionEvent) => { if (event.persisted) again(); };
+    const back = (event: PageTransitionEvent) => { if (event.persisted) { keepSavedPage({ id, bottle, now }); again(); } };
     window.addEventListener("pageshow", back); document.addEventListener("visibilitychange", again);
     return () => { clearInterval(timer); window.removeEventListener("pageshow", back); document.removeEventListener("visibilitychange", again); };
-  }, [router, servedAt]);
+  }, [router, servedAt, id, bottle, now]);
   const red = state.now === "red", { title, text } = SAY[red && state.elsewhere ? "other-red" : state.now], Icon = red ? X : state.now === "doubt" ? HelpCircle : CalendarClock;
   return <section aria-labelledby="saved-now" data-saved-now={state.now} className={cn("rounded-[var(--radius-card)] p-6 sm:p-8", red ? "verdict-mismatch" : "verdict-unsure")}>
     <p className="text-lg font-semibold">Checked <CheckedAt at={checkedAt} /></p>
@@ -46,7 +46,7 @@ export function SavedNotice({ page, state, checkedAt, servedAt, children }: { pa
     <p className="mt-4 text-xl">{text}</p>
     {state.unknown && <p className="mt-4 text-lg font-semibold">We couldn&apos;t look up the other checks of this bottle just now. Open this page again in a minute.</p>}
     {children}
-    {!red && <ButtonLink href={`/check${writeAddress("", { bottle })}`} onClick={() => keepSavedPage({ id, bottle, now }, true)} size="lg" className="mt-6 w-full text-lg sm:w-auto">Check this bottle again</ButtonLink>}
+    {!red && <ButtonLink href={`/check${writeAddress("", { bottle })}`} size="lg" className="mt-6 w-full text-lg sm:w-auto">Check this bottle again</ButtonLink>}
     <p className="mt-5 text-lg text-ink-soft">This doesn&apos;t replace your pharmacist.</p>
   </section>;
 }

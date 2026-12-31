@@ -9,9 +9,9 @@ describe("public typed check", () => {
     expect(request.label).toEqual({ ndc: "0113-0517", form: "tablet" }); expect(request.pill.imprintSides).toEqual(["I2"]); expect(verifyInputSchema.safeParse(request).success).toBe(true);
   });
   it("says which bottle the pill is from, and whether that one was red; a saved sample is nobody's bottle", () => {
-    const number = crypto.randomUUID(), request = typedRequest(EMPTY_TYPED, { number, also: [crypto.randomUUID()], red: true });
+    const number = crypto.randomUUID(), request = typedRequest(EMPTY_TYPED, { own: number, also: [crypto.randomUUID()], red: true });
     expect(request).toMatchObject({ bottleId: number, foundRed: true }); expect(verifyInputSchema.safeParse({ ...request, label: { ndc: "0113-0517" } }).data).toMatchObject({ bottleId: number, sameBottles: request.sameBottles }); expect(request.sameBottles).toHaveLength(1);
-    expect(typedRequest(EMPTY_TYPED)).not.toHaveProperty("bottleId"); expect(typedRequest(EMPTY_TYPED, { number, also: [], red: false })).toEqual({ ...typedRequest(EMPTY_TYPED), bottleId: number });
+    expect(typedRequest(EMPTY_TYPED)).not.toHaveProperty("bottleId"); expect(typedRequest(EMPTY_TYPED, { own: number, also: [], red: false })).toEqual({ ...typedRequest(EMPTY_TYPED), bottleId: number });
   });
   it("sends the medicine name without a stale NDC", () => {
     expect(typedRequest({ ...EMPTY_TYPED, mode: "name", ndc: "0113-0517", drugName: "Ibuprofen", strength: "200 mg" }).label).toEqual({ drugName: "Ibuprofen", strength: "200 mg", form: "tablet" });

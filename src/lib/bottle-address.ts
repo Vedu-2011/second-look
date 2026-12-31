@@ -25,10 +25,14 @@ export function writeAddress(hash: string, { bottle, also, red }: BottleAddress)
  * Where this browser keeps them, and how long: one record for each bottle number. `set`: the numbers that are checked as one bottle
  * share it. `red`: the link of a red answer. `sent`: photos that went out and never brought an answer, a pour by its check number,
  * one pill as "check/try"; the server may not know of them either. `saved`: a saved page was opened, and its number is one of the set.
+ * `found`: when a check of this number last came to each of these, on any screen and in any tab.
  */
 const PLACE = "second-look-bottle";
 export const REMEMBER_MS = 24 * 60 * 60 * 1000;
-type BottleRecord = { set: string; red?: string; sent?: string[]; saved?: true; at: number };
+/** A red, a doubt that a later photo can't take back, an answer that was only "can't tell", and when the last check that ended fine was started. */
+const FOUND = ["red", "held", "unsure", "fine"] as const;
+type Found = Partial<Record<(typeof FOUND)[number], number>>;
+type BottleRecord = { set: string; red?: string; sent?: string[]; saved?: true; found?: Found; at: number };
 type Records = Record<string, BottleRecord>;
 const SENT = new RegExp(`^(?:[0-9a-f]{32}|${UUID}/${UUID})$`), MAX_SENT = 40;
 /**
@@ -38,6 +42,8 @@ const SENT = new RegExp(`^(?:[0-9a-f]{32}|${UUID}/${UUID})$`), MAX_SENT = 40;
  */
 const MAX_NUMBERS = 21;
 const whole = new RegExp(`^${UUID}$`), idOf = (value: unknown): string | undefined => (typeof value === "string" && whole.test(value) ? value : undefined);
+/** The later time of each. Two tabs can both write, and neither takes away what the other knows. */
+const both = (a: Found | undefined, b: Found | undefined): Found => Object.fromEntries(FOUND.flatMap((what) => { const at = Math.max(Number(a?.[what]) || 0, Number(b?.[what]) || 0); return at ? [[what, at]] : []; }));
 /** A browser may refuse to keep anything. Then the page address is all there is, as before. */
 function records(): Records {
   const all: Records = {};
@@ -46,8 +52,8 @@ function records(): Records {
     for (const [number, one] of Object.entries(found ?? {})) {
       const at = Number(one?.at);
       if (!idOf(number) || !(Date.now() - at < REMEMBER_MS)) continue;
-      const red = idOf(one?.red), sent = Array.isArray(one?.sent) ? one.sent.filter((each): each is string => typeof each === "string" && SENT.test(each)).slice(-MAX_SENT) : [];
-      all[number] = { set: idOf(one?.set) ?? number, ...(red ? { red } : {}), ...(sent.length ? { sent } : {}), ...(one?.saved === true ? { saved: true } : {}), at };
+      const red = idOf(one?.red), sent = Array.isArray(one?.sent) ? one.sent.filter((each): each is string => typeof each === "string" && SENT.test(each)).slice(-MAX_SENT) : [], found = both(one?.found as Found | undefined, undefined);
+      all[number] = { set: idOf(one?.set) ?? number, ...(red ? { red } : {}), ...(sent.length ? { sent } : {}), ...(one?.saved === true ? { saved: true } : {}), ...(Object.keys(found).length ? { found } : {}), at };
     }
   } catch {}
   return all;
@@ -60,6 +66,8 @@ function write(all: Records): void {
 type Kept = { bottles: string[]; red?: string; saved?: boolean };
 let kept: Kept = { bottles: [] };
 const gone = new Set<string>();
+/** What this tab was told itself, for a browser that keeps nothing. */
+const told: Record<string, Found> = {};
 /** The newest first, and of each set the number its checks are noted under. */
 const inOrder = (all: Records): string[] => Object.entries(all).sort((a, b) => b[1].at - a[1].at).flatMap(([number, { set }]) => (all[set] ? [set, number] : [number]));
 /**
@@ -80,8 +88,8 @@ function remember(change = (sent: string[]) => sent): void {
   if (!first) return;
   const sets = new Set(kept.bottles.flatMap((one) => (all[one] ? [all[one].set] : []))), mine: Records = {};
   for (const one of new Set([...kept.bottles, ...Object.keys(all).filter((each) => sets.has(all[each].set))])) {
-    const sent = change(all[one]?.sent ?? []);
-    mine[one] = { set: first, ...(one === first && kept.red ? { red: kept.red } : {}), ...(sent.length ? { sent: sent.slice(-MAX_SENT) } : {}), ...(kept.saved ? { saved: true } : {}), at };
+    const sent = change(all[one]?.sent ?? []), found = both(all[one]?.found, told[one]);
+    mine[one] = { set: first, ...(one === first && kept.red ? { red: kept.red } : {}), ...(sent.length ? { sent: sent.slice(-MAX_SENT) } : {}), ...(kept.saved ? { saved: true } : {}), ...(Object.keys(found).length ? { found } : {}), at };
   }
   // In this tab's order, which is what a new tab starts with.
   write({ ...mine, ...Object.fromEntries(Object.entries(all).filter(([one]) => !mine[one])) });
@@ -114,6 +122,23 @@ export function keepRedLink(id: string): void {
   gone.delete(id);
   kept = { ...kept, red: id }; remember(); syncAddress();
 }
+/**
+ * A check came to this, under the numbers it was sent with. It is kept with its time, so every tab, every screen and a page that is
+ * opened again know of it. `fine` counts from when that check was started: it heard everything the bottle knew by then.
+ */
+export function noteFound(numbers: readonly string[], what: keyof Found, at = Date.now()): void {
+  for (const one of numbers) if (!gone.has(one)) told[one] = both(told[one], { [what]: at });
+  syncAddress(); remember(); window.dispatchEvent(new Event(FOUND_EVENT));
+}
+export const FOUND_EVENT = "second-look-found";
+/** The worst that still counts for this bottle. A red stays; anything else is over once a check that was started after it ended fine. */
+export type StillOpen = "red" | "held" | "unsure" | undefined;
+export function stillOpen(): StillOpen {
+  if (typeof window === "undefined") return;
+  const all = records(), { bottles } = current(), sets = new Set(bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
+  const found = [...new Set([...bottles, ...Object.keys(all).filter((one) => sets.has(all[one].set) && !gone.has(one))])].map((one) => both(all[one]?.found, told[one]));
+  return (["red", "held", "unsure"] as const).find((what) => found.some((one) => one[what] && (what === "red" || one[what] > (one.fine ?? 0))));
+}
 /** A photo of this bottle goes out now. It stays on the list until its answer is here, also when the page is opened again. */
 export function keepSent(one: string): void {
   const first = bottleNumber(); remember((sent) => sent.filter((other) => other !== one));
@@ -132,19 +157,19 @@ export function stillSent(): string[] {
 export type SavedPage = { id: string; bottle?: string; now: "red" | "doubt" | "new" };
 /**
  * A check that starts after a saved page was opened may be of that page's bottle. So its number goes along, beside what this
- * browser is checking itself: what either of them knows counts for both. `asked`: the person chose to check this bottle again,
- * and that also brings back one they had left for another.
+ * browser is checking itself: what either of them knows counts for both. That is also so for a bottle the person had left for
+ * another one. They have its page open again now, and a page that says red may never be followed by a check that doesn't know.
  */
-export function keepSavedPage({ id, bottle, now }: SavedPage, asked = false): void {
+export function keepSavedPage({ id, bottle, now }: SavedPage): void {
   syncAddress();
   const red = now === "red" ? idOf(id) : undefined, theirs = idOf(bottle);
-  if (asked) for (const one of [theirs, red]) if (one) gone.delete(one);
-  if (theirs ? gone.has(theirs) : !red || gone.has(red)) return;
+  if (!theirs && !red) return;
+  for (const one of [theirs, red]) if (one) gone.delete(one);
   // The red answer of a page from before bottles had a number is kept under a number made here.
   const known = theirs ? kept.bottles.includes(theirs) : false, [first, ...rest] = kept.bottles;
   const bottles = theirs && first ? (theirs === first ? kept.bottles : [first, theirs, ...rest.filter((one) => one !== theirs)]) : theirs ? [theirs] : kept.bottles.length ? kept.bottles : [crypto.randomUUID()];
-  kept = { bottles: bottles.slice(0, MAX_NUMBERS), ...(kept.red ?? (red && !gone.has(red)) ? { red: kept.red ?? red } : {}), ...(kept.saved || !known ? { saved: true } : {}) };
-  remember(); syncAddress();
+  kept = { bottles: bottles.slice(0, MAX_NUMBERS), ...(kept.red ?? red ? { red: kept.red ?? red } : {}), ...(kept.saved || !known ? { saved: true } : {}) };
+  if (red) noteFound([theirs ?? kept.bottles[0]], "red"); else { remember(); syncAddress(); }
 }
 /** Another bottle, and the person said so. The records of a bottle that is open in another tab stay for that tab. */
 export function forgetBottle(): void {
@@ -152,5 +177,5 @@ export function forgetBottle(): void {
   const all = records(), sets = new Set(kept.bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
   for (const id of [...kept.bottles, kept.red, ...Object.entries(all).flatMap(([number, { red }]) => [number, red])]) if (id) gone.add(id);
   write(Object.fromEntries(Object.entries(all).filter(([number, { set }]) => !kept.bottles.includes(number) && !sets.has(set))));
-  kept = { bottles: [] }; syncAddress();
+  kept = { bottles: [] }; syncAddress(); window.dispatchEvent(new Event(FOUND_EVENT));
 }

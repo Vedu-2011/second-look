@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/button";
 import { MAX_TRIES } from "@/lib/check-input";
-import { addressNow, alsoNumbers, bottleNumber, dropSent, forgetBottle, joinedBy, keepRedLink, keepSent, stillSent, writeAddress } from "@/lib/bottle-address";
+import { addressNow, alsoNumbers, bottleNumber, dropSent, forgetBottle, FOUND_EVENT, joinedBy, keepRedLink, keepSent, noteFound, stillOpen, stillSent, writeAddress, type StillOpen } from "@/lib/bottle-address";
 
-/** Links on this page change the address without a hashchange, so it is also looked at now and then. */
+/** Links on this page change the address without a hashchange, and another tab may write what it found, so both are also looked at now and then. */
+const CHANGES = ["hashchange", "storage", "pageshow", FOUND_EVENT];
 export function onHashChange(change: () => void) {
-  window.addEventListener("hashchange", change);
+  for (const name of CHANGES) window.addEventListener(name, change);
   const again = setInterval(change, 400);
-  return () => { window.removeEventListener("hashchange", change); clearInterval(again); };
+  return () => { for (const name of CHANGES) window.removeEventListener(name, change); clearInterval(again); };
 }
 /** The address says which of the two checks is open, so a link and a tab can't disagree. */
 export const onePillInAddress = () => window.location.hash.startsWith("#one");
@@ -20,6 +21,8 @@ export function openInAddress(one: boolean) {
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 type RedAnswer = { title: string; instruction: string };
+/** One check, from the moment it starts: which bottle this page was on, when, and the numbers it was sent under. What it finds is kept under those. */
+export type Asked = { turn: number; at: number; numbers: string[] };
 export type FoundRed = {
   answer?: RedAnswer;
   /** A red that came in after the person had gone on to another bottle. It is told, as what it is. */
@@ -39,22 +42,23 @@ export type FoundRed = {
   openOne: () => { check: string; tried: string[] } | undefined;
   /** The answer to that check is here. An older try at it says nothing about the newest. */
   endOne: (check: string, turn: number) => void;
-  /** Something seen on this bottle is still open. A green answer from before that is not shown as one any more. */
+  /** Something seen on this bottle is still open. */
   held: boolean;
-  hold: (bottle: number) => void;
+  /** Why a green answer on this page is not shown as one any more: what a check of this bottle found since, on any screen and in any tab. */
+  noLonger: StillOpen;
+  hold: (asked: Asked) => void;
+  /** An answer that is neither fine nor red. */
+  unsure: (asked: Asked) => void;
   /** An answer that heard everything about the bottle and is still fine. */
-  release: (bottle: number) => void;
+  release: (asked: Asked) => void;
   /** Something of this bottle was already checked, maybe before the page was opened again. */
   begun: boolean;
-  /** The bottle's own number, for the server: what every other check of it saw counts too. */
-  number: () => string;
-  /** The other numbers it goes by, after a saved page was opened here. */
-  also: () => string[];
+  /** The bottle's own number for the server, and the others it goes by after a saved page was opened here: what every other check of them saw counts too. */
+  numbers: (asked: Asked) => { own: string; also: string[] };
   /** Why there are any. */
   joined: "saved" | "more" | undefined;
-  /** Which bottle this page is on. A check remembers it when it starts. */
-  bottle: () => number;
-  keep: (answer: RedAnswer, id: string | undefined, bottle: number) => void;
+  asks: () => Asked;
+  keep: (answer: RedAnswer, id: string | undefined, asked: Asked) => void;
   clear: () => void;
 };
 
@@ -64,20 +68,22 @@ export function useFoundRed(): FoundRed {
   const [before, setBefore] = useState<{ id?: string }>();
   const [waiting, setWaiting] = useState<string>();
   const one = useRef<{ check?: string; turn: number }>({ turn: 0 }), tries = useRef<string[]>([]);
-  const [held, setHeld] = useState(false);
   const link = useRef<string | null>(null), current = useRef(0);
   const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
   const joined = useSyncExternalStore(onHashChange, joinedBy, () => undefined);
   const begun = Boolean(useSyncExternalStore(onHashChange, () => addressNow().bottle, () => undefined));
-  const hold = useCallback((of: number) => { if (of === current.current) { setHeld(true); } }, []);
-  const release = useCallback((of: number) => { if (of === current.current) setHeld(false); }, []);
-  const bottle = useCallback(() => current.current, []);
-  const keep = useCallback((next: RedAnswer, nextId: string | undefined, of: number) => {
-    const late = of !== current.current;
-    if (late) setBefore({ id: nextId }); else setAnswer(next);
+  const open = useSyncExternalStore(onHashChange, stillOpen, () => undefined);
+  // An answer that comes in after the person had gone on to another bottle says nothing about the new one.
+  const note = useCallback((of: Asked, what: Parameters<typeof noteFound>[1], at?: number) => { if (of.turn === current.current) noteFound(of.numbers, what, at); }, []);
+  const hold = useCallback((of: Asked) => note(of, "held"), [note]), unsure = useCallback((of: Asked) => note(of, "unsure"), [note]), release = useCallback((of: Asked) => note(of, "fine", of.at), [note]);
+  const asks = useCallback((): Asked => ({ turn: current.current, at: Date.now(), numbers: [] }), []);
+  const numbers = useCallback((of: Asked) => { const own = bottleNumber(), also = alsoNumbers(); of.numbers = [own, ...also]; return { own, also }; }, []);
+  const keep = useCallback((next: RedAnswer, nextId: string | undefined, of: Asked) => {
+    const late = of.turn !== current.current;
+    if (late) setBefore({ id: nextId }); else { setAnswer(next); note(of, "red"); }
     // A reload keeps the red of the bottle being checked now, if there is one.
     if (nextId && !(late && link.current)) { link.current = nextId; keepRedLink(nextId); }
-  }, []);
+  }, [note]);
   const openOne = useCallback(() => {
     // The page may have been opened again: what it sent before that is in the browser's records of this bottle. One from
     // another check of it was never heard of either, so it is told along with the others.
@@ -96,8 +102,10 @@ export function useFoundRed(): FoundRed {
     if (one.current.check !== check || one.current.turn !== turn) return;
     one.current = { turn }; tries.current = []; setWaiting(undefined); dropSent((one) => one.startsWith(`${check}/`));
   }, []);
-  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; tries.current = []; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); setHeld(false); link.current = null; forgetBottle(); }, []);
-  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, joined, number: bottleNumber, also: alsoNumbers, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, joined, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear]);
+  const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; tries.current = []; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); link.current = null; forgetBottle(); }, []);
+  const counts = Boolean(answer || (id && !before) || open === "red");
+  return useMemo(() => ({ answer, before, id, counts, waiting, held: open === "held", noLonger: counts ? "red" as const : open, hold, unsure, release, begun, joined, numbers, startOne, sendsOne, toldOne, openOne, endOne, asks, keep, clear }),
+    [answer, before, id, counts, waiting, open, hold, unsure, release, begun, joined, numbers, startOne, sendsOne, toldOne, openOne, endOne, asks, keep, clear]);
 }
 
 /** `besideRed`: the red answer itself is on screen, so it isn't told twice. */
@@ -118,11 +126,16 @@ function Notice({ label, title, instruction, id }: RedAnswer & { label: string; 
   </section>;
 }
 
+/** Why another bottle's checks count here. */
+const JOINED = {
+  saved: "You opened a saved check on this device, so we count these pills as that bottle too. What you find now also shows on that page.",
+  more: "More than one bottle was checked on this device today, so what we found in any of them counts here.",
+} as const;
 /** Whether these pills are from the bottle this browser already knows. Said also when a saved page brought that bottle. */
 export function SameBottle({ red, onOther, newLabel = false, disabled = false }: { red: FoundRed; onOther: () => void; newLabel?: boolean; disabled?: boolean }) {
   return <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
     <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts{newLabel && ", even with a new label photo"}.</p>
-    {red.joined && <p className="text-lg">{red.joined === "saved" ? "You opened a saved check on this device, so we count these pills as that bottle too. What you find now also shows on that page." : "More than one bottle was checked on this device today, so what we found in any of them counts here."}</p>}
+    {red.joined && <p className="text-lg">{JOINED[red.joined]}</p>}
     <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" disabled={disabled} onClick={onOther}>Check a different bottle</Button>
   </section>;
 }
@@ -138,11 +151,19 @@ export function HeldNotice({ red, onOther }: { red: FoundRed; onOther: () => voi
     <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={onOther}>Check a different bottle</Button>
   </section>;
 }
-/** In the place of a green answer that came before a red or a doubt about the same bottle. */
-export function NoLongerSure({ red, onOther }: { red: boolean; onOther?: () => void }) {
+const SINCE = {
+  red: "A later check of the same bottle found a pill that doesn't match your label. Don't take any pills from it; call your pharmacy.",
+  held: "A later check of the same bottle showed something that doesn't fit your label. Show the pills to your pharmacist first.",
+  unsure: "A later check of the same bottle didn't get a clear answer. Check the pills again, or show them to your pharmacist first.",
+} as const;
+/** In the place of a green answer that came before a red, a doubt or a "can't tell" about the same bottle. */
+export function NoLongerSure({ red, onOther }: { red: FoundRed; onOther: () => void }) {
+  const why = red.noLonger;
+  if (!why) return null;
   return <section aria-label="This result no longer counts" className="rounded-[var(--radius-card)] bg-foil p-6 sm:p-8">
     <p className="text-2xl font-bold">We can&apos;t be sure of this any more.</p>
-    <p className="mt-3 text-lg">{red ? "A later check of the same bottle found a pill that doesn't match your label. Don't take any pills from it; call your pharmacy." : "A later check of the same bottle showed something that doesn't fit your label. Show the pills to your pharmacist first."}</p>
-    {onOther && <Button variant="secondary" className="mt-5 bg-white shadow-[var(--shadow-soft)]" onClick={onOther}>Check a different bottle</Button>}
+    <p className="mt-3 text-lg">{SINCE[why]}</p>
+    {red.joined && <p className="mt-3 text-lg">{JOINED[red.joined]}</p>}
+    {why !== "held" && <Button variant="secondary" className="mt-5 bg-white shadow-[var(--shadow-soft)]" onClick={onOther}>Check a different bottle</Button>}
   </section>;
 }

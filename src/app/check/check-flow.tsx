@@ -46,7 +46,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
 
   async function checkPhotos(skipFlip = false) {
     if (!photos.label || !photos.pill) return;
-    const run = ++runs.current, bottle = red.bottle();
+    const run = ++runs.current, bottle = red.asks();
     // Until an answer has arrived, every try belongs to the same check, whatever photo it brings: the lost answer may have been a red.
     const { check, turn, sent, tried } = red.startOne();
     act({ type: "start", run, photos: skipFlip ? { ...photos, otherSide: undefined } : photos });
@@ -61,7 +61,8 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         if (!event.waits) red.endOne(check, turn);
         const { verdict, shareId } = event.result as CheckResult & { shareId?: string };
         if (isPositive(event.result as CheckResult)) red.release(bottle);
-        if (verdict === "MISMATCH")
+        else if (verdict !== "MISMATCH") red.unsure(bottle);
+        else
           red.keep({ title: "A pill you checked doesn't match the label.", instruction: "Don't take that pill, or any like it from this bottle. Call your pharmacy." }, shareId, bottle);
       }
       if (event.type === "held") red.hold(bottle);
@@ -74,13 +75,14 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         throw new Said("You're offline. Connect to the internet, then try again. Your photos are still here.");
       }
       red.sendsOne(check, sent);
+      const numbers = red.numbers(bottle);
       const response = await fetch("/api/check", {
         signal: controller.signal,
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          bottleId: red.number(),
-          sameBottles: red.also(),
+          bottleId: numbers.own,
+          sameBottles: numbers.also,
           tryId: sent,
           tried,
           ...(red.counts ? { foundRed: true } : {}),
@@ -142,7 +144,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
   }
 
   /** A later check of the same bottle, on the other screen, found something this answer couldn't know. */
-  const noLonger = Boolean(result && isPositive(result) && (red.counts || red.held));
+  const noLonger = Boolean(result && isPositive(result) && red.noLonger);
   const other = () => {
     act({ type: "restart" });
     onOther();
@@ -328,7 +330,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         </div>
       )}
       {answer && noLonger && (
-        <NoLongerSure red={red.counts} onOther={red.counts ? other : undefined} />
+        <NoLongerSure red={red} onOther={other} />
       )}
       {answer && !noLonger && (
         <>

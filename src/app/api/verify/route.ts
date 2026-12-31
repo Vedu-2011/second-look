@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     const proven = provenTyped(result, pill);
     const answer = bottle ? await bottle.settle(proven) : proven;
     if (bottleId && !isPositive(answer)) await noteAnswer(bottleShelf(bottleId), otherShelves(bottleShelf(bottleId), sameBottles), answer.verdict === "MISMATCH" ? "red" : "unsure");
-    return Response.json(answer, { headers: { "cache-control": "no-store" } });
+    return Response.json({ ...answer, ...(!isPositive(answer) && bottle?.held() ? { held: true } : {}) }, { headers: { "cache-control": "no-store" } });
   } catch (err) {
     await bottle?.lost();
     return Response.json({ error: friendlyFdaMessage(err) }, { status: 502 });

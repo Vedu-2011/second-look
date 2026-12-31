@@ -169,6 +169,11 @@ describe("typed on /type", () => {
     expect(await type(crypto.randomUUID(), right.imprintSides)).toBe("MATCH");
   });
   it("the page knows of a red: the typed pill isn't fine", async () => { expect(await type(crypto.randomUUID(), right.imprintSides, { foundRed: true })).toBe("UNSURE"); });
+  it("says when something seen on the bottle is still open, and not when nothing is", async () => {
+    const send = async (bottleId: string, print: string[]) => (await TYPED(new Request("http://localhost/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ label: { drugName: sample.label.drugName, strength: sample.label.strength ?? undefined }, pill: { ...right, imprintSides: print, guess: undefined }, bottleId }) }))).json();
+    const bottle = crypto.randomUUID(); expect(await send(bottle, right.imprintSides)).not.toHaveProperty("held");
+    await one(bottle, faint); expect(await send(bottle, right.imprintSides)).toMatchObject({ verdict: "UNSURE", held: true });
+  });
   it("a typed red counts for the photos after it, on both screens", async () => {
     const id = crypto.randomUUID();
     expect(await type(id, wrong.imprintSides)).toBe("MISMATCH");
