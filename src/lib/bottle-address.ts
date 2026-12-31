@@ -66,6 +66,25 @@ function write(all: Records): void {
 /** What this tab knows. The first number is the one its checks are noted under. */
 type Kept = { bottles: string[]; red?: string; saved?: boolean };
 let kept: Kept = { bottles: [] };
+/**
+ * The bottle this tab itself is on, for an address typed anew in the same tab: another tab may have gone on to another bottle since,
+ * and then the records say nothing of this one. It ends with the tab. A browser that refuses to keep anything still has the tab's name,
+ * which the browser clears when the tab goes to another site.
+ */
+const TAB = "second-look-tab";
+function tabKeeps(value: string | null): void {
+  try { if (value) window.sessionStorage.setItem(TAB, value); else window.sessionStorage.removeItem(TAB); return; } catch {}
+  try { if (value) window.name = TAB + value; else if (window.name.startsWith(TAB)) window.name = ""; } catch {}
+}
+function tabKept(): Kept {
+  let text: string | null = null;
+  try { text = window.sessionStorage.getItem(TAB); } catch { try { text = window.name.startsWith(TAB) ? window.name.slice(TAB.length) : null; } catch {} }
+  try {
+    const found = JSON.parse(text ?? "{}") as Record<string, unknown> | null, red = idOf(found?.red);
+    if (!(Date.now() - Number(found?.at) < REMEMBER_MS)) return { bottles: [] };
+    return { bottles: Array.isArray(found?.bottles) ? found.bottles.flatMap((one) => idOf(one) ?? []) : [], ...(red ? { red } : {}), ...(found?.saved === true ? { saved: true } : {}) };
+  } catch { return { bottles: [] }; }
+}
 const gone = new Set<string>();
 /** What this tab was told itself, for a browser that keeps nothing. */
 const told: Record<string, Found> = {};
@@ -77,11 +96,13 @@ const inOrder = (all: Records): string[] => Object.entries(all).sort((a, b) => b
  */
 function current(): Kept {
   const here = readAddress(window.location.hash), all = records(), numbers = inOrder(all);
+  // The tab's own bottle only adds to what an address without one takes in, so another bottle's red still counts there too.
+  const tab = kept.bottles.length || here.bottle ? { bottles: [] } : tabKept();
   const own = [...kept.bottles, ...(here.bottle ? [here.bottle] : []), ...(here.also ?? [])];
   const sets = new Set(own.flatMap((one) => (all[one] ? [all[one].set] : []))), any = !kept.bottles.length && !sets.size;
-  const bottles = [...new Set([...own, ...numbers.filter((one) => (any ? !all[one].left : sets.has(all[one].set)))])].filter((one) => !gone.has(one));
-  const red = [kept.red, here.red, ...bottles.map((one) => all[one]?.red)].find((one) => one && !gone.has(one));
-  return { bottles: bottles.slice(0, MAX_NUMBERS), ...(red ? { red } : {}), ...(kept.saved || bottles.some((one) => all[one]?.saved) ? { saved: true } : {}) };
+  const bottles = [...new Set([...own, ...tab.bottles, ...numbers.filter((one) => (any ? !all[one].left : sets.has(all[one].set)))])].filter((one) => !gone.has(one));
+  const red = [kept.red, here.red, tab.red, ...bottles.map((one) => all[one]?.red)].find((one) => one && !gone.has(one));
+  return { bottles: bottles.slice(0, MAX_NUMBERS), ...(red ? { red } : {}), ...(kept.saved || tab.saved || bottles.some((one) => all[one]?.saved) ? { saved: true } : {}) };
 }
 /** Writes this bottle's records again, one for each of its numbers. From here on they are one set. The records of other bottles stay as they are. */
 function remember(change = (sent: string[]) => sent): void {
@@ -102,6 +123,7 @@ export function syncAddress(): void {
   if (typeof window === "undefined") return;
   const { hash, pathname, search } = window.location;
   kept = current();
+  tabKeeps(kept.bottles.length || kept.red ? JSON.stringify({ ...kept, at: Date.now() }) : null);
   const next = writeAddress(hash, address(kept));
   if (next !== (hash === "#" ? "" : hash)) window.history.replaceState(window.history.state, "", next || pathname + search);
 }

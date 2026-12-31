@@ -9,15 +9,20 @@ const kept = () => JSON.parse(store.get("second-look-bottle") ?? "{}") as Record
 const store = new Map<string, string>();
 const localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
 /** A browser that refuses to keep anything. */
-const refuses = { get localStorage(): never { throw new Error("SecurityError"); } };
+const refuses = { get localStorage(): never { throw new Error("SecurityError"); }, get sessionStorage(): never { throw new Error("SecurityError"); } };
+/** What one tab keeps until it is closed. */
+const tab = new Map<string, string>(), named = { name: "" };
+const sessionStorage = { getItem: (k: string) => tab.get(k) ?? null, setItem: (k: string, v: string) => void tab.set(k, v), removeItem: (k: string) => void tab.delete(k) };
 const page = { hash: "", load: async () => { vi.resetModules(); return import("./bottle-address"); } };
 beforeEach(() => {
-  page.hash = ""; store.clear();
-  vi.stubGlobal("window", { localStorage, location: { get hash() { return page.hash; }, pathname: "/check", search: "" }, history: { state: null, replaceState: (_: unknown, __: string, url: string) => { page.hash = url.startsWith("#") ? url : ""; } }, dispatchEvent: () => true });
+  page.hash = ""; store.clear(); tab.clear(); named.name = "";
+  vi.stubGlobal("window", { localStorage, sessionStorage, get name() { return named.name; }, set name(value: string) { named.name = value; }, location: { get hash() { return page.hash; }, pathname: "/check", search: "" }, history: { state: null, replaceState: (_: unknown, __: string, url: string) => { page.hash = url.startsWith("#") ? url : ""; } }, dispatchEvent: () => true });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
-/** A new tab, or an address typed by hand: nothing in the address, and the code starts from nothing. */
-const newTab = async () => { page.hash = ""; return page.load(); };
+/** A new tab: nothing in the address, the tab keeps nothing yet, and the code starts from nothing. */
+const newTab = async () => { tab.clear(); named.name = ""; return typed(); };
+/** The address typed anew in the same tab. */
+const typed = async () => { page.hash = ""; return page.load(); };
 
 it("puts the two behind whatever else the address says, and reads them back", () => {
   expect(writeAddress("#one", { bottle: A, red: B })).toBe(`#one&bottle=${A}&red=${B}`);
@@ -56,6 +61,28 @@ it("a tab that was open before the first check takes the bottle over, and the sa
   const early = await newTab(), late = await newTab(); early.syncAddress(); expect(early.addressNow()).toEqual({});
   const bottle = late.bottleNumber(); page.hash = ""; expect(early.bottleNumber()).toBe(bottle);
   page.hash = `#bottle=${bottle}`; late.keepRedLink(B); page.hash = `#bottle=${bottle}`; expect(early.addressNow()).toEqual({ bottle, red: B });
+});
+describe("the address typed anew in the same tab", () => {
+  it("still has the tab's own bottle and its red, also when another tab went on to another bottle", async () => {
+    for (const found of [true, false]) {
+      store.clear(); let at = await newTab(); const own = at.bottleNumber(); if (found) at.noteFound([own], "red"); at.keepRedLink(B); at.syncAddress(); const mine = new Map(tab);
+      const other = await newTab(); other.syncAddress(); other.forgetBottle(); const next = other.bottleNumber(); expect(next).not.toBe(own);
+      tab.clear(); for (const [k, v] of mine) tab.set(k, v);
+      at = await typed(); at.syncAddress(); expect(at.addressNow()).toMatchObject({ bottle: own, also: [next], red: B }); if (found) expect(at.stillOpen()).toBe("red");
+    }
+  });
+  it("also in a browser that refuses to keep anything", async () => {
+    vi.stubGlobal("window", Object.defineProperties(Object.create(null), { ...Object.getOwnPropertyDescriptors(window), ...Object.getOwnPropertyDescriptors(refuses) }));
+    let at = await newTab(); const own = at.bottleNumber(); at.keepRedLink(B);
+    at = await typed(); expect(at.addressNow()).toEqual({ bottle: own, red: B }); at.syncAddress();
+    at.forgetBottle(); expect(named.name).toBe(""); expect((await typed()).addressNow()).toEqual({});
+  });
+  it("another bottle, a new tab and a day later have none of it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); let at = await newTab(); at.bottleNumber(); at.keepRedLink(B); at.forgetBottle(); expect(tab.size).toBe(0); expect((await typed()).addressNow()).toEqual({});
+    at.bottleNumber(); store.clear(); vi.setSystemTime(Date.now() + REMEMBER_MS); expect((await typed()).addressNow()).toEqual({});
+    for (const bad of ["{", "null", "[]", JSON.stringify({ bottles: "x", at: Date.now() }), JSON.stringify({ bottles: [`${A}x`, 3], red: "../x", at: Date.now() })]) { tab.set("second-look-tab", bad); expect((await typed()).addressNow(), bad).toEqual({}); }
+    tab.clear(); named.name = "someone-else"; (await typed()).syncAddress(); expect(named.name).toBe("someone-else");
+  });
 });
 it("another bottle is forgotten here for good, and only when this tab says so", async () => {
   const first = await newTab(), bottle = first.bottleNumber(); first.keepRedLink(B);

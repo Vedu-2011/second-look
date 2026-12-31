@@ -22,11 +22,14 @@ it("names every company that gets something", () => {
 it("says no cookies and a small note for each bottle number in the browser for a day, and the code has just that", () => {
   expect(words).toMatch(/no cookies/); expect(words).toMatch(/storage keeps a small note for each bottle number, for a day/); expect(words).toMatch(/which other numbers count as the same bottle/); expect(REMEMBER_MS).toBe(24 * 60 * 60 * 1000);
   for (const { f, text } of code) {
-    expect(text, f).not.toMatch(/document\.cookie|sessionStorage|indexedDB|Set-Cookie|next\/headers/i);
-    if (!f.endsWith("bottle-address.ts")) expect(text, f).not.toMatch(/localStorage/i);
+    expect(text, f).not.toMatch(/document\.cookie|indexedDB|Set-Cookie|next\/headers/i);
+    if (!f.endsWith("bottle-address.ts")) expect(text, f).not.toMatch(/localStorage|sessionStorage|window\.name/i);
   }
   const keeper = readFileSync("src/lib/bottle-address.ts", "utf8");
-  expect(keeper.match(/setItem\(/g)).toHaveLength(1); expect(keeper).toContain("setItem(PLACE, JSON.stringify(all))");
+  expect(keeper.match(/setItem\(/g)).toHaveLength(2); expect(keeper).toContain("localStorage.setItem(PLACE, JSON.stringify(all))"); expect(keeper).toContain("sessionStorage.setItem(TAB, value)");
+  // The tab's own note: the numbers, the red link, whether a saved page brought one, and the time. Nothing else.
+  expect(keeper).toContain("type Kept = { bottles: string[]; red?: string; saved?: boolean };"); expect(keeper).toContain("JSON.stringify({ ...kept, at: Date.now() })");
+  expect(words).toMatch(/Each tab also keeps the numbers of the bottle it is on/); expect(words).toMatch(/keeps them in its own name instead/);
 });
 it("the times on the page are the times in the code", () => {
   const store = readFileSync("src/lib/result-store.ts", "utf8");
