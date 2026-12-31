@@ -20,6 +20,7 @@ export type UnreadNow = { mine?: string; others: string[]; pills: number;
   /** This photo was fine by itself. With this number the page can ask again without a new reading. */
   again?: string };
 
+// A pill of which only a part was read can't clear another one: it wasn't read fully either (earlier-photo.ts, shared-notes.ts).
 /** One pill, seen but without a print anyone could read. A photo without exactly one pill is taken again before it is checked. */
 export const cantRead = (pill: PillReading | null | undefined): boolean => Boolean(pill && pill.pillVisible !== false && !pill.multiplePills
   && (!tokenizeImprint(pill.imprintSides).length || pill.imprintConfidence < IMPRINT_MIN_CONFIDENCE));
@@ -67,7 +68,7 @@ export const othersUnread = (open: readonly StillUnread[], known: readonly strin
 
 /**
  * What this check says about the unread pills of the others. `mine`: its own note. `pills`: how many it photographed, for a poured pile.
- * `silent`: this photo didn't show one pill that was held against a label, so it can't stand in for the unread one, whatever was said about it.
+ * `silent`: this photo didn't show one pill that was held against a label, so it can't stand in for the unread one, whatever was said about it. Nor can a pile with a half-read pill that nothing remembers.
  */
 export function settling(open: readonly StillUnread[], said: Said, mine: { id: string; by: string; photos?: string; first?: string; pills?: number; silent?: boolean }): Settled[] {
   const same = open.filter((one) => said.same?.includes(one.id)), out = open.filter((one) => said.out?.includes(one.id));

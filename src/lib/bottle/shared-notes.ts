@@ -106,10 +106,11 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
   const joining = joinShelves(name, others);
   const [inner] = await Promise.all([start, Promise.race([Promise.all([told, joining]), pause(3000)])]);
   const end = (open: EarlierPhoto | null) => { ended = true; held ||= open === STOPPED; return noteOnShelf(name, { ...base, open, looks }); };
-  /** This try has ended. Then it hears every other note of the bottle, and writes down which unread pills it speaks for. `compared`: one pill in it was held against a label. */
-  const endAndHear = async (open: EarlierPhoto | null, compared: boolean) => {
-    const mine = await end(open), all = await notesTogether([name, ...others]), rest = all.notes.filter((note) => note.id !== id);
-    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: base.check, photos: about.photo, first: about.first, silent: !open && !compared });
+  /** This try has ended. Then it hears every other note of the bottle, and writes down which unread pills it speaks for. `compared`: one pill in it was held against a label.
+   * `full`: and it was read fully. One of which only a part was read can be the unread pill, but then it is still unread, and this note takes it over. */
+  const endAndHear = async (seen: EarlierPhoto | null, compared: boolean, full: boolean) => {
+    const mine = await end(seen), all = await notesTogether([name, ...others]), rest = all.notes.filter((note) => note.id !== id);
+    const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: base.check, photos: about.photo, first: about.first, silent: !seen && !compared }), open = seen ?? (!full && settles.some((word) => !word.out) ? UNREAD : null);
     const told = !settles.length || (await noteOnShelf(name, { ...base, open, looks, settles })).complete;
     const left = stillUnread([...rest, { ...base, open, looks, settles }]);
     unread = { ...(open === UNREAD ? { mine: id } : {}), ...othersUnread(left.open, [id]) };
@@ -134,7 +135,7 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
       const joined = await joining || await joinShelves(name, others);
       const blank = !isPositive(result) && cantRead(result.pill);
       const weighed = await weigh(judge, own ?? result.pill);
-      const heard = await endAndHear(answer.verdict === "MISMATCH" ? RED : weighed.open ?? (mixed ? STOPPED : blank ? UNREAD : null), weighed.compared && Boolean(result.expected));
+      const heard = await endAndHear(answer.verdict === "MISMATCH" ? RED : weighed.open ?? (mixed ? STOPPED : blank ? UNREAD : null), weighed.compared && Boolean(result.expected), isPositive(answer));
       const { rest, tookOut } = heard, complete = joined && heard.complete, opens = rest.flatMap((note) => (note.running || !note.open ? [] : [note.open]));
       if (opens.some((open) => open.held || open.question)) held = true;
       if (!isPositive(answer)) return answer;
@@ -150,7 +151,7 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
     async asks(judge) {
       const red = await inner.asks(judge);
       const weighed = await weigh(judge, own);
-      await endAndHear(red ? RED : weighed.open ?? (cantRead(own) ? UNREAD : null), weighed.compared);
+      await endAndHear(red ? RED : weighed.open ?? (cantRead(own) ? UNREAD : null), weighed.compared, false);
       return red;
     },
     async lost() {

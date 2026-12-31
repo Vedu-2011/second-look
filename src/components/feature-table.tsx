@@ -1,4 +1,4 @@
-import { Check, CircleHelp, Minus, X } from "lucide-react";
+import { Check, CircleHelp, Equal, Minus, X } from "lucide-react";
 import type { FeatureResult, FeatureRow } from "@/lib/verdict";
 import { cn } from "@/lib/utils";
 
@@ -9,8 +9,11 @@ const RESULT = {
   not_measured: { Icon: Minus, label: "Not measured from a photo", dot: "bg-foil text-ink-soft" },
 } satisfies Record<FeatureResult, unknown>;
 
+/** The same look beside a "can't tell": no green and no check mark, because the pill itself isn't checked. */
+const SAME = { Icon: Equal, label: "Same as the record", dot: "bg-foil-deep text-ink" };
+
 // Imprint, color, shape, size: what the FDA record says vs what we saw. The failing row is tinted.
-export function FeatureTable({ rows, className }: { rows: FeatureRow[]; className?: string }) {
+export function FeatureTable({ rows, unsure = false, className }: { rows: FeatureRow[]; /** The answer is "can't tell". */ unsure?: boolean; className?: string }) {
   return (
     <table className={cn("feature-list w-full border-separate border-spacing-y-2 text-left", className)}>
       <caption className="sr-only">How your pill compares with the FDA record</caption>
@@ -32,7 +35,7 @@ export function FeatureTable({ rows, className }: { rows: FeatureRow[]; classNam
       </thead>
       <tbody>
         {rows.map((row) => {
-          const r = RESULT[row.result];
+          const r = unsure && row.result === "match" ? SAME : RESULT[row.result];
           const mono = row.name === "Imprint" || row.name === "Size";
           const tint =
             row.result === "mismatch"

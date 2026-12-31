@@ -8,7 +8,7 @@ import type { DrugGroup } from "@/lib/fda/rxnav";
 import type { Product } from "@/lib/fda/types";
 import type { PillReading } from "@/lib/verdict-engine";
 import recorded from "./__fixtures__/real-readings.json";
-import { leftOpen, withEarlierPhoto } from "./earlier-photo";
+import { leftOpen, standsIn, withEarlierPhoto } from "./earlier-photo";
 import { withoutMakerOnlyMatches } from "./maker-mark";
 import { pileCropBox, pilePills } from "./pile";
 import { segmentBottle } from "./segment";
@@ -202,6 +202,14 @@ describe("what an earlier photo left open", () => {
     expect(open.decision.verdict).toBe(FINE.includes(verdict) ? "UNSURE" : verdict);
     expect(open.earlier).not.toBeNull();
     expect(withEarlierPhoto(decision(verdict), null, 6).decision.verdict).toBe(verdict);
+  });
+  it.each([["one side of its print", says(0.9, "93")], ["the other side", says(0.9, "2263")], ["the right print, blurry", says(0.4, "93", "2263")], ["the right print and no color", { ...GOOD, colors: [], colorConfidence: 0 }], ["nothing", BLANK]])("one pill with %s beside five read ones is one unread pill", async (_name, odd) => {
+    const seen = await snap(FIRST, with4(odd));
+    expect(seen.pills[3].result.verdict).toBe("UNSURE"); expect(leftOpen(seen, ["93;2263"])).toMatchObject({ unread: true, blank: 1 }); expect(standsIn(seen)).toBe(true);
+  });
+  it("a photo in which every pill shows the same part holds nothing, and stands in for no unread pill either", async () => {
+    const seen = await snap(FIRST, FIRST.map(() => says(0.9, "93"))), open = leftOpen(seen, ["93;2263"]);
+    expect(seen.pills.every((p) => p.result.verdict === "UNSURE")).toBe(true); expect(open?.blank).toBeUndefined(); expect(standsIn(seen)).toBe(false);
   });
   it("is nothing for a clean earlier photo", async () => {
     expect(leftOpen(await snap(FIRST, with4(GOOD)), ["93;2263"])).toBeNull();

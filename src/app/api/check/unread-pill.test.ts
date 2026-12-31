@@ -3,9 +3,11 @@
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { layout, scene } from "@/lib/bottle/test-scenes";
-import { agrees, sees } from "@/lib/bottle/test-witness";
+import { segmentBottle } from "@/lib/bottle/segment";
+import { agrees, inPhoto, sees } from "@/lib/bottle/test-witness";
 import { SAMPLE_RESULTS } from "@/lib/sample-results";
 import { decide, type LabelReading, type PillReading } from "@/lib/verdict-engine";
+import { requireWholePrint } from "@/lib/whole-print";
 
 vi.mock("next/server", () => ({ connection: async () => {}, after: () => {} }));
 vi.mock("@/lib/redis", () => ({ getRedis: vi.fn(() => null), key: (v: string) => "sl:" + v }));
@@ -49,6 +51,23 @@ const pour = async (bottleId: string, pill: Pill, more: Record<string, string> =
   for (const [name, value] of Object.entries(more)) form.set(name, value);
   return events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })));
 };
+/** The same picture with a faint grain, so no two close-ups are the same picture. */
+const grainy = async (shot: Buffer) => {
+  const { data, info } = await sharp(shot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i++) { const at = Math.floor(i / 3), x = at % info.width, y = Math.floor(at / info.width); data[i] = Math.max(0, data[i] - ((Math.imul(x * 1619 + y * 31337, 1103515245) >>> 24) % 3)); }
+  return sharp(data, { raw: info }).png().toBuffer();
+};
+const grain = await grainy(pile);
+/** The same, but every pill has a reading of its own. Those past the end of the list are right. */
+const mixed = async (bottleId: string, pills: readonly Pill[], more: Record<string, string> = {}, shot = grain) => {
+  const { crops, boxes } = await segmentBottle(shot), whose = new Map(crops.map((crop, i) => [crop.toString("base64"), pills[i] ?? right])); expect(whose.size).toBe(crops.length);
+  clearReadCacheForTests();
+  vi.mocked(readPill).mockImplementation(async (crop) => { const pill = whose.get(crop.base64); if (!pill) throw new Error("The extra look failed"); return structuredClone(pill) as never; });
+  vi.mocked(readPhoto).mockResolvedValue({ pills: boxes.map((b, i) => inPhoto(pills[i] ?? right, { x: b.x + b.width / 2, y: b.y + b.height / 2 })) } as never);
+  const form = new FormData(); form.set("labelImage", blob(await scene(1)), "label.png"); form.set("bottleImage", blob(shot), "bottle.png"); form.set("bottleId", bottleId);
+  for (const [name, value] of Object.entries(more)) form.set(name, value);
+  return events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form })));
+};
 const verdict = (all: { type: string }[]) => { const last = answer(all); return last.type !== "result" ? last.type : last.result.decision?.verdict ?? last.result.verdict; };
 type Unread = { mine?: string; others: string[]; pills: number; again?: string };
 const unread = (all: { type: string }[]) => (all.find((event) => event.type === "unread") as never as { unread: Unread } | undefined)?.unread;
@@ -66,7 +85,7 @@ beforeEach(() => {
   vi.mocked(getRedis).mockReturnValue(null); clearReadCacheForTests();
   vi.mocked(readLabel).mockResolvedValue(label as never); vi.mocked(readFlags).mockImplementation(agrees);
   vi.mocked(resolveLabelData).mockResolvedValue({ data } as never);
-  vi.mocked(runCheck).mockImplementation(async (l, p) => ({ ...sample, ...decide(l, p, data), label: l, pill: p }));
+  vi.mocked(runCheck).mockImplementation(async (l, p) => requireWholePrint({ ...structuredClone(sample), ...decide(l, p, data), label: l, pill: p }));
   vi.mocked(runResolvedCheck).mockImplementation(async (l, p) => ({ ...structuredClone(sample), ...decide(l, p, data), label: l, pill: p }));
 });
 
@@ -146,6 +165,79 @@ describe("a pill nobody could read", () => {
   it("also when the page asked for its other side and never got it", async () => {
     const bottle = crypto.randomUUID(), asked = await one(bottle, blank, { allowFlip: true }); expect(answer(asked).type).toBe("flip");
     expect(verdict(await one(bottle, right))).toBe("UNSURE");
+  });
+});
+
+const part = (...sides: string[]) => ({ ...right, imprintSides: sides }) as Pill;
+describe("a pill of which only a part was read", () => {
+  it.each([["one side of its print", part("G")], ["the other side", part("12")], ["its print, but blurry", { ...right, imprintConfidence: 0.4 } as Pill],
+    ["its print, and no color", { ...right, colors: [], colorConfidence: 0 } as Pill]])("holds the bottle when the others were read fully: %s", async (_, half) => {
+    const bottle = crypto.randomUUID(), first = await mixed(bottle, [half]); expect(verdict(first)).toBe("UNSURE"); expect(unread(first)).toMatchObject({ mine: expect.any(String), others: [] });
+    const { mine } = unread(first)!;
+    const poured = await pour(bottle, right); expect(answer(poured).result.decision).toMatchObject({ verdict: "UNSURE", title: "A pill in another photo couldn't be read." }); expect(unread(poured)).toMatchObject({ others: [mine], pills: 1 });
+    const next = await one(bottle, right); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)).toMatchObject({ others: [mine], pills: 1 });
+    expect(await typed(bottle, right)).toMatchObject({ verdict: "UNSURE", unread: { others: [mine], pills: 1 } });
+  });
+  it("two of them are two pills", async () => {
+    const bottle = crypto.randomUUID(); await mixed(bottle, [part("G"), part("12")]); expect(unread(await one(bottle, right))!.pills).toBe(2);
+  });
+  it.each(["same", "out"] as const)("photographed again, or taken out, it holds nothing: %s", async (how) => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await mixed(bottle, [part("12")]))!;
+    const next = await one(bottle, right, { unread: { [how]: [mine] } }); expect(verdict(next)).toBe("MATCH"); expect(unread(next)).toBeUndefined();
+    expect(verdict(await pour(bottle, right))).toBe("MATCH");
+  });
+  it("so does the next photo of that pour, and the same pills poured again", async () => {
+    const bottle = crypto.randomUUID(), first = await mixed(bottle, [part("12")]), { shareId, continuationToken } = answer(first) as never as { shareId: string; continuationToken: string };
+    expect(verdict(await pour(bottle, right, { previousId: shareId, continuationToken }, await scene(6, { background: "#eeeeee" })))).toBe("MATCH"); expect(verdict(await one(bottle, right))).toBe("MATCH");
+    const other = crypto.randomUUID(), { mine } = unread(await mixed(other, [part("12")]))!;
+    expect(verdict(await pour(other, right, { unreadSame: mine! }))).toBe("MATCH"); expect(verdict(await one(other, right))).toBe("MATCH");
+  });
+  it("holds nothing when no pill in the photo was read fully", async () => {
+    const bottle = crypto.randomUUID(), first = await mixed(bottle, [part("G"), part("12"), part("12"), part("G"), part("G"), part("12")]);
+    expect(verdict(first)).toBe("UNSURE"); expect(unread(first)).toBeUndefined(); expect(verdict(await one(bottle, right))).toBe("MATCH");
+  });
+  it("alone in a photo it holds nothing either", async () => {
+    const bottle = crypto.randomUUID(), first = await one(bottle, part("12")); expect(verdict(first)).toBe("UNSURE"); expect(unread(first)).toBeUndefined(); expect(verdict(await one(bottle, right))).toBe("MATCH");
+  });
+});
+describe("a pill of which only a part was read can't stand in for one nobody could read", () => {
+  /** The bottle still has one unread pill, whichever photo it is remembered by, and reading it fully ends that. */
+  const stillOne = async (bottle: string) => {
+    const next = await one(bottle, right); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)!.pills).toBe(1);
+    expect(verdict(await one(bottle, right, { unread: { same: unread(next)!.others } }))).toBe("MATCH"); expect(verdict(await one(bottle, right))).toBe("MATCH");
+  };
+  it("photographed again", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await one(bottle, blank))!, again = await one(bottle, part("12"), { unread: { same: [mine] } });
+    expect(verdict(again)).toBe("UNSURE"); expect(unread(again)).toMatchObject({ mine: expect.any(String), others: [] }); await stillOne(bottle);
+  });
+  it("the very same photo, read better the second time", async () => {
+    const bottle = crypto.randomUUID(), pillImage = await shoot(); await one(bottle, blank, { pillImage }); clearReadCacheForTests(); await one(bottle, part("12"), { pillImage }); await stillOne(bottle);
+  });
+  it("its other side", async () => {
+    const bottle = crypto.randomUUID(), asked = answer(await one(bottle, blank, { allowFlip: true })), both = await side(asked.continuationId, part("12")); expect(verdict(both)).toBe("UNSURE"); await stillOne(bottle);
+  });
+  it("the first side of a photo that is then asked to be turned over, and never is", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await one(bottle, blank))!, asked = await one(bottle, part("12"), { allowFlip: true, unread: { same: [mine] } }); expect(answer(asked).type).toBe("flip"); await stillOne(bottle);
+  });
+  it("nor with \"Skip: use the first photo\"; its other side does", async () => {
+    const start = async () => { const bottle = crypto.randomUUID(), { mine } = unread(await one(bottle, blank))!; return { bottle, id: answer(await one(bottle, part("12"), { allowFlip: true, unread: { same: [mine] } })).continuationId }; };
+    const skipped = await start(); expect(verdict(await events(await post({ continuationId: skipped.id, skipFlip: true })))).toBe("UNSURE"); await stillOne(skipped.bottle);
+    const turned = await start(); expect(verdict(await side(turned.id, part("G")))).toBe("MATCH"); expect(verdict(await one(turned.bottle, right))).toBe("MATCH");
+  });
+  it("typed", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await one(bottle, blank))!, next = await typed(bottle, part("12"), { unread: { same: [mine] } });
+    expect(next.verdict).toBe("UNSURE"); expect(next.unread?.mine).toBeTruthy(); await stillOne(bottle);
+  });
+  it("one pill of a pile takes one with it, not all", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await pour(bottle, blank, {}, await scene(3)))!, next = await one(bottle, part("12"), { unread: { same: [mine] } });
+    expect(unread(next)).toMatchObject({ mine: expect.any(String), others: [mine], pills: 2 });
+  });
+  it("in a pour of which no pill was read fully", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await one(bottle, blank))!; expect(verdict(await pour(bottle, part("12"), { unreadSame: mine! }))).toBe("UNSURE"); await stillOne(bottle);
+  });
+  it("in a pour that was read fully but for that one", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await one(bottle, blank))!, next = await mixed(bottle, [part("12")], { unreadSame: mine! });
+    expect(unread(next)).toMatchObject({ mine: expect.any(String), others: [] }); await stillOne(bottle);
   });
 });
 

@@ -211,7 +211,7 @@ export async function POST(request: Request) {
             const denied = await reserveUnits(bottleCheckUnits(count));
             if (denied) throw new BottleQuotaError(denied.message);
           };
-          const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[], pills: number) => {
+          const sameBottle = async (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[], pills: number, standsIn: boolean) => {
             ended = "noted";
             const startsOver = !previous && !morePillsOf;
             // A label photo added while this check ran isn't in it.
@@ -236,7 +236,7 @@ export async function POST(request: Request) {
             // The photo these pills belong beside is saved. If its note never reached the bottle, what it left open is read from there.
             const beside: BottleNote | null = besides && { id: morePillsOf || sameBottleAs, pile: besides.bottle?.pile ?? (morePillsOf || sameBottleAs), after: besides.bottle?.after ?? [], open: leftOpen(besides.result, versions), looks: looksIn(besides.result) };
             if (shelf && beside && !bottle.notes.some((note) => note.id === beside.id)) { bottle.notes = [...bottle.notes, beside]; bottle.complete &&= (await noteOnShelf(shelf, beside)).complete; }
-            const rest = bottle.notes.filter((note) => note.id !== id), before = stillUnread(rest).open, settles = settling(before, said, { id, by: id, photos: photoHash, pills });
+            const rest = bottle.notes.filter((note) => note.id !== id), before = stillUnread(rest).open, settles = settling(before, said, { id, by: id, photos: photoHash, pills, silent: !standsIn });
             if (settles.length) bottle.complete &&= (await noteOnShelf(shelf, { ...noteOf(own), settles })).complete;
             const left = stillUnread([...rest, { ...noteOf(own), settles }]), needs = tooFew(before, said, pills);
             unread = { ...(left.open.some((one) => one.id === id) ? { mine: id } : {}), ...othersUnread(left.open, [id]) };

@@ -294,10 +294,13 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
           ) : null,
         )}
       </div>
-      <CheckingSteps
-        states={steps}
-        className="rounded-[var(--radius-photo)] bg-foil p-2 sm:p-3"
-      />
+      {/* Check marks beside a "can't tell" would look like an all-clear, so the steps are only here until there is an answer. */}
+      {!answer && (
+        <CheckingSteps
+          states={steps}
+          className="rounded-[var(--radius-photo)] bg-foil p-2 sm:p-3"
+        />
+      )}
       {reading.imprint && !earlyMessage && (
         <div className="flex flex-wrap gap-2" aria-label="What the AI read">
           <span className="text-base font-semibold text-ink-soft">

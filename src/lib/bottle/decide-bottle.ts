@@ -86,6 +86,8 @@ function regionEstimate(c: BottleClump, pills: readonly BottlePill[]) {
 /** A pile the app itself says may hold a pill that nobody saw. */
 export const pileHidden = (c: BottleClump) => Boolean(c.pile && (c.pile.mayBeHidden || c.pile.countConfidence < PILE_COUNT_MIN_CONFIDENCE || c.pile.count > c.pile.read));
 
+const NONE_CHECKED = "No pill is checked yet.";
+const ONLY_ITS_OWN = "Another photo only answers for the pills in it.";
 export function decideBottle(pills: readonly BottlePill[], allClumps: readonly BottleClump[] = []): BottleDecision {
   pills = pills.map(requireBottleEvidence);
   // Piles we read became numbered pills; only regions nobody read stay circled ("Not read").
@@ -151,11 +153,13 @@ export function decideBottle(pills: readonly BottlePill[], allClumps: readonly B
     const label = pills[0].result.label.drugName || "label's medicine";
     return { ...base, verdict: "LOOKS_RIGHT", title: `These pills look like your ${label.toLowerCase()}.`, instruction: `We read the print on ${matched} of ${pills.length}. The other ${inferred.length} look the same as those. Ask your pharmacist if anything looks off.`, asks: [], next: undefined };
   }
-  const matchedText = `${matched} ${pillsWord(matched)} ${matched === 1 ? "matches" : "match"}.`;
-  if (tooMany) return { ...base, verdict: "UNSURE", title: matched ? `${matchedText} ${needed.length} couldn't be read.` : `We couldn't be sure of ${needed.length} pills in this photo.`, instruction: ending, asks, next };
+  // With no pill read fully, nothing of this photo holds the next one (earlier-photo.ts), so the page says that itself.
+  const noneRead = !matched && !pills.some((p) => p.carried && p.previousVerdict && CONFIRMED.has(p.previousVerdict)), only = noneRead ? ONLY_ITS_OWN : "";
+  const matchedText = noneRead ? NONE_CHECKED : `${matched} ${pillsWord(matched)} ${matched === 1 ? "matches" : "match"}.`;
+  if (tooMany) return { ...base, verdict: "UNSURE", title: matched ? `${matchedText} ${needed.length} couldn't be read.` : `${noneRead ? `${NONE_CHECKED} ` : ""}We couldn't be sure of ${needed.length} pills in this photo.`, instruction: [ending, only].filter(Boolean).join(" "), asks, next };
   if (faceDown.length && faceDown.length === needed.length && !clumps.length && !alone.length)
     return { ...base, verdict: "FACE_DOWN", title: `${matchedText} ${faceDown.length} ${faceDown.length === 1 ? "has its" : "have their"} writing face-down.`, instruction: ending, asks, next };
   const parts = [faceDown.length ? `${faceDown.length} ${faceDown.length === 1 ? "has its" : "have their"} writing face-down` : "", otherUnread.length ? `${otherUnread.length === 1 ? `pill ${otherUnread[0].number}` : `pills ${list(otherUnread.map((p) => p.number))}`} couldn't be read` : "", alone.length ? `${alone.length === 1 ? `pill ${alone[0].number} needs` : `pills ${list(alone.map((p) => p.number))} need`} a check of ${alone.length === 1 ? "its" : "their"} own` : ""].filter(Boolean).join("; ");
   const title = parts ? `${matchedText} ${parts[0].toUpperCase()}${parts.slice(1)}.` : clumps.length ? `${matchedText} Some pills weren't checked.` : matchedText;
-  return { ...base, verdict: "UNSURE", title, instruction: [ending, byItself].filter(Boolean).join(" "), asks, next };
+  return { ...base, verdict: "UNSURE", title, instruction: [ending, byItself, only].filter(Boolean).join(" "), asks, next };
 }

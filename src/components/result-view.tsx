@@ -109,6 +109,8 @@ export function instructionFor(r: CheckResult) {
   if (r.verdict === "MISMATCH" && r.identifiedAs) {
     return `This imprint is listed for ${productName(r.identifiedAs)}. Don't take it. Call your pharmacy.`;
   }
+  // Nothing of a pill read in part is kept for the next one, so the page says it here.
+  if (r.verdict === "UNSURE") return "Ask your pharmacist before you take it. This pill isn't checked, and an answer for another pill says nothing about it.";
   return undefined;
 }
 
@@ -292,7 +294,7 @@ export function ResultView({
         <h2 id="features-h" className="text-xl font-bold text-ink">
           Feature by feature
         </h2>
-        <FeatureTable rows={r.features} className="mt-2" />
+        <FeatureTable rows={r.features} unsure={r.verdict === "UNSURE"} className="mt-2" />
       </section>
 
       {r.reasons.length > 0 && (

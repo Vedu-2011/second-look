@@ -40,6 +40,13 @@ describe("whole-bottle rules preserve single-pill verdicts", () => {
     expect(result.verdict).toBe("UNSURE"); expect(result.matched).toBe(1); expect(result.instruction).toContain("Flip");
     expect(decideBottle([]).verdict).toBe("UNSURE");
   });
+  it.each([1, 2, 10])("with none of %i pills read fully, it says that nothing is checked and what another photo is worth", (count) => {
+    const { verdict, title, instruction } = decideBottle(Array.from({ length: count }, (_, i) => pill(i + 1, "UNSURE")));
+    expect(verdict).toBe("UNSURE"); expect(title).toMatch(/^No pill is checked yet\. /); expect(instruction).toMatch(/Another photo only answers for the pills in it\.$/);
+    expect(`${title} ${instruction}`).not.toMatch(/match|fine|look right/i);
+    const some = decideBottle([pill(count + 1), ...Array.from({ length: count }, (_, i) => pill(i + 1, "UNSURE"))]);
+    expect(some.title).toMatch(/^1 pill matches\. /); expect(some.instruction).not.toContain("Another photo only answers");
+  });
 });
 
 // Silhouette numbers like the real G 12 bottle: small pill-to-pill wobble, as a camera gives.

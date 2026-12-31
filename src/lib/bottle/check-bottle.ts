@@ -22,7 +22,7 @@ import { everyReading, lookAtPhoto, pairPhotoReadings, PHOTO_READ_UNITS, placeRe
 import { againstMatched, looksIn, matchedIn } from "./seen-looks";
 import { hearDoubts, type Hearing } from "./stopped";
 import { hasStrayPrint, missedPill, strayReading, withStrayPrint } from "./stray-print";
-import { leftOpen, tooManyBottles, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
+import { leftOpen, standsIn, tooManyBottles, waitsForOther, withEarlierPhoto, withOtherPhotos } from "./earlier-photo";
 import { holdsUnread } from "./unread";
 import { hearing, hears, missingForBottle, nowAgainst, onlyOnProof, readsWholePrint, provePills, stillHeld, type BottleMissing, type Proof } from "./green-gate";
 import { neighbourSupport } from "./neighbours";
@@ -65,8 +65,8 @@ export type BottleDependencies = {
   onUsage?: ReadOptions["onUsage"];
   prepared?: SegmentedBottle;
   checkAnyway?: boolean;
-  /** Notes what this photo leaves open and what it saw, and returns the same of the other photos of the bottle. `versions`: every listed print of the label's medicine. */
-  sameBottle?: (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[], pills: number) => Promise<OtherPhotos>;
+  /** Notes what this photo leaves open and what it saw, and returns the same of the other photos of the bottle. `versions`: every listed print of the label's medicine. `standsIn`: it may stand in for unread pills of other photos. */
+  sameBottle?: (open: EarlierPhoto | null, versions: readonly string[], looks: readonly SeenLook[], pills: number, standsIn: boolean) => Promise<OtherPhotos>;
   /** Called once, the moment any answer doesn't fit the label's medicine, so a check that stops can't hide it. */
   onDoubt?: () => void;
   /** Called when a check stops with an error, with every look it still got. */
@@ -82,7 +82,7 @@ export type BottleDependencies = {
 export type OtherPhotos = { open: EarlierPhoto[]; looks?: readonly SeenLook[]; running: boolean; unread?: readonly string[]; needs?: number; tookOut?: boolean; many?: boolean };
 /** The finished answer, with what every other photo of the same bottle left open. */
 async function withSameBottle(result: BottleResult, versions: readonly string[], sameBottle: BottleDependencies["sameBottle"]): Promise<BottleResult> {
-  const others = await sameBottle?.(leftOpen(result, versions), versions, looksIn(result), result.pills.length);
+  const others = await sameBottle?.(leftOpen(result, versions), versions, looksIn(result), result.pills.length, standsIn(result));
   if (!others) return result;
   const against = againstMatched(others.looks ?? [], matchedIn(result.pills), result.label.drugName), pills = result.pills.length;
   const { decision, earlier } = withOtherPhotos({ decision: against ? nowAgainst(result.decision) : result.decision, earlier: stillHeld(result.earlier, against, pills) }, others.open, pills);

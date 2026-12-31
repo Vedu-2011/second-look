@@ -84,7 +84,7 @@ export type BottleDecision = {
  * `held`: a pill there was held at "can't tell" against something that spoke for red; no later photo closes that, only a new check.
  */
 export type EarlierPhoto = { red: boolean; question: boolean; unread?: true; held?: true; pills: number;
-  /** How many pills nobody could read (unread.ts). A pill with a part of the label's print isn't one of those. */
+  /** How many pills nobody could read (unread.ts). A pill of which only a part was read is one of those when another pill of the same photo was read fully (earlier-photo.ts). */
   blank?: number };
 /** What one look at a pill said, kept for as long as the bottle is checked (seen-looks.ts). */
 export type SeenLook = Pick<PillReading, "imprintSides" | "imprintConfidence" | "colors" | "shape" | "guess" | "odd">;

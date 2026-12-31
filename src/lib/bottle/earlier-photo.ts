@@ -15,6 +15,7 @@ import type { BottleClump, BottleDecision, BottlePill, BottleResult, EarlierPhot
 
 const GREEN: ReadonlySet<BottleDecision["verdict"]> = new Set(["MATCH", "LOOKS_RIGHT"]);
 
+const PROVEN: ReadonlySet<string> = new Set(["MATCH", "SAME_MEDICINE_DIFFERENT_MAKER"]);
 const wasRed = (p: BottlePill): boolean => p.result.verdict === "MISMATCH" || p.previousVerdict === "MISMATCH";
 /** Somebody read a print on this pill that is on no version of the label's medicine, and nothing settled it. */
 function hasOpenPrint(pill: BottlePill, versions: readonly string[]): boolean {
@@ -29,6 +30,16 @@ function hasOpenPrint(pill: BottlePill, versions: readonly string[]): boolean {
 
 /** Its letters were read well, though they don't prove it yet: most prints have a second side, and a pour shows one side of each. */
 const wasRead = ({ result: { pill } }: BottlePill): boolean => hasPrint(pill) && pill.imprintConfidence >= IMPRINT_MIN_CONFIDENCE;
+/** Proven in this photo, or in the first one of the same pills, which a second photo doesn't read again. */
+const readFully = (p: BottlePill): boolean => isConfirmed(p) || Boolean(p.carried && p.previousVerdict && PROVEN.has(p.previousVerdict));
+/**
+ * The pills this photo leaves unread. One without a readable print always is. One of which only a part was read, or that lacks something
+ * else for a match, is one when another pill in the same photo was read fully: then this medicine can be read in a pour, and this pill is the
+ * exception. When none was, that is how the medicine lies in every pour (one side up), and holding all of them would hold every bottle of it.
+ */
+const unreadPills = (pills: readonly BottlePill[]): BottlePill[] => { const some = pills.some(readFully); return pills.filter((p) => !readFully(p) && (some || !wasRead(p))); };
+/** Every pill in this photo was read fully, or is remembered as unread or red. Only then can it stand in for unread pills of another photo: a pill half read, and not remembered, can't. */
+export const standsIn = ({ pills }: Pick<BottleResult, "pills">): boolean => { const left = unreadPills(pills); return pills.every((p) => readFully(p) || wasRed(p) || left.includes(p)); };
 
 /** At least how many pills lie in a spot of the photo that nobody read: pills that touch, a pill cut off at the edge, the rest of a pile and a pill that may be hidden under it. */
 const pillsNotRead = (c: BottleClump): number => (c.pile ? Math.max(pileHidden(c) ? 1 : 0, c.pile.count - c.pile.read) : c.minor || c.readAsOne ? 0 : c.kind === "touching" && (c.relativeArea ?? Infinity) > ONE_PILL_REGION ? 2 : 1);
@@ -41,7 +52,7 @@ export function leftOpen(previous: BottleResult, versions: readonly string[]): E
   const question = earlier?.question === true || strayPrint === true || decision.verdict === "WARNING" || pills.some((p) => hasOpenPrint(p, versions));
   const unread = earlier?.unread === true || spots > 0 || pills.some((p) => !isConfirmed(p));
   const held = earlier?.held === true || pills.some((p) => p.softened || appearanceWarning(p));
-  const blank = fine ? 0 : Math.max(earlier?.blank ?? 0, pills.filter((p) => !isConfirmed(p) && !wasRead(p)).length + spots);
+  const blank = fine ? 0 : Math.max(earlier?.blank ?? 0, unreadPills(pills).length + spots);
   return red || question || unread || held ? { red, question, ...(unread ? { unread: true as const, ...(blank ? { blank } : {}) } : {}), ...(held ? { held: true as const } : {}), pills: Math.max(earlier?.pills ?? 0, pills.length + (strayPrint ? 1 : 0)) } : null;
 }
 
