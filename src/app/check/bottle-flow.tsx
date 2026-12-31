@@ -12,7 +12,7 @@ import { classifyFailure, RETRYING_MESSAGE, type CheckFailure } from "@/lib/bott
 import { fieldWord, keptChoices, labelSummary, MAX_LABEL_PHOTOS, type KeyField, type LabelChoices, type LabelConflict } from "@/lib/bottle/label-merge";
 import type { LabelReading } from "@/lib/verdict-engine";
 import { dropSent, keepSent, stillSent } from "@/lib/bottle-address";
-import { FoundRedNotice, HeldNotice, NoLongerSure, type FoundRed } from "./found-red";
+import { FoundRedNotice, HeldNotice, NoLongerSure, SameBottle, type FoundRed } from "./found-red";
 
 type Photo = Awaited<ReturnType<typeof prepareBottlePhoto>>;
 type Phase = "label" | "bottle" | "again" | "checking" | "result" | "error" | "coaching";
@@ -193,7 +193,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     }
     let thrown: unknown;
     try {
-      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); const single = red.openOne(); if (single) { form.set("onePill", single.check); form.set("onePillTried", single.tried.join(",")); } form.set("bottleId", red.number()); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current, ...stillSent().filter((one) => !one.includes("/")).reverse()])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
+      const form = new FormData(); if (checkAnyway) form.set("checkAnyway", "1"); if (unfinished.current) form.set("unfinished", "1"); if (red.counts) form.set("foundRed", "1"); const single = red.openOne(); if (single) { form.set("onePill", single.check); form.set("onePillTried", single.tried.join(",")); } form.set("bottleId", red.number()); form.set("sameBottles", red.also().join(",")); form.set("checkId", checkId); const isNew = !tried.current.includes(checkId); tried.current = [...new Set([checkId, ...tried.current, ...stillSent().filter((one) => !one.includes("/")).reverse()])]; form.set("tried", tried.current.join(",")); setChecked(true); form.set("bottleImage", pills.blob, "pills.jpg");
       if (previousId) { form.set("previousId", previousId); form.set("continuationToken", continuationToken ?? ""); }
       else if (moreOf) { form.set("morePillsOf", moreOf.id); form.set("continuationToken", moreOf.token); }
       else if (useLabelRead && labelRead) { form.set("labelId", labelRead.labelId); form.set("labelToken", labelRead.labelToken); form.set("labelChoices", JSON.stringify(choices)); }
@@ -243,10 +243,7 @@ export function BottleFlow({ aside = false, red }: { aside?: boolean; red: Found
     <div ref={heading} tabIndex={-1} className="outline-none"><p className="mb-2 text-lg font-semibold text-ink-soft">Check my pills{moreOf && phase === "bottle" ? ` · Photo ${morePhoto} of pills` : ["label", "bottle"].includes(phase) ? ` · Step ${phase === "label" ? 1 : 2} of 2` : ""}</p><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1></div>
     {notices}
     {(phase === "label" || phase === "bottle" || phase === "again") && <>
-      {phase === "label" && (checked || red.counts || red.waiting || red.begun) && <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
-        <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts, even with a new label photo.</p>
-        <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={otherBottle}>Check a different bottle</Button>
-      </section>}
+      {phase === "label" && (checked || red.counts || red.waiting || red.begun) && <SameBottle red={red} onOther={otherBottle} newLabel />}
       {phase === "label" && <p className="text-xl text-ink-soft">Fit the whole pharmacy label in the frame. Flat, in good light.</p>}
       {phase === "bottle" && moreOf && <><p className="text-xl font-semibold">Put the pills you already checked back in the bottle first.</p><p className="text-lg text-ink-soft">Then pour out more pills and spread them out, up to 20. We use the same label.</p></>}
       {phase === "bottle" && !moreOf && <><p className="text-xl font-semibold">Pour them out. Try not to stack pills on top of each other.</p><p className="text-lg text-ink-soft">Keep every pill in the photo, up to 20. Letters up if you can, but don&apos;t worry: we&apos;ll tell you which ones to flip.</p></>}

@@ -9,6 +9,8 @@ export const imagePayloadSchema = z.object({
 
 /** `tryId`: the page's own number for this try. `tried`: its earlier tries of this check that never brought it an answer. They can only take a green answer away. */
 const tries = { tryId: z.string().uuid().optional(), tried: z.array(z.string().uuid()).max(MAX_TRIES).optional() };
+/** The other numbers this bottle goes by on that page: a saved page from another phone brought them. */
+const sameBottles = z.array(z.string().uuid()).max(MAX_TRIES).optional();
 export const checkRequestSchema = z.union([
   z.object({
     labelImage: imagePayloadSchema,
@@ -18,6 +20,7 @@ export const checkRequestSchema = z.union([
     checkId: z.string().uuid().optional(),
     /** The bottle this pill is from, on either screen: a random number the page made (shared-notes.ts). */
     bottleId: z.string().uuid().optional(),
+    sameBottles,
     /** The page already has a red about this bottle. It can only take a green answer away. */
     foundRed: z.boolean().optional(),
     ...tries,
@@ -28,6 +31,7 @@ export const checkRequestSchema = z.union([
       otherSideImage: imagePayloadSchema.optional(),
       skipFlip: z.boolean().optional(),
       bottleId: z.string().uuid().optional(),
+      sameBottles,
       foundRed: z.boolean().optional(),
       ...tries,
     })

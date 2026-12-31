@@ -3,7 +3,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readAddress, REMEMBER_MS, writeAddress } from "./bottle-address";
 
-const A = "0b6c1f0e-5a53-4a1e-9f0c-1a2b3c4d5e6f", B = "7d9e2c44-1111-4222-8333-444455556666";
+const A = "0b6c1f0e-5a53-4a1e-9f0c-1a2b3c4d5e6f", B = "7d9e2c44-1111-4222-8333-444455556666", C = "33333333-3333-4333-8333-333333333333";
+const kept = () => JSON.parse(store.get("second-look-bottle") ?? "{}") as Record<string, { set: string; red?: string; sent?: string[] }>;
 /** A browser page. `load` opens it again: the code starts from nothing and only the address is left. */
 const store = new Map<string, string>();
 const localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
@@ -24,8 +25,12 @@ it("puts the two behind whatever else the address says, and reads them back", ()
   expect(writeAddress("", { bottle: A })).toBe(`#bottle=${A}`); expect(writeAddress(`#bottle=${A}`, {})).toBe("");
   for (const hash of ["", "#one", "#sources"]) expect(readAddress(writeAddress(hash, { bottle: A, red: B }))).toEqual({ bottle: A, red: B });
 });
+it("the other numbers of the bottle stand beside its own", () => {
+  const all = { bottle: A, also: [B, C], red: B }, hash = writeAddress("#one", all);
+  expect(hash).toBe(`#one&bottle=${A}&with=${B}.${C}&red=${B}`); expect(readAddress(hash)).toEqual(all); expect(writeAddress(hash, {})).toBe("#one");
+});
 it("takes nothing but whole numbers from an address someone made up", () => {
-  for (const hash of [`#bottle=${A}x`, "#bottle=../../x", "#red=javascript:alert(1)", `#xbottle=${A}`, "#bottle=", `#red=${A}%20`]) expect(readAddress(hash)).toEqual({});
+  for (const hash of [`#bottle=${A}x`, "#bottle=../../x", "#red=javascript:alert(1)", `#with=${A},${B}`, `#with=${A}.x`, `#xbottle=${A}`, "#bottle=", `#red=${A}%20`]) expect(readAddress(hash)).toEqual({});
 });
 it("a reload, a link and Back keep the bottle and its red answer", async () => {
   let at = await page.load(); const bottle = at.bottleNumber(); at.keepRedLink(B);
@@ -61,54 +66,60 @@ it("another bottle is forgotten here for good, and only when this tab says so", 
   page.hash = `#bottle=${bottle}&red=${B}`; expect(first.bottleNumber()).toBe(bottle);
   page.hash = `#bottle=${next}`; expect(second.addressNow()).toEqual({ bottle: next });
 });
-it("a second bottle in another tab doesn't push out one with a red or an open doubt", async () => {
-  for (const trouble of ["red", "held"] as const) {
-    store.clear(); const first = await newTab(), bottle = first.bottleNumber();
-    if (trouble === "red") first.keepRedLink(B); else first.keepHeld();
-    page.hash = `#bottle=${A}`; expect((await page.load()).bottleNumber()).toBe(A);
-    expect((await newTab()).bottleNumber(), trouble).toBe(bottle);
-  }
+it("every bottle has a record of its own: a second one in another tab pushes nothing out, and a new tab hears of both", async () => {
+  const pour = "a".repeat(32), first = await newTab(), bottle = first.bottleNumber(); first.keepSent(pour); first.keepRedLink(B);
+  page.hash = ""; const second = await page.load(); second.syncAddress(); second.forgetBottle(); const next = second.bottleNumber();
+  page.hash = `#bottle=${bottle}`; first.keepSent(pour); first.keepRedLink(B); // the first tab goes on
+  expect(Object.keys(kept()).sort()).toEqual([bottle, next].sort()); expect(kept()[bottle]).toMatchObject({ set: bottle, red: B, sent: [pour] }); expect(kept()[next].set).toBe(next);
+  page.hash = `#bottle=${next}`; const again = await page.load(); expect(again.addressNow()).toEqual({ bottle: next }); expect(again.joinedBy()).toBeUndefined(); // a reload knows which one it is on
+  const third = await newTab(), now = third.addressNow(); expect([now.bottle, ...now.also!].sort()).toEqual([bottle, next].sort()); expect(now.red).toBe(B); expect(third.stillSent()).toEqual([pour]); expect(third.joinedBy()).toBe("more");
 });
 it("keeps it for a day, and takes nothing but whole numbers from what it finds", async () => {
   vi.useFakeTimers({ toFake: ["Date"] }); const bottle = (await newTab()).bottleNumber();
   vi.setSystemTime(Date.now() + REMEMBER_MS - 1); expect((await newTab()).addressNow()).toEqual({ bottle });
   vi.setSystemTime(Date.now() + 1); expect((await newTab()).addressNow()).toEqual({});
-  for (const bad of ["{", "null", "[]", JSON.stringify({ bottle: `${A}x`, red: "../x", at: Date.now() }), JSON.stringify({ bottle: A })]) { store.set("second-look-bottle", bad); expect((await newTab()).addressNow(), bad).toEqual({}); }
+  for (const bad of ["{", "null", "[]", JSON.stringify({ [`${A}x`]: { red: A, at: Date.now() } }), JSON.stringify({ [A]: { red: B } }), JSON.stringify({ [A]: null })]) { store.set("second-look-bottle", bad); expect((await newTab()).addressNow(), bad).toEqual({}); }
+  store.set("second-look-bottle", JSON.stringify({ [A]: { set: "x", red: "../x", at: Date.now() } })); expect((await newTab()).addressNow()).toEqual({ bottle: A });
 });
-it("the saved page of a red answer from before bottles had a number counts for a check that starts from there, not for a bottle already being checked", async () => {
+it("the saved page of a red answer from before bottles had a number counts for the next check too, also of a bottle already being checked", async () => {
   const red = (id: string) => ({ id, now: "red" as const });
   let at = await newTab(); at.keepSavedPage(red("no-number")); expect(at.addressNow()).toEqual({});
-  at.keepSavedPage(red(B)); expect(at.addressNow()).toEqual({ red: B }); at = await newTab(); expect(at.addressNow()).toEqual({ red: B });
+  at.keepSavedPage(red(B)); const { bottle } = at.addressNow(); expect(at.addressNow()).toEqual({ bottle, red: B }); expect((await newTab()).addressNow()).toEqual({ bottle, red: B });
   at.forgetBottle(); at.keepSavedPage(red(B)); expect(at.addressNow()).toEqual({});
-  const bottle = at.bottleNumber(); at.keepSavedPage(red(A)); expect(at.addressNow()).toEqual({ bottle });
+  const next = at.bottleNumber(); at.keepSavedPage(red(A)); expect(at.addressNow()).toEqual({ bottle: next, red: A });
+  at = await newTab(); expect(at.addressNow()).toEqual({ bottle: next, red: A });
 });
 describe("a saved page opened on another phone", () => {
-  const C = "33333333-3333-4333-8333-333333333333";
-  it("a red or a doubt goes along with every check that starts there, also in a new tab, and over a bottle with nothing open", async () => {
-    for (const known of [false, true]) {
-      store.clear(); let at = await newTab(); if (known) at.bottleNumber();
-      at.keepSavedPage({ id: B, bottle: A, now: "doubt" }); expect(at.bottleNumber()).toBe(A); expect((await newTab()).bottleNumber()).toBe(A);
-      expect(JSON.parse(store.get("second-look-bottle")!)).toMatchObject({ bottle: A, held: true });
-      store.clear(); at = await newTab(); if (known) at.bottleNumber();
-      at.keepSavedPage({ id: B, bottle: A, now: "red" }); expect(at.addressNow()).toEqual({ bottle: A, red: B }); expect((await newTab()).addressNow()).toEqual({ bottle: A, red: B });
+  it("its number goes along with every check that starts there, also in a new tab, whatever it says", async () => {
+    for (const now of ["red", "doubt", "new"] as const) {
+      store.clear(); const at = await newTab(); at.keepSavedPage({ id: B, bottle: A, now });
+      const all = { bottle: A, ...(now === "red" ? { red: B } : {}) };
+      expect(at.addressNow(), now).toEqual(all); expect((await newTab()).addressNow(), now).toEqual(all); expect((await newTab()).joinedBy()).toBe("saved");
     }
   });
-  it("without either, only a check the person starts for that bottle is about it", async () => {
-    const at = await newTab(), page = { id: B, bottle: A, now: "new" as const };
-    at.keepSavedPage(page); expect(at.addressNow()).toEqual({});
-    const own = at.bottleNumber(); at.keepSavedPage(page); expect(at.addressNow()).toEqual({ bottle: own });
-    at.keepSavedPage(page, true); expect(at.addressNow()).toEqual({ bottle: A });
-  });
-  it("never pushes out a red or a doubt this phone has itself", async () => {
-    for (const trouble of ["red", "held"] as const) for (const now of ["red", "doubt", "new"] as const) {
-      store.clear(); const at = await newTab(), own = at.bottleNumber(); if (trouble === "red") at.keepRedLink(C); else at.keepHeld();
-      at.keepSavedPage({ id: B, bottle: A, now }, true);
-      expect(at.addressNow(), `${trouble} ${now}`).toEqual({ bottle: own, ...(trouble === "red" ? { red: C } : {}) });
+  it("never pushes out what this browser is checking, and brings what it knows beside it", async () => {
+    for (const trouble of ["red", "unfinished", "nothing"] as const) for (const now of ["red", "doubt", "new"] as const) for (const asked of [false, true]) {
+      store.clear(); const sent = "a".repeat(32); let at = await newTab(); const own = at.bottleNumber();
+      if (trouble === "red") at.keepRedLink(C); if (trouble === "unfinished") at.keepSent(sent);
+      at.keepSavedPage({ id: B, bottle: A, now }, asked);
+      const red = trouble === "red" ? C : now === "red" ? B : undefined, all = { bottle: own, also: [A], ...(red ? { red } : {}) };
+      for (const open of [async () => at, page.load, newTab]) { at = await open(); expect(at.addressNow(), `${trouble} ${now}`).toEqual(all); expect(at.stillSent()).toEqual(trouble === "unfinished" ? [sent] : []); expect(at.joinedBy()).toBe("saved"); }
+      expect(at.bottleNumber()).toBe(own); expect(at.alsoNumbers()).toEqual([A]); expect(Object.keys(kept())).toEqual([own, A]);
     }
+  });
+  it("a second page joins the first, and another tab on the same bottle learns of both", async () => {
+    const at = await newTab(), own = at.bottleNumber(), other = await page.load(); other.syncAddress();
+    at.keepSavedPage({ id: C, bottle: A, now: "new" }); at.keepSavedPage({ id: C, bottle: B, now: "red" });
+    page.hash = `#bottle=${own}`; expect(other.addressNow()).toEqual({ bottle: own, also: [A, B], red: C });
+  });
+  it("more numbers than the server takes in are still sent, so it can say it can't tell", async () => {
+    const at = await newTab(); at.bottleNumber(); at.keepSent("a".repeat(32));
+    for (let i = 0; i < 30; i++) at.keepSavedPage({ id: B, bottle: crypto.randomUUID(), now: "new" });
+    expect(at.alsoNumbers()).toHaveLength(9); expect((await newTab()).alsoNumbers()).toHaveLength(9); at.forgetBottle(); expect(store.size).toBe(0); expect(at.addressNow()).toEqual({});
   });
   it("learns of a red about its own bottle, and brings a bottle back only when asked", async () => {
     const at = await newTab(), own = at.bottleNumber(), page = { id: B, bottle: own, now: "red" as const };
-    at.keepSavedPage(page); expect(at.addressNow()).toEqual({ bottle: own, red: B });
+    at.keepSavedPage(page); expect(at.addressNow()).toEqual({ bottle: own, red: B }); expect(at.joinedBy()).toBeUndefined();
     at.forgetBottle(); at.keepSavedPage(page); expect(at.addressNow()).toEqual({});
     at.keepSavedPage(page, true); expect(at.addressNow()).toEqual({ bottle: own, red: B });
   });
@@ -117,19 +128,19 @@ it("a photo that never brought an answer stays on this bottle's list after a rel
   const pour = "a".repeat(32), other = "b".repeat(32), one = `${A}/${B}`;
   let at = await newTab(); expect(at.stillSent()).toEqual([]); at.keepSent(pour); at.keepSent(one); at.keepSent(pour); const { bottle } = at.addressNow();
   for (const open of [page.load, newTab]) { at = await open(); expect(at.stillSent()).toEqual([one, pour]); }
-  at.keepHeld(); at.keepRedLink(B); at.bottleNumber(); expect(at.stillSent()).toEqual([one, pour]);
+  at.keepRedLink(B); at.bottleNumber(); expect(at.stillSent()).toEqual([one, pour]);
   at.keepSent(other); at.dropSent((sent) => sent === pour); expect((await newTab()).stillSent()).toEqual([one, other]);
   // It is about this bottle only.
-  page.hash = `#bottle=${A}`; const second = await page.load(); expect(second.addressNow().bottle).not.toBe(bottle); expect(second.stillSent()).toEqual([]);
-  at = await newTab(); at.forgetBottle(); expect(at.stillSent()).toEqual([]); expect((await newTab()).stillSent()).toEqual([]);
+  page.hash = ""; const second = await page.load(); second.syncAddress(); second.forgetBottle(); expect(second.bottleNumber()).not.toBe(bottle); expect(second.stillSent()).toEqual([]);
+  store.clear(); at = await newTab(); at.keepSent(pour); at.forgetBottle(); expect(at.stillSent()).toEqual([]); expect((await newTab()).stillSent()).toEqual([]);
 });
 it("takes nothing but whole check numbers from what it finds there, and no more than 40", async () => {
-  const put = (sent: unknown) => store.set("second-look-bottle", JSON.stringify({ bottle: A, sent, at: Date.now() }));
+  const put = (sent: unknown) => store.set("second-look-bottle", JSON.stringify({ [A]: { set: A, sent, at: Date.now() } }));
   for (const bad of ["x", { a: 1 }, [1, null, "a", `${"a".repeat(32)}x`, `${A}/x`, A]]) { put(bad); expect((await newTab()).stillSent()).toEqual([]); }
   put(Array.from({ length: 60 }, (_, i) => String(i).padStart(32, "0"))); expect((await newTab()).stillSent()).toHaveLength(40);
 });
 it("a browser that keeps nothing works from the address, as before", async () => {
   const { location, history } = window; vi.stubGlobal("window", Object.defineProperties({ location, history }, Object.getOwnPropertyDescriptors(refuses)));
-  let at = await page.load(); const bottle = at.bottleNumber(); at.keepRedLink(B); at.keepHeld();
-  at = await page.load(); expect(at.addressNow()).toEqual({ bottle, red: B }); at.forgetBottle(); expect(at.addressNow()).toEqual({});
+  let at = await page.load(); const bottle = at.bottleNumber(); at.keepRedLink(B); at.keepSavedPage({ id: C, bottle: A, now: "new" });
+  at = await page.load(); expect(at.addressNow()).toEqual({ bottle, also: [A], red: B }); at.forgetBottle(); expect(at.addressNow()).toEqual({});
 });

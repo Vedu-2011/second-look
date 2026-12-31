@@ -43,8 +43,8 @@ export async function POST(request: Request) {
 
   let bottle: BottleTry | null = null;
   try {
-    const { pill, bottleId, foundRed } = parsed.data;
-    if (bottleId) { bottle = await onBottle(bottleId, foundRed === true, Promise.resolve(ALONE)); await bottle.reads(readingOf(pill)); }
+    const { pill, sameBottles = [], bottleId = sameBottles[0], foundRed } = parsed.data;
+    if (bottleId) { bottle = await onBottle(bottleId, foundRed === true, Promise.resolve(ALONE), sameBottles); await bottle.reads(readingOf(pill)); }
     const result = await runCheck(parsed.data.label, { ...pill, guess: pill.guess ?? recordedLead(pill) });
     const proven = provenTyped(result, pill);
     const answer = bottle ? await bottle.settle(proven) : proven;

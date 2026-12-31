@@ -13,7 +13,7 @@ import { leftOpen, openElsewhere, sameStillRunning, stillRunning, type BottleNot
 import { STOPPED } from "@/lib/bottle/stopped";
 import { MAX_TRIES } from "@/lib/check-input";
 import { onePillLeft } from "@/lib/flip-tries";
-import { bottleShelf, noteAnswer, noteNeverEnded, noteOnShelf } from "@/lib/bottle/shared-notes";
+import { bottleShelf, joinShelves, noteAnswer, noteNeverEnded, noteOnShelf, notesTogether, otherShelves } from "@/lib/bottle/shared-notes";
 import { looksIn, withLooks } from "@/lib/bottle/seen-looks";
 import type { BottleEvent, EarlierPhoto, SeenLook } from "@/lib/bottle/types";
 import { boundedForm } from "@/lib/bounded-form";
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   // Counted before the photos are even received, so a refused visitor costs us nothing more.
   const visitor = visitorKey(request), preparation = await consumePreparationLimit(visitor);
   if (!preparation.allowed) return Response.json({ error: preparation.message }, { status: 429, headers: { "cache-control": "no-store" } });
-  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", onePillTried: string[] = [], shelf = "", tried: string[] = [];
+  let label: { mediaType: "image/jpeg"; base64: string } | null = null, bottle: Buffer, previousId = "", continuationToken = "", checkAnyway = false, checkId = "", unfinished = false, foundRed = false, onePill = "", onePillTried: string[] = [], shelf = "", alsoShelves: string[] = [], tried: string[] = [];
   let labelId = "", labelToken = "", labelChoices: LabelChoices = {}, morePillsOf = "", sameBottleAs = "";
   try {
     const form = await boundedBottleForm(request);
@@ -62,6 +62,9 @@ export async function POST(request: Request) {
     onePillTried = String(form.get("onePillTried") ?? "").split(",").filter((one) => /^[0-9a-f-]{36}$/i.test(one)).slice(-MAX_TRIES);
     // The bottle these pills are from: one number for both screens, also after the page was opened again.
     const bottleId = form.get("bottleId"); shelf = typeof bottleId === "string" && /^[0-9a-f-]{36}$/i.test(bottleId) ? bottleShelf(bottleId) : ""; unfinished ||= Boolean(bottleId) && !shelf;
+    // The other numbers it goes by on that page: a saved page from another phone brought them.
+    const numbers = String(form.get("sameBottles") ?? "").split(",").filter(Boolean), whole = numbers.filter((one) => /^[0-9a-f-]{36}$/i.test(one));
+    alsoShelves = shelf ? otherShelves(shelf, whole) : []; unfinished ||= whole.length < numbers.length || (!shelf && numbers.length > 0);
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";
@@ -173,6 +176,7 @@ export async function POST(request: Request) {
     const note = { id, pile: place.pile, after: [], open: doubt ? STOPPED : null, looks: stoppedLooks, photos: photoHash };
     await Promise.all([...(ended === "noted" || !shelf ? [] : [shelf]), ...(ended === "noted" || place.first === id ? [] : [place.first]), ...(checkId && ended !== "noted" ? [triedKey(checkId)] : [])].map((name) => noteSurely(name, note)));
   };
+  let joining: Promise<boolean> = Promise.resolve(true);
   // Readings (never photos) are cached by image hash, so a retry of the same photos doesn't pay for them again.
   const cache = requestReadCache(photoHash);
   const deadline = Date.now() + READ_DEADLINE_MS;
@@ -195,7 +199,8 @@ export async function POST(request: Request) {
       after((async () => {
         try {
           // Two photos of one bottle can be checked at the same moment. Neither may be called fine before the other has ended, whatever it hears.
-          await Promise.all([...(checkId ? [noteRunning(triedKey(checkId), [])] : []), ...(shelf ? [noteRunning(shelf, place.after)] : []), ...(place.first !== id ? [noteRunning(place.first, place.after)] : [])]);
+          if (shelf) joining = joinShelves(shelf, alsoShelves);
+          await Promise.all([Promise.race([joining, new Promise((next) => setTimeout(next, 3000))]), ...(checkId ? [noteRunning(triedKey(checkId), [])] : []), ...(shelf ? [noteRunning(shelf, place.after)] : []), ...(place.first !== id ? [noteRunning(place.first, place.after)] : [])]);
           // A re-snap counts like a check of what it reads again: max(1, ceil(reads / 5)), the whole-photo look counting as 5.
           const reserve = async (count: number) => {
             if (canceled || request.signal.aborted) throw new BottleQuotaError("The check was canceled. Please start again.");
@@ -221,7 +226,8 @@ export async function POST(request: Request) {
             const tries = asked.flatMap((one) => one.notes).filter((note) => note.id !== id);
             const own = withLooks(looks, ...tries.map((note) => note.looks ?? []), single?.looks ?? []);
             // Every other check of this bottle, on either screen and from before the page was opened again.
-            const bottle = shelf ? await onShelf(own) : { notes: [], complete: true };
+            const joined = await joining || await joinShelves(shelf, alsoShelves), mine = shelf ? await onShelf(own) : { complete: true };
+            const together = shelf ? await notesTogether([shelf, ...alsoShelves]) : { notes: [], complete: true }, bottle = { notes: together.notes, complete: joined && mine.complete && together.complete };
             const all = withLooks(own, ...bottle.notes.map((note) => note.looks ?? []));
             const redBefore: EarlierPhoto[] = foundRed || single?.red ? [{ red: true, question: false, held: true, pills: 0 }] : [];
             const stopped = [...redBefore, ...(unfinished || labelMoved || !heard || single?.complete === false || !bottle.complete || !kept ? [STOPPED] : []), ...tries.flatMap((note) => (note.open ? [note.open] : [])), ...openElsewhere(bottle.notes, place.pile, seen, startsOver)], waiting = stillRunning([...tries, ...bottle.notes], { id }) || Boolean(single?.running) || never.length > 0;

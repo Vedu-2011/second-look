@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/button";
 import { MAX_TRIES } from "@/lib/check-input";
-import { addressNow, bottleNumber, dropSent, forgetBottle, keepHeld, keepRedLink, keepSent, stillSent, writeAddress } from "@/lib/bottle-address";
+import { addressNow, alsoNumbers, bottleNumber, dropSent, forgetBottle, joinedBy, keepRedLink, keepSent, stillSent, writeAddress } from "@/lib/bottle-address";
 
 /** Links on this page change the address without a hashchange, so it is also looked at now and then. */
 export function onHashChange(change: () => void) {
@@ -48,6 +48,10 @@ export type FoundRed = {
   begun: boolean;
   /** The bottle's own number, for the server: what every other check of it saw counts too. */
   number: () => string;
+  /** The other numbers it goes by, after a saved page was opened here. */
+  also: () => string[];
+  /** Why there are any. */
+  joined: "saved" | "more" | undefined;
   /** Which bottle this page is on. A check remembers it when it starts. */
   bottle: () => number;
   keep: (answer: RedAnswer, id: string | undefined, bottle: number) => void;
@@ -63,8 +67,9 @@ export function useFoundRed(): FoundRed {
   const [held, setHeld] = useState(false);
   const link = useRef<string | null>(null), current = useRef(0);
   const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
+  const joined = useSyncExternalStore(onHashChange, joinedBy, () => undefined);
   const begun = Boolean(useSyncExternalStore(onHashChange, () => addressNow().bottle, () => undefined));
-  const hold = useCallback((of: number) => { if (of === current.current) { setHeld(true); keepHeld(); } }, []);
+  const hold = useCallback((of: number) => { if (of === current.current) { setHeld(true); } }, []);
   const release = useCallback((of: number) => { if (of === current.current) setHeld(false); }, []);
   const bottle = useCallback(() => current.current, []);
   const keep = useCallback((next: RedAnswer, nextId: string | undefined, of: number) => {
@@ -74,10 +79,10 @@ export function useFoundRed(): FoundRed {
     if (nextId && !(late && link.current)) { link.current = nextId; keepRedLink(nextId); }
   }, []);
   const openOne = useCallback(() => {
-    if (one.current.check) return { check: one.current.check, tried: tries.current };
-    // The page was opened again: what it sent before that is in the browser's note about this bottle.
-    const before = stillSent().flatMap((sent) => (sent.includes("/") ? [sent.split("/")] : [])), check = before.at(-1)?.[0];
-    return check ? { check, tried: before.filter((each) => each[0] === check).map((each) => each[1]).slice(-MAX_TRIES) } : undefined;
+    // The page may have been opened again: what it sent before that is in the browser's records of this bottle. One from
+    // another check of it was never heard of either, so it is told along with the others.
+    const before = stillSent().flatMap((sent) => (sent.includes("/") ? [sent.split("/")] : [])), check = one.current.check ?? before.at(-1)?.[0];
+    return check ? { check, tried: [...new Set([...before.map((each) => each[1]), ...tries.current])].slice(-MAX_TRIES) } : undefined;
   }, []);
   const startOne = useCallback(() => {
     const open = openOne(), check = open?.check ?? crypto.randomUUID(), turn = one.current.turn + 1;
@@ -92,7 +97,7 @@ export function useFoundRed(): FoundRed {
     one.current = { turn }; tries.current = []; setWaiting(undefined); dropSent((one) => one.startsWith(`${check}/`));
   }, []);
   const clear = useCallback(() => { current.current++; one.current = { turn: one.current.turn }; tries.current = []; setWaiting(undefined); setAnswer(undefined); setBefore(undefined); setHeld(false); link.current = null; forgetBottle(); }, []);
-  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, number: bottleNumber, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear]);
+  return useMemo(() => ({ answer, before, id, counts: Boolean(answer || (id && !before)), waiting, held, hold, release, begun, joined, number: bottleNumber, also: alsoNumbers, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear }), [answer, before, id, waiting, held, hold, release, begun, joined, startOne, sendsOne, toldOne, openOne, endOne, bottle, keep, clear]);
 }
 
 /** `besideRed`: the red answer itself is on screen, so it isn't told twice. */
@@ -110,6 +115,15 @@ function Notice({ label, title, instruction, id }: RedAnswer & { label: string; 
     <p className="mt-1 flex items-start gap-3 text-xl font-bold sm:text-2xl"><X aria-hidden className="mt-0.5 size-7 shrink-0 text-mismatch" />{title}</p>
     <p className="mt-2 text-lg">{instruction}</p>
     {id && <Link href={`/result/${id}`} className="mt-2 inline-flex min-h-12 items-center text-lg font-semibold underline decoration-2 underline-offset-4">See that result</Link>}
+  </section>;
+}
+
+/** Whether these pills are from the bottle this browser already knows. Said also when a saved page brought that bottle. */
+export function SameBottle({ red, onOther, newLabel = false, disabled = false }: { red: FoundRed; onOther: () => void; newLabel?: boolean; disabled?: boolean }) {
+  return <section aria-label="Same bottle or another one" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
+    <p className="text-lg"><span className="font-semibold">Same bottle as before?</span> Then what we already found still counts{newLabel && ", even with a new label photo"}.</p>
+    {red.joined && <p className="text-lg">{red.joined === "saved" ? "You opened a saved check on this device, so we count these pills as that bottle too. What you find now also shows on that page." : "More than one bottle was checked on this device today, so what we found in any of them counts here."}</p>}
+    <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" disabled={disabled} onClick={onOther}>Check a different bottle</Button>
   </section>;
 }
 

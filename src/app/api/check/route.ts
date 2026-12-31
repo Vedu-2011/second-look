@@ -136,10 +136,10 @@ export async function POST(request: Request) {
         // Every try at one check leaves its note under the check's own id: the first side, the first side again, and the other side.
         const checkId = previous?.check ?? ("checkId" in parsed.data ? parsed.data.checkId : undefined) ?? crypto.randomUUID();
         // What this photo shows also counts for every other check of the same bottle, and what those showed counts here.
-        const bottle = previous?.bottle ?? parsed.data.bottleId;
+        const bottle = previous?.bottle ?? parsed.data.bottleId ?? parsed.data.sameBottles?.[0];
         try {
           const started = startTry(checkId, !previous ? "first" : otherImage ? "other" : null, { sent: parsed.data.tryId, tried: parsed.data.tried });
-          attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started) : started);
+          attempt = await (bottle ? onBottle(bottle, parsed.data.foundRed === true, started, [parsed.data.bottleId, ...(parsed.data.sameBottles ?? [])]) : started);
           const checked = previous
             ? await finishPhotoCheck(previous.result, otherImage, send, {}, attempt)
             : await runPhotoCheck(

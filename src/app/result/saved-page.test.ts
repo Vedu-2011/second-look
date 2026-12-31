@@ -25,6 +25,7 @@ const { clearReadCacheForTests } = await import("@/lib/ai/read-cache");
 const { default: ResultPage } = await import("./[id]/page");
 const { saveBottleResult, saveResult } = await import("@/lib/result-store");
 const { getRedis } = await import("@/lib/redis");
+const { bottleShelf, joinShelves } = await import("@/lib/bottle/shared-notes");
 
 const sample = SAMPLE_RESULTS[0].result, data = { labelProduct: sample.labelProduct, sameDrugProducts: [sample.labelProduct!] };
 type Pill = PillReading & Record<string, unknown>;
@@ -135,6 +136,51 @@ describe("a check that starts from a saved page", () => {
     const html = await open(idOf(before)), number = /href="\/check#bottle=([0-9a-f-]{36})"/.exec(html)?.[1]; expect(number).toBe(bottle);
     expect(verdict(await one(number!, right))).toBe("UNSURE");
   });
+});
+
+describe("two phones gave one bottle a number each, and a saved page brought the one to the other", () => {
+  const typed = async (bottleId: string, pill: Pill, more: object = {}) => {
+    const response = await TYPED(new Request("http://localhost/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bottleId, ...more, label: { ndc: sample.label.ndc, form: "tablet" }, pill: { ...right, imprintSides: pill.imprintSides, imprintConfidence: 1, colorConfidence: 1, shapeConfidence: 1, form: "tablet", guess: null } }) }));
+    return (await response.json()).verdict as string;
+  };
+  const SCREENS = {
+    "one pill": async (bottle: string, pill: Pill, also: string[] = []) => verdict(await one(bottle, pill, { sameBottles: also })),
+    "a pour": async (bottle: string, pill: Pill, also: string[] = []) => verdict(await pour(bottle, pill, { sameBottles: also.join(",") })),
+    "a typed pill": (bottle: string, pill: Pill, also: string[] = []) => typed(bottle, pill, { sameBottles: also }),
+  } as const;
+  for (const [screen, check] of Object.entries(SCREENS)) {
+    it(`${screen}: a wrong pill found here shows on the other phone's page, on its next check, and on a third number's`, async () => {
+      const [mine, theirs, third] = [0, 0, 0].map(() => crypto.randomUUID()), before = await pour(theirs, right), far = await one(third, right); later();
+      expect(await SCREENS["one pill"](theirs, right, [third])).toBe("MATCH");
+      expect(await check(mine, wrong, [theirs])).toBe("MISMATCH"); later();
+      for (const saved of [before, far]) expect(now(await open(idOf(saved)))).toBe("red");
+      for (const again of Object.values(SCREENS)) expect(await again(theirs, right)).not.toBe("MATCH");
+      expect(await check(crypto.randomUUID(), right)).toBe("MATCH"); // a bottle nobody joined knows nothing of it
+    });
+    it(`${screen}: what the other phone found counts here, and the pages here say so`, async () => {
+      for (const [pill, says] of [[wrong, "red"], [faint, "doubt"]] as const) {
+        const mine = crypto.randomUUID(), theirs = crypto.randomUUID(), before = await one(mine, right); await one(theirs, pill); later();
+        expect(now(await open(idOf(before)))).toBe("new"); expect(await check(mine, right, [theirs])).not.toBe("MATCH"); expect(now(await open(idOf(before)))).toBe(says);
+      }
+    });
+    it(`${screen}: right pills under both numbers are still fine, and more numbers than one bottle can have are not`, async () => {
+      const mine = crypto.randomUUID(), theirs = crypto.randomUUID(); await pour(theirs, right); later();
+      expect(await check(mine, right, [theirs, mine.toUpperCase()])).toBe("MATCH");
+      expect(await check(mine, right, Array.from({ length: 9 }, () => crypto.randomUUID()))).toBe("UNSURE");
+    });
+  }
+  it("a pour with a number that isn't whole can't tell", async () => { expect(await verdict(await pour(crypto.randomUUID(), right, { sameBottles: "x" }))).toBe("UNSURE"); });
+  it("a chain of numbers too long to follow never comes out fine", async () => {
+    const chain = Array.from({ length: 26 }, () => crypto.randomUUID());
+    for (let i = 0; i + 1 < chain.length; i++) await joinShelves(bottleShelf(chain[i]), [bottleShelf(chain[i + 1])]);
+    expect(await SCREENS["one pill"](chain[0], right)).toBe("UNSURE"); expect(now(await open(idOf(await one(chain[0], right))))).toBe("doubt");
+  });
+  for (const screen of ["one pill", "a pour"] as const) it(`${screen}: a link to the other number that couldn't be written never comes out fine`, async () => {
+    const store = new Map<string, Record<string, unknown>>(), theirs = crypto.randomUUID();
+    vi.mocked(getRedis).mockReturnValue({ get: async () => null, set: async () => "OK", exists: async () => 0, del: async () => 1, expire: async () => 1, hgetall: async (k: string) => store.get(k) ?? null,
+      hset: async (k: string, v: Record<string, unknown>) => { if (k.includes(theirs)) throw new Error("down"); store.set(k, { ...store.get(k), ...v }); } } as never);
+    expect(await SCREENS[screen](crypto.randomUUID(), right, [theirs])).toBe("UNSURE");
+  }, 30_000);
 });
 
 describe("starting over with fewer pills", () => {

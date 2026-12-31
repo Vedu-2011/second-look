@@ -13,7 +13,7 @@ import type { CheckResult } from "@/lib/check-service";
 import { ONE_PILL_START, onePill, shownAnswer, type OnePillPhoto as Photo } from "@/lib/one-pill-screen";
 import { cn } from "@/lib/utils";
 import { isPositive } from "@/lib/no-match";
-import { FoundRedNotice, HeldNotice, NoLongerSure, type FoundRed } from "./found-red";
+import { FoundRedNotice, HeldNotice, NoLongerSure, SameBottle, type FoundRed } from "./found-red";
 
 const CAPTURE = {
   label: {
@@ -80,6 +80,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           bottleId: red.number(),
+          sameBottles: red.also(),
           tryId: sent,
           tried,
           ...(red.counts ? { foundRed: true } : {}),
@@ -158,22 +159,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         <FoundRedNotice red={red} />
         <HeldNotice red={red} onOther={other} />
         {which === "label" && (red.counts || red.waiting || red.begun) && (
-          <section
-            aria-label="Same bottle or another one"
-            className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6"
-          >
-            <p className="text-lg">
-              <span className="font-semibold">Same bottle as before?</span> Then
-              what we already found still counts.
-            </p>
-            <Button
-              variant="secondary"
-              className="bg-white shadow-[var(--shadow-soft)]"
-              onClick={other}
-            >
-              Check a different bottle
-            </Button>
-          </section>
+          <SameBottle red={red} onOther={other} />
         )}
         <Capture
           kind={which}

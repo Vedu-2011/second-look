@@ -4,9 +4,9 @@ export type TypedFields = { mode: "ndc" | "name"; ndc: string; drugName: string;
 export const EMPTY_TYPED: TypedFields = { mode: "ndc", ndc: "", drugName: "", strength: "", side1: "", side2: "", colors: [], shape: "", form: "tablet", uncertain: false };
 
 /** `bottle`: which bottle this pill is from. A saved sample is nobody's bottle. */
-export function typedRequest(fields: TypedFields, bottle?: { number: string; red: boolean }) {
+export function typedRequest(fields: TypedFields, bottle?: { number: string; also: string[]; red: boolean }) {
   return {
-    ...(bottle ? { bottleId: bottle.number, ...(bottle.red ? { foundRed: true } : {}) } : {}),
+    ...(bottle ? { bottleId: bottle.number, ...(bottle.also.length ? { sameBottles: bottle.also } : {}), ...(bottle.red ? { foundRed: true } : {}) } : {}),
     label: fields.mode === "ndc" ? { ndc: fields.ndc.trim(), form: fields.form } : { drugName: fields.drugName.trim(), strength: fields.strength.trim(), form: fields.form },
     pill: { imprintSides: [fields.side1, fields.side2].map(s => s.trim()).filter(Boolean), imprintConfidence: fields.uncertain ? 0.4 : 1, colors: fields.colors, colorConfidence: fields.colors.length ? 1 : 0, shape: fields.shape, shapeConfidence: fields.shape ? 1 : 0, form: fields.form, guess: null },
   };

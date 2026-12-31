@@ -5,7 +5,7 @@
 import type { FlipTry } from "@/lib/flip-tries";
 import { isPositive, withoutMatch } from "@/lib/no-match";
 import type { Judge } from "@/lib/one-pill-judge";
-import { noteBottlePhoto } from "@/lib/result-store";
+import { bottleNotes, noteBottlePhoto } from "@/lib/result-store";
 import type { PillReading } from "@/lib/verdict-engine";
 import { tokenizeImprint } from "@/lib/match/imprint";
 import { stillRunning, type BottleNote } from "./earlier-photo";
@@ -35,6 +35,33 @@ export async function noteNeverEnded(name: string, tries: readonly string[]): Pr
   return noted.every((one) => one.complete);
 }
 
+/** Two phones can each give one bottle a number, and a saved page brings the one to the other. More numbers than this for one bottle can't be right. */
+const MAX_JOINED = 8, MAX_SHELVES = 24;
+/** The shelves of the other numbers a page sent along, without its own. */
+export const otherShelves = (own: string, numbers: readonly (string | undefined)[]): string[] => [...new Set(numbers.flatMap((one) => (one ? [bottleShelf(one)] : [])))].filter((one) => one !== own);
+/** From now on each of these shelves says where the other's notes are, so a check of either, and a saved page of either, hears of both. */
+export async function joinShelves(own: string, others: readonly string[]): Promise<boolean> {
+  const link = (from: string, to: string) => noteOnShelf(from, { id: `with-${to}`, pile: `with-${to}`, after: [], open: null, with: to });
+  const noted = await Promise.all(others.slice(0, MAX_JOINED).flatMap((other) => [link(own, other), link(other, own)]));
+  return others.length <= MAX_JOINED && noted.every((one) => one.complete);
+}
+/** Every note about the bottle, from these shelves and all that are joined to them. Not `complete` when one of them couldn't be read. */
+export async function notesTogether(names: readonly string[]): Promise<{ notes: BottleNote[]; complete: boolean }> {
+  const read = async (name: string) => { const first = await bottleNotes(name); if (first.complete) return first; await pause(250); return bottleNotes(name); };
+  const seen = new Set<string>(), notes: BottleNote[] = [];
+  let next = [...new Set(names)], complete = true;
+  while (next.length) {
+    if (seen.size + next.length > MAX_SHELVES) { complete = false; next = next.slice(0, MAX_SHELVES - seen.size); }
+    next.forEach((name) => seen.add(name));
+    const found = await Promise.all(next.map(read));
+    complete &&= found.every((one) => one.complete);
+    const all = found.flatMap((one) => one.notes);
+    notes.push(...all.filter((note) => !note.with));
+    next = [...new Set(all.flatMap((note) => (note.with ? [note.with] : [])))].filter((name) => !seen.has(name));
+  }
+  return { notes, complete };
+}
+
 /** What a check of this bottle told the person, when it wasn't fine. A saved page from before it must say so; a new photo may still settle a "can't tell". */
 export async function noteAnswer(shelf: string, said: "red" | "unsure"): Promise<void> {
   const id = crypto.randomUUID();
@@ -53,14 +80,15 @@ export type BottleTry = FlipTry & {
   held: () => boolean;
 };
 
-/** `foundRed`: the page already has a red about this bottle. A made-up one can only take a green answer away. */
-export async function onBottle(bottle: string, foundRed: boolean, start: Promise<FlipTry>): Promise<BottleTry> {
-  const name = bottleShelf(bottle), id = crypto.randomUUID(), base = { id, pile: `one-${id}`, after: [], open: null };
+/** `foundRed`: the page already has a red about this bottle. `also`: the other numbers it goes by there. Made-up ones can only take a green answer away. */
+export async function onBottle(bottle: string, foundRed: boolean, start: Promise<FlipTry>, also: readonly (string | undefined)[] = []): Promise<BottleTry> {
+  const name = bottleShelf(bottle), others = otherShelves(name, also), id = crypto.randomUUID(), base = { id, pile: `one-${id}`, after: [], open: null };
   let looks: SeenLook[] = [], own: PillReading | null = null, ended = false, held = false;
   const at = Date.now(), running = (): BottleNote => ({ ...base, looks, running: true, at });
   // The bottle must know of this photo. It keeps being told while the photo is read, which starts after a few seconds either way.
   const told = (async () => { while (!ended && !(await noteBottlePhoto(name, running())).complete) await pause(500); })();
-  const [inner] = await Promise.all([start, Promise.race([told, pause(3000)])]);
+  const joining = joinShelves(name, others);
+  const [inner] = await Promise.all([start, Promise.race([Promise.all([told, joining]), pause(3000)])]);
   const end = (open: EarlierPhoto | null) => { ended = true; held ||= open === STOPPED; return noteOnShelf(name, { ...base, open, looks }); };
   /** What this try's own photo says against the label, whatever the answer is about. A photo that can't be judged now keeps its look for the next one. */
   const weigh = async (judge: Judge | undefined): Promise<EarlierPhoto | null> => {
@@ -78,13 +106,15 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
       const kept = await noteNeverEnded(name, inner.never?.() ?? []);
       // The two sides together can speak against the label where neither does alone.
       const mixed = !isPositive(result) && result.features.some((row) => row.result === "mismatch");
-      const { notes, complete } = await end(answer.verdict === "MISMATCH" ? RED : await weigh(judge) ?? (mixed ? STOPPED : null));
-      const others = notes.filter((note) => note.id !== id), opens = others.flatMap((note) => (note.running || !note.open ? [] : [note.open]));
+      const joined = await joining || await joinShelves(name, others);
+      const mine = await end(answer.verdict === "MISMATCH" ? RED : await weigh(judge) ?? (mixed ? STOPPED : null));
+      const all = await notesTogether([name, ...others]), complete = joined && mine.complete && all.complete;
+      const rest = all.notes.filter((note) => note.id !== id), opens = rest.flatMap((note) => (note.running || !note.open ? [] : [note.open]));
       if (opens.some((open) => open.held || open.question)) held = true;
       if (!isPositive(answer)) return answer;
-      const doubt = opens.some((open) => open.held || open.question) || againstMatched(others.flatMap((note) => note.looks ?? []), answer.matchedProduct ? [answer.matchedProduct] : [], answer.label.drugName);
+      const doubt = opens.some((open) => open.held || open.question) || againstMatched(rest.flatMap((note) => note.looks ?? []), answer.matchedProduct ? [answer.matchedProduct] : [], answer.label.drugName);
       if (doubt) held = true;
-      const why = foundRed || opens.some((open) => open.red) ? WHY.red : doubt ? WHY.held : !complete || !kept ? WHY.storage : stillRunning(others, { id }) ? WHY.running : null;
+      const why = foundRed || opens.some((open) => open.red) ? WHY.red : doubt ? WHY.held : !complete || !kept ? WHY.storage : stillRunning(rest, { id }) ? WHY.running : null;
       return why ? withoutMatch(answer, why) : answer;
     },
     async asks(judge) {

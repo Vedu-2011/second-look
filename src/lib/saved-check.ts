@@ -4,7 +4,8 @@
 import { wasFine } from "./bottle/display";
 import type { BottleResult } from "./bottle/types";
 import { isPositive } from "./no-match";
-import { bottleNotes, type StoredBottleResult, type StoredResult } from "./result-store";
+import { notesTogether } from "./bottle/shared-notes";
+import type { StoredBottleResult, StoredResult } from "./result-store";
 
 export type SavedNow = {
   /** "red": this check, or another one of the same bottle, found a wrong pill. "doubt": one of them couldn't tell. "new": only a new check can say. */
@@ -18,8 +19,8 @@ export type SavedNow = {
 const CLOCKS_MS = 5_000;
 
 export async function savedNow(own: "red" | "doubt" | "fine", saved: { id: string; createdAt: string; names: readonly string[] }): Promise<SavedNow> {
-  const asked = await Promise.all(saved.names.map(bottleNotes)), notes = asked.flatMap((one) => one.notes).filter((note) => note.id !== saved.id);
-  const unknown = asked.some((one) => !one.complete) ? { unknown: true as const } : {};
+  const asked = await notesTogether(saved.names), notes = asked.notes.filter((note) => note.id !== saved.id);
+  const unknown = asked.complete ? {} : { unknown: true as const };
   if (own === "red") return { now: "red", elsewhere: false };
   if (notes.some((note) => note.open?.red || note.said === "red")) return { now: "red", elsewhere: true };
   const later = Date.parse(saved.createdAt) - CLOCKS_MS;

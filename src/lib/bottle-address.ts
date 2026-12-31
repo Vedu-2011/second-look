@@ -1,108 +1,150 @@
 // The page address says which bottle is being checked: a random number for the bottle, and the link of a red answer about it.
 // So a reload, a visit to another page of this site or the Back button doesn't forget what was already found. This browser keeps
-// the same two for a day, for a page that was opened without them: a new tab, a saved result, an address typed by hand.
-// "It's another bottle" takes them out of both, and an old address can't bring them back.
+// a record of its own for every bottle number for a day, for a page that was opened without them: a new tab, an address typed by
+// hand. A saved page from another phone brings a second number for what may be the same bottle. Then both numbers go along with
+// every check, and neither pushes the other out. "It's another bottle" takes them out of the address and the records, and an old
+// address can't bring them back.
 const UUID = "[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}";
-export type BottleAddress = { bottle?: string; red?: string };
-const part = (name: keyof BottleAddress, flags = "") => new RegExp(`(^#?|&)${name}=(${UUID})(?=&|$)`, flags);
+/** `also`: the other numbers this bottle goes by. */
+export type BottleAddress = { bottle?: string; also?: string[]; red?: string };
+const part = (name: "bottle" | "with" | "red", flags = "") => new RegExp(`(^#?|&)${name}=(${name === "with" ? `${UUID}(?:\\.${UUID})*` : UUID})(?=&|$)`, flags);
 
 export function readAddress(hash: string): BottleAddress {
-  const bottle = part("bottle").exec(hash)?.[2], red = part("red").exec(hash)?.[2];
-  return { ...(bottle ? { bottle } : {}), ...(red ? { red } : {}) };
+  const [bottle, also, red] = (["bottle", "with", "red"] as const).map((name) => part(name).exec(hash)?.[2]);
+  return { ...(bottle ? { bottle } : {}), ...(also ? { also: also.split(".") } : {}), ...(red ? { red } : {}) };
 }
-/** The same address with these two in it. Whatever else it says (which check is open, a place on the page) stays in front. */
-export function writeAddress(hash: string, { bottle, red }: BottleAddress): string {
+/** The same address with these in it. Whatever else it says (which check is open, a place on the page) stays in front. */
+export function writeAddress(hash: string, { bottle, also, red }: BottleAddress): string {
   let own = hash.replace(/^#/, "");
-  for (const name of ["bottle", "red"] as const) own = own.replace(part(name, "g"), "");
-  const all = [own.replace(/^&+|&+$/g, ""), bottle ? `bottle=${bottle}` : "", red ? `red=${red}` : ""].filter(Boolean).join("&");
+  for (const name of ["bottle", "with", "red"] as const) own = own.replace(part(name, "g"), "");
+  const all = [own.replace(/^&+|&+$/g, ""), bottle ? `bottle=${bottle}` : "", also?.length ? `with=${also.join(".")}` : "", red ? `red=${red}` : ""].filter(Boolean).join("&");
   return all ? `#${all}` : "";
 }
 
 /**
- * Where this browser keeps them, and how long. `held`: something about that bottle is still open. `sent`: photos that went out and
- * never brought an answer, a pour by its check number, one pill as "check/try". The server may not know of them either.
+ * Where this browser keeps them, and how long: one record for each bottle number. `set`: the numbers that are checked as one bottle
+ * share it. `red`: the link of a red answer. `sent`: photos that went out and never brought an answer, a pour by its check number,
+ * one pill as "check/try"; the server may not know of them either. `saved`: a saved page was opened, and its number is one of the set.
  */
 const PLACE = "second-look-bottle";
 export const REMEMBER_MS = 24 * 60 * 60 * 1000;
-type Remembered = BottleAddress & { held?: boolean; sent?: string[] };
+type BottleRecord = { set: string; red?: string; sent?: string[]; saved?: true; at: number };
+type Records = Record<string, BottleRecord>;
 const SENT = new RegExp(`^(?:[0-9a-f]{32}|${UUID}/${UUID})$`), MAX_SENT = 40;
+/** The server takes in one number less than this. With more it says it can't tell, so the ones left out here can't make anything fine. */
+const MAX_NUMBERS = 10;
 const whole = new RegExp(`^${UUID}$`), idOf = (value: unknown): string | undefined => (typeof value === "string" && whole.test(value) ? value : undefined);
 /** A browser may refuse to keep anything. Then the page address is all there is, as before. */
-function remembered(): Remembered {
+function records(): Records {
+  const all: Records = {};
   try {
-    const found = JSON.parse(window.localStorage.getItem(PLACE) ?? "{}") as Record<string, unknown> | null, age = Date.now() - Number(found?.at);
-    if (!(age < REMEMBER_MS)) return {};
-    const bottle = idOf(found?.bottle), red = idOf(found?.red);
-    const sent = Array.isArray(found?.sent) ? found.sent.filter((one): one is string => typeof one === "string" && SENT.test(one)).slice(-MAX_SENT) : [];
-    return { ...(bottle ? { bottle } : {}), ...(red ? { red } : {}), ...(found?.held === true ? { held: true } : {}), ...(sent.length ? { sent } : {}) };
-  } catch { return {}; }
+    const found = JSON.parse(window.localStorage.getItem(PLACE) ?? "{}") as Record<string, Record<string, unknown> | null> | null;
+    for (const [number, one] of Object.entries(found ?? {})) {
+      const at = Number(one?.at);
+      if (!idOf(number) || !(Date.now() - at < REMEMBER_MS)) continue;
+      const red = idOf(one?.red), sent = Array.isArray(one?.sent) ? one.sent.filter((each): each is string => typeof each === "string" && SENT.test(each)).slice(-MAX_SENT) : [];
+      all[number] = { set: idOf(one?.set) ?? number, ...(red ? { red } : {}), ...(sent.length ? { sent } : {}), ...(one?.saved === true ? { saved: true } : {}), at };
+    }
+  } catch {}
+  return all;
 }
-function remember(held = false, change = (sent: string[]) => sent): void {
-  const last = remembered(), same = Boolean(last.bottle) && last.bottle === kept.bottle;
-  // A tab with a second bottle in it, about which nothing is known, doesn't push out one with a red or an open doubt.
-  if (!same && !kept.red && !held && (last.red || last.held)) return;
-  const sent = change((same && last.sent) || []).slice(-MAX_SENT);
-  const next = { ...(kept.bottle ? { bottle: kept.bottle } : {}), ...(kept.red ? { red: kept.red } : {}), ...(held || (same && last.held) ? { held: true } : {}), ...(sent.length ? { sent } : {}), at: Date.now() };
-  try { window.localStorage.setItem(PLACE, JSON.stringify(next)); } catch {}
+function write(all: Records): void {
+  try { if (Object.keys(all).length) window.localStorage.setItem(PLACE, JSON.stringify(all)); else window.localStorage.removeItem(PLACE); } catch {}
 }
 
-let kept: BottleAddress = {};
+/** What this tab knows. The first number is the one its checks are noted under. */
+type Kept = { bottles: string[]; red?: string; saved?: boolean };
+let kept: Kept = { bottles: [] };
 const gone = new Set<string>();
-const known = (found: BottleAddress): BottleAddress => ({ ...(found.bottle && !gone.has(found.bottle) ? { bottle: found.bottle } : {}), ...(found.red && !gone.has(found.red) ? { red: found.red } : {}) });
-/** What this tab knows. With no bottle of its own it goes on with the one this browser saw last, and with the same bottle it learns of its red. */
-function current(): BottleAddress {
-  const own = { ...known(readAddress(window.location.hash)), ...kept }, last = known(remembered());
-  if (!own.bottle && !own.red) return last;
-  return !own.red && last.red && own.bottle && own.bottle === last.bottle ? { ...own, red: last.red } : own;
+/** The newest first, and of each set the number its checks are noted under. */
+const inOrder = (all: Records): string[] => Object.entries(all).sort((a, b) => b[1].at - a[1].at).flatMap(([number, { set }]) => (all[set] ? [set, number] : [number]));
+/**
+ * What this tab knows, with what this browser's records say about the same bottle. A tab without a bottle this browser knows can't
+ * say which one its pills are from, so it goes on with all of them: a doubt about any counts until the person says it is another bottle.
+ */
+function current(): Kept {
+  const here = readAddress(window.location.hash), all = records(), numbers = inOrder(all);
+  const own = [...kept.bottles, ...(here.bottle ? [here.bottle] : []), ...(here.also ?? [])];
+  const sets = new Set(own.flatMap((one) => (all[one] ? [all[one].set] : []))), any = !kept.bottles.length && !sets.size;
+  const bottles = [...new Set([...own, ...numbers.filter((one) => any || sets.has(all[one].set))])].filter((one) => !gone.has(one));
+  const red = [kept.red, here.red, ...bottles.map((one) => all[one]?.red)].find((one) => one && !gone.has(one));
+  return { bottles: bottles.slice(0, MAX_NUMBERS), ...(red ? { red } : {}), ...(kept.saved || bottles.some((one) => all[one]?.saved) ? { saved: true } : {}) };
 }
+/** Writes this bottle's records again, one for each of its numbers. From here on they are one set. The records of other bottles stay as they are. */
+function remember(change = (sent: string[]) => sent): void {
+  const all = records(), [first] = kept.bottles, at = Date.now();
+  if (!first) return;
+  const sets = new Set(kept.bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
+  for (const one of new Set([...kept.bottles, ...Object.keys(all).filter((each) => sets.has(all[each].set))])) {
+    const sent = change(all[one]?.sent ?? []);
+    all[one] = { set: first, ...(one === first && kept.red ? { red: kept.red } : {}), ...(sent.length ? { sent: sent.slice(-MAX_SENT) } : {}), ...(kept.saved ? { saved: true } : {}), at };
+  }
+  write(all);
+}
+const address = ({ bottles: [bottle, ...also], red }: Kept): BottleAddress => ({ ...(bottle ? { bottle } : {}), ...(also.length ? { also } : {}), ...(red ? { red } : {}) });
 
 /** What is known now, put into the address again when a link or Back took it out. */
 export function syncAddress(): void {
   if (typeof window === "undefined") return;
   const { hash, pathname, search } = window.location;
   kept = current();
-  const next = writeAddress(hash, kept);
+  const next = writeAddress(hash, address(kept));
   if (next !== (hash === "#" ? "" : hash)) window.history.replaceState(window.history.state, "", next || pathname + search);
 }
-export const addressNow = (): BottleAddress => (typeof window === "undefined" ? {} : current());
+export const addressNow = (): BottleAddress => (typeof window === "undefined" ? {} : address(current()));
+/** Why the numbers here aren't only this bottle's own: a saved page was opened, or this browser has more than one bottle open. */
+export const joinedBy = (): "saved" | "more" | undefined => { if (typeof window === "undefined") return; const { bottles, saved } = current(); return saved ? "saved" : bottles.length > 1 ? "more" : undefined; };
 /** The number of the bottle being checked. It is made with the first check that is sent. */
 export function bottleNumber(): string {
   syncAddress();
-  if (!kept.bottle) { kept = { ...kept, bottle: crypto.randomUUID() }; syncAddress(); }
+  if (!kept.bottles.length) { kept = { ...kept, bottles: [crypto.randomUUID()] }; syncAddress(); }
   remember();
-  return kept.bottle!;
+  return kept.bottles[0];
 }
-export function keepRedLink(id: string): void { syncAddress(); if (kept.red && kept.red !== id) gone.add(kept.red); kept = { ...kept, red: id }; syncAddress(); remember(); }
-/** Something seen on this bottle is still open. The server has it under the bottle's number, so that number is what must not get lost. */
-export function keepHeld(): void { syncAddress(); if (kept.bottle) remember(true); }
+/** The other numbers it goes by. What was seen under any of them counts for a check of it. */
+export const alsoNumbers = (): string[] => addressNow().also ?? [];
+export function keepRedLink(id: string): void {
+  bottleNumber();
+  if (kept.red && kept.red !== id) gone.add(kept.red);
+  gone.delete(id);
+  kept = { ...kept, red: id }; remember(); syncAddress();
+}
 /** A photo of this bottle goes out now. It stays on the list until its answer is here, also when the page is opened again. */
-export function keepSent(one: string): void { bottleNumber(); remember(false, (sent) => [...sent.filter((other) => other !== one), one]); }
+export function keepSent(one: string): void {
+  const first = bottleNumber(); remember((sent) => sent.filter((other) => other !== one));
+  const all = records();
+  if (all[first]) { all[first].sent = [...(all[first].sent ?? []), one].slice(-MAX_SENT); write(all); }
+}
 /** These told how they ended. */
-export function dropSent(ended: (one: string) => boolean): void { syncAddress(); if (kept.bottle && remembered().bottle === kept.bottle) remember(false, (sent) => sent.filter((one) => !ended(one))); }
-/** The photos of this bottle nobody heard the end of. */
-export function stillSent(): string[] { const own = addressNow().bottle, last = typeof window === "undefined" ? {} : remembered(); return own && last.bottle === own ? (last.sent ?? []) : []; }
+export function dropSent(ended: (one: string) => boolean): void { syncAddress(); remember((sent) => sent.filter((one) => !ended(one))); }
+/** The photos of this bottle nobody heard the end of, under any of its numbers. */
+export function stillSent(): string[] {
+  if (typeof window === "undefined") return [];
+  const all = records();
+  return [...new Set([...current().bottles].reverse().flatMap((one) => all[one]?.sent ?? []))];
+}
 /** A saved page: its own id, the number of the bottle it is about, and what is known of that bottle when the page is opened. */
 export type SavedPage = { id: string; bottle?: string; now: "red" | "doubt" | "new" };
 /**
- * A check that starts from a saved page must know what was found in that bottle, on this phone or another one. A red or a doubt
- * goes along by itself; `asked`: the person chose to check this bottle again. What this browser has open itself is never pushed
- * out: then no check from here comes out fine either, until the person says it is another bottle.
+ * A check that starts after a saved page was opened may be of that page's bottle. So its number goes along, beside what this
+ * browser is checking itself: what either of them knows counts for both. `asked`: the person chose to check this bottle again,
+ * and that also brings back one they had left for another.
  */
 export function keepSavedPage({ id, bottle, now }: SavedPage, asked = false): void {
-  const own = addressNow(), last = remembered(), red = now === "red" ? idOf(id) : undefined, theirs = idOf(bottle);
-  if (theirs && own.bottle === theirs) { if (red && !own.red && !gone.has(red)) keepRedLink(red); else if (now === "doubt") keepHeld(); return; }
-  if (own.red || (last.held && (!own.bottle || last.bottle === own.bottle))) return;
-  if (!asked && (now === "new" || (theirs && gone.has(theirs)) || (red && gone.has(red)))) return;
-  if (!theirs) { if (red && !own.bottle) { gone.delete(red); keepRedLink(red); } return; }
-  gone.delete(theirs); if (red) gone.delete(red);
-  kept = { bottle: theirs, ...(red ? { red } : {}) };
-  syncAddress(); remember(now === "doubt");
+  syncAddress();
+  const red = now === "red" ? idOf(id) : undefined, theirs = idOf(bottle);
+  if (asked) for (const one of [theirs, red]) if (one) gone.delete(one);
+  if (theirs ? gone.has(theirs) : !red || gone.has(red)) return;
+  // The red answer of a page from before bottles had a number is kept under a number made here.
+  const known = theirs ? kept.bottles.includes(theirs) : false, bottles = known ? kept.bottles : theirs ? [...kept.bottles, theirs] : kept.bottles.length ? kept.bottles : [crypto.randomUUID()];
+  kept = { bottles: bottles.slice(0, MAX_NUMBERS), ...(kept.red ?? (red && !gone.has(red)) ? { red: kept.red ?? red } : {}), ...(kept.saved || !known ? { saved: true } : {}) };
+  remember(); syncAddress();
 }
-/** Another bottle, and the person said so. */
+/** Another bottle, and the person said so. The records of a bottle that is open in another tab stay for that tab. */
 export function forgetBottle(): void {
   syncAddress();
-  const last = remembered(), mine = (last.bottle ?? last.red) === undefined || last.bottle === kept.bottle || (!last.bottle && last.red === kept.red);
-  for (const id of [kept.bottle, kept.red, last.bottle, last.red]) if (id) gone.add(id);
-  if (mine) try { window.localStorage.removeItem(PLACE); } catch {}
-  kept = {}; syncAddress();
+  const all = records(), sets = new Set(kept.bottles.flatMap((one) => (all[one] ? [all[one].set] : [])));
+  for (const id of [...kept.bottles, kept.red, ...Object.entries(all).flatMap(([number, { red }]) => [number, red])]) if (id) gone.add(id);
+  write(Object.fromEntries(Object.entries(all).filter(([number, { set }]) => !kept.bottles.includes(number) && !sets.has(set))));
+  kept = { bottles: [] }; syncAddress();
 }

@@ -48,7 +48,9 @@ export type BottleNote = { id: string; pile: string; after: string[]; open: Earl
   /** When it started, on a running one. When it was written, on every other. */
   at?: number;
   /** Only what a check of the bottle told the person: red, or no clear answer. For the saved pages, not for a new photo. */
-  said?: "red" | "unsure" };
+  said?: "red" | "unsure";
+  /** The name of another shelf with notes of the same bottle: two phones each gave it a number. */
+  with?: string };
 /** No check lives longer than this: the platform ends it (maxDuration, 300 s). */
 const LONGEST_CHECK_MS = 310_000;
 /** Still reading, as far as anyone can know. */

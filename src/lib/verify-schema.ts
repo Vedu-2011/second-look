@@ -36,6 +36,7 @@ export const verifyInputSchema = z.object({
   }),
   /** The bottle's random number, as in the photo checks. */
   bottleId: z.uuid().optional(),
+  sameBottles: z.array(z.uuid()).max(20).optional(),
   /** The page already has a red about this bottle. A made-up one can only take a green answer away. */
   foundRed: z.boolean().optional(),
 });
