@@ -127,7 +127,8 @@ describe("a saved page opened on another phone", () => {
     const at = await newTab(), pages = Array.from({ length: 30 }, () => crypto.randomUUID()); at.bottleNumber(); at.keepSent("a".repeat(32));
     for (const bottle of pages) at.keepSavedPage({ id: B, bottle, now: "new" });
     const last = pages.slice(-20).reverse();
-    expect(at.alsoNumbers()).toEqual(last); expect((await newTab()).alsoNumbers()).toEqual(last); at.forgetBottle(); expect(store.size).toBe(0); expect(at.addressNow()).toEqual({});
+    expect(at.alsoNumbers()).toEqual(last); expect((await newTab()).alsoNumbers()).toEqual(last); at.forgetBottle(); expect(at.addressNow()).toEqual({}); expect((await newTab()).addressNow()).toEqual({});
+    expect(Object.values(kept())).toEqual([{ set: expect.any(String), sent: ["a".repeat(32)], found: {}, left: true, at: expect.any(Number) }]); // only the photo nobody heard the end of
   });
   it("learns of a red about its own bottle", async () => {
     const at = await newTab(), own = at.bottleNumber(); at.keepSavedPage({ id: B, bottle: own, now: "red" });
@@ -195,11 +196,18 @@ describe("what a check found is kept with its time, per bottle number", () => {
     const asleep = await newTab(), own = asleep.bottleNumber(), started = Date.now(); asleep.noteFound([own], "fine", started); const place = page.hash;
     page.hash = ""; const at = await page.load(); at.syncAddress(); at.noteFound([at.bottleNumber()], what, started + 5); if (what === "red") at.keepRedLink(B); at.keepSent("a".repeat(32));
     at.forgetBottle(); expect(at.stillOpen()).toBeUndefined(); expect(at.addressNow()).toEqual({});
-    expect(Object.keys(kept())).toEqual([own]); expect(Object.keys(kept()[own]).sort()).toEqual(["at", "found", "left", "set"]); // no link, no checks
+    expect(Object.keys(kept())).toEqual([own]); expect(Object.keys(kept()[own]).sort()).toEqual(["at", "found", "left", "sent", "set"]); // no link
     const next = at.bottleNumber(); expect(next).not.toBe(own); expect(at.stillOpen()).toBeUndefined();
-    page.hash = place; expect(asleep.stillOpen()).toBe(what); expect(asleep.alsoNumbers()).toEqual([]);
+    page.hash = place; expect(asleep.stillOpen()).toBe(what); expect(asleep.stillSent()).toEqual(["a".repeat(32)]); expect(asleep.alsoNumbers()).toEqual([]);
     const fresh = await newTab(); expect(fresh.addressNow()).toEqual({ bottle: next }); expect(fresh.stillOpen()).toBeUndefined();
     page.hash = place; expect((await page.load()).stillOpen()).toBe(what); // a reload of the tab that slept
+  });
+  it("nor is a photo nobody heard the end of lost to that other tab, and the next bottle doesn't get it", async () => {
+    const asleep = await newTab(), own = asleep.bottleNumber(); const place = page.hash, pour = "b".repeat(32);
+    page.hash = ""; const at = await page.load(); at.syncAddress(); at.keepSent(pour); at.forgetBottle();
+    at.bottleNumber(); expect(at.stillSent()).toEqual([]); expect((await newTab()).stillSent()).toEqual([]);
+    page.hash = place; expect(asleep.bottleNumber()).toBe(own); expect(asleep.stillSent()).toEqual([pour]);
+    asleep.dropSent(() => true); expect(asleep.stillSent()).toEqual([]);
   });
   it("a page that heard it keeps it, also when the record is a day old", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: 1_800_000_000_000 }); const here = await newTab(), own = here.bottleNumber(); here.noteFound([own], "fine"); const place = page.hash;

@@ -77,7 +77,7 @@ export function useFoundRed(): FoundRed {
   const [spoken, setSpoken] = useState<Said & { screen?: Screen }>({}), spokenNow = useRef<Said & { screen?: Screen }>({});
   // Read at once by the check that is sent with the same tap, and shown above the camera.
   const say = useCallback((said: Said | null, screen: Screen) => { spokenNow.current = said ? { ...said, screen } : {}; setSpoken(spokenNow.current); }, []);
-  const said = useCallback((screen: Screen): Said => { const { same, out, screen: on } = spokenNow.current; return { ...(same && on === screen ? { same } : {}), ...(out ? { out } : {}) }; }, []);
+  const said = useCallback((screen: Screen): Said => { const { same, each, out, screen: on } = spokenNow.current; return { ...(same && on === screen ? { same, ...(each ? { each } : {}) } : {}), ...(out ? { out } : {}) }; }, []);
   const link = useRef<string | null>(null), current = useRef(0);
   const id = useSyncExternalStore(onHashChange, () => addressNow().red, () => undefined);
   const joined = useSyncExternalStore(onHashChange, joinedBy, () => undefined);

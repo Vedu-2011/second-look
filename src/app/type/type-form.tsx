@@ -3,11 +3,12 @@
 import { useRef, useState } from "react";
 import { FoundRedNotice, HeldNotice, NoLongerSure, SameBottle, useFoundRed } from "@/app/check/found-red";
 import { UnreadNotice, UnreadSaid } from "@/app/check/unread-notice";
+import type { Said } from "@/lib/bottle/unread";
 import { Button } from "@/components/button";
 import { ResultView } from "@/components/result-view";
 import { isPositive } from "@/lib/no-match";
 import { COLOR_CODES, SHAPE_CODES } from "@/lib/fda/codes";
-import { EMPTY_TYPED, typedAnswer, typedProblem, typedRequest, type TypedFields } from "@/lib/typed-check";
+import { EMPTY_TYPED, typedAnswer, typedProblem, typedPills, typedRequest, type TypedFields } from "@/lib/typed-check";
 import { SCENARIOS } from "@/lib/demo-scenarios";
 import { cn } from "@/lib/utils";
 
@@ -23,19 +24,18 @@ export function TypeForm() {
   /** The fields are those of a saved sample, so they say nothing about the bottle in front of the person. */
   const [sample, setSample] = useState(false);
   const red = useFoundRed();
-  const [sentSame, setSentSame] = useState(false);
-  /** The pill that is typed in. "Check my pill" starts another one; an answer on hold is asked about the same. */
-  const pill = useRef("");
+  const [told, setTold] = useState<Said>();
+  const [pill] = useState(typedPills);
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const set = <K extends keyof TypedFields>(key: K, value: TypedFields[K]) => { setFields(f => ({ ...f, [key]: value })); setResult(null); setSample(false); };
   async function submit(event?: React.FormEvent) {
-    event?.preventDefault(); if (event || !pill.current) pill.current = crypto.randomUUID(); const bottle = red.asks(), unread = red.said("one"); setSentSame(Boolean(unread.same)); setLoading(true); setError(""); setResult(null);
+    event?.preventDefault(); const bottle = red.asks(), unread = red.said("one"); setTold(unread); setLoading(true); setError(""); setResult(null);
     try {
-      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields, sample ? undefined : { ...red.numbers(bottle), red: red.counts, unread, pill: pill.current })) });
+      const response = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(typedRequest(fields, sample ? undefined : { ...red.numbers(bottle), red: red.counts, unread, pill: pill.next(!event) })) });
       const answer = await typedAnswer(response);
       setResult(answer);
-      if (!sample) red.say(null, "one");
+      if (!sample) { red.say(null, "one"); pill.answered(); }
       if (!sample && answer.held) red.hold(bottle);
       if (!sample && isPositive(answer)) red.release(bottle);
       else if (!sample && answer.verdict !== "MISMATCH") red.unsure(bottle);
@@ -65,5 +65,5 @@ export function TypeForm() {
     </fieldset>
     {error && <p role="alert" className="rounded-[var(--radius-row)] bg-foil p-4 font-semibold">{error}</p>}
     <Button type="submit" size="lg" disabled={loading}>{loading ? "Checking FDA records…" : "Check my pill"}</Button>
-  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none">{noLonger ? <NoLongerSure red={red} onOther={other} /> : <><h2 className="mb-5 text-2xl font-bold">Here is your result</h2><ResultView result={result} />{!sample && <div className="mt-6 empty:hidden"><UnreadNotice red={red} unread={result.unread} screen="one" typed sentSame={sentSame} onAgain={() => void submit()} onRetake={() => { setResult(null); formRef.current?.scrollIntoView({ block: "start" }); formRef.current?.querySelector<HTMLInputElement>("input:not([type=checkbox])")?.focus({ preventScroll: true }); }} /></div>}</>}</div>}</div>;
+  </form>{result && <div ref={resultRef} tabIndex={-1} className="outline-none">{noLonger ? <NoLongerSure red={red} onOther={other} /> : <><h2 className="mb-5 text-2xl font-bold">Here is your result</h2><ResultView result={result} />{!sample && <div className="mt-6 empty:hidden"><UnreadNotice red={red} unread={result.unread} screen="one" typed told={told} onAgain={() => void submit()} onRetake={() => { setResult(null); formRef.current?.scrollIntoView({ block: "start" }); formRef.current?.querySelector<HTMLInputElement>("input:not([type=checkbox])")?.focus({ preventScroll: true }); }} /></div>}</>}</div>}</div>;
 }

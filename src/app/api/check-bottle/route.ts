@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     alsoShelves = shelf ? otherShelves(shelf, whole) : []; unfinished ||= whole.length < numbers.length || (!shelf && numbers.length > 0);
     // Pills nobody could read, and what the person says became of them. Anything else than such a list says nothing, so they stay open.
     const spokeFor = (name: string) => String(form.get(name) ?? "").split(",").filter((one) => /^[0-9a-f-]{36}$/i.test(one)).slice(0, MAX_SAID);
-    said = { same: spokeFor("unreadSame"), out: spokeFor("unreadOut") };
+    said = { same: spokeFor("unreadSame"), ...(form.get("unreadEach") === "1" ? { each: true as const } : {}), out: spokeFor("unreadOut") };
     // The browser makes one id per check and resends it ONLY when it retries that check after a failure on our side.
     const id = form.get("checkId");
     checkId = typeof id === "string" && /^[a-f0-9]{32}$/.test(id) ? id : "";

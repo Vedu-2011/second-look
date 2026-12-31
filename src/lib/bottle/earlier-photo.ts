@@ -88,7 +88,7 @@ export function openElsewhere(notes: readonly BottleNote[], pile: string, seen: 
 }
 /** Not fine while more bottles count as this one than anybody can have in hand. A photo can't change that, so it isn't an open question. */
 export const tooManyBottles = (decision: BottleDecision): BottleDecision => (!GREEN.has(decision.verdict) ? decision : { ...decision, verdict: "UNSURE", title: "Too many bottles count as this one.",
-  instruction: "More than 8 other bottles were checked or opened on this device. If you haven't checked this bottle here before, press “Check a different bottle”. If you have, show the pills to your pharmacist.", asks: [], next: undefined });
+  instruction: "More than 8 other bottles count as this one, so we can't be sure of these pills. If you haven't checked this bottle here before, press “Check a different bottle”. If you have, show the pills to your pharmacist.", asks: [], next: undefined });
 /** The new photo's answer once every other photo of the bottle has had its say. Each can only take a green answer away. */
 export function withOtherPhotos(now: { decision: BottleDecision; earlier: EarlierPhoto | null }, others: readonly EarlierPhoto[], pills: number): { decision: BottleDecision; earlier: EarlierPhoto | null } {
   return others.reduce((so, other) => {

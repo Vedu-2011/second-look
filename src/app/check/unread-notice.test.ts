@@ -1,0 +1,37 @@
+// The person is only ever asked what they can answer truly, and each button says no more than they pressed.
+import { createElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import type { Said, UnreadNow } from "@/lib/bottle/unread";
+import type { FoundRed } from "./found-red";
+import { UnreadNotice, type Screen } from "./unread-notice";
+
+type Pressable = { onClick?: () => void; children?: ReactNode };
+const all = (node: ReactNode): ReactElement<Pressable>[] => (Array.isArray(node) ? node.flatMap(all) : isValidElement<Pressable>(node) ? [node, ...all(node.props.children)] : []);
+/** Every button with its words, and what the server is told when it is pressed. */
+function asked(unread: UnreadNow, screen: Screen, told?: Said) {
+  const say = vi.fn(), shown = UnreadNotice({ red: { say } as unknown as FoundRed, unread, screen, told, onAgain: () => {}, onRetake: () => {} });
+  const press = all(shown).filter((one) => one.props.onClick).map((one) => { one.props.onClick!(); return [one.props.children, say.mock.lastCall![0]]; });
+  return { title: renderToStaticMarkup(createElement("div", null, shown)).match(/<h2[^>]*>(.*?)<\/h2>/)?.[1].replace("&#x27;", "'"), press: Object.fromEntries(press) as Record<string, Said> };
+}
+
+describe("what the page asks about pills nobody could read", () => {
+  it("one: it is this one, or it was taken out", () => {
+    expect(asked({ others: ["a"], pills: 1 }, "one")).toEqual({ title: "We couldn't read one pill from this bottle.", press: { "It is this same pill": { same: ["a"] }, "I took it out of the bottle": { out: ["a"] } } });
+  });
+  it("two, each in its own photo: this one is one of them, or it was the same one each time", () => {
+    expect(asked({ others: ["a", "b"], pills: 2 }, "one")).toEqual({ title: "There are up to 2 pills from this bottle that we couldn't read.",
+      press: { "This is one of them": { same: ["a"] }, "It was this same pill each time": { same: ["a", "b"], each: true }, "I took them all out of the bottle": { out: ["a", "b"] } } });
+  });
+  it("two of one pour: one pill can only be one of them", () => {
+    expect(asked({ others: ["p"], pills: 2 }, "one").press).toEqual({ "This is one of them": { same: ["p"] }, "I took them all out of the bottle": { out: ["p"] } });
+  });
+  it("a small pile that was poured twice isn't asked for as a big one", () => {
+    expect(asked({ others: ["p", "q"], pills: 6 }, "pour").press).toEqual({ "They are all in this photo": { same: ["p", "q"] }, "It was these same pills each time": { same: ["p", "q"], each: true }, "I took them all out of the bottle": { out: ["p", "q"] } });
+    expect(Object.keys(asked({ others: ["p", "q"], pills: 6 }, "pour", { same: ["p", "q"] }).press)).toEqual(["It was these same pills each time", "I took them all out of the bottle"]);
+  });
+  it("never asks again what didn't help", () => {
+    expect(Object.keys(asked({ others: ["a"], pills: 1 }, "one", { same: ["a"] }).press)).toEqual(["I took it out of the bottle"]);
+    expect(Object.keys(asked({ others: ["a", "b"], pills: 2 }, "one", { same: ["a", "b"], each: true }).press)).toEqual(["I took them all out of the bottle"]);
+  });
+});

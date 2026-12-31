@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/button";
-import type { UnreadNow } from "@/lib/bottle/unread";
+import type { Said, UnreadNow } from "@/lib/bottle/unread";
 import type { FoundRed } from "./found-red";
 
 /** `one`: one pill, photographed or typed. `pour`: the pills that were poured out. */
@@ -11,10 +11,10 @@ const soft = "bg-white shadow-[var(--shadow-soft)]";
  * Under an answer, while a pill nobody could read is still open. Only the person knows what became of it, so they are asked.
  * `onAgain`: this answer is asked for once more, with what they just said. `onRetake`: they photograph or type a pill next.
  */
-export function UnreadNotice({ red, unread, screen, typed = false, sentSame, onAgain, onRetake }: {
+export function UnreadNotice({ red, unread, screen, typed = false, told, onAgain, onRetake }: {
   red: FoundRed; unread: UnreadNow | undefined; screen: Screen; typed?: boolean;
-  /** They already said that it is the one in this photo, and that wasn't enough. */
-  sentSame: boolean; onAgain: () => void; onRetake: () => void;
+  /** What they had said before this answer, and that wasn't enough. */
+  told?: Said; onAgain: () => void; onRetake: () => void;
 }) {
   if (!unread) return null;
   const { mine, others, pills } = unread, pour = screen === "pour";
@@ -32,17 +32,19 @@ export function UnreadNotice({ red, unread, screen, typed = false, sentSame, onA
     </section>;
   }
   if (!others.length) return null;
-  const many = pills > 1, single = others.length === 1, oneOf = !pour && pills > others.length;
-  // One pill can only be one of a pile, so it speaks for one of the photos.
-  const say = (what: "same" | "out") => () => { red.say({ [what]: what === "same" && oneOf ? others.slice(0, 1) : others }, screen); onAgain(); };
+  const many = pills > 1, single = others.length === 1;
+  const say = (said: Said) => () => { red.say(said, screen); onAgain(); };
+  // One pill is one of them, so it speaks for one of the photos. Only the person knows whether it was the same pill in all of them.
+  const same = pour || !many ? others : others.slice(0, 1);
   return <section aria-label="Another pill we couldn't read" className="space-y-4 rounded-[var(--radius-card)] bg-foil p-5 sm:p-6">
     <div>
-      <h2 className="text-2xl font-bold">{many ? `We couldn't read ${pills} pills from this bottle.` : "We couldn't read one pill from this bottle."}</h2>
+      <h2 className="text-2xl font-bold">{many ? (single ? `We couldn't read ${pills} pills from this bottle.` : `There are up to ${pills} pills from this bottle that we couldn't read.`) : "We couldn't read one pill from this bottle."}</h2>
       <p className="mt-2 text-lg">{single ? "That was in another photo or check." : `That was in ${others.length} other photos or checks.`} What happened to {many ? "them" : "it"}?</p>
     </div>
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      {!sentSame && <Button variant="secondary" className={soft} onClick={say("same")}>{pour ? (many ? "They are all in this photo" : "It is in this photo") : oneOf ? "This is one of them" : single ? "It is this same pill" : "It was this same pill each time"}</Button>}
-      <Button variant="secondary" className={soft} onClick={say("out")}>{many ? "I took them all out of the bottle" : "I took it out of the bottle"}</Button>
+      {!told?.same && <Button variant="secondary" className={soft} onClick={say({ same })}>{pour ? (many ? "They are all in this photo" : "It is in this photo") : many ? "This is one of them" : "It is this same pill"}</Button>}
+      {!single && !told?.each && <Button variant="secondary" className={soft} onClick={say({ same: others, each: true })}>{pour ? "It was these same pills each time" : "It was this same pill each time"}</Button>}
+      <Button variant="secondary" className={soft} onClick={say({ out: others })}>{many ? "I took them all out of the bottle" : "I took it out of the bottle"}</Button>
     </div>
     <p className="text-lg">Still in the bottle? Then check {many ? "those pills" : "that pill"} next.</p>
   </section>;

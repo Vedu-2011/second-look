@@ -14,6 +14,7 @@ import { ONE_PILL_START, onePill, shownAnswer, type OnePillPhoto as Photo } from
 import { cn } from "@/lib/utils";
 import { isPositive } from "@/lib/no-match";
 import { UnreadNotice, UnreadSaid } from "./unread-notice";
+import type { Said as SaidUnread } from "@/lib/bottle/unread";
 import { FoundRedNotice, HeldNotice, NoLongerSure, SameBottle, type FoundRed } from "./found-red";
 
 const CAPTURE = {
@@ -42,7 +43,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
   const runs = useRef(0);
   /** The answer on hold is asked for once more by this id, without a new reading. */
   const [again, setAgain] = useState<string>();
-  const [sentSame, setSentSame] = useState(false);
+  const [told, setTold] = useState<SaidUnread>();
   useEffect(() => {
     if (previousPhase.current !== phase) headingRef.current?.focus();
     previousPhase.current = phase;
@@ -56,7 +57,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
     // Until an answer has arrived, every try belongs to the same check, whatever photo it brings: the lost answer may have been a red.
     const { check, turn, sent, tried } = red.startOne();
     act({ type: "start", run, photos: skipFlip && !onHold ? { ...photos, otherSide: undefined } : photos, ...(onHold ? { again: true } : {}) });
-    setAgain(undefined); setSentSame(Boolean(said.same));
+    setAgain(undefined); setTold(said);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 65000);
     let terminal = false;
@@ -356,7 +357,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
             otherPhoto={answer.photos.otherSide?.preview}
             explanation={answer.explanation}
           />
-          <UnreadNotice red={red} unread={unread ?? undefined} screen="one" sentSame={sentSame}
+          <UnreadNotice red={red} unread={unread ?? undefined} screen="one" told={told}
             onAgain={() => void checkPhotos(true, again)} onRetake={() => act({ type: "restart", which: "pill" })} />
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button variant="secondary" onClick={() => { red.say(null, "one"); act({ type: "restart" }); }}>

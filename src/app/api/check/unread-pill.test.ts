@@ -220,6 +220,26 @@ describe("only a photo of that pill can stand in for it", () => {
     for (let i = 0; i < 2; i++) expect(await typed(bottle, right, { checkId, unread: { same: [mine] } })).toMatchObject({ verdict: "UNSURE", unread: { pills: 1 } });
     expect((await typed(bottle, right, { checkId: crypto.randomUUID(), unread: { same: [mine] } })).verdict).toBe("MATCH");
   });
+  it("nor three times, when it couldn't be read itself the first time", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await pour(bottle, blank, {}, await scene(2)))!, pillImage = await shoot(); await one(bottle, blank, { pillImage });
+    for (let i = 0; i < 2; i++) { clearReadCacheForTests(); expect(verdict(await one(bottle, right, { pillImage, unread: { same: [mine] } }))).toBe("UNSURE"); }
+  });
+  it("nor as the other side of a pill, and as a pill of its own after that", async () => {
+    const bottle = crypto.randomUUID(), { mine } = unread(await pour(bottle, blank, {}, await scene(2)))!, picture = await shoot();
+    const asked = answer(await one(bottle, blank, { allowFlip: true, unread: { same: [mine] } })); await side(asked.continuationId, right, { otherSideImage: picture, unread: { same: [mine] } });
+    clearReadCacheForTests(); expect(verdict(await one(bottle, right, { pillImage: picture, unread: { same: [mine] } }))).toBe("UNSURE");
+  });
+  it("two pills that couldn't be read need two photos, or the word that it was the same one each time", async () => {
+    const bottle = crypto.randomUUID(); await one(bottle, blank); await one(bottle, blank); const { others } = unread(await one(bottle, right))!; expect(others).toHaveLength(2);
+    const next = await one(bottle, right, { unread: { same: others.slice(0, 1) } }); expect(verdict(next)).toBe("UNSURE"); expect(unread(next)).toMatchObject({ pills: 1, others: others.slice(1) });
+    expect(verdict(await one(bottle, right, { unread: { same: others.slice(1) } }))).toBe("MATCH");
+  });
+  it("the same small pile poured three times isn't asked for as one big pile", async () => {
+    const bottle = crypto.randomUUID(), three = () => scene(3); await pour(bottle, blank, {}, await three()); await pour(bottle, { ...blank, shape: "oval" } as Pill, {}, await three());
+    const all = unread(await one(bottle, right))!; expect(all.pills).toBe(6); const unreadSame = all.others.join(",");
+    expect(answer(await pour(bottle, right, { unreadSame }, await three())).result.decision).toMatchObject({ verdict: "UNSURE", instruction: expect.stringContaining("Put all 6 in view") });
+    await pour(bottle, right, { unreadSame, unreadEach: "1" }, await three()); expect(verdict(await one(bottle, right))).toBe("MATCH");
+  });
   it("a pour's unread pills outlive two more photos of it with fewer pills", async () => {
     const bottle = crypto.randomUUID(); let last = await pour(bottle, blank);
     for (const pills of [5, 4]) {

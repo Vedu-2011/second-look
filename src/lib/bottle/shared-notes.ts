@@ -23,7 +23,7 @@ const WHY = {
   held: "Another check of this bottle showed something that doesn't fit your label, so we can't be sure of this pill. Show it to your pharmacist.",
   running: "Another photo of this bottle was never checked to the end, so we can't be sure of this pill yet.",
   storage: "We couldn't look up your other photos of this bottle, so we can't be sure of this pill. Try again in a minute.",
-  many: "More than 8 other bottles count as this one on this device, so we can't be sure of this pill. If you haven't checked this bottle here before, press “Check a different bottle”. If you have, show the pill to your pharmacist.",
+  many: "More than 8 other bottles count as this one, so we can't be sure of this pill. If you haven't checked this bottle here before, press “Check a different bottle”. If you have, show the pill to your pharmacist.",
 } as const;
 const pause = (ms: number) => new Promise<void>((next) => setTimeout(next, ms));
 
@@ -110,7 +110,8 @@ export async function onBottle(bottle: string, foundRed: boolean, start: Promise
   const endAndHear = async (open: EarlierPhoto | null, compared: boolean) => {
     const mine = await end(open), all = await notesTogether([name, ...others]), rest = all.notes.filter((note) => note.id !== id);
     // One photo is one pill, however often it is sent and under whatever check. What is still open here goes on standing in for the other.
-    const photo = about.photo ?? rest.find((note) => note.id === about.first)?.photos, before = photo && rest.find((note) => note.photos === photo && note.settles?.length)?.settles?.[0].by;
+    const photos = [about.photo, rest.find((note) => note.id === about.first)?.photos].filter(Boolean);
+    const before = rest.filter((note) => photos.includes(note.photos)).flatMap((note) => note.settles ?? []).find((word) => !word.all && !word.out)?.by;
     const settles: Settled[] = settling(stillUnread(rest).open, about.said ?? {}, { id, by: before || about.by || id, photos: about.photo, first: about.first, silent: !open && !compared });
     const told = !settles.length || (await noteOnShelf(name, { ...base, open, looks, settles })).complete;
     const left = stillUnread([...rest, { ...base, open, looks, settles }]);

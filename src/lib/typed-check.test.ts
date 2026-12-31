@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_TYPED, typedAnswer, typedProblem, typedRequest } from "./typed-check";
+import { EMPTY_TYPED, typedAnswer, typedPills, typedProblem, typedRequest } from "./typed-check";
 import { verifyInputSchema } from "./verify-schema";
 import { recordedLead } from "./recorded-lead";
 
@@ -43,6 +43,11 @@ describe("the answer to a typed check", () => {
     expect(await problem(Response.json({ error: "Type the medicine name." }, { status: 400 }))).toBe("Type the medicine name.");
     expect(await problem(Response.json({}, { status: 500 }))).toBe("We couldn't finish the check. Try again.");
     expect(await problem(Response.json({ error: { code: 7 } }, { status: 500 }))).toBe("We couldn't finish the check. Try again.");
+  });
+  it("a typed pill keeps its number until it was answered, and an answer on hold is asked for again about the same one", () => {
+    const pill = typedPills(), first = pill.next(); expect(pill.next()).toBe(first); // the answer was lost
+    pill.answered(); expect(pill.next(true)).toBe(first); pill.answered(); // "It is this same pill"
+    const second = pill.next(); expect(second).not.toBe(first); expect(pill.next(true)).toBe(second); expect(pill.next()).toBe(second);
   });
   it("a whole answer comes back unchanged", async () => {
     expect(await typedAnswer(Response.json({ verdict: "UNSURE" }))).toEqual({ verdict: "UNSURE" });

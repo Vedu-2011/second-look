@@ -4,6 +4,14 @@ import type { CheckResult } from "./check-service";
 export type TypedFields = { mode: "ndc" | "name"; ndc: string; drugName: string; strength: string; side1: string; side2: string; colors: string[]; shape: string; form: string; uncertain: boolean };
 export const EMPTY_TYPED: TypedFields = { mode: "ndc", ndc: "", drugName: "", strength: "", side1: "", side2: "", colors: [], shape: "", form: "tablet", uncertain: false };
 
+/**
+ * The number of the pill that is typed in. "Check my pill" starts another one, but only after an answer: when it was lost on the
+ * way, the server may have counted this pill already. An answer on hold is asked for `again` about the same one.
+ */
+export function typedPills() {
+  let id = "", waits = false;
+  return { next(again = false) { if (!id || !(again || waits)) id = crypto.randomUUID(); waits = true; return id; }, answered() { waits = false; } };
+}
 /** `bottle`: which bottle this pill is from, and `pill`: the typed pill's own number, the same when it is asked about once more. A saved sample is nobody's bottle. */
 export function typedRequest(fields: TypedFields, bottle?: { own: string; also: string[]; red: boolean; unread?: SaidUnread; pill?: string }) {
   return {

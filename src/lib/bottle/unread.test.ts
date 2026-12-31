@@ -34,6 +34,9 @@ describe("pills nobody could read", () => {
     const { open } = stillUnread([note("p", pile(2, 8)), note("q", pile(3, 4))]), same = { same: ["p", "q"] };
     expect(settling(open, same, { id: "n", by: "n", pills: 7 })).toEqual([]); expect(tooFew(open, same, 7)).toBe(8);
     expect(settling(open, same, { id: "n", by: "n", pills: 8 }).map((one) => one.id)).toEqual(["p", "q"]); expect(tooFew(open, same, 8)).toBeUndefined();
+    // The same pills in every one of those photos are counted once: as many as the biggest showed.
+    const each = { ...same, each: true as const }, most = Math.max(...open.map((one) => Math.max(one.pills, one.left)));
+    expect(tooFew(open, each, most - 1)).toBe(most); expect(settling(open, each, { id: "n", by: "n", pills: most - 1 })).toEqual([]); expect(settling(open, each, { id: "n", by: "n", pills: most }).map((one) => one.id)).toEqual(["p", "q"]);
     expect(settling(open, { out: ["p"] }, { id: "n", by: "n", pills: 1 })).toEqual([{ id: "p", by: "n", out: true }]);
   });
   it("a photo that shows no pill to compare speaks for none, but taken out is taken out; the same pile with a pill less isn't the same", () => {

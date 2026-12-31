@@ -26,7 +26,7 @@ export function writeAddress(hash: string, { bottle, also, red }: BottleAddress)
  * share it. `red`: the link of a red answer. `sent`: photos that went out and never brought an answer, a pour by its check number,
  * one pill as "check/try"; the server may not know of them either. `saved`: a saved page was opened, and its number is one of the set.
  * `found`: when a check of this number last came to each of these, on any screen and in any tab. `left`: the person went on to another
- * bottle. Only what was wrong is still kept then, for a tab that has this bottle open, maybe asleep. No new tab takes it over.
+ * bottle. Only what was wrong, and `sent`, is still kept then, for a tab that has this bottle open, maybe asleep. No new tab takes it over.
  */
 const PLACE = "second-look-bottle";
 export const REMEMBER_MS = 24 * 60 * 60 * 1000;
@@ -178,6 +178,7 @@ export function keepSavedPage({ id, bottle, now }: SavedPage): void {
 /**
  * Another bottle, and the person said so. The records of this one go, with the link of a red answer. Of a number whose checks found
  * something, only that and when stays, for another tab that still shows a green answer about it and may not have been awake to hear.
+ * So do the photos nobody heard the end of: a check in that tab can't be fine without knowing of them.
  */
 export function forgetBottle(): void {
   syncAddress();
@@ -185,8 +186,8 @@ export function forgetBottle(): void {
   for (const id of [...kept.bottles, kept.red, ...Object.entries(all).flatMap(([number, { red }]) => [number, red])]) if (id) gone.add(id);
   write(Object.fromEntries(Object.entries(all).flatMap(([number, one]): [string, BottleRecord][] => {
     if (!kept.bottles.includes(number) && !sets.has(one.set)) return [[number, one]];
-    const { set, at } = one, found = both(one.found, told[number]);
-    return found.red || found.held || found.unsure ? [[number, { set, found, left: true, at }]] : [];
+    const { set, sent, at } = one, found = both(one.found, told[number]);
+    return sent || found.red || found.held || found.unsure ? [[number, { set, ...(sent ? { sent } : {}), found, left: true, at }]] : [];
   })));
   kept = { bottles: [] }; syncAddress(); window.dispatchEvent(new Event(FOUND_EVENT));
 }

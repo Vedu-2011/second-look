@@ -11,9 +11,9 @@ import type { BottleDecision, EarlierPhoto } from "./types";
 /** What the person said about unread pills, by the number of the note each was left in. Made-up numbers belong to no note. */
 export const MAX_SAID = 20;
 const ids = z.array(z.uuid()).max(MAX_SAID).optional();
-/** `same`: the unread pill is the one in this photo. `out`: it was taken out of the bottle. */
-export const saidSchema = z.object({ same: ids, out: ids }).optional();
-export type Said = { same?: readonly string[]; out?: readonly string[] };
+/** `same`: the unread pill is the one in this photo. `each`: the same pills were in every one of those photos, so they are counted once. `out`: it was taken out of the bottle. */
+export const saidSchema = z.object({ same: ids, each: z.literal(true).optional(), out: ids }).optional();
+export type Said = { same?: readonly string[]; each?: true; out?: readonly string[] };
 /** What a check tells the page. `mine`: a pill in this very photo couldn't be read. `others`: other photos with such pills, still open, and `pills`: how many
  * pills that is. */
 export type UnreadNow = { mine?: string; others: string[]; pills: number;
@@ -63,15 +63,15 @@ export function settling(open: readonly StillUnread[], said: Said, mine: { id: s
   if (mine.silent) return gone;
   const words = [...gone, ...itself.map(({ id }): Settled => ({ id, by: mine.id, all: true }))];
   if (mine.pills === undefined) return [...words, ...same.map(({ id }): Settled => ({ id, by: mine.by }))];
-  const enough = holdsAll(same, mine.pills);
+  const enough = mine.pills >= pillsIn(same, said.each);
   return enough ? [...words, ...same.map(({ id }): Settled => ({ id, by: mine.id, all: true }))] : words;
 }
-/** A pile can only hold the pills of other piles if it shows at least as many. */
-const holdsAll = (same: readonly StillUnread[], pills: number): boolean => pills >= Math.max(0, ...same.map((one) => one.pills)) && pills >= same.reduce((sum, one) => sum + one.left, 0);
+/** A pile can only hold the pills of other piles if it shows at least as many: as many as all of them left together, or, when they were the same ones `each` time, as the biggest. */
+const pillsIn = (same: readonly StillUnread[], each?: true): number => Math.max(0, ...same.map((one) => Math.max(one.pills, one.left)), each ? 0 : same.reduce((sum, one) => sum + one.left, 0));
 /** How many pills a photo must show before it can be the one with these unread pills in it, when this one shows fewer. */
 export const tooFew = (open: readonly StillUnread[], said: Said, pills: number): number | undefined => {
-  const same = open.filter((one) => said.same?.includes(one.id));
-  return holdsAll(same, pills) ? undefined : Math.max(...same.map((one) => one.pills), same.reduce((sum, one) => sum + one.left, 0));
+  const needs = pillsIn(open.filter((one) => said.same?.includes(one.id)), said.each);
+  return pills >= needs ? undefined : needs;
 };
 
 export const ON_HOLD = "This pill's print fits, but there is another pill from this bottle that nobody could read. Until we know about that one, this answer is on hold.";
