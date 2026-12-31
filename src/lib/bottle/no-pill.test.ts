@@ -19,8 +19,8 @@ type Asked = { look: AiPhotoReading | null; flags: AiFlags | null };
 const looks = (...boxes: { x: number; y: number; width: number; height: number }[]) => ({ look: { pills: boxes.map((b) => inPhoto(read, middle(b))) } as AiPhotoReading, flags: allMatch(boxes.map(middle)) });
 const pills = [pill(1), pill(2), pill(3)], boxes = pills.map((p) => p.box);
 /** Whether the region, or the pill after the three read ones, may be called no pill. */
-const spotIs = (clump: BottleClump, asked: Asked = looks(...boxes), seen: number[] = []) => markNoPill(pills, [clump], asked, new Set(seen), image).clumps[0].noPill;
-const thingIs = (its: BottlePill, asked: Asked = looks(...boxes)) => markNoPill([...pills, its], [], asked, new Set(), image).pills.map((p) => p.noPill);
+const spotIs = (clump: BottleClump, asked: Asked = looks(...boxes), closer = new Map([[0, true]])) => markNoPill(pills, [clump], asked, closer, image).clumps[0].noPill;
+const thingIs = (its: BottlePill, asked: Asked = looks(...boxes)) => markNoPill([...pills, its], [], asked, new Map(), image).pills.map((p) => p.noPill);
 
 describe("what the app itself saw no pill in", () => {
   it("is a spot where neither look at the whole photo has anything, though both found every pill", () => {
@@ -30,7 +30,11 @@ describe("what the app itself saw no pill in", () => {
     const { look, flags } = looks(...boxes), both = looks(...boxes, spot().box), numbered = looks(...boxes, thing(4).box);
     for (const asked of [both, { look: both.look, flags }, { look, flags: both.flags }]) expect(spotIs(spot(), asked)).toBeUndefined();
     for (const asked of [numbered, { look: numbered.look, flags }, { look, flags: numbered.flags }]) expect(thingIs(thing(4), asked)[3]).toBeUndefined();
-    expect(spotIs(spot(), looks(...boxes), [0])).toBeUndefined();
+    expect(spotIs(spot(), looks(...boxes), new Map([[0, false]]))).toBeUndefined();
+  });
+  it("is nothing nobody looked at closely, like a spot at the photo's edge or one pile too many", () => {
+    for (const kind of ["touching", "cutoff"] as const) expect(spotIs(spot({ kind }), looks(...boxes), new Map())).toBeUndefined();
+    expect(markNoPill(pills, [spot(), spot({ box: at(0.6, 0.5) })], looks(...boxes), new Map([[1, true]]), image).clumps.map((c) => c.noPill)).toEqual([undefined, true]);
   });
   it("is nothing when a look failed, was cut short, missed another pill, or saw one that is nowhere", () => {
     const { look, flags } = looks(...boxes), short = looks(...boxes.slice(1)), more = looks(...boxes, at(0.1, 0.9));
@@ -38,7 +42,7 @@ describe("what the app itself saw no pill in", () => {
       expect(spotIs(spot(), asked)).toBeUndefined(); expect(thingIs(thing(4), asked)[3]).toBeUndefined();
     }
     // Without one real pill in the photo nothing shows that the looks saw anything at all.
-    expect(markNoPill([thing(1)], [spot()], looks(), new Set(), image)).toEqual({ pills: [thing(1)], clumps: [spot()] });
+    expect(markNoPill([thing(1)], [spot()], looks(), new Map([[0, true]]), image)).toEqual({ pills: [thing(1)], clumps: [spot()] });
   });
   it("is never a pile, a region read as one pill, or a pill with anything read on it", () => {
     for (const extra of [{ pile: { read: 1, count: 2, countConfidence: 1, mayBeHidden: false } }, { readAsOne: true }] as const) expect(spotIs(spot(extra))).toBeUndefined();
@@ -52,6 +56,6 @@ describe("what the app itself saw no pill in", () => {
   });
   it("a cut-off pill that both looks saw stays one, and the packet beside it is still a packet", () => {
     const cut = spot({ kind: "cutoff", box: at(0, 0.5) }), packet = spot();
-    expect(markNoPill(pills, [cut, packet], looks(...boxes, cut.box), new Set(), image).clumps.map((c) => c.noPill)).toEqual([undefined, true]);
+    expect(markNoPill(pills, [cut, packet], looks(...boxes, cut.box), new Map([[0, true], [1, true]]), image).clumps.map((c) => c.noPill)).toEqual([undefined, true]);
   });
 });

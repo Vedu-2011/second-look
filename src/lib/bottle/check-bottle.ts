@@ -137,12 +137,12 @@ async function checkBottle(labelImage: ImageInput, bottleImage: Buffer, reserveR
   const budget = readingBudget(planned, reserveRemaining);
   const look = lookOnce(bottleImage, segmented, printsOf(resolved), dependencies, onUsage, label);
   const separate = await readAndCheck(label, segmented, segmented.crops.map((_, i) => i), new Map(), resolved, send, dependencies, onUsage, budget, look);
-  const sawPill = new Set<number>(), regions = await readOneRegions(label, segmented, separate.length, resolved, dependencies, onUsage, budget, look, sawPill);
-  const piled = await readPiles(bottleImage, label, regions.segmented, separate.length + regions.pills.length, resolved, dependencies, onUsage, budget, look, sawPill);
+  const closer: Closer = new Map(), regions = await readOneRegions(label, segmented, separate.length, resolved, dependencies, onUsage, budget, look, closer);
+  const piled = await readPiles(bottleImage, label, regions.segmented, separate.length + regions.pills.length, resolved, dependencies, onUsage, budget, look, closer);
   const settled = annotatePills(withoutMakerOnlyMatches([...separate, ...regions.pills, ...piled.pills]));
   const flagged = await flagsOn(withPeerDoubt(settled, await looksAt(look)), look, segmented.image, printsOf(resolved));
   const stray = piled.stray || flagged.loose || await sawStray(look, piled.clumps, printsOf(resolved), flagged.pills);
-  const asked = await look.asked(), marked = markNoPill(flagged.pills, piled.clumps, asked, sawPill, segmented.image), clumps = marked.clumps;
+  const asked = await look.asked(), marked = markNoPill(flagged.pills, piled.clumps, asked, closer, segmented.image), clumps = marked.clumps;
   const { pills, proofs } = provePills(marked.pills, asked, segmented.image), spoke = heard.against(flagged.pills) || proofs.some((p) => p.against);
   const missing = missingForBottle({ ...asked, proofs, clumps, stray, unresolved: 0, labelDoubt: Boolean(resolved.labelConflict), against: spoke });
   dependencies.onProof?.(proofs, missing);
@@ -400,13 +400,17 @@ async function confirmNearMiss(pill: BottlePill, crop: () => Promise<Buffer>, re
   return unsure(`A second read said ${second.imprintSides.join(" / ") || "nothing clear"}.`, { agreed: false, ...evidence });
 }
 
+/** The regions a closer look was taken at, and whether each look there came back and saw no pill. */
+type Closer = Map<number, boolean>;
+const lookedAt = (closer: Closer, region: number, empty: boolean): void => void closer.set(region, empty && closer.get(region) !== false);
+
 /**
  * A "touching" region about one pill in size (0.5–1.3 typical pills) is read with the single-pill reader,
  * 1 unit, like any separate pill (borderline double-read and the near-miss rule included). If the reader says it sees
  * several pills or no pill, or the read fails, the region stays "Not read". Returns the photo with those regions
- * marked as read and their boxes taken, so the pile reader skips them. `sawPill` gets every region where a look saw a pill or failed.
+ * marked as read and their boxes taken, so the pile reader skips them. `closer` hears of every region looked at, and whether that look saw no pill.
  */
-async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Looker, sawPill: Set<number>): Promise<{ pills: BottlePill[]; segmented: SegmentedBottle }> {
+async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Looker, closer: Closer): Promise<{ pills: BottlePill[]; segmented: SegmentedBottle }> {
   const clumps = segmented.clumps.map((c) => ({ ...c }));
   const toRead = oneRegionsToRead(clumps, firstNumber), seen = toRead.length ? look.take() : null;
   const read = await mapFive(toRead, async (i) => {
@@ -420,7 +424,7 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
       if (there > 1 || (!segmented.boxes.length && there !== 1)) return null;
       return { i, crop, heard, reader, photo: photo?.regions[i], looks: [reading, photo?.regions[i]], ...await settle(reading, photo?.regions[i] ?? null, crop, reader, budget, resolved, onUsage) };
     } catch (error) { if (stops(error)) throw error; return null; }
-    finally { if (!emptyHanded(heard)) sawPill.add(i); }
+    finally { lookedAt(closer, i, emptyHanded(heard)); }
   });
   const pills: BottlePill[] = [];
   for (const r of read) {
@@ -438,7 +442,7 @@ async function readOneRegions(label: LabelReading, segmented: SegmentedBottle, f
  * A failed pile read leaves that region "Not read". Pile pills are numbered after the separate pills.
  * `stray`: the pile reader read a print the label doesn't have, and no numbered pill carries that reading.
  */
-async function readPiles(photo: Buffer, label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Looker, sawPill: Set<number>): Promise<{ pills: BottlePill[]; clumps: BottleClump[]; stray: boolean }> {
+async function readPiles(photo: Buffer, label: LabelReading, segmented: SegmentedBottle, firstNumber: number, resolved: ResolvedLabelData, dependencies: BottleDependencies, onUsage: ReadOptions["onUsage"], budget: ReadingBudget, look: Looker, closer: Closer): Promise<{ pills: BottlePill[]; clumps: BottleClump[]; stray: boolean }> {
   const clumps = segmented.clumps.map((c) => ({ ...c })), order = pilesToRead(clumps);
   if (!order.length) return { pills: [], clumps, stray: false };
   const reader = dependencies.readPillGroup ?? readPillGroup;
@@ -451,7 +455,7 @@ async function readPiles(photo: Buffer, label: LabelReading, segmented: Segmente
   const taken = [...segmented.boxes], found: PilePill[] = [], unnumbered: PillReading[] = [];
   order.forEach((i, k) => {
     const group = groups[k];
-    if (!group || group.lost || group.pills.length || group.pileCount || group.somePillsMayBeHidden) sawPill.add(i);
+    lookedAt(closer, i, Boolean(group) && !group!.lost && !group!.pills.length && !group!.pileCount && !group!.somePillsMayBeHidden);
     if (!group) return;
     const mapped = pilePills(group, i, clumps[i].box, taken);
     // Never more than the 20-pill bottle limit in all; a pile cut short counts as not fully read (UNSURE).
@@ -523,10 +527,10 @@ async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRema
   const look = lookOnce(bottleImage, segmented, printsOf(resolved), dependencies, onUsage, previous.label);
   let pills = await readAndCheck(previous.label, segmented, read, plan.mode === "fresh" ? new Map() : plan.reused, resolved, send, dependencies, onUsage, budget, look, plan.mode === "reread", plan.mode === "reread" ? plan.prior : new Map());
   let clumps = segmented.clumps, piledStray = false;
-  const sawPill = new Set<number>();
+  const closer: Closer = new Map();
   if (plan.mode === "fresh") {
-    const regions = await readOneRegions(previous.label, segmented, pills.length, resolved, dependencies, onUsage, budget, look, sawPill);
-    const piled = await readPiles(bottleImage, previous.label, regions.segmented, pills.length + regions.pills.length, resolved, dependencies, onUsage, budget, look, sawPill);
+    const regions = await readOneRegions(previous.label, segmented, pills.length, resolved, dependencies, onUsage, budget, look, closer);
+    const piled = await readPiles(bottleImage, previous.label, regions.segmented, pills.length + regions.pills.length, resolved, dependencies, onUsage, budget, look, closer);
     pills = annotatePills([...pills, ...regions.pills, ...piled.pills]); clumps = piled.clumps; piledStray = piled.stray;
   }
   const unresolvedRegions = plan.mode === "reread" ? plan.unresolvedRegions : (previous.unresolvedRegions ?? 0) + (previous.clumps?.filter(c => !c.readAsOne).length ?? 0);
@@ -551,7 +555,7 @@ async function followUp(previous: BottleResult, bottleImage: Buffer, reserveRema
   const numbering = keepNumbers(previous, { image: segmented.image, boxes: pills.map((p) => p.box) });
   const stray = piledStray || flagged.loose || await sawStray(look, clumps, printsOf(resolved), pills);
   const spokeNow = heard.against(pills), asked = await look.asked();
-  ({ pills, clumps } = markNoPill(pills, clumps, asked, sawPill, segmented.image));
+  ({ pills, clumps } = markNoPill(pills, clumps, asked, closer, segmented.image));
   const proven = provePills(pills.map((p, i) => ({ ...p, number: numbering.numbers[i] })).sort((a, b) => a.number - b.number), asked, segmented.image);
   pills = proven.pills;
   const spoke = spokeNow || proven.proofs.some((p) => p.against);

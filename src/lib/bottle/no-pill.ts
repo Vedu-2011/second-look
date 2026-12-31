@@ -16,11 +16,12 @@ const onlyOutline = (p: BottlePill): boolean => Boolean(p.heard && emptyHanded(p
   && !p.previousVerdict && !p.carried && !p.fromPile && !p.fromRegion && !p.openPrint && !p.softened && !p.halves && !p.aiFlag;
 
 /**
- * Marks what no look saw a pill in. `seen`: the regions where a closer look saw one, or failed. Both looks at the whole photo must have
- * come back, found every other pill of it, and have nothing left over that could be this one.
+ * Marks what no look saw a pill in. `closer`: the regions a closer look was taken at, and whether every one of them came back empty. A
+ * region nobody looked at closely, like one at the photo's edge, is never marked. Both looks at the whole photo must have come back,
+ * found every other pill of it, and have nothing left over that could be this one.
  */
-export function markNoPill(pills: BottlePill[], clumps: BottleClump[], { look, flags }: { look: AiPhotoReading | null; flags: AiFlags | null }, seen: ReadonlySet<number>, image: { width: number; height: number }): { pills: BottlePill[]; clumps: BottleClump[] } {
-  const spots = clumps.map((c, i) => !c.pile && !c.readAsOne && !c.minor && !seen.has(i)), things = pills.map(onlyOutline);
+export function markNoPill(pills: BottlePill[], clumps: BottleClump[], { look, flags }: { look: AiPhotoReading | null; flags: AiFlags | null }, closer: ReadonlyMap<number, boolean>, image: { width: number; height: number }): { pills: BottlePill[]; clumps: BottleClump[] } {
+  const spots = clumps.map((c, i) => !c.pile && !c.readAsOne && !c.minor && closer.get(i) === true), things = pills.map(onlyOutline);
   const boxes = pills.filter((_, i) => !things[i]).map((p) => p.box), others = [...clumps.map((c) => c.box), ...pills.filter((_, i) => things[i]).map((p) => p.box)];
   if (!boxes.length || ![...spots, ...things].some(Boolean) || !look || !flags || look.lost || flags.lost) return { pills, clumps };
   const [one, two] = [look, flags].map((its) => nothingThere(its, boxes, others, image));

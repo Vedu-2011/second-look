@@ -22,7 +22,7 @@ export type BottleClump = {
   relativeArea?: number;
   /** A "touching" region about one pill in size that the single-pill reader read as ONE pill (it is that pill now). */
   readAsOne?: boolean;
-  /** Every look the app took at this spot came back, and none saw a pill in it: a packet or a thread, maybe (no-pill.ts). */
+  /** The app looked at this spot closely, every look came back, and none saw a pill in it: a packet or a thread, maybe (no-pill.ts). */
   noPill?: true;
 };
 /** What the pile reader saw in one touching region. `read` pills became numbered pills (fromPile). */

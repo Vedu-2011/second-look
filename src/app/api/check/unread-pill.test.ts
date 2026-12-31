@@ -207,6 +207,14 @@ describe("something the app itself saw no pill in", () => {
     const next = await one(bottle, right), open = unread(next)!; expect(verdict(next)).toBe("UNSURE"); expect(open.noPill).toBeUndefined(); expect(open.others).toHaveLength(1);
     const told = await one(bottle, right, { unread: { none: open.others } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)!.others).toEqual(open.others);
   });
+  it("is never offered for what no close-up was taken of: a pill cut off at the edge that both looks at the whole photo missed", async () => {
+    const bottle = crypto.randomUUID(), shot = await grainy(await layout([...PILLS, { cx: 1180, cy: 760 }])), { boxes, clumps } = await segmentBottle(shot); expect(boxes).toHaveLength(4); expect(clumps).toMatchObject([{ kind: "cutoff" }]);
+    const places = boxes.map((b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 }));
+    clearReadCacheForTests(); vi.mocked(readPill).mockResolvedValue(right as never); vi.mocked(readPhoto).mockResolvedValue({ pills: places.map((p) => inPhoto(right, p)) } as never); vi.mocked(readFlags).mockResolvedValue(allMatch(places) as never);
+    const form = new FormData(); form.set("labelImage", blob(await scene(1)), "label.png"); form.set("bottleImage", blob(shot), "bottle.png"); form.set("bottleId", bottle);
+    const first = await events(await POUR(new Request("http://localhost/api/check-bottle", { method: "POST", body: form }))), { mine, noPill } = unread(first)!; expect(verdict(first)).toBe("UNSURE"); expect(mine).toBeTruthy(); expect(noPill).toBeUndefined(); usual();
+    const told = await one(bottle, right, { unread: { none: [mine!] } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)!.others).toEqual([mine]);
+  });
   it("it says nothing about a real pill nobody could read, in that photo or another", async () => {
     const bottle = crypto.randomUUID(), lone = unread(await one(bottle, blank))!.mine!, { mine } = unread(await beside(bottle))!; usual();
     const told = await one(bottle, right, { unread: { none: [mine!, lone] } }); expect(verdict(told)).toBe("UNSURE"); expect(unread(told)).toMatchObject({ others: [lone], pills: 1 }); expect(unread(told)!.noPill).toBeUndefined();

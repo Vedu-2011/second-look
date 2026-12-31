@@ -73,12 +73,15 @@ let kept: Kept = { bottles: [] };
  */
 const TAB = "second-look-tab";
 function tabKeeps(value: string | null): void {
-  try { if (value) window.sessionStorage.setItem(TAB, value); else window.sessionStorage.removeItem(TAB); return; } catch {}
-  try { if (value) window.name = TAB + value; else if (window.name.startsWith(TAB)) window.name = ""; } catch {}
+  let refused = true;
+  try { if (value) window.sessionStorage.setItem(TAB, value); else window.sessionStorage.removeItem(TAB); refused = false; } catch {}
+  // One place at a time, so nothing old is left in the other. A full storage refuses a new note and still has the one before it.
+  try { if (value && refused) window.name = TAB + value; else if (window.name.startsWith(TAB)) window.name = ""; } catch {}
 }
 function tabKept(): Kept {
   let text: string | null = null;
-  try { text = window.sessionStorage.getItem(TAB); } catch { try { text = window.name.startsWith(TAB) ? window.name.slice(TAB.length) : null; } catch {} }
+  try { if (window.name.startsWith(TAB)) text = window.name.slice(TAB.length); } catch {}
+  try { text ??= window.sessionStorage.getItem(TAB); } catch {}
   try {
     const found = JSON.parse(text ?? "{}") as Record<string, unknown> | null, red = idOf(found?.red);
     if (!(Date.now() - Number(found?.at) < REMEMBER_MS)) return { bottles: [] };

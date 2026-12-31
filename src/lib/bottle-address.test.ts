@@ -77,8 +77,18 @@ describe("the address typed anew in the same tab", () => {
     at = await typed(); expect(at.addressNow()).toEqual({ bottle: own, red: B }); at.syncAddress();
     at.forgetBottle(); expect(named.name).toBe(""); expect((await typed()).addressNow()).toEqual({});
   });
+  it("also in a browser whose storage is full, which still reads and removes", async () => {
+    let full = false; const keeps = (place: typeof localStorage) => ({ ...place, setItem: (k: string, v: string) => { if (full) throw new Error("QuotaExceededError"); place.setItem(k, v); } });
+    vi.stubGlobal("window", Object.defineProperties(Object.create(null), { ...Object.getOwnPropertyDescriptors(window), localStorage: { value: keeps(localStorage) }, sessionStorage: { value: keeps(sessionStorage) } }));
+    for (const before of [false, true]) {
+      store.clear(); full = !before; let at = await newTab(); const own = at.bottleNumber(); full = true; at.keepRedLink(B); store.clear(); // `before`: an older note without the red is still there
+      at = await typed(); expect(at.addressNow()).toEqual({ bottle: own, red: B });
+      full = false; at.syncAddress(); expect(named.name).toBe(""); store.clear(); at = await typed(); expect(at.addressNow()).toEqual({ bottle: own, red: B }); // Room again: one note, in one place.
+      full = true; at.keepRedLink(C); expect(named.name).not.toBe(""); at.forgetBottle(); expect(named.name).toBe(""); expect(tab.size).toBe(0); store.clear(); expect((await typed()).addressNow()).toEqual({});
+    }
+  });
   it("another bottle, a new tab and a day later have none of it", async () => {
-    vi.useFakeTimers({ toFake: ["Date"] }); let at = await newTab(); at.bottleNumber(); at.keepRedLink(B); at.forgetBottle(); expect(tab.size).toBe(0); expect((await typed()).addressNow()).toEqual({});
+    vi.useFakeTimers({ toFake: ["Date"] }); const at = await newTab(); at.bottleNumber(); at.keepRedLink(B); at.forgetBottle(); expect(tab.size).toBe(0); expect((await typed()).addressNow()).toEqual({});
     at.bottleNumber(); store.clear(); vi.setSystemTime(Date.now() + REMEMBER_MS); expect((await typed()).addressNow()).toEqual({});
     for (const bad of ["{", "null", "[]", JSON.stringify({ bottles: "x", at: Date.now() }), JSON.stringify({ bottles: [`${A}x`, 3], red: "../x", at: Date.now() })]) { tab.set("second-look-tab", bad); expect((await typed()).addressNow(), bad).toEqual({}); }
     tab.clear(); named.name = "someone-else"; (await typed()).syncAddress(); expect(named.name).toBe("someone-else");

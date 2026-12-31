@@ -110,6 +110,7 @@ export function instructionFor(r: CheckResult) {
     return `This imprint is listed for ${productName(r.identifiedAs)}. Don't take it. Call your pharmacy.`;
   }
   // Nothing of a pill read in part is kept for the next one, so the page says it here.
+  if (r.verdict === "UNSURE" && r.features.some((f) => f.name === "Imprint" && f.result === "match")) return "Ask your pharmacist before you take it. This pill's print fits, but that isn't enough here. The reason is below.";
   if (r.verdict === "UNSURE") return "Ask your pharmacist before you take it. This pill isn't checked, and an answer for another pill says nothing about it.";
   return undefined;
 }
