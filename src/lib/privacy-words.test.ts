@@ -19,14 +19,14 @@ it("every page's footer links to the privacy page", () => {
 it("names every company that gets something", () => {
   for (const name of ["Anthropic", "Vercel", "Upstash", "RxNav", "DailyMed"]) expect(words).toContain(name);
 });
-it("says no cookies and one small note in the browser for a day, and the code has just that", () => {
-  expect(words).toMatch(/no cookies/); expect(words).toMatch(/storage keeps one small note for a day/); expect(REMEMBER_MS).toBe(24 * 60 * 60 * 1000);
+it("says no cookies and a small note for each bottle number in the browser for a day, and the code has just that", () => {
+  expect(words).toMatch(/no cookies/); expect(words).toMatch(/storage keeps a small note for each bottle number, for a day/); expect(words).toMatch(/which other numbers count as the same bottle/); expect(REMEMBER_MS).toBe(24 * 60 * 60 * 1000);
   for (const { f, text } of code) {
     expect(text, f).not.toMatch(/document\.cookie|sessionStorage|indexedDB|Set-Cookie|next\/headers/i);
     if (!f.endsWith("bottle-address.ts")) expect(text, f).not.toMatch(/localStorage/i);
   }
   const keeper = readFileSync("src/lib/bottle-address.ts", "utf8");
-  expect(keeper.match(/setItem\(/g)).toHaveLength(1); expect(keeper).toContain("setItem(PLACE, JSON.stringify(next))");
+  expect(keeper.match(/setItem\(/g)).toHaveLength(1); expect(keeper).toContain("setItem(PLACE, JSON.stringify(all))");
 });
 it("the times on the page are the times in the code", () => {
   const store = readFileSync("src/lib/result-store.ts", "utf8");

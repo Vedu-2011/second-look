@@ -65,11 +65,14 @@ What that means in the code:
   while the other is still being read. If one of them never came to an end, the check stays open, also when the photo is read again.
 - **Both screens, and after a reload.** One pill and a poured pile are the same bottle. The page gives the bottle a random number, and every check leaves its note under it: a red, a doubt, or only
   what the pill looked like. So a red or a doubt on one screen holds the other, also after "Start over", after the page was opened again, and while a check from before is still
-  running. If the notes can't be read, nothing is called fine. The number is in the page address, and this browser keeps it for a day, with the link to a red answer, so a new tab or
+  running. If the notes can't be read, nothing is called fine. The number is in the page address, and this browser keeps a record of each bottle number for a day, with the link to a red answer, so a new tab or
   a saved result page doesn't lose it. "Check a different bottle" takes it out of both.
 - **Saved and shared pages.** A saved result page never says the pills are fine, whatever the check said that day. It shows the date, what was read, and that a new check is needed. If another
   check of the same bottle came out red or without a clear answer, the page says that instead, each time it is opened. It also hands the bottle's number to the browser that opens it, so a doubt goes along to a second phone.
-  This only works for checks under the same number. A browser keeps one number at a time, so two people who check the same bottle on two phones can end up with two, and then one check doesn't know about the other.
+  Two people who check the same bottle on two phones start with two numbers. The browser keeps a separate record for each number, so opening a saved page adds its number and never pushes out what this browser already knew. The next check sends all of them, the server
+  writes down that they are the same bottle, and the strictest note under any of them counts, on both saved pages too. Until one of the two opens the other's page and checks again, one check doesn't know about the other.
+- **What that costs with the right pills.** Opening a saved page about another bottle joins the two, and so does a new tab when several bottles were checked that day. The other bottle's open question then holds yours too, until "Check a different bottle" is pressed.
+  With more than eight other numbers joined, the answer is always "can't tell".
 - **A try nobody heard the end of.** The page numbers its tries, and the browser's note about the bottle keeps the numbers that never brought an answer, so a reload doesn't lose them. If an earlier one never brought an answer and left no note either (the storage was away the whole time), the next answer says so and isn't
   fine. A phone that lost its connection while sending can land here too, with the right pill. That is the safe side.
 - **Starting over with fewer pills.** A pill nobody could read still counts after "Start over": the new photo has to show at least as many pills before it can be fine.

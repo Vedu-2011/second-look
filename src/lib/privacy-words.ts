@@ -2,7 +2,7 @@
  * What /privacy says. Written from the code: change it (and the date) whenever Second Look starts collecting, sending
  * or keeping something new. privacy-words.test.ts checks the claims a test can check.
  */
-export const PRIVACY_UPDATED = "December 27, 2026";
+export const PRIVACY_UPDATED = "December 30, 2026";
 /** Public, and already where the project lives. */
 export const PRIVACY_CONTACT = "https://github.com/Vedu-2011/second-look/issues";
 
@@ -22,7 +22,7 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
     "Notes of what each photo showed are kept for 7 days too, under random codes. They are there so a red answer that got lost on its way, or came from an earlier photo, still counts when you check again.",
     "When you start a check, the page makes up a random number for the bottle. The page also numbers each try at “Check one pill”, so a try that broke off isn't forgotten. The notes are kept under the bottle's number too, so “Check my pills”, “Check one pill” and what you type know about each other. These numbers say nothing about you.",
     "The AI also reads the pharmacy name and directions. Those are thrown away right after.",
-    "The result has its own link with a long random code. Anyone who has the link can open it, so share it only with people you trust. That page never says the pills are fine. It shows the date of the check, what was read, and whether another check with the same random bottle number came out red or without a clear answer. It also passes on that number, so a new check from that page can know what was already found. A browser keeps one number at a time, so two people who check the same bottle on two phones can end up with two numbers, and then one check doesn't know about the other.",
+    "The result has its own link with a long random code. Anyone who has the link can open it, so share it only with people you trust. That page never says the pills are fine. It shows the date of the check, what was read, and whether another check with the same random bottle number came out red or without a clear answer. It also passes on that number, so a new check from that page can know what was already found. Two people who check the same bottle on two phones start with two numbers. If one of them opens the other's saved page, that browser keeps both numbers. With its next check the server notes, for 7 days, that they are the same bottle. From then on, what either of them finds counts for both, and it shows on both saved pages. Until then, one check doesn't know about the other.",
     "To finish a check, a few things are kept for a shorter time: the label reading for 1 hour after your last label photo, a check waiting for the pill's other side for 10 minutes, and the AI's readings for 15 minutes so a retry doesn't start over. A scrambled code made from your photos is kept for 15 minutes too, so a retry isn't counted twice. It can't be turned back into a photo.",
     "These are kept in a database run by Upstash.",
   ] },
@@ -42,9 +42,9 @@ export const PRIVACY_SECTIONS: readonly { id: string; title: string; points: rea
   ] },
   { id: "device", title: "What stays on your device", points: [
     "The site sets no cookies. Your browser's history keeps the pages you opened, including any result links.",
-    "Your browser's storage keeps one small note for a day after your last check: the bottle's random number, whether something about it is still open, the random numbers of checks that never brought an answer, and the link to a red answer if there was one. It is there so a new tab doesn't forget what was already found. Opening a saved result that is red, or that has something still open, keeps the same note about that bottle. So does pressing “Check this bottle again” there. “Check a different bottle” deletes the note.",
+    "Your browser's storage keeps a small note for each bottle number, for a day after its last check: the random number, which other numbers count as the same bottle, whether it came from a saved page, the random numbers of checks that never brought an answer, and the link to a red answer if there was one. It is there so a new tab doesn't forget what was already found. Opening any saved result adds that bottle's number and never pushes out one that was there. If that page is about another bottle, press “Check a different bottle” before you check yours. That deletes the notes about the bottle you were checking, with every number that goes with it.",
     "Someone else who uses this browser within that day sees that there was a check, and can open a red answer. On a shared computer, press “Check a different bottle” when you are done.",
-    "The bottle's random number, and the link to a red answer, are put at the end of the page address, so a reload doesn't forget them. They stay in your browser's history. If you send someone that address, they get them too, and with the link to a red answer they can open that result. “Check a different bottle” takes both out of the address too.",
+    "The bottle's random number, any other numbers that count as the same bottle, and the link to a red answer are put at the end of the page address, so a reload doesn't forget them. They stay in your browser's history. If you send someone that address, they get them too, and with the link to a red answer they can open that result. “Check a different bottle” takes them all out of the address too.",
   ] },
   { id: "links", title: "Links to other sites", points: [
     "Links to DailyMed, PubMed, GitHub and other sites open those sites, which have their own privacy rules.",
