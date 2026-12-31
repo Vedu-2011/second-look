@@ -347,7 +347,7 @@ export function CheckFlow({ red, onOther }: { red: FoundRed; onOther: () => void
         </div>
       )}
       {answer && noLonger && (
-        <NoLongerSure red={red} onOther={other} />
+        <NoLongerSure red={red} onOther={other} onAgain={() => { red.say(null, "one"); act({ type: "restart", which: "pill" }); }} />
       )}
       {answer && !noLonger && (
         <>

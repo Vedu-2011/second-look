@@ -3,7 +3,7 @@ import { createElement, isValidElement, type ReactElement, type ReactNode } from
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { Said, UnreadNow } from "@/lib/bottle/unread";
-import type { FoundRed } from "./found-red";
+import { NoLongerSure, type FoundRed } from "./found-red";
 import { UnreadNotice, type Screen } from "./unread-notice";
 
 type Pressable = { onClick?: () => void; children?: ReactNode };
@@ -38,5 +38,22 @@ describe("what the page asks about pills nobody could read", () => {
     expect(Object.keys(asked({ others: ["a"], pills: 1 }, "one", { same: ["a"] }).press)).toEqual(["I took it out of the bottle"]);
     expect(Object.keys(asked({ others: ["p"], pills: 1 }, "one", { same: ["p"] }).press)).toEqual(["I took it out of the bottle"]);
     expect(Object.keys(asked({ others: ["a", "b"], pills: 2 }, "one", { same: ["a", "b"], each: true }).press)).toEqual(["I took them all out of the bottle"]);
+  });
+});
+
+describe("an answer that was taken back", () => {
+  const buttons = (noLonger: FoundRed["noLonger"], onAgain?: () => void) => {
+    const onOther = vi.fn(), shown = NoLongerSure({ red: { noLonger } as unknown as FoundRed, onOther, onAgain });
+    return { onOther, press: all(shown).filter((one) => one.props.onClick).map((one) => [one.props.children, one.props.onClick!] as const) };
+  };
+  it("a later \"can't tell\": the same pills can be checked again without calling them another bottle", () => {
+    const again = vi.fn(), { onOther, press } = buttons("unsure", again);
+    expect(press.map(([words]) => words)).toEqual(["Check these pills again", "Check a different bottle"]);
+    press[0][1]();
+    expect(again).toHaveBeenCalledOnce(); expect(onOther).not.toHaveBeenCalled();
+  });
+  it("a red or a doubt never offers another try", () => {
+    expect(buttons("red", vi.fn()).press.map(([words]) => words)).toEqual(["Check a different bottle"]);
+    expect(buttons("held", vi.fn()).press).toEqual([]);
   });
 });

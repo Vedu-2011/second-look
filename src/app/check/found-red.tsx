@@ -167,13 +167,17 @@ const SINCE = {
   unsure: "A later check of the same bottle didn't get a clear answer. Check the pills again, or show them to your pharmacist first.",
 } as const;
 /** In the place of a green answer that came before a red, a doubt or a "can't tell" about the same bottle. */
-export function NoLongerSure({ red, onOther }: { red: FoundRed; onOther: () => void }) {
+export function NoLongerSure({ red, onOther, onAgain }: { red: FoundRed; onOther: () => void; onAgain?: () => void }) {
   const why = red.noLonger;
   if (!why) return null;
   return <section aria-label="This result no longer counts" className="rounded-[var(--radius-card)] bg-foil p-6 sm:p-8">
     <p className="text-2xl font-bold">We can&apos;t be sure of this any more.</p>
     <p className="mt-3 text-lg">{SINCE[why]}</p>
     {red.joined && <p className="mt-3 text-lg">{JOINED[red.joined]}</p>}
-    {why !== "held" && <Button variant="secondary" className="mt-5 bg-white shadow-[var(--shadow-soft)]" onClick={onOther}>Check a different bottle</Button>}
+    {/* "Check the pills again" needs its own button: without it the only way on was to call this bottle another one. */}
+    {why !== "held" && <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+      {why === "unsure" && onAgain && <Button onClick={onAgain}>Check these pills again</Button>}
+      <Button variant="secondary" className="bg-white shadow-[var(--shadow-soft)]" onClick={onOther}>Check a different bottle</Button>
+    </div>}
   </section>;
 }
